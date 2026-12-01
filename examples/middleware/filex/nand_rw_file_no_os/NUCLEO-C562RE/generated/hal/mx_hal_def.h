@@ -34,10 +34,8 @@ extern "C" {
 #include "mx_rcc.h"
 #include "mx_spi1.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */
@@ -72,17 +70,11 @@ extern "C" {
       As a result, no aliases are generated for mx_rcc_init
     ************************************************************* */
 
-  /* ***********************************************************
-      SPI1: aliases for initialization functions
-    *********************************************************** */
-
-/**
-  * @brief  Initialize the mx_spi1 with HAL layer
-  *         Name of the User label:
-  *                   mx_example_memory_bus
-  * @retval hal_spi_handle_t Pointer on the handle on the SPI1 instance
-  */
-#define mx_example_memory_bus_init mx_spi1_init
+  /* *************************************************************
+    SPI1: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_spi1_init
+    ************************************************************* */
 
   /* *************************************************************
     USART2: No software label has been defined for this peripheral instance
@@ -118,16 +110,17 @@ extern "C" {
       As a result, no aliases are generated for mx_icache_deinit
     ************************************************************* */
 
-  /* ***********************************************************
-      SPI1: aliases for De-Initialization functions
-    *********************************************************** */
+  /* *************************************************************
+    RCC: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_rcc_deinit
+    ************************************************************* */
 
-/**
-  * @brief  De-Initialize the mx_spi1 with HAL layer
-  *         Name of the User label:
-  *                   mx_example_memory_bus
-  */
-#define mx_example_memory_bus_deinit mx_spi1_deinit
+  /* *************************************************************
+    SPI1: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_spi1_deinit
+    ************************************************************* */
 
   /* *************************************************************
     USART2: No software label has been defined for this peripheral instance
@@ -145,15 +138,11 @@ extern "C" {
       As a result, no aliases are generated for mx_icache_gethandle
     ************************************************************* */
 
-  /* ***********************************************************
-      SPI1: aliases for get handle functions
-    *********************************************************** *//**
-  * @brief  Get the HAL handle for SPI1
-  *         Name of the User label:
-  *                   mx_example_memory_bus
-  * @retval hal_spi_handle_t Pointer on the handle on the SPI1 instance
-  */
-#define mx_example_memory_bus_gethandle mx_spi1_gethandle
+  /* *************************************************************
+    SPI1: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_spi1_gethandle
+    ************************************************************* */
 
   /* *************************************************************
     USART2: No software label has been defined for this peripheral instance

@@ -24,26 +24,27 @@ extern "C" {
 #endif /* __cplusplus */
 
 /* Includes ------------------------------------------------------------------*/
-#include "stm32_hal.h"
+#include "stm32_ll.h"
 #include "mx_def.h"
 
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
+#define USE_PWR
 
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */
 /******************************************************************************/
-/* Exported functions for PWR in HAL layer */
+/* Exported functions for PWR in LL layer */
 /******************************************************************************//**
-  * @brief mx_pwr init function
+  * @brief  Initialize PWR instance.
   * This function configures the hardware resources used in this example
   * @retval pointer to handle or NULL in case of failure
   */
 system_status_t mx_pwr_init(void);
 
 /**
-  * @brief  De-initialize pwr instance.
+  * @brief  De-initialize PWR instance.
   */
 system_status_t mx_pwr_deinit(void);
 

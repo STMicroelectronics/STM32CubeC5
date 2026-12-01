@@ -44,31 +44,43 @@
 system_status_t mx_rcc_init(void)
 {
   LL_RCC_HSE_Enable();
-  while(LL_RCC_HSE_IsReady() != 1U)
+
+  /* Infinite loop */
+  do
   {
   }
+  while(LL_RCC_HSE_IsReady() != 1U);
 
-    LL_RCC_ConfigPSI(LL_RCC_PSIFREQ_144MHZ, LL_RCC_PSIREF_24MHZ, LL_RCC_PSISOURCE_HSE);
+  LL_RCC_ConfigPSI(LL_RCC_PSIFREQ_144MHZ, LL_RCC_PSIREF_24MHZ, LL_RCC_PSISOURCE_HSE);
 
   LL_RCC_PSIS_Enable();
-  while(LL_RCC_PSIS_IsReady() != 1U)
+
+  /* Infinite loop */
+  do
   {
   }
+  while(LL_RCC_PSIS_IsReady() != 1U);
+
+  /** Frequency will be increased */
+  LL_FLASH_SetLatency(FLASH, LL_FLASH_LATENCY_4WS);
+  if (LL_FLASH_GetLatency(FLASH) != LL_FLASH_LATENCY_4WS)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
+  LL_FLASH_SetProgrammingDelay(FLASH, LL_FLASH_PROGRAM_DELAY_2);
 
   /** Initializes the CPU, AHB and APB busses clocks */
   LL_RCC_ConfigBusClock(LL_RCC_HCLK_PRESCALER_1 | LL_RCC_APB1_PRESCALER_1 |
                         LL_RCC_APB2_PRESCALER_1 | LL_RCC_APB3_PRESCALER_1);
 
-  /** Frequency will be increased */
-  LL_FLASH_SetLatency(FLASH, LL_FLASH_LATENCY_4WS);
-
   LL_RCC_SetSysClkSource(LL_RCC_SYS_CLKSOURCE_PSIS);
   /* Wait till System clock is ready */
-  while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_PSIS)
+
+  /* Infinite loop */
+  do
   {
   }
-
-  LL_FLASH_SetProgrammingDelay(FLASH, LL_FLASH_PROGRAM_DELAY_2);
+  while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_PSIS);
 
   LL_SetSystemCoreClock(144000000U);
   LL_Init1msTick(SystemCoreClock);
@@ -84,15 +96,21 @@ LL_RCC_WRITE_REG(CIER, RCC_CIER_Rst); /* Disable all interrupts */
 
   /* Reset System clock */
   LL_RCC_HSIDIV3_Enable();
-  while(LL_RCC_HSIDIV3_IsReady() != 1U)
+
+  /* Infinite loop */
+  do
   {
   }
+  while(LL_RCC_HSIDIV3_IsReady() != 1U);
 
   LL_RCC_SetSysClkSource(LL_RCC_SYS_CLKSOURCE_HSIDIV3);
   /* Wait till System clock is ready */
-  while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSIDIV3)
+
+  /* Infinite loop */
+  do
   {
   }
+  while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSIDIV3);
 
   /* Reset all bus dividers */
   LL_RCC_ConfigBusClock((uint32_t)LL_RCC_HCLK_PRESCALER_1 | (uint32_t)LL_RCC_APB1_PRESCALER_1 |
@@ -136,9 +154,13 @@ system_status_t mx_rcc_peripherals_clock_config(void)
   LL_PWR_DisableRTCDomainWriteProtection();
   LL_RCC_LSE_SetDriveCapability(LL_RCC_LSEDRIVE_HIGH);
   LL_RCC_LSE_Enable();
-  while(LL_RCC_LSE_IsReady() != 1U)
+
+  /* Infinite loop */
+  do
   {
   }
+  while(LL_RCC_LSE_IsReady() != 1U);
+
   /* In order to simplify the code generation and management for the user, the write protection is not enabled by
      default. In real case application, we advise to enable it once all the necessary configurations are done. */
   /* Enable RTC Domain Write Protection */

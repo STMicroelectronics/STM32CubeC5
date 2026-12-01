@@ -23,6 +23,8 @@
 /* Private typedef -----------------------------------------------------------*/
 
 /* Private define ------------------------------------------------------------*/
+/* @user: configure the delay in milliseconds between 2 loop rounds */
+#define EXAMPLE_LOOP_DELAY_MS 100U
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
 app_status_t ExecStatus = EXEC_STATUS_UNKNOWN; /* application status */
@@ -61,6 +63,8 @@ int main(void)
     while (ExecStatus != EXEC_STATUS_ERROR)
     {
       ExecStatus = app_process();
+
+      HAL_Delay(EXAMPLE_LOOP_DELAY_MS);
 
       /* Report success: status LED remains turned on */
       led_on(MX_STATUS_LED);

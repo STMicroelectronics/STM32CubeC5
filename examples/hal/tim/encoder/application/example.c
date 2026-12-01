@@ -105,16 +105,17 @@ app_status_t app_process(void)
   }
   HAL_Delay(1000);
 
-  /** The following HAL return the counter mode of the timer, so if the timer is counting up or down.
+  /** Read the live counter direction in encoder mode.
     * Here, we expect the timer to count up, meaning the encoder emulator is configured as a Forward direction.
     */
-  if (HAL_TIM_GetCounterMode(pTIM_EncoderInterface) == HAL_TIM_COUNTER_UP)
+  if (HAL_TIM_GetCounterDirection(pTIM_EncoderInterface) == HAL_TIM_COUNTER_DIRECTION_UP)
   {
     EncoderDirection = 0;
     PRINTF("[INFO] Step 3.1: Encoder interface is in Forward direction.\n");
   }
   else
   {
+    PRINTF("[ERROR] Step 3.1: Encoder interface did not detect Forward direction.\n");
     goto _app_process_exit;
   }
 
@@ -125,16 +126,18 @@ app_status_t app_process(void)
   };
   HAL_Delay(1000);
 
-  /** The following HAL return the counter mode of the timer, so if the timer is counting up or down.
+  /** Read the live counter direction in encoder mode.
     * Here, we expect the timer to count down, meaning the encoder emulator is configured as a Backward direction.
     */
-  if (HAL_TIM_GetCounterMode(pTIM_EncoderInterface) == HAL_TIM_COUNTER_DOWN)
+  if (HAL_TIM_GetCounterDirection(pTIM_EncoderInterface) == HAL_TIM_COUNTER_DIRECTION_DOWN)
   {
     EncoderDirection = 1;
     PRINTF("[INFO] Step 3.2: Encoder interface is in Backward direction.\n");
   }
   else
   {
+    PRINTF("[ERROR] Step 3.2: Encoder interface did not detect Backward direction. "
+           "Check CH1/CH2 wiring or injected quadrature signals.\n");
     goto _app_process_exit;
   }
 

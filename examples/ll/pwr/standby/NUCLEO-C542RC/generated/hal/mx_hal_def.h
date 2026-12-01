@@ -31,7 +31,6 @@ extern "C" {
 #include "mx_gpio_default.h"
 #include "mx_pwr.h"
 #include "mx_rcc.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
   /* *************************************************************
@@ -60,11 +59,17 @@ extern "C" {
       As a result, no aliases are generated for mx_cortex_nvic_init
     ************************************************************* */
 
-  /* *************************************************************
-    gpio_default: No software label has been defined for this peripheral instance
-      in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for mx_gpio_default_init
-    ************************************************************* */
+  /* ***********************************************************
+      gpio_default: aliases for initialization functions
+    *********************************************************** */
+
+/**
+  * @brief  Initialize the mx_gpio_default with LL layer
+  *         Name of the User label:
+  *                   mx_gpio_status_led
+  * @retval gpio_default Pointer on the gpio_default
+  */
+#define mx_gpio_status_led_init mx_gpio_default_init
 
   /* ***********************************************************
       PWR: aliases for initialization functions
@@ -100,11 +105,16 @@ extern "C" {
       As a result, no aliases are generated for mx_cortex_nvic_deinit
     ************************************************************* */
 
-  /* *************************************************************
-    gpio_default: No software label has been defined for this peripheral instance
-      in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for mx_gpio_default_deinit
-    ************************************************************* */
+  /* ***********************************************************
+      gpio_default: aliases for De-Initialization functions
+    *********************************************************** */
+
+/**
+  * @brief  De-Initialize the mx_gpio_default with LL layer
+  *         Name of the User label:
+  *                   mx_gpio_status_led
+  */
+#define mx_gpio_status_led_deinit mx_gpio_default_deinit
 
   /* ***********************************************************
       PWR: aliases for De-Initialization functions

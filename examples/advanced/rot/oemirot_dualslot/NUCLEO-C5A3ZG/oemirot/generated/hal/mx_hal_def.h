@@ -38,7 +38,6 @@ extern "C" {
 #include "mx_sbs.h"
 #include "mx_tamp.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
   /* ***********************************************************
@@ -88,9 +87,12 @@ extern "C" {
   * @brief  Initialize the mx_hash with HAL layer
   *         Name of the User label:
   *                   mx_rot_hash
+  *                   mx_stfcf_mbedtls_alt_hal_hash
   * @retval hal_hash_handle_t Pointer on the handle on the HASH instance
   */
 #define mx_rot_hash_init mx_hash_init
+
+#define mx_stfcf_mbedtls_alt_hal_hash_init mx_hash_init
 
   /* ***********************************************************
       ICACHE: aliases for initialization functions
@@ -130,9 +132,12 @@ extern "C" {
   * @brief  Initialize the mx_rng with HAL layer
   *         Name of the User label:
   *                   mx_rot_rng
+  *                   mx_stfcf_mbedtls_alt_hal_rng
   * @retval hal_rng_handle_t Pointer on the handle on the RNG instance
   */
 #define mx_rot_rng_init mx_rng_init
+
+#define mx_stfcf_mbedtls_alt_hal_rng_init mx_rng_init
 
   /* ***********************************************************
       SBS: aliases for initialization functions
@@ -210,8 +215,11 @@ extern "C" {
   * @brief  De-Initialize the mx_hash with HAL layer
   *         Name of the User label:
   *                   mx_rot_hash
+  *                   mx_stfcf_mbedtls_alt_hal_hash
   */
 #define mx_rot_hash_deinit mx_hash_deinit
+
+#define mx_stfcf_mbedtls_alt_hal_hash_deinit mx_hash_deinit
 
   /* ***********************************************************
       ICACHE: aliases for De-Initialization functions
@@ -243,8 +251,11 @@ extern "C" {
   * @brief  De-Initialize the mx_rng with HAL layer
   *         Name of the User label:
   *                   mx_rot_rng
+  *                   mx_stfcf_mbedtls_alt_hal_rng
   */
 #define mx_rot_rng_deinit mx_rng_deinit
+
+#define mx_stfcf_mbedtls_alt_hal_rng_deinit mx_rng_deinit
 
   /* ***********************************************************
       SBS: aliases for De-Initialization functions
@@ -309,9 +320,12 @@ extern "C" {
   * @brief  Get the HAL handle for HASH
   *         Name of the User label:
   *                   mx_rot_hash
+  *                   mx_stfcf_mbedtls_alt_hal_hash
   * @retval hal_hash_handle_t Pointer on the handle on the HASH instance
   */
 #define mx_rot_hash_gethandle mx_hash_gethandle
+
+#define mx_stfcf_mbedtls_alt_hal_hash_gethandle mx_hash_gethandle
 
   /* ***********************************************************
       ICACHE: aliases for get handle functions
@@ -329,9 +343,12 @@ extern "C" {
   * @brief  Get the HAL handle for RNG
   *         Name of the User label:
   *                   mx_rot_rng
+  *                   mx_stfcf_mbedtls_alt_hal_rng
   * @retval hal_rng_handle_t Pointer on the handle on the RNG instance
   */
 #define mx_rot_rng_gethandle mx_rng_gethandle
+
+#define mx_stfcf_mbedtls_alt_hal_rng_gethandle mx_rng_gethandle
 
   /* ***********************************************************
       USART2: aliases for get handle functions

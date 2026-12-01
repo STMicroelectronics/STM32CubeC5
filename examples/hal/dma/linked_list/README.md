@@ -2,7 +2,7 @@
 
 # __Example: *hal_dma_linked_list*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.7
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -122,7 +122,29 @@ This example can run without external setup.
 |     -     | PA5     | MX_STATUS_LED |             -              |
 
 </details>
+<details>
+<summary>On board NUCLEO-C5K1RC.</summary>
+
+| Board pin | MCU pin | Signal name   | ARDUINO connector pin      |
+| :-------: | :-----: | :-----------: | :------------------------: |
+|     -     | PA5     | MX_STATUS_LED |             -              |
+
 </details>
+<details>
+<summary>On board NUCLEO-C5Q1ZG.</summary>
+
+| Board pin | MCU pin | Signal name   | ARDUINO connector pin      |
+| :-------: | :-----: | :-----------: | :------------------------: |
+|     -     | PA5     | MX_STATUS_LED |             -              |
+
+</details>
+</details>
+
+
+
+
+
+
 
 ## __4. Troubleshooting__
 
@@ -149,7 +171,7 @@ For details, refer to the reference manual of your MCU. You can also see the app
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-- [Application Note AN5593](https://www.st.com/resource/en/application_note/an5593-how-to-use-the-gpdma-for-stm32u5-series-microcontrollers-stmicroelectronics.pdf): How to use the GPDMA for STM32U5 Series microcontrollers
+- [Application Note AN5593](https://www.st.com/resource/en/application_note/an5593-how-to-use-the-gpdma-for-stm32-mcus.pdf): How to use the GPDMA for STM32 Series microcontrollers
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.
 

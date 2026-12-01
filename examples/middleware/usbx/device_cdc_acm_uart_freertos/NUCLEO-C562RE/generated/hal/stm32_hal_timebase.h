@@ -24,7 +24,7 @@ extern "C" {
 #endif /* __cplusplus */
 
 /* Includes ------------------------------------------------------------------*/
-#include "mx_.h"
+#include "mx_tim6.h"
 
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
@@ -33,10 +33,12 @@ extern "C" {
 /******************************************************************************/
 /*   TIMEBASE ALIASES   (private aliases)                                     */
 /******************************************************************************/
-#define timebase_gethandle   mx__gethandle
+#define timebase_gethandle   mx_tim6_gethandle
 
-#define timebase_init        mx__init
-#define timebase_deinit      mx__deinit
+#define timebase_init        mx_tim6_init
+#define timebase_deinit      mx_tim6_deinit
+
+#define TIMEBASE_IRQ         TIM6_IRQn
 
 /* Exported functions ------------------------------------------------------- */
 

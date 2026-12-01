@@ -2,7 +2,7 @@
 
 # __Example: *led_blinking_pwm*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the Cube firmware package.")
 
@@ -70,13 +70,38 @@ This section describes the hardware setup principles that apply to any board.
 
   |  MCU pin  |  Signal name  |  User Label  |
   |:---------:|:-------------:|:------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN    |
-  |    PH1    |  RCC_OSC_OUT  |   OSC_OUT    |
-  |    PA2    |   USART2_TX   |     PA2      |
-  |    PA5    |   TIM2_CH1    |     PA5      |
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA5    |   TIM2_CH1    |      -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA5    |   TIM2_CH1    |      -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA5    |   TIM2_CH1    |      -       |
 
   </details>
 </details>
+
 
 
 ## __4. Troubleshooting__
@@ -91,8 +116,7 @@ No specific debug tips.
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the Cube firmware package.")
 
-This [Application note AN2841](https://www.st.com/content/ccc/resource/technical/document/application_note/64/4d/e3/1d/b3/34/4f/0b/CD00213809.pdf/files/CD00213809.pdf/jcr:content/translations/en.CD00213809.pdf)
-gives a detailed example of LED dimming implemented on STM32 microcontroller in combination with the STP24DP05 LED driver.
+This [Application note AN2841](https://www.st.com/resource/en/application_note/cd00213809-led-dimming-implemented-on-stm32-microcontroller.pdf) gives a detailed example of LED dimming implemented on STM32 microcontroller in combination with the STP24DP05 LED driver.
 
 You can also refer to these other examples:
 

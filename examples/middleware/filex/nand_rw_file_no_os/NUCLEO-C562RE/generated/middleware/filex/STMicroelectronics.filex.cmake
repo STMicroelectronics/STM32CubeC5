@@ -1,7 +1,7 @@
 # origin-pack: generated_STMicroelectronics::filex@0.0.1
 # file-format: 1.0.0
 project(generated_STMicroelectronics_filex_0_0_1)
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.30)
 add_library(generated_STMicroelectronics_filex_0_0_1 INTERFACE)
 
 # List of all CMSIS properties that influence conditions for this package
@@ -23,7 +23,7 @@ endif()
 
 # Enable all components in this package
 if(CMSIS_ENTIRE_generated_STMicroelectronics_filex_0_0_1)
-  list(APPEND CMSIS_COMPONENTS_LIST "Cvendor:STMicroelectronics#Cclass:File System#Cgroup:STM32CubeMX2 Config#Csub:FileX#Cversion:2.1.0#generated:true")
+  list(APPEND CMSIS_COMPONENTS_LIST "Cvendor:STMicroelectronics#Cclass:File System#Cgroup:STM32CubeMX2 Config#Csub:FileX#Cversion:2.2.1#generated:true")
 endif()
 
 # All conditions used by this package
@@ -38,6 +38,12 @@ message(DEBUG "CMSIS condition generated_STMicroelectronics.filex.0.0.1_FX_Core_
 # description: 
 set(generated_STMicroelectronics.filex.0.0.1_Operating_System_Used "$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:File System#.*Cgroup:FileX#.*Csub:No_OS(#.*|$)>,>>")
 message(DEBUG "CMSIS condition generated_STMicroelectronics.filex.0.0.1_Operating_System_Used enabled")
+
+
+# condition: generated_STMicroelectronics.filex.0.0.1:USE CUSTOM INTERFACE ENV
+# description: 
+set(generated_STMicroelectronics.filex.0.0.1_USE_CUSTOM_INTERFACE_ENV "1")
+message(DEBUG "CMSIS condition generated_STMicroelectronics.filex.0.0.1_USE_CUSTOM_INTERFACE_ENV enabled")
 
 
 # condition: generated_STMicroelectronics.filex.0.0.1:USE FAULT TOLERANCE ENV
@@ -106,9 +112,9 @@ set(generated_STMicroelectronics.filex.0.0.1_filex_standalone_condition "$<NOT:$
 message(DEBUG "CMSIS condition generated_STMicroelectronics.filex.0.0.1_filex_standalone_condition enabled")
 
 # Files and components in this package
-if("Cvendor:STMicroelectronics#Cclass:File System#Cgroup:STM32CubeMX2 Config#Csub:FileX#Cversion:2.1.0#generated:true" IN_LIST CMSIS_COMPONENTS_LIST)  # TO BE DEFINED
-  message(DEBUG "Using component generated_File_System_STM32CubeMX2_Config_FileX_2_1_0")
-  target_compile_definitions(generated_STMicroelectronics_filex_0_0_1 INTERFACE "$<${generated_STMicroelectronics.filex.0.0.1_FX_Core_Condition}:-DCMSIS_USE_generated_File_System_STM32CubeMX2_Config_FileX_2_1_0=1>")
+if("Cvendor:STMicroelectronics#Cclass:File System#Cgroup:STM32CubeMX2 Config#Csub:FileX#Cversion:2.2.1#generated:true" IN_LIST CMSIS_COMPONENTS_LIST)  # TO BE DEFINED
+  message(DEBUG "Using component generated_File_System_STM32CubeMX2_Config_FileX_2_2_1")
+  target_compile_definitions(generated_STMicroelectronics_filex_0_0_1 INTERFACE "$<${generated_STMicroelectronics.filex.0.0.1_FX_Core_Condition}:-DCMSIS_USE_generated_File_System_STM32CubeMX2_Config_FileX_2_2_1=1>")
   target_include_directories(generated_STMicroelectronics_filex_0_0_1 INTERFACE "$<${generated_STMicroelectronics.filex.0.0.1_FX_Core_Condition}:${CMAKE_CURRENT_LIST_DIR}/.>")
   target_sources(generated_STMicroelectronics_filex_0_0_1 INTERFACE "$<${generated_STMicroelectronics.filex.0.0.1_FX_Core_Condition}:${CMAKE_CURRENT_LIST_DIR}/mx_filex_app.c>")
   target_sources(generated_STMicroelectronics_filex_0_0_1 INTERFACE "$<${generated_STMicroelectronics.filex.0.0.1_FX_Core_Condition}:${CMAKE_CURRENT_LIST_DIR}/mx_filex_interfaces.c>")

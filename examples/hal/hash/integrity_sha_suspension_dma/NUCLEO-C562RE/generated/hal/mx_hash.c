@@ -49,15 +49,15 @@ hal_hash_handle_t *mx_hash_init(void)
     return NULL;
   }
 
-  /* DMA Configuration ********************************************************/
-    if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
+  /* Configure the LPDMA1_CH0 DMA channel for HASH IN */
+  if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
   {
     return NULL;
   }
 
   HAL_RCC_LPDMA1_EnableClock();
 
-hal_dma_direct_xfer_config_t xfer_cfg_hash_in_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_hash_in_dma;
   xfer_cfg_hash_in_dma.request         = HAL_LPDMA1_REQUEST_HASH_IN;
   xfer_cfg_hash_in_dma.direction       = HAL_DMA_DIRECTION_MEMORY_TO_PERIPH;
   xfer_cfg_hash_in_dma.src_inc         = HAL_DMA_SRC_ADDR_INCREMENTED;
@@ -110,3 +110,4 @@ void LPDMA1_CH0_IRQHandler(void)
 {
   HAL_DMA_IRQHandler(&hLPDMA1_CH0);
 }
+

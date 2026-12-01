@@ -30,14 +30,6 @@ extern "C" {
 /* Exported constants --------------------------------------------------------*/
 #define USE_OPAMP1
 
-/** Primary aliases for OPAMP1_VINP0 pin */
-#define PA1_PORT                              GPIOA
-#define PA1_PIN                               LL_GPIO_PIN_1
-
-/** Primary aliases for OPAMP1_VOUT pin */
-#define PA6_PORT                              GPIOA
-#define PA6_PIN                               LL_GPIO_PIN_6
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

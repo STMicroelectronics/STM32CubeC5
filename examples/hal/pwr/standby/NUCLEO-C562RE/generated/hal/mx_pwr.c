@@ -24,7 +24,7 @@
 /* Private functions prototype------------------------------------------------*/
 
 /******************************************************************************/
-/* Exported functions for PWR in HAL layer */
+/* Exported functions for PWR in HAL layer                                    */
 /******************************************************************************/
 
 system_status_t mx_pwr_init(void)
@@ -32,9 +32,9 @@ system_status_t mx_pwr_init(void)
   hal_pwr_wakeup_pin_config_t wkup_config;
 
   /****************************************************************************/
-  /* Wakeup Pins Configurations                                               */
+  /* Wake-up pins configuration                                               */
   /****************************************************************************/
-  /* Configuration of selected Wakeup pins with pull NO and HIGH polarity */
+  /* Configuration of selected wake-up pins with pull NO and HIGH polarity */
   wkup_config.polarity = HAL_PWR_WAKEUP_PIN_POLARITY_HIGH;
   wkup_config.pull     = HAL_PWR_WAKEUP_PIN_PULL_NO;
 
@@ -44,7 +44,7 @@ system_status_t mx_pwr_init(void)
   }
 
   /****************************************************************************/
-  /* Enable all configured Wakeup Pins                                        */
+  /* Enable all configured wake-up pins                                       */
   /****************************************************************************/
   HAL_PWR_LP_EnableWakeupPin(HAL_PWR_WAKEUP_PIN_4);
 
@@ -54,7 +54,7 @@ system_status_t mx_pwr_init(void)
 system_status_t mx_pwr_deinit(void)
 {
   /****************************************************************************/
-  /* Disable all configured Wakeup Pins                                       */
+  /* Disable all configured wake-up pins                                      */
   /****************************************************************************/
   HAL_PWR_LP_DisableWakeupPin(HAL_PWR_WAKEUP_PIN_4);
 

@@ -2,7 +2,7 @@
 
 # __Example: *ll_dac_simple_conversion*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -55,41 +55,71 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PC14    | RCC_OSC32_IN  |   OSC32_IN    |
-  |   PC15    | RCC_OSC32_OUT |   OSC32_OUT   |
-  |    PA4    |   DAC1_OUT1   |      PA4      |
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA4    |   DAC1_OUT1   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PC14    | RCC_OSC32_IN  |   OSC32_IN    |
-  |   PC15    | RCC_OSC32_OUT |   OSC32_OUT   |
-  |    PA4    |   DAC1_OUT1   |      PA4      |
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA4    |   DAC1_OUT1   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
-  |  MCU pin  |  Signal name  |   User Label   |
-  |:---------:|:-------------:|:--------------:|
-  |    PH0    |  RCC_OSC_IN   |   PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT   |
-  |   PC14    | RCC_OSC32_IN  | PC14_OSC32_IN  |
-  |   PC15    | RCC_OSC32_OUT | PC15_OSC32_OUT |
-  |    PA4    |   DAC1_OUT1   |      PA4       |
-  |    PA5    |     GPIO      | MX_STATUS_LED  |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA4    |   DAC1_OUT1   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA4    |   DAC1_OUT1   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA4    |   DAC1_OUT1   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
 </details>
+
+
+
+
 
 ## __4. Troubleshooting__
 
@@ -107,9 +137,9 @@ You can also refer to this other example:
 
 - hal_dac_simple_conversion: same example with HAL.
 
-- [Application Note AN4566](https://www.st.com/content/ccc/resource/technical/document/application_note/6f/35/61/e9/8a/28/48/8c/DM00129215.pdf/files/DM00129215.pdf/jcr:content/translations/en.DM00129215.pdf): How to improve DAC performance in STM32 microcontrollers
+- [Application Note AN4566](https://www.st.com/resource/en/application_note/an4566-how-to-extend-the-dac-performance-on-stm32-mcus.pdf): How to improve DAC performance in STM32 microcontrollers
 
-- [Application Note AN3126](https://www.st.com/content/ccc/resource/technical/document/application_note/05/fb/41/91/39/02/4d/1e/CD00259245.pdf/files/CD00259245.pdf/jcr:content/translations/en.CD00259245.pdf): How to use DAC for audio and waveform generation in STM32 products.
+- [Application Note AN3126](https://www.st.com/resource/en/application_note/an3126-how-to-use-dac-for-audio-and-waveform-generation-on-stm32-mcus-and-mpus.pdf): How to use DAC for audio and waveform generation in STM32 products.
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.
 

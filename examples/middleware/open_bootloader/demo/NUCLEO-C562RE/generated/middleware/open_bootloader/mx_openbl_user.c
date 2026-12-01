@@ -8,12 +8,13 @@
   * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
-  * This software is licensed under terms that can be found in the mx_freertos_license.md file
+  * This software is licensed under terms that can be found in the mx_openbootloader_license.md file
   * in the same directory as the generated code.
-  * If no mx_freertos_license.md file comes with this software, it is provided AS-IS.
+  * If no mx_openbootloader_license.md file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
+
 /* Includes ------------------------------------------------------------------*/
 #include "mx_openbl_user.h"
 #include "mx_system.h"

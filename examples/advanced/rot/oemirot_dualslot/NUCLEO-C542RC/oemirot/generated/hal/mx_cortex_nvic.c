@@ -26,12 +26,12 @@
 /* Exported variables by reference--------------------------------------------*/
 
 /******************************************************************************/
-/* Exported functions for NVIC in HAL layer */
+/* Exported functions for CORTEX_NVIC in HAL layer */
 /******************************************************************************/
 system_status_t mx_cortex_nvic_init(void)
 {
   /* Configure the Priority grouping */
-  HAL_CORTEX_NVIC_SetPriorityGrouping(HAL_CORTEX_NVIC_PRIORITY_GROUP_4);
+  /* Priority grouping cannot be changed for the time being as hardcoded inside HAL_Init() */
 
   return SYSTEM_OK;
 }

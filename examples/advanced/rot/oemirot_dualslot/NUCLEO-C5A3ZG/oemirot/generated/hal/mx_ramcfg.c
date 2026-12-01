@@ -41,7 +41,6 @@ hal_ramcfg_t mx_ramcfg_sram2_init(void)
 void mx_ramcfg_sram2_deinit(void)
 {
 }
-
 /******************************************************************************/
 /* RAMCFG global interrupt (Grouping interrupts of all active RAMCFG instances)*/
 /******************************************************************************/

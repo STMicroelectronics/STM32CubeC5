@@ -84,14 +84,6 @@ system_status_t mx_system_init(void)
     return SYSTEM_CLOCK_ERROR;
   }
 
-  /* peripherals clock configuration and activation
-    is centralized: no clock activation/deactivation in pppi_init */
-
-  if (mx_rcc_peripherals_clock_config() != SYSTEM_OK)
-  {
-    return SYSTEM_CLOCK_ERROR;
-  }
-
   /*
     Power section
   */
@@ -129,7 +121,6 @@ system_status_t mx_system_init(void)
 
   return SYSTEM_OK;
 }
-
 /******************************************************************************/
 /*                            Systick Handler                                 */
 /******************************************************************************/

@@ -29,18 +29,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 
-/** Primary aliases for SPI2_SCK pin */
-#define PB13_PORT                             HAL_GPIOB
-#define PB13_PIN                              HAL_GPIO_PIN_13
-
-/** Primary aliases for SPI2_MISO pin */
-#define PB14_PORT                             HAL_GPIOB
-#define PB14_PIN                              HAL_GPIO_PIN_14
-
-/** Primary aliases for SPI2_MOSI pin */
-#define PB15_PORT                             HAL_GPIOB
-#define PB15_PIN                              HAL_GPIO_PIN_15
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

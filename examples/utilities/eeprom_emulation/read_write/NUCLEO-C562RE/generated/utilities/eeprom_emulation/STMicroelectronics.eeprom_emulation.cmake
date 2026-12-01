@@ -1,7 +1,7 @@
 # origin-pack: generated_STMicroelectronics::eeprom_emulation@2.0.0
 # file-format: 1.0.0
 project(generated_STMicroelectronics_eeprom_emulation_2_0_0)
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.30)
 add_library(generated_STMicroelectronics_eeprom_emulation_2_0_0 INTERFACE)
 
 # List of all CMSIS properties that influence conditions for this package
@@ -27,7 +27,7 @@ endif()
 
 # Enable all components in this package
 if(CMSIS_ENTIRE_generated_STMicroelectronics_eeprom_emulation_2_0_0)
-  list(APPEND CMSIS_COMPONENTS_LIST "Cvendor:STMicroelectronics#Cclass:Utility#Cgroup:STM32CubeMX2 Config#Csub:EEPROM_Emulation#Cversion:1.0.0#generated:true")
+  list(APPEND CMSIS_COMPONENTS_LIST "Cvendor:STMicroelectronics#Cclass:Utility#Cgroup:STM32CubeMX2 Config#Csub:EEPROM_Emulation#Cversion:1.1.0#generated:true")
 endif()
 
 # All conditions used by this package
@@ -50,7 +50,7 @@ message(DEBUG "CMSIS condition generated_STMicroelectronics.eeprom_emulation.2.0
 
 # condition: generated_STMicroelectronics.eeprom_emulation.2.0.0:Core
 # description: 
-set(generated_STMicroelectronics.eeprom_emulation.2.0.0_Core "$<OR:$<AND:$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_crc#.*Cvariant:CRC(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_crc#.*Cvariant:CRC template(#.*|$)>,>>>,$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLITF_EDATA(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLASH template(#.*|$)>,>>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:algo#.*Cvariant:FLITF(#.*|$)>,>>>,$<AND:$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_crc#.*Cvariant:CRC(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_crc#.*Cvariant:CRC template(#.*|$)>,>>>,$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_ecc#.*Cvariant:ECC(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_ecc#.*Cvariant:ECC template(#.*|$)>,>>>,$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:NVM_EDATA(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLASH template(#.*|$)>,>>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:algo#.*Cvariant:NVM(#.*|$)>,>>>>")
+set(generated_STMicroelectronics.eeprom_emulation.2.0.0_Core "$<OR:$<AND:$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_crc#.*Cvariant:CRC(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_crc#.*Cvariant:CRC template(#.*|$)>,>>>,$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_time#.*Cvariant:TIME(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_time#.*Cvariant:TIME template(#.*|$)>,>>>,$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLITF_EDATA(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLITF_USER(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLASH template(#.*|$)>,>>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:algo#.*Cvariant:FLITF(#.*|$)>,>>>,$<AND:$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_crc#.*Cvariant:CRC(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_crc#.*Cvariant:CRC template(#.*|$)>,>>>,$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_ecc#.*Cvariant:ECC(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_ecc#.*Cvariant:ECC template(#.*|$)>,>>>,$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:NVM_EDATA(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLASH template(#.*|$)>,>>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:algo#.*Cvariant:NVM(#.*|$)>,>>>>")
 message(DEBUG "CMSIS condition generated_STMicroelectronics.eeprom_emulation.2.0.0_Core enabled")
 
 
@@ -62,13 +62,13 @@ message(DEBUG "CMSIS condition generated_STMicroelectronics.eeprom_emulation.2.0
 
 # condition: generated_STMicroelectronics.eeprom_emulation.2.0.0:EEPROM_Emulation Config
 # description: Selection of the EEPROM Emulation dependencies based on the selected flash type and resource allocation
-set(generated_STMicroelectronics.eeprom_emulation.2.0.0_EEPROM_Emulation_Config "$<AND:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:core(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:algo#.*Cvariant:FLITF(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLITF_EDATA(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_crc#.*Cvariant:CRC(#.*|$)>,>>>")
+set(generated_STMicroelectronics.eeprom_emulation.2.0.0_EEPROM_Emulation_Config "$<AND:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:core(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:algo#.*Cvariant:FLITF(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_time#.*Cvariant:TIME(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLITF_EDATA(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_crc#.*Cvariant:CRC(#.*|$)>,>>>")
 message(DEBUG "CMSIS condition generated_STMicroelectronics.eeprom_emulation.2.0.0_EEPROM_Emulation_Config enabled")
 
 
 # condition: generated_STMicroelectronics.eeprom_emulation.2.0.0:FLASH FLITF
 # description: EEPROM_Emulation required package for FLITF
-set(generated_STMicroelectronics.eeprom_emulation.2.0.0_FLASH_FLITF "$<AND:$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_crc#.*Cvariant:CRC(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_crc#.*Cvariant:CRC template(#.*|$)>,>>>,$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLITF_EDATA(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLASH template(#.*|$)>,>>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:algo#.*Cvariant:FLITF(#.*|$)>,>>>")
+set(generated_STMicroelectronics.eeprom_emulation.2.0.0_FLASH_FLITF "$<AND:$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_crc#.*Cvariant:CRC(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_crc#.*Cvariant:CRC template(#.*|$)>,>>>,$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_time#.*Cvariant:TIME(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_time#.*Cvariant:TIME template(#.*|$)>,>>>,$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLITF_EDATA(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLITF_USER(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLASH template(#.*|$)>,>>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:algo#.*Cvariant:FLITF(#.*|$)>,>>>")
 message(DEBUG "CMSIS condition generated_STMicroelectronics.eeprom_emulation.2.0.0_FLASH_FLITF enabled")
 
 
@@ -80,7 +80,7 @@ message(DEBUG "CMSIS condition generated_STMicroelectronics.eeprom_emulation.2.0
 
 # condition: generated_STMicroelectronics.eeprom_emulation.2.0.0:FLITF_interface
 # description: condition to include a flitf interface component
-set(generated_STMicroelectronics.eeprom_emulation.2.0.0_FLITF_interface "$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLITF_EDATA(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLASH template(#.*|$)>,>>>")
+set(generated_STMicroelectronics.eeprom_emulation.2.0.0_FLITF_interface "$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLITF_EDATA(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLITF_USER(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_flash#.*Cvariant:FLASH template(#.*|$)>,>>>")
 message(DEBUG "CMSIS condition generated_STMicroelectronics.eeprom_emulation.2.0.0_FLITF_interface enabled")
 
 
@@ -107,10 +107,16 @@ message(DEBUG "CMSIS condition generated_STMicroelectronics.eeprom_emulation.2.0
 set(generated_STMicroelectronics.eeprom_emulation.2.0.0_STM32_HAL_NVM "$<AND:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Device#.*Cgroup:STM32 HAL#.*Csub:NVM(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Device#.*Cgroup:STM32 HAL#.*Csub:NVM_ITF(#.*|$)>,>>>")
 message(DEBUG "CMSIS condition generated_STMicroelectronics.eeprom_emulation.2.0.0_STM32_HAL_NVM enabled")
 
+
+# condition: generated_STMicroelectronics.eeprom_emulation.2.0.0:TIME_interface
+# description: condition to include a time component
+set(generated_STMicroelectronics.eeprom_emulation.2.0.0_TIME_interface "$<OR:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_time#.*Cvariant:TIME(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Utility#.*Cgroup:eeprom emulation#.*Csub:itf_time#.*Cvariant:TIME template(#.*|$)>,>>>")
+message(DEBUG "CMSIS condition generated_STMicroelectronics.eeprom_emulation.2.0.0_TIME_interface enabled")
+
 # Files and components in this package
-if("Cvendor:STMicroelectronics#Cclass:Utility#Cgroup:STM32CubeMX2 Config#Csub:EEPROM_Emulation#Cversion:1.0.0#generated:true" IN_LIST CMSIS_COMPONENTS_LIST)  # TO BE DEFINED
-  message(DEBUG "Using component generated_Utility_STM32CubeMX2_Config_EEPROM_Emulation_1_0_0")
-  target_compile_definitions(generated_STMicroelectronics_eeprom_emulation_2_0_0 INTERFACE "$<${generated_STMicroelectronics.eeprom_emulation.2.0.0_EEPROM_Emulation_Config}:-DCMSIS_USE_generated_Utility_STM32CubeMX2_Config_EEPROM_Emulation_1_0_0=1>")
+if("Cvendor:STMicroelectronics#Cclass:Utility#Cgroup:STM32CubeMX2 Config#Csub:EEPROM_Emulation#Cversion:1.1.0#generated:true" IN_LIST CMSIS_COMPONENTS_LIST)  # TO BE DEFINED
+  message(DEBUG "Using component generated_Utility_STM32CubeMX2_Config_EEPROM_Emulation_1_1_0")
+  target_compile_definitions(generated_STMicroelectronics_eeprom_emulation_2_0_0 INTERFACE "$<${generated_STMicroelectronics.eeprom_emulation.2.0.0_EEPROM_Emulation_Config}:-DCMSIS_USE_generated_Utility_STM32CubeMX2_Config_EEPROM_Emulation_1_1_0=1>")
   target_include_directories(generated_STMicroelectronics_eeprom_emulation_2_0_0 INTERFACE "$<${generated_STMicroelectronics.eeprom_emulation.2.0.0_EEPROM_Emulation_Config}:${CMAKE_CURRENT_LIST_DIR}/.>")
   target_sources(generated_STMicroelectronics_eeprom_emulation_2_0_0 INTERFACE "$<${generated_STMicroelectronics.eeprom_emulation.2.0.0_EEPROM_Emulation_Config}:${CMAKE_CURRENT_LIST_DIR}/mx_eeprom_emulation_app.c>")
 endif()

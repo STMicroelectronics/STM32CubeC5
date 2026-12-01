@@ -30,12 +30,14 @@ hal_pka_handle_t *pPKA;  /* PKA handle */
 hal_rng_handle_t *pRNG;  /* RNG handle */
 
 hal_pka_mod_exp_fast_config_t ExpFastConfig; /* PKA RSA Config handle */
+hal_pka_montgomery_config_t montgomeryparamin; /* PKA Montgomery parameter */
 
 const uint8_t Exponent[] =
 {
   0x17, 0x24, 0x70, 0xF1, 0x2D, 0x60, 0x9A, 0x8B, 0x5F, 0xDC, 0xF8, 0x12,
   0x7C, 0xBE, 0xE9, 0xAD, 0xB9, 0x3C, 0xB7, 0x63, 0x59, 0x9D, 0xAE, 0x40
 };
+const uint32_t MontgomerySize = 24;
 const uint32_t ExponentSize = 24;
 const uint8_t Operand[] =
 {
@@ -47,13 +49,8 @@ const uint8_t Modulus[] =
 {
   0xAA, 0x7F, 0xE9, 0x0B, 0xDB, 0xFD, 0x3B, 0xD7, 0xDE, 0xA1, 0x84, 0x22,
   0xA7, 0xBF, 0x12, 0xE2, 0x7F, 0x00, 0x1A, 0x46, 0xBA, 0x64, 0x49, 0x11
-
 };
-const uint8_t MontgomeryParam[] =
-{
-  0xFB, 0x72, 0x1E, 0x55, 0x61, 0xDE, 0x0C, 0x22, 0x4A, 0x08, 0xD7, 0x05,
-  0xB5, 0x4D, 0x1F, 0x16, 0xE4, 0x32, 0xC5, 0x42, 0xA8, 0xF4, 0x22, 0xA0
-};
+uint8_t MontgomeryParam[24]       = {0};
 uint8_t Output[24] = {0};
 uint8_t ExpectedOutput[] =
 {
@@ -102,6 +99,17 @@ _app_init_exit:
 app_status_t app_process(void)
 {
   app_status_t return_status = EXEC_STATUS_ERROR;
+
+  /* Fill the input parameter */
+  montgomeryparamin.size_byte = MontgomerySize;
+  montgomeryparamin.p_operand = Modulus;
+
+  /* Compute the Montgomery parameter */
+  HAL_PKA_SetConfigMontgomery(pPKA, &montgomeryparamin);
+  HAL_PKA_Compute(pPKA, 5000);
+
+  /* Retrieive the result of Montgomery parameter */
+  HAL_PKA_GetResultMontgomery(pPKA, MontgomeryParam);
 
   /* Set input parameters */
   ExpFastConfig.exponent_size_byte = ExponentSize;
@@ -155,4 +163,3 @@ app_status_t app_deinit(void)
 
   return EXEC_STATUS_OK;
 } /* end app_deinit */
-

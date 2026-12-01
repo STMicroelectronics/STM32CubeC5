@@ -72,26 +72,22 @@ _app_init_exit:
   */
 app_status_t app_process(void)
 {
-  /**
-    * In debug mode, suspend the SysTick timer to prevent it from waking the device prematurely.
-    * Without this, the SysTick interrupt (HAL time base) would wake the device within 1 ms.
-    */
-  HAL_SuspendTick();
-
-  /* Enter Stop mode with WFI (Wait For Interrupt) instruction.
+  /* Enter in low power mode with WFI (Wait For Interrupt) instruction.
     * Any enabled interrupt in NVIC can wake the system from this low-power state.
     */
-  HAL_PWR_EnterStopMode(HAL_PWR_LOW_PWR_MODE_WFI, MX_PWR_STOPy_MODE);
+  mx_pwr_enter_low_power();
 
-  /**
-    * Resume the SysTick timer and reconfigure the system clock.
-    * The clock configuration requires the SysTick to handle timeouts correctly.
-    */
-  HAL_ResumeTick();
+  if (mx_pwr_system_was_low_power() == 0U)
+  {
+    goto _app_process_exit;
+  }
+  else
+  {
+    /* Exit from low power mode */
+    mx_pwr_exit_low_power();
+  }
 
-  /* Restore the initial system clock configuration after waking up */
-  mx_example_rcc_init();
-
+_app_process_exit:
   return EXEC_STATUS_OK;
 } /* end app_process */
 
@@ -120,4 +116,3 @@ static void CompareMatchCallback(hal_lptim_handle_t *hlptim,
     CompareMatch = 1U;
   }
 }
-

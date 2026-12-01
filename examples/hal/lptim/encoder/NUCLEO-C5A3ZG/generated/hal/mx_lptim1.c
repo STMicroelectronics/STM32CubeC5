@@ -26,6 +26,7 @@
 
 /* Exported variables by reference--------------------------------------------*/
 static hal_lptim_handle_t hLPTIM1;
+
 /* Exported function definition ----------------------------------------------*/
 /******************************************************************************/
 /* Exported functions for SW instance in HAL layer */
@@ -36,35 +37,35 @@ hal_lptim_handle_t *mx_lptim1_init(void)
   /* Init GPIO */
   /* ### LPTIM1 GPIO Configuration ########################### */
   /* GPIO Clocks activation */
-  HAL_RCC_GPIOA_EnableClock();
-
   HAL_RCC_GPIOD_EnableClock();
+
+  HAL_RCC_GPIOB_EnableClock();
 
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA1     ------>   LPTIM1_IN1   ------>  PA1
-    **/
-  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
-  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
-  gpio_config.pull        = HAL_GPIO_PULL_NO;
-  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_VERY_HIGH;
-  gpio_config.alternate   = HAL_GPIO_AF_5;
-  HAL_GPIO_Init(PA1_PORT, PA1_PIN, &gpio_config);
-
-  /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
-
-       PD11    ------>   LPTIM1_IN2   ------>  PD11
+       PD11    ------>   LPTIM1_IN2
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_VERY_HIGH;
   gpio_config.alternate   = HAL_GPIO_AF_1;
-  HAL_GPIO_Init(PD11_PORT, PD11_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOD, HAL_GPIO_PIN_11, &gpio_config);
+
+  /**
+    [GPIO Pin] ------> [Signal Name]
+
+       PB10    ------>   LPTIM1_IN1
+    **/
+  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
+  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
+  gpio_config.pull        = HAL_GPIO_PULL_NO;
+  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_VERY_HIGH;
+  gpio_config.alternate   = HAL_GPIO_AF_3;
+  HAL_GPIO_Init(HAL_GPIOB, HAL_GPIO_PIN_10, &gpio_config);
 
   hal_lptim_config_t  config;
 
@@ -112,11 +113,11 @@ void mx_lptim1_deinit(void)
 
   HAL_RCC_LPTIM1_DisableClock();
 
-  /* De-initialize all GPIOA pins associated with LPTIM1 */
-  HAL_GPIO_DeInit(PA1_PORT, PA1_PIN);
-
   /* De-initialize all GPIOD pins associated with LPTIM1 */
-  HAL_GPIO_DeInit(PD11_PORT, PD11_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOD, HAL_GPIO_PIN_11);
+
+  /* De-initialize all GPIOB pins associated with LPTIM1 */
+  HAL_GPIO_DeInit(HAL_GPIOB, HAL_GPIO_PIN_10);
 }
 
 hal_lptim_handle_t *mx_lptim1_gethandle(void)

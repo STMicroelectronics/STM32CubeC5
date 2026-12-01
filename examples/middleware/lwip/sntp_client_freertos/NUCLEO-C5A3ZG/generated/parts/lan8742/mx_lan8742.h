@@ -63,7 +63,8 @@ typedef enum
 typedef enum
 {
   MX_PHY_LINK_DOWN = 0U,
-  MX_PHY_LINK_UP = 1U
+  MX_PHY_LINK_UP = 1U,
+  MX_PHY_LINK_AUTONEGO_NOTDONE = 2U
 } mx_phy_link_status_t;
 
 typedef enum
@@ -86,7 +87,7 @@ typedef enum
   */
 typedef struct
 {
-  mx_phy_link_status_t status;   /*!< Link status: MX_PHY_LINK_DOWN or MX_PHY_LINK_UP */
+  mx_phy_link_status_t status;   /*!< Link status */
   mx_phy_link_speed_t speed;     /*!< Link speed: MX_PHY_LINK_SPEED_10 or MX_PHY_LINK_SPEED_100 */
   mx_phy_link_duplex_t duplex;   /*!< Duplex mode: MX_PHY_LINK_HALF_DUPLEX or MX_PHY_LINK_FULL_DUPLEX */
 } mx_phy_link_mode_t;
@@ -133,6 +134,16 @@ lan8742_obj_t *mx_lan8742_0_getobject(void);
 mx_phy_status_t mx_lan8742_init(lan8742_obj_t* p_phy, uint32_t dev_id);
 
 mx_phy_status_t mx_lan8742_deinit(lan8742_obj_t* p_phy);
+
+mx_phy_status_t mx_lan8742_set_it_sources(lan8742_obj_t* p_phy, lan8742_it_sources_t it_sources);
+
+mx_phy_status_t mx_lan8742_get_it_sources(lan8742_obj_t* p_phy, lan8742_it_sources_t *p_it_sources);
+
+mx_phy_status_t mx_lan8742_clear_it(lan8742_obj_t* p_phy, lan8742_it_sources_t it_sources);
+
+#if defined (LAN8742_CALLBACKS) && (LAN8742_CALLBACKS == 1)
+mx_phy_status_t mx_lan8742_register_event_callback(lan8742_obj_t* p_phy, lan8742_callback_t cb, void *arg);
+#endif /* LAN8742_CALLBACKS */
 
 void mx_lan8742_get_link_mode(lan8742_obj_t* p_phy, mx_phy_link_mode_t *p_link);
 

@@ -4,7 +4,7 @@
   * brief          : Counting external pulses with the LPTIM (Low-Power Timer) using the LL API
   ******************************************************************************
   *
-  * Copyright (c) 2025 STMicroelectronics.
+  * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file

@@ -31,12 +31,11 @@ extern "C" {
 #include "mx_cortex_nvic.h"
 #include "mx_gpio_default.h"
 #include "mx_icache.h"
+#include "mx_pwr.h"
 #include "mx_rcc.h"
 #include "mx_usart1.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */
@@ -70,6 +69,18 @@ extern "C" {
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_icache_init
     ************************************************************* */
+
+  /* ***********************************************************
+      PWR: aliases for initialization functions
+    *********************************************************** */
+
+/**
+  * @brief  Initialize the mx_pwr with HAL layer
+  *         Name of the User label:
+  *                   mx_example_pwr
+  * @retval system_status_t Value based on the system_status_t
+  */
+#define mx_example_pwr_init mx_pwr_init
 
   /* ***********************************************************
       RCC: aliases for initialization functions
@@ -127,6 +138,17 @@ extern "C" {
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_icache_deinit
     ************************************************************* */
+
+  /* ***********************************************************
+      PWR: aliases for De-Initialization functions
+    *********************************************************** */
+
+/**
+  * @brief  De-Initialize the mx_pwr with HAL layer
+  *         Name of the User label:
+  *                   mx_example_pwr
+  */
+#define mx_example_pwr_deinit mx_pwr_deinit
 
   /* ***********************************************************
       USART1: aliases for De-Initialization functions

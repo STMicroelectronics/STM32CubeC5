@@ -50,6 +50,7 @@ void DATA_Run(void)
     /* Receive key */
     if (COM_Receive(&key, 1U, COM_UART_TIMEOUT_MAX) == HAL_OK)
     {
+      (void)printf("%c\r\n\n", key);
       switch (key)
       {
         case '1' :
@@ -77,6 +78,7 @@ static void DATA_Print_menu(void)
   printf("\r\n======================== Data image menu ==================\r\n\n");
   printf("  Display data from data image -------------------------- 1\r\n\n");
   printf("  Previous menu ----------------------------------------- x\r\n\n");
+  printf("  Selection : ");
 }
 
 /**
@@ -103,5 +105,4 @@ static void DATA_Display(void)
 
   printf("  -- Data: %08lX%08lX%08lX%08lX..\r\n\n", data_words[0], data_words[1], data_words[2], data_words[3]);
 }
-
 #endif /* (DATA_IMAGE_NUMBER == 1) */

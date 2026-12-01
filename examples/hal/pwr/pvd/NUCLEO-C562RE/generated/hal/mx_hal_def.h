@@ -34,10 +34,8 @@ extern "C" {
 #include "mx_pwr.h"
 #include "mx_rcc.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */
@@ -145,6 +143,17 @@ extern "C" {
   *                   mx_example_pvd_irq
   */
 #define mx_example_pvd_irq_deinit mx_pwr_deinit
+
+  /* ***********************************************************
+      RCC: aliases for De-Initialization functions
+    *********************************************************** */
+
+/**
+  * @brief  De-Initialize the mx_rcc with HAL layer
+  *         Name of the User label:
+  *                   mx_clock
+  */
+#define mx_clock_deinit mx_rcc_deinit
 
   /* *************************************************************
     USART2: No software label has been defined for this peripheral instance

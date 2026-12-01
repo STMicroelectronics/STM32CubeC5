@@ -9,9 +9,9 @@
 #ifndef PRE_INCLUDE_GLOBAL_H
 #define PRE_INCLUDE_GLOBAL_H
 
-/* STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.1.0 */
+/* STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.2.0 */
 #define USE_EXTERNAL_ENV
-/* STMicroelectronics::Security:STCryptoLib:CMOX API@4.0.4 */
+/* STMicroelectronics::Security:STCryptoLib:CMOX API@5.0.0 */
 /* Enabling global cmox configuration file */
 #define CMOX_DEFAULT_FILE "mx_cmox_config.h"
 

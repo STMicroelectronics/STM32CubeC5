@@ -48,8 +48,7 @@ extern "C" {
   */
 #define ADV_TRACE_FIFO_SIZE                     (256U)
 
-/* Optional user-defined memory location override for the trace buffer. */
-#define ADV_TRACE_MEMLOCATION
+
 
 
 /**

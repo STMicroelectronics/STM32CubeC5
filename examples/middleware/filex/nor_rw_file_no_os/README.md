@@ -2,7 +2,7 @@
 
 # __Example: *filex_nor_rw_file_no_os*__
 
-**Example version:** 2.0.0
+**Example version:** 2.0.5
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -77,31 +77,91 @@ This section describes the hardware setup principles that apply to any board.
 This section describes the exact hardware configurations of your project.
 
 <details>
-<summary>On STM32C5 series.</summary>
-<details>
-<summary>On board NUCLEO-C562RE.</summary>
+  <summary>On STM32C5 series.</summary>
+  <details>
+    <summary>On board NUCLEO-C542RC.</summary>
+
+  On the NUCLEO-C542RC board, the external W25Q128J memory is connected via the SPI1 interface.
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+  |    PC6    |     GPIO      |      -       |
+
+  The W25Q128J NOR Flash memory supports up to 133 MHz except for Read Data operations, which support up to 50 MHz. For this example on the NUCLEO-C542RC, the SPI1 clock is set to 4.5 MHz (PCLK2 at 72 MHz divided by the SPI prescaler of 16).
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C562RE.</summary>
 
   On the NUCLEO-C562RE board, the external W25Q128J memory is connected via the SPI interface.
 
   |  MCU pin  |  Signal name  |  User Label  |
   |:---------:|:-------------:|:------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN    |
-  |    PH1    |  RCC_OSC_OUT  |   OSC_OUT    |
-  |    PA2    |   USART2_TX   |     PA2      |
-  |    PA5    |   SPI1_SCK    |     PA5      |
-  |    PA6    |   SPI1_MISO   |     PA6      |
-  |    PA7    |   SPI1_MOSI   |     PA7      |
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
   |    PC6    |     GPIO      |      -       |
 
   The W25Q128J NOR Flash memory supports up to 133 Mhz except for Read Data operation which supports only up to 50 Mhz. For this example, the SPI1 clock is set to 2Mhz.
 
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  On the NUCLEO-C5K1RC board, the external W25Q128J memory is connected via SPI1 on Arduino D13/D12/D11, with chip select on Arduino D10.
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+  |    PA8    |     GPIO      |      -       |
+
+  The W25Q128J NOR Flash memory supports up to 133 Mhz except for Read Data operation which supports only up to 50 Mhz. For this example, the SPI1 clock is set to 2Mhz.
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  On the NUCLEO-C5Q1ZG board, connect the external W25Q128J memory via SPI1 on the Arduino connector, with GPIO chip select on Arduino D10.
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+  |    PA8    |     GPIO      |      -       |
+
+  The W25Q128J NOR Flash memory supports up to 133 Mhz except for Read Data operation which supports only up to 50 Mhz. For this example, the SPI1 clock is set to 2Mhz.
+
+  </details>
 </details>
-</details>
+
+
 
 
 ## __4. Troubleshooting__
 
 [![Troubleshooting](doc/debug_with-Troubleshooting.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/debug/debug_toc.html "An offline version is also available in the STM32Cube firmware package.")
+
 
 ## __5. See Also__
 

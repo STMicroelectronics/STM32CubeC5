@@ -2,7 +2,7 @@
 
 # __Example: *ll_wwdg_reset*__
 
-**Example version:** 2.0.4
+**Example version:** 2.0.9
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -15,13 +15,14 @@ __Initialization phase__: At main program start, the `mx_system_init()` function
 
 The application executes the following __example steps__:
 
-__Step 1__: Initializes the WWDG by app_init(). Due to the initialization parameters,
-the value of the WWDG_MAX_TIME_VALUE corresponds to 209 milliseconds and WWDG_MIN_TIME_VALUE corresponds to 78 milliseconds.
-Both values are chosen arbitrarily and the WWDG_MIN_TIME_VALUE should be less or equal than the WWDG_MAX_TIME_VALUE.
+__Step 1__: Initializes the WWDG by app_init() with a prescaler of 128 and a window value of 0x7F.
 
-__Step 2__: The WWDG is refreshed inside the window a certain number of times (PROCESS_LOOP_NUMBER).
+__Step 2__: The WWDG is refreshed inside the window every 80 ms a certain number of times (PROCESS_LOOP_NUMBER).
+The value passed to the LL refresh function is a raw 7-bit counter value, not a time in milliseconds.
+At the maximum PCLK considered for this example (280 MHz), the configured timeout is approximately 119.8 ms,
+so the common 80 ms refresh interval remains below the timeout.
 
-__Step 3__: The watchdog is refreshed outside the window to trigger the WWDG reset.
+__Step 3__: The counter is set to 0x3F, below the valid counter threshold 0x40, to trigger the WWDG reset.
 
 __Step 4__: The device is restarted due to WWDG.
 
@@ -48,14 +49,92 @@ The following section provide some explanation on the maximal timeout reachable 
 The frequency used for the WWDG_TIMEOUT parameter calculation depends on the board and setup you are using:
 <details>
   <summary>On STM32C5 series.</summary>
+  <details>
+    <summary>Common configuration.</summary>
 
-The APB frequency is equal to 160 MHz. The value for the frequency can change if you change the clock divider, which is by default equal to 1.
-During the WWDG initialization, the WWDG_INTERNAL_DIVIDER is set to 4096, `WDGTB[2:0]` is set to 7 and `T[5:0]` is set to 63.
-Below is the calculation of the WWDG_TIMEOUT based on this configuration:
+  With the APB prescaler set to 1, PCLK equals each board's HCLK.
+    During the WWDG initialization, the WWDG_INTERNAL_DIVIDER is set to 4096, `WDGTB[2:0]` is set to 7 and `T[5:0]` is set to 63.
+  The board-specific timeout calculations are listed under each board.
 
-> WWDG_TIMEOUT = (1 / 144MHz) * 4096 * 2^7 * (63 + 1) = 233,017 ms.
-> After the WWDG is refreshed, it will expire after approximately 233,017 milliseconds and generate a reset if the counter is not reloaded within this time frame.
+    &gt; After the WWDG is refreshed, it expires after the timeout corresponding to the board clock if the counter is not reloaded.
 
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C542RC.</summary>
+
+  For this board, PCLK is 144 MHz. The WWDG timeout is:
+
+      &gt; WWDG_TIMEOUT = (1 / 144MHz) * 4096 * 2^7 * (63 + 1) = 233.017 ms.
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C562RE.</summary>
+
+  For this board, PCLK is 144 MHz. The WWDG timeout is:
+
+      &gt; WWDG_TIMEOUT = (1 / 144MHz) * 4096 * 2^7 * (63 + 1) = 233.017 ms.
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5A3ZG.</summary>
+
+  For this board, PCLK is 144 MHz. The WWDG timeout is:
+
+      &gt; WWDG_TIMEOUT = (1 / 144MHz) * 4096 * 2^7 * (63 + 1) = 233.017 ms.
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  For this board, PCLK is 200 MHz. The WWDG timeout is:
+
+      &gt; WWDG_TIMEOUT = (1 / 200MHz) * 4096 * 2^7 * (63 + 1) = 167.77 ms.
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  For this board, PCLK is 200 MHz. The WWDG timeout is:
+
+      &gt; WWDG_TIMEOUT = (1 / 200MHz) * 4096 * 2^7 * (63 + 1) = 167.77 ms.
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+</details>
 
 </details>
 
@@ -64,14 +143,14 @@ Below is the calculation of the WWDG_TIMEOUT based on this configuration:
 
 [![Troubleshooting](doc/debug_with-Troubleshooting.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/debug/debug_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-Attention: The value of WWDG_MAX_TIME_VALUE must be less than WWDG_ALLOWED_MAX_TIME, which depends on the time unit and frequency and calculated on the driver file.
+Attention: The refresh interval must be shorter than the WWDG timeout, which depends on PCLK and the configured prescaler and counter values.
 
 
 ## __5. See Also__
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-This [application note](https://www.st.com/resource/en/application_note/an5701-stm32cube-mcu-package-examples-for-stm32u5-series-stmicroelectronics.pdf)
+This [application note](https://www.st.com/resource/en/application_note/an5701-introduction-to-stm32cube-mcu-package-examples-for-stm32u5-mcus.pdf)
 explains further this WWDG feature.
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.

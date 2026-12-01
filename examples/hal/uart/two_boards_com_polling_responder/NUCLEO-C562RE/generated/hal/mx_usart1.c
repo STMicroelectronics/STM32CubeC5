@@ -28,6 +28,7 @@
 static hal_uart_handle_t hUSART1;
 
 /* Exported function definition ----------------------------------------------*/
+
 /******************************************************************************/
 /* Exported functions for UART in HAL layer */
 /******************************************************************************/
@@ -71,31 +72,32 @@ hal_uart_handle_t *mx_usart1_uart_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PB15    ------>   USART1_RX   ------>  PB15
-       PB14    ------>   USART1_TX   ------>  PB14
+       PB14    ------>   USART1_TX
+       PB15    ------>   USART1_RX
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_4;
-  HAL_GPIO_Init(HAL_GPIOB, PB15_PIN | PB14_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOB, HAL_GPIO_PIN_14 | HAL_GPIO_PIN_15, &gpio_config);
 
   return &hUSART1;
 }
 
 void mx_usart1_uart_deinit(void)
 {
-(void)HAL_UART_DeInit(&hUSART1);
+  /* De-initialize the USART instance */
+  (void)HAL_UART_DeInit(&hUSART1);
 
   HAL_RCC_USART1_Reset();
 
   HAL_RCC_USART1_DisableClock();
 
   /* De-initialize all GPIOB pins associated with USART1 */
-  HAL_GPIO_DeInit(HAL_GPIOB, PB14_PIN | PB15_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOB, HAL_GPIO_PIN_14 | HAL_GPIO_PIN_15);
 }
 hal_uart_handle_t *mx_usart1_uart_gethandle(void)
 {

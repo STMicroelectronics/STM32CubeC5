@@ -63,17 +63,17 @@ hal_smbus_handle_t *mx_i2c1_smbus_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PB6     ------>   I2C1_SCL   ------>  PB6
-       PB7     ------>   I2C1_SDA   ------>  PB7
+       PB6     ------>   I2C1_SCL
+       PB7     ------>   I2C1_SDA
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_OPENDRAIN;
   gpio_config.pull        = HAL_GPIO_PULL_UP;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
   gpio_config.alternate   = HAL_GPIO_AF_4;
-  HAL_GPIO_Init(HAL_GPIOB, PB6_PIN | PB7_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOB, HAL_GPIO_PIN_6 | HAL_GPIO_PIN_7, &gpio_config);
 
   if (HAL_RCC_I2C1_SetKernelClkSource(HAL_RCC_I2C1_CLK_SRC_PCLK1) != HAL_OK)
   {
@@ -106,7 +106,7 @@ void mx_i2c1_smbus_deinit(void)
   HAL_RCC_I2C1_DisableClock();
 
   /* De-initialize all GPIOB pins associated with I2C1 */
-  HAL_GPIO_DeInit(HAL_GPIOB, PB6_PIN | PB7_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOB, HAL_GPIO_PIN_6 | HAL_GPIO_PIN_7);
 }
 
 hal_smbus_handle_t *mx_i2c1_smbus_gethandle(void)

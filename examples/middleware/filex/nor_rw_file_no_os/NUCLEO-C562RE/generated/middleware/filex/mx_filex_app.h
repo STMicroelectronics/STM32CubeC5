@@ -4,39 +4,43 @@
   * @brief          : Header for mx_filex_app.c file.
   *                  This file contains the common defines of the application.
   ******************************************************************************
+  * @attention
   *
-  * Copyright (c) 2026 STMicroelectronics.
+  * Copyright (c) 2025-2026 STMicroelectronics.
   * All rights reserved.
   *
-  * This software is licensed under terms that can be found in the LICENSE file
-  * in the root directory of this software component.
-  * If no LICENSE file comes with this software, it is provided AS-IS.
+  * This software is licensed under terms that can be found in the mx_filex_license.md file
+  * in the same directory as the generated code.
+  * If no mx_filex_license.md file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
-#ifndef MX_FILEX_APP_H
-#define MX_FILEX_APP_H
+/* Define to prevent recursive inclusion -------------------------------------*/
+
+#ifndef __MX_FILEX_APP_H__
+#define __MX_FILEX_APP_H__
 
 #ifdef __cplusplus
 extern "C" {
-#endif /* __cplusplus */
+#endif
 
 /* Includes ------------------------------------------------------------------*/
+#include "fx_api.h"
+#include "mx_filex_interfaces.h"
 #include <inttypes.h>
 #include <stdio.h>
 #include <string.h>
-#include "mx_filex_interfaces.h"
+/* Private includes ----------------------------------------------------------*/
 
 /* Exported types ------------------------------------------------------------*/
 
 /* Exported constants --------------------------------------------------------*/
 
-/* Exported macros -----------------------------------------------------------*/
+/* Exported macro ------------------------------------------------------------*/
 
 /* Exported functions prototypes ---------------------------------------------*/
-UINT app_filex_init(void);
-UINT app_filex_process(void);
-
+UINT app_filex_init(VOID);
+UINT app_filex_process(VOID);
 /* Private defines -----------------------------------------------------------*/
 /** logging macro - just redirects to printf()
   * libc's stdout is redirected to UART thanks to the Basic stdio utility.
@@ -50,5 +54,5 @@ UINT app_filex_process(void);
 #endif /* defined(USE_TRACE) && USE_TRACE != 0 */
 #ifdef __cplusplus
 }
-#endif /* __cplusplus */
-#endif /* MX_FILEX_APP_H */
+#endif
+#endif /* __MX_FILEX_APP_H__ */

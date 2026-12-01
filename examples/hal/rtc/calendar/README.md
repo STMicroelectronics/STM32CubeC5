@@ -2,7 +2,7 @@
 
 # __Example: *hal_rtc_calendar*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -64,34 +64,81 @@ It is possible to connect VBAT Pin to an External Power Supply (Battery).
 ### __3.2. Specific board setups__
 
 <details>
-<summary>On STM32C5 series.</summary>
-<details>
-  <summary>On board NUCLEO-C542RC.</summary>
+  <summary>On STM32C5 series.</summary>
+  <details>
+    <summary>On board NUCLEO-C542RC.</summary>
 
-  | Board connector   | MCU pin | Signal name     | ARDUINO <br/> connector pin |
-  | :---:             | :---:   | :---:           | :---:                      |
-  | CN5-6             | PA5     | ARDUINO LED LD1 | D13                        |
-  | CN7-33            | VBAT    | VBAT            | VBAT                       |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C562RE.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5A3ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
 </details>
-<details>
-  <summary>On board NUCLEO-C562RE.</summary>
 
-  | Board connector   | MCU pin | Signal name     | ARDUINO <br/> connector pin |
-  | :---:             | :---:   | :---:           | :---:                      |
-  | CN5-6             | PA5     | ARDUINO LED LD1 | D13                        |
-  | CN7-33            | VBAT    | VBAT            | VBAT                       |
 
-</details>
-<details>
-  <summary>On board NUCLEO-C5A3ZG.</summary>
 
-  | Board connector   | MCU pin | Signal name     | ARDUINO <br/> connector pin |
-  | :---:             | :---:   | :---:           | :---:                      |
-  | CN5-6             | PA5     | ARDUINO LED LD1 | D13                        |
-  | CN7-33            | VBAT    | VBAT            | VBAT                       |
-</details>
-</details>
+
 
 ## __4. Troubleshooting__
 
@@ -114,10 +161,10 @@ __HAL API Counting Base__: The HAL API uses a sexagesimal (base-60) system for m
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-- [Application Note AN4759](https://www.st.com/resource/en/application_note/an4759-using-the-hardware-realtime-clock-rtc-and-the-tamper-management-unit-tamp-with-stm32-microcontrollers-stmicroelectronics.pdf): Using the hardware real-time clock (RTC) and the tamper management unit
+- [Application Note AN4759](https://www.st.com/resource/en/application_note/an4759-introduction-to-using-the-hardware-real-time-clock-rtc-and-the-tamper-management-unit-tamp-for-stm32-mcus.pdf): Using the hardware real-time clock (RTC) and the tamper management unit
 (TAMP) with STM32 microcontrollers
 
-- [Application Note AN3371](https://www.st.com/resource/en/application_note/an3371-using-the-hardware-realtime-clock-rtc-in-stm32-f0-f2-f3-f4-and-l1-series-of-mcus-stmicroelectronics.pdf): Using the hardware real-time clock (RTC) in STM32F0, F2, F3, F4 and L1 series of MCUs
+- [Application Note AN3371](https://www.st.com/resource/en/application_note/an3371-using-the-hardware-real-time-clock-rtc-in-stm32-f0-f2-f3-f4-and-l1-series-of-mcus.pdf): Using the hardware real-time clock (RTC) in STM32F0, F2, F3, F4 and L1 series of MCUs
 
 More information about the STM32Cube Drivers can be found in the drivers' user manual of the STM32 series you are using.
 

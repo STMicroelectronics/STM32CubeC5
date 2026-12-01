@@ -29,6 +29,7 @@ extern UX_HOST_CLASS_STORAGE *storage;
 extern UX_HOST_CLASS_STORAGE_MEDIA *storage_media;
 extern UINT start_Files_operations;
 hal_hcd_handle_t *p_usb_host = UX_NULL;
+/* Private function prototypes -----------------------------------------------*/
 static UINT ux_host_event_callback(ULONG event, UX_HOST_CLASS *current_class, VOID *current_instance);
 static VOID ux_host_error_callback(UINT system_level, UINT system_context, UINT error_code);
 /* Exported functions --------------------------------------------------------*/
@@ -38,7 +39,7 @@ static VOID ux_host_error_callback(UINT system_level, UINT system_context, UINT 
   */
 /**
   * @brief  Application USBX Host Initialization.
-  * @param  memory_ptr: memory pointer
+    * @retval status
   */
 UINT app_usbx_host_init(VOID)
 {
@@ -110,7 +111,7 @@ UINT app_usbx_host_deinit(VOID)
   * @param  current_instance: Pointer to class instance.
   * @retval status
   */
-UINT ux_host_event_callback(ULONG event, UX_HOST_CLASS *current_class, VOID *current_instance)
+static UINT ux_host_event_callback(ULONG event, UX_HOST_CLASS *current_class, VOID *current_instance)
 {
   UINT status = UX_SUCCESS;
 
@@ -181,7 +182,7 @@ UINT ux_host_event_callback(ULONG event, UX_HOST_CLASS *current_class, VOID *cur
   * @param  error_code: error event code.
   * @retval Status
   */
-VOID ux_host_error_callback(UINT system_level, UINT system_context, UINT error_code)
+static VOID ux_host_error_callback(UINT system_level, UINT system_context, UINT error_code)
 {
   switch (error_code)
   {

@@ -26,12 +26,11 @@ extern "C" {
 
 /* Includes ------------------------------------------------------------------*/
 #include "mx_def.h"
-#include "stm32_hal.h"
+#include "stm32_ll.h"
 #include "mx_cortex_nvic.h"
 #include "mx_gpio_default.h"
 #include "mx_pwr.h"
 #include "mx_rcc.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
   /* *************************************************************
@@ -45,6 +44,11 @@ extern "C" {
     *********************************************************** */
 
 #define MX_EXTIx  EXTI13
+
+  /* ***********************************************************
+                Aliases to PWR used in LL
+    *********************************************************** */
+#define MX_PWRx  PWR
 
   /* ***********************************************************
                 Aliases to RCC used in LL
@@ -73,11 +77,17 @@ extern "C" {
   */
 #define mx_extix_init mx_gpio_default_init
 
-  /* *************************************************************
-    PWR: No software label has been defined for this peripheral instance
-      in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for mx_pwr_init
-    ************************************************************* */
+  /* ***********************************************************
+      PWR: aliases for initialization functions
+    *********************************************************** */
+
+/**
+  * @brief  Initialize the mx_pwr with LL layer
+  *         Name of the User label:
+  *                   MX_PWRx
+  * @retval PWR Pointer on the PWR
+  */
+#define mx_pwrx_init mx_pwr_init
 
   /* ***********************************************************
       RCC: aliases for initialization functions
@@ -112,11 +122,16 @@ extern "C" {
   */
 #define mx_extix_deinit mx_gpio_default_deinit
 
-  /* *************************************************************
-    PWR: No software label has been defined for this peripheral instance
-      in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for mx_pwr_deinit
-    ************************************************************* */
+  /* ***********************************************************
+      PWR: aliases for De-Initialization functions
+    *********************************************************** */
+
+/**
+  * @brief  De-Initialize the mx_pwr with LL layer
+  *         Name of the User label:
+  *                   MX_PWRx
+  */
+#define mx_pwrx_deinit mx_pwr_deinit
 
 /* ########################################################### */
 

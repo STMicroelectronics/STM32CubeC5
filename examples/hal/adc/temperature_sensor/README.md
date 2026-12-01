@@ -2,7 +2,7 @@
 
 # __Example: *hal_adc_temperature_sensor*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -74,16 +74,16 @@ This example run without external setup.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   ADC1_IN12 is the internal ADC channel connected to the internal temperature sensor of the device.
     <details>
       <summary>Temperature sensor characteristics</summary>
 
-   - Minimum value of ADC sampling time when reading the temperature is 13&micro;s.
-  - Junction temperature range: &minus;40 to +140 &deg;C
+   - Minimum value of ADC sampling time when reading the temperature is 13 microseconds.
+  - Junction temperature range: -40 to +140 Celsius
 
     </details>
   </details>
@@ -94,16 +94,16 @@ This example run without external setup.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   ADC1_IN12 is the internal ADC channel connected to the internal temperature sensor of the device.
     <details>
       <summary>Temperature sensor characteristics</summary>
 
-   - Minimum value of ADC sampling time when reading the temperature is 13&micro;s.
-  - Junction temperature range: &minus;40 to +140 &deg;C
+   - Minimum value of ADC sampling time when reading the temperature is 13 microseconds.
+  - Junction temperature range: -40 to +140 Celsius
 
     </details>
   </details>
@@ -114,20 +114,47 @@ This example run without external setup.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   ADC1_IN12 is the internal ADC channel connected to the internal temperature sensor of the device.
     <details>
       <summary>Temperature sensor characteristics</summary>
 
-   - Minimum value of ADC sampling time when reading the temperature is 13&micro;s.
-  - Junction temperature range: &minus;40 to +140 &deg;C
+   - Minimum value of ADC sampling time when reading the temperature is 13 microseconds.
+  - Junction temperature range: -40 to +140 Celsius
 
     </details>
   </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PC2    |   ADC1_IN10   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PC2    |   ADC1_IN10   |       -       |
+
+  </details>
 </details>
+
 
 
 ## __4. Troubleshooting__
@@ -146,11 +173,11 @@ Pay attention to the ADC's clock rate and the sampling clock cycle count for the
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-- [Application Note AN5036](https://www.st.com/resource/en/application_note/an5036-guidelines-for-thermal-management-on-stm32-applications-stmicroelectronics.pdf): Guidelines for thermal management on STM32 applications
+- [Application Note AN5036](https://www.st.com/resource/en/application_note/an5036-guidelines-for-thermal-management-on-stm32-mcus-and-mpus.pdf): Guidelines for thermal management on STM32 applications
 
-- [Application Note AN3116](https://www.st.com/content/ccc/resource/technical/document/application_note/c4/63/a9/f4/ae/f2/48/5d/CD00258017.pdf/files/CD00258017.pdf/jcr:content/translations/en.CD00258017.pdf): STM32's ADC modes and their applications
+- [Application Note AN3116](https://www.st.com/resource/en/application_note/AN3116-STM32s-ADC-modes-and-their-applications.pdf): STM32's ADC modes and their applications
 
-- [Application Note AN5346](https://www.st.com/content/ccc/resource/technical/document/application_note/group1/02/ba/86/7e/6c/d7/4e/08/DM00625282/files/DM00625282.pdf/jcr:content/translations/en.DM00625282.pdf): STM32G4 ADC use tips and recommendations
+- [Application Note AN5346](https://www.st.com/resource/en/application_note/AN5346-stm32g4-adc-use-tips-and-recommendations.pdf): STM32G4 ADC use tips and recommendations
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.
 

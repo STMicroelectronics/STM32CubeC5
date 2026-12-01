@@ -45,9 +45,6 @@ app_status_t app_init(void)
     }
   }
 
-  /* Enable MX_RTCx Domain Write Protection */
-  PWR_EnableRTCDomainWriteProtection();
-
   return_status = EXEC_STATUS_INIT_OK;
 
   return return_status;

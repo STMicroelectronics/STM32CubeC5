@@ -86,32 +86,13 @@ uint8_t Computed_Plaintext[sizeof(plainText)];
 
 /* Private functions prototype -----------------------------------------------*/
 
-/** ########## Step 1 ##########
-  * The init is triggered by the applicative code
-  */
 app_status_t app_init(void)
 {
-  app_status_t return_status = EXEC_STATUS_ERROR;
-
-  /* Initialize cryptographic library */
-  if (cmox_initialize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    PRINTF("[ERROR] Step 1.1: STM32 Cryptographic library initialization ERROR.\n");
-    goto _app_init_exit;
-  }
-  else
-  {
-    PRINTF("[INFO] Step 1.1: STM32 Cryptographic library initialization COMPLETED.\n");
-  }
-
-  return_status = EXEC_STATUS_INIT_OK;
-
-_app_init_exit:
-  return return_status;
+  return EXEC_STATUS_INIT_OK;
 } /* end app_init */
 
 
-/** ########## Step 2 ##########
+/** ########## Step 1 ##########
   * Demonstrates encryption and decryption of a known ciphertext,
   * using the AES CBC algorithm in 'SINGLE CALL USAGE' way.
   */
@@ -137,7 +118,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 2.1: Encryption of a known plainText COMPLETED.\n");
+  PRINTF("[INFO] Step 1.1: Encryption of a known plainText COMPLETED.\n");
 
   /* Verify generated data size is the expected one */
   if (computed_size != sizeof(expectedCipherText))
@@ -164,7 +145,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 2.2: Decryption of a known ciphertext COMPLETED.\n");
+  PRINTF("[INFO] Step 1.2: Decryption of a known ciphertext COMPLETED.\n");
 
   /* Verify generated data size is the expected one */
   if (computed_size != sizeof(plainText))
@@ -178,7 +159,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  /** ########## Step 3 ##########
+  /** ########## Step 2 ##########
     * Demonstrates encryption and decryption of a known ciphertext,
     * using the AES CBC algorithm, in 'MULTIPLE CALL USAG' method.
     */
@@ -211,7 +192,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 3.1: Construct, initialize and setup needed data into encryption cipher context.\n");
+  PRINTF("[INFO] Step 2.1: Construct, initialize and setup needed data into encryption cipher context.\n");
 
   /* Encrypt the plainText in multiple steps by appending chunks of CHUNK_SIZE bytes */
   for (index = 0; index < (sizeof(plainText) - CHUNK_SIZE); index += CHUNK_SIZE)
@@ -268,7 +249,7 @@ app_status_t app_process(void)
     }
   }
 
-  PRINTF("[INFO] Step 3.2: Encryption of plainText in multiple steps COMPLETED.\n");
+  PRINTF("[INFO] Step 2.2: Encryption of plainText in multiple steps COMPLETED.\n");
 
   /* Cleanup the context */
   retval = cmox_cipher_cleanup(p_cipher_ctx);
@@ -277,7 +258,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 3.3: Clean-up encryption cipher context COMPLETED.\n");
+  PRINTF("[INFO] Step 2.3: Clean-up encryption cipher context COMPLETED.\n");
 
   /* Construct a cipher context that is configured to perform AES CBC decryption operations */
   p_cipher_ctx = cmox_cbc_construct(&p_cbc_ctx, CMOX_AES_CBC_DEC);
@@ -307,7 +288,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 3.4: Construct, initialize and setup needed data into decryption cipher context.\n");
+  PRINTF("[INFO] Step 2.4: Construct, initialize and setup needed data into decryption cipher context.\n");
 
   /* Decrypt the plainText in multiple steps by appending chunks of CHUNK_SIZE bytes */
   for (index = 0; index < (sizeof(expectedCipherText) - CHUNK_SIZE); index += CHUNK_SIZE)
@@ -363,7 +344,7 @@ app_status_t app_process(void)
     }
   }
 
-  PRINTF("[INFO] Step 3.5: Decryption of plainText in multiple steps COMPLETED.\n");
+  PRINTF("[INFO] Step 2.5: Decryption of plainText in multiple steps COMPLETED.\n");
 
   /* Cleanup the handle */
   retval = cmox_cipher_cleanup(p_cipher_ctx);
@@ -372,7 +353,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 3.6: Clean-up decryption cipher context COMPLETED.\n");
+  PRINTF("[INFO] Step 2.6: Clean-up decryption cipher context COMPLETED.\n");
 
   return_status = EXEC_STATUS_OK;
 
@@ -381,18 +362,7 @@ _app_process_exit:
 } /* end app_process */
 
 
-/** ########## Step 4 ##########
-  * Deinitialization before leaving the scenario.
-  */
 app_status_t app_deinit(void)
 {
-  /* No more need of cryptographic services, finalize STM32 Cryptographic library */
-  if (cmox_finalize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    return EXEC_STATUS_ERROR;
-  }
-
-  PRINTF("[INFO] Step 4.1: Finalize STM32 Cryptographic library COMPLETED.\n \n");
-
   return EXEC_STATUS_OK;
 } /* end app_deinit */

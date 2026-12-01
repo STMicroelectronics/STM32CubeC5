@@ -25,6 +25,7 @@ extern "C" {
 /* Includes ------------------------------------------------------------------*/
 #include "lwip/err.h"
 #include "lwip/netif.h"
+#include "mx_hal_def.h"
 #include "eth_interface_freertos.h"
 
 #include <stdbool.h>
@@ -43,6 +44,8 @@ extern "C" {
 #define MX_LWIP_LINK_MONITOR_PRIORITY           25   /**< Link monitor thread priority. */
 #define MX_LWIP_MAX_ETH_TX_BUFFERS              5    /**< Maximum number of Ethernet TX buffers. */
 #define MX_LWIP_ETH_GIGABIT_SUPPORT             0    /**< Disable gigabit support in ethernet interface. */
+#define MX_LWIP_USE_CACHE                       0    /**< Disable data cache maintenance in ethernet interface. */
+
 
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions --------------------------------------------------------*/

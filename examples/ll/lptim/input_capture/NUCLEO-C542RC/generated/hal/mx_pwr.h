@@ -37,14 +37,14 @@ extern "C" {
 /******************************************************************************/
 /* Exported functions for PWR in LL layer */
 /******************************************************************************//**
-  * @brief mx_pwr init function
+  * @brief  Initialize PWR instance.
   * This function configures the hardware resources used in this example
   * @retval pointer to handle or NULL in case of failure
   */
 system_status_t mx_pwr_init(void);
 
 /**
-  * @brief  De-initialize pwr instance.
+  * @brief  De-initialize PWR instance.
   */
 system_status_t mx_pwr_deinit(void);
 

@@ -30,6 +30,11 @@ extern "C" {
 /* Exported macros -----------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */
 
+/** brief:  System configuration for typical power consumption.
+  * retval: system status
+  */
+system_status_t PWR_SystemOptimization(void);
+
 /** brief: Clear Standby flag.
   */
 void PWR_ClearStandbyFlag(void);

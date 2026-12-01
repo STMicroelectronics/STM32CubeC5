@@ -2,7 +2,7 @@
 
 # __Example: *hal_timebase_tim*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -158,7 +158,7 @@ This section focuses on the clock settings as this is critical to obtain the des
     timer_prescaler = (HCLK / tim_cnt_ck ) - 1
 
   Typical clock diagram for STM32C5xx MCU peripherals:
-<!--
+    <!--
 @startuml
 @startditaa{doc/stm32c5_peripherals_clocks.png}
  +---------+
@@ -200,8 +200,8 @@ Numerical values:
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
 
   In this example, TIM6 is selected as the timebase source.
 
@@ -213,8 +213,8 @@ Numerical values:
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
 
   In this example, TIM6 is selected as the timebase source.
 
@@ -226,10 +226,21 @@ Numerical values:
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
 
   In this example, TIM6 is selected as the timebase source.
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
 
   </details>
 </details>

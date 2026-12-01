@@ -60,29 +60,24 @@ app_status_t app_process(void)
   uint32_t detected_itf;
 #endif /* OPENBL_ITF_USB_ENABLE */
 
-  while (return_status == EXEC_STATUS_OK)
-  {
-    /* Status OK : LED remains turned on */
-    led_on(MX_STATUS_LED);
+  /* Status OK : LED remains turned on */
+  led_on(MX_STATUS_LED);
 
 #if defined (OPENBL_ITF_USB_ENABLE)
-    detected_itf = mx_openbl_get_detected_itf();
+  detected_itf = mx_openbl_get_detected_itf();
 
-    if (detected_itf == OPENBL_ITF_TYPE_USB)
-    {
-      app_usbx_process();
-    }
-    else
+  if (detected_itf == OPENBL_ITF_TYPE_USB)
+  {
+    app_usbx_process();
+  }
+  else
 #endif /* OPENBL_ITF_USB_ENABLE */
+  {
+    if (mx_openbl_process() != OPENBL_SUCCESS)
     {
-      if (mx_openbl_process() != OPENBL_SUCCESS)
-      {
-        return_status = EXEC_STATUS_ERROR;
-      }
+      return_status = EXEC_STATUS_ERROR;
     }
   }
-
-  /* This point is only reached in case of error */
 
   return return_status;
 } /* end app_process */

@@ -100,9 +100,6 @@ app_status_t app_init(void)
 {
   app_status_t return_status = EXEC_STATUS_ERROR;
 
-  /* Set the LDO enable pin to power on the external memory */
-  HAL_GPIO_WritePin(MX_LDO_EN_PORT, MX_LDO_EN_PIN, MX_LDO_EN_ACTIVE_STATE);
-
   /* Wait for the power-up guard time for memory supply stabilization before accepting XSPI commands */
   HAL_Delay(MX25_LDO_POWER_ON_DELAY_MS);
 
@@ -220,10 +217,11 @@ app_status_t app_process(void)
   /** ########## Step 5 ##########
     * Reads back the written TxBuffer from the memory.
     */
-  command.instruction = MX25_OCTAL_IO_DTR_READ_CMD;
-  command.addr        = MX25_FIRST_PAGE_ADDR;
-  command.size_byte   = BUFFER_SIZE;
-  command.dummy_cycle = MX25_OCTAL_READ_20_DUMMY_CYCLES;
+  command.instruction      = MX25_OCTAL_IO_DTR_READ_CMD;
+  command.addr             = MX25_FIRST_PAGE_ADDR;
+  command.size_byte        = BUFFER_SIZE;
+  command.dummy_cycle      = MX25_OCTAL_READ_20_DUMMY_CYCLES;
+  command.dqs_mode_status  = HAL_XSPI_DQS_ENABLED;
   if (HAL_XSPI_SendRegularCmd(pXSPI, &command, TIMEOUT) != HAL_OK)
   {
     goto _app_process_exit;

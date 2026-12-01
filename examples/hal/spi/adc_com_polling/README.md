@@ -2,7 +2,7 @@
 
 # __Example: *hal_spi_adc_com_polling*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -102,44 +102,80 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label  |
   |:---------:|:-------------:|:------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN    |
-  |    PH1    |  RCC_OSC_OUT  |   OSC_OUT    |
-  |    PA2    |   USART2_TX   |     PA2      |
-  |    PA5    |   SPI1_SCK    |     PA5      |
-  |    PA6    |   SPI1_MISO   |     PA6      |
-  |    PA7    |   SPI1_MOSI   |     PA7      |
-  |    PA4    |   SPI1_NSS    |     PA4      |
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA4    |   SPI1_NSS    |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label  |
   |:---------:|:-------------:|:------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN    |
-  |    PH1    |  RCC_OSC_OUT  |   OSC_OUT    |
-  |    PA2    |   USART2_TX   |     PA2      |
-  |    PA5    |   SPI1_SCK    |     PA5      |
-  |    PA6    |   SPI1_MISO   |     PA6      |
-  |    PA7    |   SPI1_MOSI   |     PA7      |
-  |    PA4    |   SPI1_NSS    |     PA4      |
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA4    |   SPI1_NSS    |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label  |
   |:---------:|:-------------:|:------------:|
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN  |
-  |    PH1    |  RCC_OSC_OUT  | PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX |
-  |    PA5    |   SPI1_SCK    |     PA5      |
-  |    PA6    |   SPI1_MISO   |     PA6      |
-  |    PA7    |   SPI1_MOSI   |     PA7      |
-  |    PA4    |   SPI1_NSS    |     PA4      |
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA4    |   SPI1_NSS    |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA4    |   SPI1_NSS    |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA4    |   SPI1_NSS    |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
 
   </details>
 </details>
+
+
+
+
 
 ## __4. Troubleshooting__
 

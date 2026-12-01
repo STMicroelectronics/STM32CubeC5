@@ -7,7 +7,7 @@
   "userSettings": [
     {
       "id": "LSE",
-      "value": 32768,
+      "value": "32768",
       "isLocked": false,
       "outFrequency": 32768
     },
@@ -103,15 +103,15 @@
     },
     {
       "id": "DAC1SH_Clock_Source",
-      "value": "LSE_inputid",
+      "value": "LSI_inputid",
       "isLocked": false,
-      "outFrequency": 32768
+      "outFrequency": 32000
     },
     {
       "id": "DAC1SH_Input_Clock",
-      "value": 32768,
+      "value": 32000,
       "isLocked": false,
-      "outFrequency": 32768
+      "outFrequency": 32000
     },
     {
       "id": "SPI1_Clock_Source",
@@ -470,12 +470,12 @@
     "CORE_PROJECT_TIMEBASE": {
       "name": "CORE_PROJECT_TIMEBASE",
       "value": "SYSTICK",
-      "originator": "395d88bc-014e-48d5-9dcd-7f84245f8d1f"
+      "originator": "ec717ee6-23ef-491f-ad09-c3453487c2c8"
     },
     "HAL_CORTEX_CORE_ENABLED": {
       "name": "HAL_CORTEX_CORE_ENABLED",
       "value": true,
-      "originator": "3cf2faef-fe1b-48f2-ae0b-e87d519fdb9a"
+      "originator": "3e05f803-d048-40c8-92bf-b9b6ca5eee8b"
     },
     "HAL_CORTEX_PROJECT_USE_HAL": {
       "name": "HAL_CORTEX_PROJECT_USE_HAL",
@@ -485,7 +485,7 @@
     "HAL_ICACHE_CORE_ENABLED": {
       "name": "HAL_ICACHE_CORE_ENABLED",
       "value": true,
-      "originator": "c7c6a261-c84a-463d-8464-f7508a996b8e"
+      "originator": "63f1aa71-a734-4971-ba40-1e34d37a54ba"
     },
     "HAL_ICACHE_PROJECT_USE_HAL": {
       "name": "HAL_ICACHE_PROJECT_USE_HAL",
@@ -497,25 +497,40 @@
       "value": 1,
       "originator": "sw-config-semaphore"
     },
+    "SYSTEM_SINGLE_INTERRUPT_FILE": {
+      "name": "SYSTEM_SINGLE_INTERRUPT_FILE",
+      "value": false,
+      "originator": "3713c12b-cf2d-490b-9736-5b8acf394999"
+    },
     "SYSTEM_PROJECT_CODEGEN_STRATEGY": {
       "name": "SYSTEM_PROJECT_CODEGEN_STRATEGY",
       "value": "HW",
-      "originator": "6f58ce28-8441-4f39-87bb-c8f9d93b4f61"
+      "originator": "3713c12b-cf2d-490b-9736-5b8acf394999"
+    },
+    "SYSTEM_PROJECT_MODEL_STRATEGY": {
+      "name": "SYSTEM_PROJECT_MODEL_STRATEGY",
+      "value": 0,
+      "originator": "3713c12b-cf2d-490b-9736-5b8acf394999"
+    },
+    "SYSTEM_PROJECT_LL_TIMEOUT_MECHANISM": {
+      "name": "SYSTEM_PROJECT_LL_TIMEOUT_MECHANISM",
+      "value": 0,
+      "originator": "3713c12b-cf2d-490b-9736-5b8acf394999"
     },
     "HAL_SYSTEM_CORE_EXTI_CALLBACK_USER_DATA": {
       "name": "HAL_SYSTEM_CORE_EXTI_CALLBACK_USER_DATA",
       "value": false,
-      "originator": "6f58ce28-8441-4f39-87bb-c8f9d93b4f61"
+      "originator": "3713c12b-cf2d-490b-9736-5b8acf394999"
     },
     "RCC_PROJECT_HSE_STARTUP_TIME": {
       "name": "RCC_PROJECT_HSE_STARTUP_TIME",
       "value": 100,
-      "originator": "3abcfa66-f75e-4b76-9bab-825aac4003f0"
+      "originator": "08ad4c55-96dc-4a93-b156-3ba2fd676820"
     },
     "RCC_PROJECT_HSE": {
       "name": "RCC_PROJECT_HSE",
       "value": true,
-      "originator": "3abcfa66-f75e-4b76-9bab-825aac4003f0"
+      "originator": "08ad4c55-96dc-4a93-b156-3ba2fd676820"
     },
     "HAL_GPIO_PROJECT_USE_HAL": {
       "name": "HAL_GPIO_PROJECT_USE_HAL",
@@ -535,7 +550,7 @@
     "AES_CORE_ECB_CBC_ALGO": {
       "name": "AES_CORE_ECB_CBC_ALGO",
       "value": true,
-      "originator": "396a00e1-83b9-42e9-a04e-5d7fb436549f"
+      "originator": "82ec7ad8-3c99-42a8-97fd-8bd0fbd95303"
     },
     "HAL_AES_PROJECT_USE_HAL": {
       "name": "HAL_AES_PROJECT_USE_HAL",
@@ -561,6 +576,7 @@
       "Open-CMSIS": {
         "outputPath": "open-cmsis",
         "toolchain": "AC6",
+        "buildProfile": "Debug",
         "exportSource": "reuse-local-with-external-refs",
         "removeBoard": true
       },
@@ -579,25 +595,26 @@
     },
     "lastUsedFormat": "CMake"
   },
+  "version": 2,
   "layout": {
     "defaultInstallationFolderBase": "misc",
     "useCustomInstallPaths": true,
     "customPackPaths": [
       {
-        "packName": "STMicroelectronics.basic_stdio.2.0.0",
-        "folder": "misc/STMicroelectronics.basic_stdio.2.0.0"
+        "packName": "STMicroelectronics.basic_stdio.2.1.0",
+        "folder": "misc/STMicroelectronics.basic_stdio.2.1.0"
       },
       {
-        "packName": "STMicroelectronics.button_hw-part.2.1.0",
-        "folder": "misc/STMicroelectronics.button_hw-part.2.1.0"
+        "packName": "STMicroelectronics.button_hw-part.2.2.0",
+        "folder": "misc/STMicroelectronics.button_hw-part.2.2.0"
       },
       {
-        "packName": "STMicroelectronics.CMSIS.6.3.0",
-        "folder": "misc/STMicroelectronics.CMSIS.6.3.0"
+        "packName": "STMicroelectronics.CMSIS.6.4.0",
+        "folder": "misc/STMicroelectronics.CMSIS.6.4.0"
       },
       {
-        "packName": "STMicroelectronics.crystal_hw-part.2.2.0",
-        "folder": "misc/STMicroelectronics.crystal_hw-part.2.2.0"
+        "packName": "STMicroelectronics.crystal_hw-part.2.3.1",
+        "folder": "misc/STMicroelectronics.crystal_hw-part.2.3.1"
       },
       {
         "packName": "STMicroelectronics.esd_hw-part.2.2.0",
@@ -608,12 +625,12 @@
         "folder": "misc/STMicroelectronics.led_hw-part.2.5.0"
       },
       {
-        "packName": "STMicroelectronics.led_part_drivers.2.0.0",
-        "folder": "misc/STMicroelectronics.led_part_drivers.2.0.0"
+        "packName": "STMicroelectronics.led_part_drivers.2.2.1",
+        "folder": "misc/STMicroelectronics.led_part_drivers.2.2.1"
       },
       {
-        "packName": "STMicroelectronics.mbedtls.2.0.0",
-        "folder": "misc/STMicroelectronics.mbedtls.2.0.0"
+        "packName": "STMicroelectronics.mbedtls.2.1.0",
+        "folder": "misc/STMicroelectronics.mbedtls.2.1.0"
       },
       {
         "packName": "STMicroelectronics.mcp2562fd_hw-part.2.1.0",
@@ -628,24 +645,24 @@
         "folder": "misc/STMicroelectronics.st-link_hw-part.2.1.0"
       },
       {
-        "packName": "STMicroelectronics.stcryptolib.2.1.0",
-        "folder": "misc/STMicroelectronics.stcryptolib.2.1.0"
+        "packName": "STMicroelectronics.stcryptolib.2.3.0",
+        "folder": "misc/STMicroelectronics.stcryptolib.2.3.0"
       },
       {
-        "packName": "STMicroelectronics.stfcf.2.1.0",
-        "folder": "misc/STMicroelectronics.stfcf.2.1.0"
+        "packName": "STMicroelectronics.stfcf.3.0.1",
+        "folder": "misc/STMicroelectronics.stfcf.3.0.1"
       },
       {
-        "packName": "STMicroelectronics.stm32c5xx_dfp.2.1.0",
-        "folder": "misc/STMicroelectronics.stm32c5xx_dfp.2.1.0"
+        "packName": "STMicroelectronics.stm32c5xx_dfp.2.2.0",
+        "folder": "misc/STMicroelectronics.stm32c5xx_dfp.2.2.0"
       },
       {
-        "packName": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0",
-        "folder": "misc/STMicroelectronics.stm32c5xx_hal_drivers.2.1.0"
+        "packName": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0",
+        "folder": "misc/STMicroelectronics.stm32c5xx_hal_drivers.2.2.0"
       },
       {
-        "packName": "STMicroelectronics.syscalls.2.0.0",
-        "folder": "misc/STMicroelectronics.syscalls.2.0.0"
+        "packName": "STMicroelectronics.syscalls.2.0.2",
+        "folder": "misc/STMicroelectronics.syscalls.2.0.2"
       }
     ]
   },
@@ -670,23 +687,23 @@
     {
       "id": "HALCore",
       "name": "HAL common definitions",
-      "configurationId": "395d88bc-014e-48d5-9dcd-7f84245f8d1f",
-      "softwareProjectId": "ae8682c2-e781-47fc-b4ae-77f6bdeb6159"
+      "configurationId": "ec717ee6-23ef-491f-ad09-c3453487c2c8",
+      "softwareProjectId": "1d2a80e0-05d7-4dcd-88f4-f054f2c3f51b"
     },
     {
       "id": "SystemInit",
       "name": "HAL System Init",
-      "configurationId": "6f58ce28-8441-4f39-87bb-c8f9d93b4f61",
-      "softwareProjectId": "ae8682c2-e781-47fc-b4ae-77f6bdeb6159"
+      "configurationId": "3713c12b-cf2d-490b-9736-5b8acf394999",
+      "softwareProjectId": "1d2a80e0-05d7-4dcd-88f4-f054f2c3f51b"
     }
   ]
 }"""
 "File: .settings/nvic.store.json" = """
 {
-  "version": 1,
+  "version": 4,
   "configurations": [
     {
-      "projectId": "ae8682c2-e781-47fc-b4ae-77f6bdeb6159",
+      "projectId": "1d2a80e0-05d7-4dcd-88f4-f054f2c3f51b",
       "core": "Cortex-M33",
       "context": "NON_SECURE",
       "instance": "NVIC1",
@@ -726,10 +743,7 @@
       "needs": []
     }
   ],
-  "resourceNeeds": [],
-  "description": {
-    "instances": []
-  }
+  "resourceNeeds": []
 }"""
 "File: .settings/pack-layout.store.json" = """
 {
@@ -909,108 +923,6 @@
   "pinout-configuration": {
     "userConfigurations": [
       {
-        "signal": {
-          "instance": "DEBUG",
-          "name": "DEBUG_SWDIO",
-          "type": "alternate",
-          "alternateFunctionId": "AF0"
-        },
-        "pinned": true,
-        "pin": {
-          "name": "PA13(JTMS/SWDIO)",
-          "position": "46",
-          "type": "gpio",
-          "powerSource": "VDD",
-          "ioStructureOptions": [],
-          "ioType": "I/O",
-          "ioStructure": "FT",
-          "index": 13,
-          "port": "A"
-        }
-      },
-      {
-        "signal": {
-          "instance": "DEBUG",
-          "name": "DEBUG_SWCLK",
-          "type": "alternate",
-          "alternateFunctionId": "AF0"
-        },
-        "pinned": true,
-        "pin": {
-          "name": "PA14(JTCK/SWCLK)",
-          "position": "49",
-          "type": "gpio",
-          "powerSource": "VDD",
-          "ioStructureOptions": [],
-          "ioType": "I/O",
-          "ioStructure": "FT",
-          "index": 14,
-          "port": "A"
-        }
-      },
-      {
-        "signal": {
-          "instance": "GPIOA",
-          "name": "GPIO",
-          "type": "user_gpio"
-        },
-        "pinned": true,
-        "pin": {
-          "name": "PA5",
-          "position": "21",
-          "type": "gpio",
-          "powerSource": "VDD",
-          "ioStructureOptions": [
-            "a"
-          ],
-          "ioType": "I/O",
-          "ioStructure": "TT",
-          "index": 5,
-          "port": "A"
-        }
-      },
-      {
-        "signal": {
-          "instance": "DEBUG",
-          "name": "DEBUG_TRACESWO",
-          "type": "alternate",
-          "alternateFunctionId": "AF0"
-        },
-        "pinned": true,
-        "pin": {
-          "name": "PB3(JTDO/TRACESWO)",
-          "position": "55",
-          "type": "gpio",
-          "powerSource": "VDD",
-          "ioStructureOptions": [
-            "f"
-          ],
-          "ioType": "I/O",
-          "ioStructure": "FT",
-          "index": 3,
-          "port": "B"
-        }
-      },
-      {
-        "signal": {
-          "instance": "GPIOC",
-          "name": "GPIO",
-          "type": "user_gpio"
-        },
-        "pinned": true,
-        "pin": {
-          "name": "PC13",
-          "position": "2",
-          "type": "gpio",
-          "powerSource": "VDD",
-          "ioStructureOptions": [],
-          "ioType": "I/O",
-          "ioStructure": "FT",
-          "index": 13,
-          "port": "C"
-        }
-      },
-      {
         "pin": {
           "name": "PA3",
           "position": "17",
@@ -1031,56 +943,113 @@
           "alternateFunctionId": "AF7"
         },
         "pinned": true
+      },
+      {
+        "pin": {
+          "name": "PA5",
+          "position": "21",
+          "type": "gpio",
+          "powerSource": "VDD",
+          "ioStructureOptions": [
+            "a"
+          ],
+          "ioType": "I/O",
+          "ioStructure": "TT",
+          "index": 5,
+          "port": "A"
+        },
+        "signal": {
+          "instance": "GPIOA",
+          "name": "GPIO",
+          "type": "user_gpio"
+        },
+        "pinned": true
+      },
+      {
+        "pin": {
+          "name": "PA13(JTMS/SWDIO)",
+          "position": "46",
+          "type": "gpio",
+          "powerSource": "VDD",
+          "ioStructureOptions": [],
+          "ioType": "I/O",
+          "ioStructure": "FT",
+          "index": 13,
+          "port": "A"
+        },
+        "signal": {
+          "instance": "DEBUG",
+          "name": "DEBUG_SWDIO",
+          "type": "alternate",
+          "alternateFunctionId": "AF0"
+        },
+        "pinned": true
+      },
+      {
+        "pin": {
+          "name": "PA14(JTCK/SWCLK)",
+          "position": "49",
+          "type": "gpio",
+          "powerSource": "VDD",
+          "ioStructureOptions": [],
+          "ioType": "I/O",
+          "ioStructure": "FT",
+          "index": 14,
+          "port": "A"
+        },
+        "signal": {
+          "instance": "DEBUG",
+          "name": "DEBUG_SWCLK",
+          "type": "alternate",
+          "alternateFunctionId": "AF0"
+        },
+        "pinned": true
+      },
+      {
+        "pin": {
+          "name": "PB3(JTDO/TRACESWO)",
+          "position": "55",
+          "type": "gpio",
+          "powerSource": "VDD",
+          "ioStructureOptions": [
+            "f"
+          ],
+          "ioType": "I/O",
+          "ioStructure": "FT",
+          "index": 3,
+          "port": "B"
+        },
+        "signal": {
+          "instance": "DEBUG",
+          "name": "DEBUG_TRACESWO",
+          "type": "alternate",
+          "alternateFunctionId": "AF0"
+        },
+        "pinned": true
+      },
+      {
+        "pin": {
+          "name": "PC13",
+          "position": "2",
+          "type": "gpio",
+          "powerSource": "VDD",
+          "ioStructureOptions": [],
+          "ioType": "I/O",
+          "ioStructure": "FT",
+          "index": 13,
+          "port": "C"
+        },
+        "signal": {
+          "instance": "GPIOC",
+          "name": "GPIO",
+          "type": "user_gpio"
+        },
+        "pinned": true
       }
     ],
     "needConfigurations": [
       {
-        "signal": {
-          "instance": "RCC",
-          "name": "RCC_OSC_IN",
-          "type": "additional"
-        },
-        "pin": {
-          "name": "PH0-OSC_IN(PH0)",
-          "position": "5",
-          "type": "gpio",
-          "powerSource": "VDD",
-          "ioStructureOptions": [
-            "f"
-          ],
-          "ioType": "I/O",
-          "ioStructure": "FT",
-          "index": 0,
-          "port": "H"
-        },
-        "needId": "3178ffd5-ae52-4718-910c-b9510d366523",
-        "ownedByUser": false,
-        "pinned": false
-      },
-      {
-        "signal": {
-          "instance": "RCC",
-          "name": "RCC_OSC_OUT",
-          "type": "additional"
-        },
-        "pin": {
-          "name": "PH1-OSC_OUT(PH1)",
-          "position": "6",
-          "type": "gpio",
-          "powerSource": "VDD",
-          "ioStructureOptions": [
-            "f"
-          ],
-          "ioType": "I/O",
-          "ioStructure": "FT",
-          "index": 1,
-          "port": "H"
-        },
-        "needId": "7e856bcf-5d62-46ad-9aeb-6a91e19bfc99",
-        "ownedByUser": false,
-        "pinned": false
-      },
-      {
+        "id": "411000f7-26c1-46c6-bac9-c1978a6082b7",
         "pin": {
           "name": "PA2",
           "position": "16",
@@ -1100,72 +1069,67 @@
           "type": "alternate",
           "alternateFunctionId": "AF7"
         },
-        "needId": "1a0067d7-afc7-4e89-855b-96faa39726d0",
+        "needId": "411000f7-26c1-46c6-bac9-c1978a6082b7",
         "pinned": true,
         "ownedByUser": true
+      },
+      {
+        "id": "e6c4625c-41d1-45d7-b025-c17e13c84f2a",
+        "needId": "e6c4625c-41d1-45d7-b025-c17e13c84f2a",
+        "pin": {
+          "name": "PH0-OSC_IN(PH0)",
+          "position": "5",
+          "type": "gpio",
+          "powerSource": "VDD",
+          "ioStructureOptions": [
+            "f"
+          ],
+          "ioType": "I/O",
+          "ioStructure": "FT",
+          "index": 0,
+          "port": "H"
+        },
+        "signal": {
+          "instance": "RCC",
+          "name": "RCC_OSC_IN",
+          "type": "additional"
+        },
+        "pinned": false,
+        "ownedByUser": false
+      },
+      {
+        "id": "b6fe16d3-3caf-4c45-85f2-ac9937645aef",
+        "needId": "b6fe16d3-3caf-4c45-85f2-ac9937645aef",
+        "pin": {
+          "name": "PH1-OSC_OUT(PH1)",
+          "position": "6",
+          "type": "gpio",
+          "powerSource": "VDD",
+          "ioStructureOptions": [
+            "f"
+          ],
+          "ioType": "I/O",
+          "ioStructure": "FT",
+          "index": 1,
+          "port": "H"
+        },
+        "signal": {
+          "instance": "RCC",
+          "name": "RCC_OSC_OUT",
+          "type": "additional"
+        },
+        "pinned": false,
+        "ownedByUser": false
       }
     ]
   },
   "pinout-excluded-pins": [],
+  "pinout-non-accessible-pins": [],
   "pinout-labels": [
-    {
-      "position": "13",
-      "labels": [
-        "VREFP"
-      ]
-    },
-    {
-      "position": "19",
-      "labels": [
-        "VDD_MCU_19"
-      ]
-    },
-    {
-      "position": "32",
-      "labels": [
-        "VDD_MCU_32"
-      ]
-    },
-    {
-      "position": "48",
-      "labels": [
-        "VDD_MCU_48"
-      ]
-    },
-    {
-      "position": "64",
-      "labels": [
-        "VDD_MCU_64"
-      ]
-    },
-    {
-      "position": "45",
-      "labels": [
-        "USB_FS_P"
-      ]
-    },
-    {
-      "position": "44",
-      "labels": [
-        "USB_FS_N"
-      ]
-    },
-    {
-      "position": "60",
-      "labels": [
-        "PH2_BOOT0"
-      ]
-    },
     {
       "position": "1",
       "labels": [
         "PE2"
-      ]
-    },
-    {
-      "position": "54",
-      "labels": [
-        "PD2"
       ]
     },
     {
@@ -1175,243 +1139,9 @@
       ]
     },
     {
-      "position": "53",
+      "position": "3",
       "labels": [
-        "PC12"
-      ]
-    },
-    {
-      "position": "52",
-      "labels": [
-        "PC11"
-      ]
-    },
-    {
-      "position": "51",
-      "labels": [
-        "PC10"
-      ]
-    },
-    {
-      "position": "40",
-      "labels": [
-        "PC9"
-      ]
-    },
-    {
-      "position": "39",
-      "labels": [
-        "PC8"
-      ]
-    },
-    {
-      "position": "38",
-      "labels": [
-        "PC7"
-      ]
-    },
-    {
-      "position": "37",
-      "labels": [
-        "PC6"
-      ]
-    },
-    {
-      "position": "25",
-      "labels": [
-        "PC5"
-      ]
-    },
-    {
-      "position": "24",
-      "labels": [
-        "PC4"
-      ]
-    },
-    {
-      "position": "11",
-      "labels": [
-        "PC3"
-      ]
-    },
-    {
-      "position": "10",
-      "labels": [
-        "PC2"
-      ]
-    },
-    {
-      "position": "9",
-      "labels": [
-        "PC1"
-      ]
-    },
-    {
-      "position": "8",
-      "labels": [
-        "PC0"
-      ]
-    },
-    {
-      "position": "36",
-      "labels": [
-        "PB15"
-      ]
-    },
-    {
-      "position": "35",
-      "labels": [
-        "PB14"
-      ]
-    },
-    {
-      "position": "34",
-      "labels": [
-        "PB13"
-      ]
-    },
-    {
-      "position": "33",
-      "labels": [
-        "PB12"
-      ]
-    },
-    {
-      "position": "29",
-      "labels": [
-        "PB10"
-      ]
-    },
-    {
-      "position": "62",
-      "labels": [
-        "PB9"
-      ]
-    },
-    {
-      "position": "61",
-      "labels": [
-        "PB8"
-      ]
-    },
-    {
-      "position": "59",
-      "labels": [
-        "PB7"
-      ]
-    },
-    {
-      "position": "58",
-      "labels": [
-        "PB6"
-      ]
-    },
-    {
-      "position": "57",
-      "labels": [
-        "PB5"
-      ]
-    },
-    {
-      "position": "56",
-      "labels": [
-        "PB4"
-      ]
-    },
-    {
-      "position": "28",
-      "labels": [
-        "PB2"
-      ]
-    },
-    {
-      "position": "27",
-      "labels": [
-        "PB1"
-      ]
-    },
-    {
-      "position": "26",
-      "labels": [
-        "PB0"
-      ]
-    },
-    {
-      "position": "43",
-      "labels": [
-        "PA10"
-      ]
-    },
-    {
-      "position": "42",
-      "labels": [
-        "PA9"
-      ]
-    },
-    {
-      "position": "41",
-      "labels": [
-        "PA8"
-      ]
-    },
-    {
-      "position": "23",
-      "labels": [
-        "PA7"
-      ]
-    },
-    {
-      "position": "22",
-      "labels": [
-        "PA6"
-      ]
-    },
-    {
-      "position": "21",
-      "labels": [
-        "PA5"
-      ]
-    },
-    {
-      "position": "20",
-      "labels": [
-        "PA4"
-      ]
-    },
-    {
-      "position": "17",
-      "labels": [
-        "PA3"
-      ]
-    },
-    {
-      "position": "16",
-      "labels": [
-        "PA2"
-      ]
-    },
-    {
-      "position": "15",
-      "labels": [
-        "PA1"
-      ]
-    },
-    {
-      "position": "14",
-      "labels": [
-        "PA0"
-      ]
-    },
-    {
-      "position": "6",
-      "labels": [
-        "OSC_OUT"
-      ]
-    },
-    {
-      "position": "5",
-      "labels": [
-        "OSC_IN"
+        "OSC32_IN"
       ]
     },
     {
@@ -1421,9 +1151,15 @@
       ]
     },
     {
-      "position": "3",
+      "position": "5",
       "labels": [
-        "OSC32_IN"
+        "OSC_IN"
+      ]
+    },
+    {
+      "position": "6",
+      "labels": [
+        "OSC_OUT"
       ]
     },
     {
@@ -1433,15 +1169,63 @@
       ]
     },
     {
-      "position": "50",
+      "position": "8",
       "labels": [
-        "NetR16_2"
+        "PC0"
       ]
     },
     {
-      "position": "30",
+      "position": "9",
       "labels": [
-        "NetC11_1"
+        "PC1"
+      ]
+    },
+    {
+      "position": "10",
+      "labels": [
+        "PC2"
+      ]
+    },
+    {
+      "position": "11",
+      "labels": [
+        "PC3"
+      ]
+    },
+    {
+      "position": "12",
+      "labels": [
+        "AGND"
+      ]
+    },
+    {
+      "position": "13",
+      "labels": [
+        "VREFP"
+      ]
+    },
+    {
+      "position": "14",
+      "labels": [
+        "PA0"
+      ]
+    },
+    {
+      "position": "15",
+      "labels": [
+        "PA1"
+      ]
+    },
+    {
+      "position": "16",
+      "labels": [
+        "PA2"
+      ]
+    },
+    {
+      "position": "17",
+      "labels": [
+        "PA3"
       ]
     },
     {
@@ -1451,27 +1235,165 @@
       ]
     },
     {
+      "position": "19",
+      "labels": [
+        "VDD_MCU_19"
+      ]
+    },
+    {
+      "position": "20",
+      "labels": [
+        "PA4"
+      ]
+    },
+    {
+      "position": "21",
+      "labels": [
+        "PA5"
+      ]
+    },
+    {
+      "position": "22",
+      "labels": [
+        "PA6"
+      ]
+    },
+    {
+      "position": "23",
+      "labels": [
+        "PA7"
+      ]
+    },
+    {
+      "position": "24",
+      "labels": [
+        "PC4"
+      ]
+    },
+    {
+      "position": "25",
+      "labels": [
+        "PC5"
+      ]
+    },
+    {
+      "position": "26",
+      "labels": [
+        "PB0"
+      ]
+    },
+    {
+      "position": "27",
+      "labels": [
+        "PB1"
+      ]
+    },
+    {
+      "position": "28",
+      "labels": [
+        "PB2"
+      ]
+    },
+    {
+      "position": "29",
+      "labels": [
+        "PB10"
+      ]
+    },
+    {
+      "position": "30",
+      "labels": [
+        "NetC11_1"
+      ]
+    },
+    {
       "position": "31",
       "labels": [
         "GND_31"
       ]
     },
     {
-      "position": "47",
+      "position": "32",
       "labels": [
-        "GND_47"
+        "VDD_MCU_32"
       ]
     },
     {
-      "position": "63",
+      "position": "33",
       "labels": [
-        "GND_63"
+        "PB12"
       ]
     },
     {
-      "position": "55",
+      "position": "34",
       "labels": [
-        "DBG_SWO"
+        "PB13"
+      ]
+    },
+    {
+      "position": "35",
+      "labels": [
+        "PB14"
+      ]
+    },
+    {
+      "position": "36",
+      "labels": [
+        "PB15"
+      ]
+    },
+    {
+      "position": "37",
+      "labels": [
+        "PC6"
+      ]
+    },
+    {
+      "position": "38",
+      "labels": [
+        "PC7"
+      ]
+    },
+    {
+      "position": "39",
+      "labels": [
+        "PC8"
+      ]
+    },
+    {
+      "position": "40",
+      "labels": [
+        "PC9"
+      ]
+    },
+    {
+      "position": "41",
+      "labels": [
+        "PA8"
+      ]
+    },
+    {
+      "position": "42",
+      "labels": [
+        "PA9"
+      ]
+    },
+    {
+      "position": "43",
+      "labels": [
+        "PA10"
+      ]
+    },
+    {
+      "position": "44",
+      "labels": [
+        "USB_FS_N"
+      ]
+    },
+    {
+      "position": "45",
+      "labels": [
+        "USB_FS_P"
       ]
     },
     {
@@ -1481,23 +1403,119 @@
       ]
     },
     {
+      "position": "47",
+      "labels": [
+        "GND_47"
+      ]
+    },
+    {
+      "position": "48",
+      "labels": [
+        "VDD_MCU_48"
+      ]
+    },
+    {
       "position": "49",
       "labels": [
         "DBG_SWCLK"
       ]
     },
     {
-      "position": "12",
+      "position": "50",
       "labels": [
-        "AGND"
+        "NetR16_2"
+      ]
+    },
+    {
+      "position": "51",
+      "labels": [
+        "PC10"
+      ]
+    },
+    {
+      "position": "52",
+      "labels": [
+        "PC11"
+      ]
+    },
+    {
+      "position": "53",
+      "labels": [
+        "PC12"
+      ]
+    },
+    {
+      "position": "54",
+      "labels": [
+        "PD2"
+      ]
+    },
+    {
+      "position": "55",
+      "labels": [
+        "DBG_SWO"
+      ]
+    },
+    {
+      "position": "56",
+      "labels": [
+        "PB4"
+      ]
+    },
+    {
+      "position": "57",
+      "labels": [
+        "PB5"
+      ]
+    },
+    {
+      "position": "58",
+      "labels": [
+        "PB6"
+      ]
+    },
+    {
+      "position": "59",
+      "labels": [
+        "PB7"
+      ]
+    },
+    {
+      "position": "60",
+      "labels": [
+        "PH2_BOOT0"
+      ]
+    },
+    {
+      "position": "61",
+      "labels": [
+        "PB8"
+      ]
+    },
+    {
+      "position": "62",
+      "labels": [
+        "PB9"
+      ]
+    },
+    {
+      "position": "63",
+      "labels": [
+        "GND_63"
+      ]
+    },
+    {
+      "position": "64",
+      "labels": [
+        "VDD_MCU_64"
       ]
     }
   ],
   "pinout-gpio-assignations": [
     {
       "gpioGroupId": "default_gpio_group_id",
-      "softwareProjectId": "ae8682c2-e781-47fc-b4ae-77f6bdeb6159",
-      "swInstanceId": "4d83284e-37d2-406f-b8a1-b04574375103",
+      "softwareProjectId": "1d2a80e0-05d7-4dcd-88f4-f054f2c3f51b",
+      "swInstanceId": "6ff11fc6-b58c-4e4a-bb56-863f50a46fa1",
       "instanceName": "GPIO"
     }
   ],
@@ -1524,26 +1542,29 @@
   ],
   "pinout-gpio-needs": [
     {
-      "componentId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.1.0#HAL CORE Init GPIO and RCC",
-      "componentInstanceId": "3abcfa66-f75e-4b76-9bab-825aac4003f0",
-      "needId": "3178ffd5-ae52-4718-910c-b9510d366523",
-      "softwareProjectId": "ae8682c2-e781-47fc-b4ae-77f6bdeb6159",
+      "id": "e6c4625c-41d1-45d7-b025-c17e13c84f2a",
+      "needId": "e6c4625c-41d1-45d7-b025-c17e13c84f2a",
+      "softwareProjectId": "1d2a80e0-05d7-4dcd-88f4-f054f2c3f51b",
+      "componentInstanceId": "08ad4c55-96dc-4a93-b156-3ba2fd676820",
+      "componentId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.2.0#HAL CORE Init GPIO and RCC",
       "signal": "RCC_OSC_IN",
       "instanceName": "RCC"
     },
     {
-      "componentId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.1.0#HAL CORE Init GPIO and RCC",
-      "componentInstanceId": "3abcfa66-f75e-4b76-9bab-825aac4003f0",
-      "needId": "7e856bcf-5d62-46ad-9aeb-6a91e19bfc99",
-      "softwareProjectId": "ae8682c2-e781-47fc-b4ae-77f6bdeb6159",
+      "id": "b6fe16d3-3caf-4c45-85f2-ac9937645aef",
+      "needId": "b6fe16d3-3caf-4c45-85f2-ac9937645aef",
+      "softwareProjectId": "1d2a80e0-05d7-4dcd-88f4-f054f2c3f51b",
+      "componentInstanceId": "08ad4c55-96dc-4a93-b156-3ba2fd676820",
+      "componentId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.2.0#HAL CORE Init GPIO and RCC",
       "signal": "RCC_OSC_OUT",
       "instanceName": "RCC"
     },
     {
-      "componentId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:UART@2.1.0#HAL CORE GPIO DMA Init and UART",
-      "componentInstanceId": "d7c92e19-3296-4ac0-913c-ee2fb5701693",
-      "needId": "1a0067d7-afc7-4e89-855b-96faa39726d0",
-      "softwareProjectId": "ae8682c2-e781-47fc-b4ae-77f6bdeb6159",
+      "id": "411000f7-26c1-46c6-bac9-c1978a6082b7",
+      "needId": "411000f7-26c1-46c6-bac9-c1978a6082b7",
+      "softwareProjectId": "1d2a80e0-05d7-4dcd-88f4-f054f2c3f51b",
+      "componentInstanceId": "aa29ffc0-88a7-4a4f-a0a9-fddf8189936c",
+      "componentId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:UART@2.2.0#HAL CORE GPIO DMA Init and UART",
       "signal": "USART2_TX",
       "instanceName": "USART2"
     }
@@ -1556,7 +1577,7 @@
   "boards": [
     {
       "type": "NORMAL",
-      "uid": "d4daf510-d292-4ee0-a682-220d2f132e49",
+      "uid": "22cbf3ef-6220-4e7e-87af-79692ee73c2b",
       "boardUID": "STMicroelectronics.nucleo-c542rc_hw-board.2.1.0$STMicroelectronics::NUCLEO-C542RC@NUC542RC$KR1",
       "removedParts": []
     }
@@ -1631,6 +1652,7 @@
           "busMode": "Serial Wire Debug Master with SWO",
           "busVersion": "1.0.0",
           "signalType": "SWDIO",
+          "partInterfaceName": "Debug Interface",
           "compatibleConfigurations": [
             {
               "signalType": "SWDIO",
@@ -1657,6 +1679,7 @@
           "busMode": "Serial Wire Debug Master with SWO",
           "busVersion": "1.0.0",
           "signalType": "SWCLK",
+          "partInterfaceName": "Debug Interface",
           "compatibleConfigurations": [
             {
               "signalType": "SWCLK",
@@ -1683,6 +1706,7 @@
           "busMode": "Serial Wire Debug Master with SWO",
           "busVersion": "1.0.0",
           "signalType": "SWO",
+          "partInterfaceName": "Debug Interface",
           "compatibleConfigurations": [
             {
               "signalType": "SWO",
@@ -1709,6 +1733,7 @@
           "busMode": "Asynchronous",
           "busVersion": "1.0.0",
           "signalType": "RX",
+          "partInterfaceName": "VCOM interface",
           "compatibleConfigurations": [
             {
               "signalType": "TX",
@@ -1735,6 +1760,7 @@
           "busMode": "Asynchronous",
           "busVersion": "1.0.0",
           "signalType": "TX",
+          "partInterfaceName": "VCOM interface",
           "compatibleConfigurations": [
             {
               "signalType": "RX",
@@ -1761,6 +1787,7 @@
           "busMode": "Resonator",
           "busVersion": "1.0.0",
           "signalType": "RES",
+          "partInterfaceName": "Clock Source",
           "compatibleConfigurations": [
             {
               "signalType": "OSC_IN",
@@ -1787,6 +1814,7 @@
           "busMode": "Resonator",
           "busVersion": "1.0.0",
           "signalType": "RES",
+          "partInterfaceName": "Clock Source",
           "compatibleConfigurations": [
             {
               "signalType": "OSC_IN",
@@ -1813,6 +1841,7 @@
           "busMode": "Resonator",
           "busVersion": "1.0.0",
           "signalType": "RES",
+          "partInterfaceName": "Clock Source",
           "compatibleConfigurations": [
             {
               "signalType": "OSC_IN",
@@ -1839,6 +1868,7 @@
           "busMode": "Resonator",
           "busVersion": "1.0.0",
           "signalType": "RES",
+          "partInterfaceName": "Clock Source",
           "compatibleConfigurations": [
             {
               "signalType": "OSC_IN",
@@ -1855,7 +1885,7 @@
 {
   "traits": [
     {
-      "id": "905c067c-480c-4ca3-b9fd-cef93be6e974",
+      "id": "aa1bdfad-fb7e-4cfa-9915-e85d421995ec",
       "name": "hardware",
       "files": [
         "NUCLEO-C542RC_project.hw"
@@ -1868,7 +1898,7 @@
 {
   "traits": [
     {
-      "id": "431c01ff-fc91-4676-a7c7-c3cb20b9cfaf",
+      "id": "78e146b3-e21d-4d38-b0aa-3f914c849535",
       "name": "application",
       "files": [
         "stfcf_cipher_chachapoly.csolution.yml"
@@ -1883,7 +1913,7 @@
 {
   "version": 1,
   "$type": "https://st.com/schema/middleware-utilities#//",
-  "id": "e037be32-bccb-4454-92aa-b099a0fcb1c7",
+  "id": "e99dde77-2185-43c1-a3d1-7bb7956180f1",
   "middleware": [
     "USBX",
     "STFCF",
@@ -1898,18 +1928,19 @@
     "Syscalls",
     "Sequencer",
     "EEPROM_Emulation",
-    "Basic_STDIO"
+    "Basic_STDIO",
+    "Advanced_Trace"
   ]
 }"""
 "File: project/.settings/part-resource-manager.store.json" = """
 {
   "version": 1,
   "$type": "https://st.com/schema/parts#//",
-  "id": "b5351954-1ec4-4b0d-aaf1-83236e76d563",
+  "id": "b8fd5ef1-1757-4814-a2ed-13921b1f9e23",
   "boundList": [
     {
-      "partInstanceId": "d4daf510-d292-4ee0-a682-220d2f132e49_LD1",
-      "swInstanceId": "8730200a-c219-4607-a971-9849258da55d"
+      "partInstanceId": "22cbf3ef-6220-4e7e-87af-79692ee73c2b_LD1",
+      "swInstanceId": "e570f74a-e2fc-41dc-be7c-9695b4839b33"
     }
   ]
 }"""
@@ -1917,40 +1948,40 @@
 {
   "configuration": {
     "MPU": {
-      "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX MPU",
-      "driverConfigurationId": "3cf2faef-fe1b-48f2-ae0b-e87d519fdb9a"
+      "driverConfigurationId": "3e05f803-d048-40c8-92bf-b9b6ca5eee8b",
+      "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX MPU"
     },
     "ICACHE": {
-      "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:ICACHE",
-      "driverConfigurationId": "c7c6a261-c84a-463d-8464-f7508a996b8e"
+      "driverConfigurationId": "63f1aa71-a734-4971-ba40-1e34d37a54ba",
+      "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:ICACHE"
     },
     "RCC": {
-      "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:RCC",
-      "driverConfigurationId": "3abcfa66-f75e-4b76-9bab-825aac4003f0"
+      "driverConfigurationId": "08ad4c55-96dc-4a93-b156-3ba2fd676820",
+      "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:RCC"
     },
     "NVIC": {
-      "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX NVIC",
-      "driverConfigurationId": "1cad7934-9f6b-4715-9bda-53f3517ecfa3"
+      "driverConfigurationId": "69f560e8-bd3a-442d-ab8c-4961f86908a9",
+      "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX NVIC"
     },
     "USART2": {
+      "driverConfigurationId": "aa29ffc0-88a7-4a4f-a0a9-fddf8189936c",
       "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:UART",
-      "driverConfigurationId": "d7c92e19-3296-4ac0-913c-ee2fb5701693",
       "mode": "Async"
     },
     "RNG": {
-      "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:RNG",
-      "driverConfigurationId": "5af757af-5c4b-47a3-9eff-cde24b0e9f8d"
+      "driverConfigurationId": "d0c93c1f-e6ad-4d4b-ab74-8dface2e86b0",
+      "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:RNG"
     },
     "AES": {
-      "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:AES",
-      "driverConfigurationId": "396a00e1-83b9-42e9-a04e-5d7fb436549f"
+      "driverConfigurationId": "82ec7ad8-3c99-42a8-97fd-8bd0fbd95303",
+      "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:AES"
     },
     "CRC": {
-      "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:CRC",
-      "driverConfigurationId": "6165684c-0248-404f-9a85-00664b4cd4b6"
+      "driverConfigurationId": "c5bf5eab-1029-49ce-9f50-77f442fe3532",
+      "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:CRC"
     },
     "HASH": {
-      "driverConfigurationId": "c08c8ecc-0541-447b-87ec-add0fed5079e",
+      "driverConfigurationId": "5f5163e3-d661-467e-ba29-fcf8a46fc010",
       "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:HASH"
     }
   }
@@ -1960,1233 +1991,519 @@
   "componentModel": {
     "version": 2,
     "$type": "http://st.com/schema/sw-composer#//SWComposition",
-    "id": "1b869c2b-2b67-446b-8aba-f1d558b33106",
+    "id": "7fad1afb-9fa4-483e-a346-f8a920e5af00",
     "components": [
       {
         "$type": "http://st.com/schema/sw-composer#//SingleInstanceSWComponent",
-        "id": "2c39ea13-a1e5-447b-8b3a-173d762551ac",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:CORE@2.1.0#HAL Generated code",
+        "id": "7d78d940-5780-4b76-83b4-d15fe1c38aec",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:CORE@2.2.0#HAL Generated code",
         "label": "STM32CubeMX2 Config:CORE",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "ef3c438f-02ff-4cf0-85de-d001de5c2c75",
-        "componentDescriptionId": "STMicroelectronics.CMSIS.6.3.0$STMicroelectronics::CMSIS:CORE@6.2.0#ARMv6_7_8-M Device",
+        "id": "1b247e56-41a2-4315-916e-63d82b69a979",
+        "componentDescriptionId": "STMicroelectronics.CMSIS.6.4.0$STMicroelectronics::CMSIS:CORE@6.4.0#ARMv6_7_8-M Device",
         "label": "CORE",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "f2e71143-924f-42e3-9841-f88ada320aa4",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:UTILS@2.0.0#STM32C5",
+        "id": "7ddeb3dc-b68f-480f-965e-7b2572160880",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 LL:UTILS@2.0.0#STM32C5",
         "label": "STM32 LL:UTILS",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "760463e9-3002-451f-81af-92e19fe584dd",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Codegen:Generated Code@2.0.0#HAL Common",
+        "id": "5ac097de-d060-49d3-b073-daf6d4276e08",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Codegen:Generated Code@2.0.1#HAL Common",
         "label": "STM32CubeMX2 Codegen:Generated Code",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//MultiInstanceSWComponent",
-        "id": "16ce3073-6e52-4ce9-bfde-6ef4e676ea04",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX MPU@2.1.0#HAL CORE Init and CORTEX",
+        "id": "e2fee920-dcdb-4a35-a8fd-eed708236f16",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX MPU@2.2.0#HAL CORE Init and CORTEX",
         "label": "STM32CubeMX2 Config:CORTEX MPU",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//MultiInstanceSWComponent",
-        "id": "76fac8e3-4672-4123-a94d-de79e823abd7",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:ICACHE@2.1.0#HAL CORE Init and ICACHE",
+        "id": "3f632cf0-98e7-45c9-a0a7-9a9376fcc459",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:ICACHE@2.1.1#HAL CORE Init and ICACHE",
         "label": "STM32CubeMX2 Config:ICACHE",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SingleInstanceSWComponent",
-        "id": "e560ab4a-80f2-4ac9-9b32-cf5a3769bb25",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.1.0#HAL CORE Init GPIO and RCC",
+        "id": "8fbe653b-2cf0-48f4-8072-7c0c3c7276ac",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.2.0#HAL CORE Init GPIO and RCC",
         "label": "STM32CubeMX2 Config:RCC",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//MultiInstanceSWComponent",
-        "id": "f9330ec5-fd04-4992-9ed3-97070983a9a0",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX NVIC@2.1.0#HAL CORE Init and CORTEX",
+        "id": "eb819e2b-4ebc-4868-a590-c00394786cbf",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX NVIC@2.1.1#HAL CORE Init and CORTEX",
         "label": "STM32CubeMX2 Config:CORTEX NVIC",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SingleInstanceSWComponent",
-        "id": "67afd7c1-40b0-429e-9601-aa08f83b3f4e",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:System@2.1.0#HAL System Init",
+        "id": "efe34632-adda-4591-a346-b92fd807d57a",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:System@2.2.0#HAL System Init",
         "label": "STM32CubeMX2 Config:System",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SingleInstanceSWComponent",
-        "id": "9b7389ad-2efb-404b-8f6d-b2303befdd8d",
-        "componentDescriptionId": "STMicroelectronics.syscalls.2.0.0$STMicroelectronics::Utility:STM32CubeMX2 Config:syscalls@1.0.0#Syscalls Config",
+        "id": "fc48a405-a5bc-4234-b91b-7826db43ef4d",
+        "componentDescriptionId": "STMicroelectronics.syscalls.2.0.2$STMicroelectronics::Utility:STM32CubeMX2 Config:syscalls@1.0.0#Syscalls Config",
         "label": "STM32CubeMX2 Config:syscalls",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "d5dd329f-c9c1-4886-b960-b15e089d542b",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_dfp.2.1.0$STMicroelectronics::Device:Startup@2.1.0#STM32C5",
+        "id": "69d47701-5455-4ad0-bb10-2e274f642373",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_dfp.2.2.0$STMicroelectronics::Device:Startup@2.2.0#STM32C5",
         "label": "Startup",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//MultiInstanceSWComponent",
-        "id": "d260a21f-b55b-472b-b046-cef5ff96f962",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:GPIO@2.1.0#HAL GPIO Init",
+        "id": "ef14dba1-1998-44d1-9e00-690af91b1dcc",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:GPIO@2.2.0#HAL GPIO Init",
         "label": "STM32CubeMX2 Config:GPIO",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//MultiInstanceSWComponent",
-        "id": "3a611ac2-7a07-45c3-aeb0-237b28ff6150",
-        "componentDescriptionId": "STMicroelectronics.led_part_drivers.2.0.0$STMicroelectronics::Board Part:STM32CubeMX2 Config:LED@1.0.0#LED CFG Condition",
+        "id": "bee519f6-dd39-459c-95ec-0feab63cac6f",
+        "componentDescriptionId": "STMicroelectronics.led_part_drivers.2.2.1$STMicroelectronics::Board Part:STM32CubeMX2 Config:LED@1.2.0#LED CFG Condition",
         "label": "STM32CubeMX2 Config:LED",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//MultiInstanceSWComponent",
-        "id": "ccd65679-aa08-425c-b4b0-8efd758cb6b6",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:UART@2.1.0#HAL CORE GPIO DMA Init and UART",
+        "id": "ee32dd86-8555-4ef5-9b9c-11f2cbea7ae0",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:UART@2.2.0#HAL CORE GPIO DMA Init and UART",
         "label": "STM32CubeMX2 Config:UART",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SingleInstanceSWComponent",
-        "id": "ddae4c84-131a-4d57-b858-4ac0391f34e3",
-        "componentDescriptionId": "STMicroelectronics.basic_stdio.2.0.0$STMicroelectronics::Utility:STM32CubeMX2 Config:Basic stdio@1.0.0#Basic stdio Config",
+        "id": "92015a13-3f59-4d27-87d5-2eed93c9a650",
+        "componentDescriptionId": "STMicroelectronics.basic_stdio.2.1.0$STMicroelectronics::Utility:STM32CubeMX2 Config:Basic stdio@1.0.0#Basic stdio Config",
         "label": "STM32CubeMX2 Config:Basic stdio",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SingleInstanceSWComponent",
-        "id": "47f91def-c331-48aa-8744-c9331ebc9e09",
-        "componentDescriptionId": "STMicroelectronics.stfcf.2.1.0$STMicroelectronics::Security:STM32CubeMX2 Config:STFCF@1.0.0#STFCF config condition",
+        "id": "d5f059e5-7079-433b-84f7-44c062eaaf93",
+        "componentDescriptionId": "STMicroelectronics.stfcf.3.0.1$STMicroelectronics::Security:STM32CubeMX2 Config:STFCF@1.1.1#STFCF config condition",
         "label": "STM32CubeMX2 Config:STFCF",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SingleInstanceSWComponent",
-        "id": "188b9317-7af8-49b1-92b1-0e56fe63a136",
-        "componentDescriptionId": "STMicroelectronics.stcryptolib.2.1.0$STMicroelectronics::Security:STM32CubeMX2 Config:STCryptoLib@1.0.0#Common APIs",
+        "id": "ee60fd71-79c0-4a25-9166-64fea3065f7e",
+        "componentDescriptionId": "STMicroelectronics.stcryptolib.2.3.0$STMicroelectronics::Security:STM32CubeMX2 Config:STCryptoLib@1.1.0#Common APIs",
         "label": "STM32CubeMX2 Config:STCryptoLib",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//MultiInstanceSWComponent",
-        "id": "ca692563-e9a6-40fb-8686-0300f05b7d31",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:RNG@2.1.0#HAL CORE Init and RNG",
+        "id": "1edf1db1-b5c6-4f44-b841-ed4833e3221b",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:RNG@2.2.0#HAL CORE Init and RNG",
         "label": "STM32CubeMX2 Config:RNG",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "1787618e-f083-4a11-94b2-ec0defbee476",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:CRC@2.0.0#HAL CRC",
-        "label": "STM32 HAL:CRC",
-        "expanded": true,
-        "userAdded": false
-      },
-      {
-        "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "c8e44a83-3a28-4650-9e53-4a42071bed3b",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:DMA@2.1.0#HAL DMA",
+        "id": "f5443bdd-7e7b-4e68-bacd-5eb83de6cf9d",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 HAL:DMA@2.2.0#HAL DMA",
         "label": "STM32 HAL:DMA",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "c9b0a7c6-a3fd-40ed-8b15-73ec9bb5c9e0",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:Q@2.0.0#HAL CORE",
+        "id": "cf09e0ef-6593-4d66-9802-9cd3ae61af61",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 HAL:Q@2.0.0#HAL CORE",
         "label": "STM32 HAL:Q",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "34b4f779-63ec-4e1e-9781-dfb1873dea3e",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:UART@2.0.1#HAL UART",
+        "id": "9e37dba4-a431-4e8a-b3a1-5d64fcff0ed5",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 HAL:UART@2.1.0#HAL UART",
         "label": "STM32 HAL:UART",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "65adcdfc-1190-4c99-a3d8-f5e76197f38f",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:CRC@2.0.0#LL",
-        "label": "STM32 LL:CRC",
-        "expanded": true,
-        "userAdded": false
-      },
-      {
-        "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "22f94382-d31c-4eb8-8aab-4cd283994834",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:Common@2.0.0#CMSIS Core",
+        "id": "01227663-316a-41af-b962-66545df7f326",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 LL:Common@2.0.0#CMSIS Core",
         "label": "STM32 LL:Common",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "a14dfcaa-ef6d-4a31-a66f-187809544bbc",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:DMA@2.1.0#LL",
+        "id": "185eac8a-be25-4d42-8048-32e86ebce57d",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 LL:DMA@2.2.0#LL",
         "label": "STM32 LL:DMA",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "d8073d34-7e68-4f1c-ba35-d388a59a0ea6",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:USART@2.0.0#LL",
+        "id": "b84982d6-981a-42af-acd2-daaab7d471fc",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 LL:USART@2.0.1#LL",
         "label": "STM32 LL:USART",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "909f881e-0307-45c4-b7cb-b6dea2840d53",
-        "componentDescriptionId": "STMicroelectronics.mbedtls.2.0.0$STMicroelectronics::Security:MbedTLS:Core@3.6.5",
+        "id": "fa46f860-795f-49cf-8dce-29a669e07ba3",
+        "componentDescriptionId": "STMicroelectronics.mbedtls.2.1.0$STMicroelectronics::Security:MbedTLS:Core@3.6.6",
         "label": "MbedTLS:Core",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "bbe3c5c0-be57-4dbe-9616-be0bba2128fa",
-        "componentDescriptionId": "STMicroelectronics.mbedtls.2.0.0$STMicroelectronics::Security:MbedTLS:MBED API@3.6.5#MBED interface conditions",
+        "id": "b26e1257-397c-4a94-a961-9a04d5cf78bc",
+        "componentDescriptionId": "STMicroelectronics.mbedtls.2.1.0$STMicroelectronics::Security:MbedTLS:MBED API@3.6.6#MBED interface conditions",
         "label": "MbedTLS:MBED API",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "f2c9b265-7745-41a9-88b6-783b3b30d4cf",
-        "componentDescriptionId": "STMicroelectronics.mbedtls.2.0.0$STMicroelectronics::Security:MbedTLS:PSA API@3.6.5#PSA interface conditions",
+        "id": "7cee2032-0514-477c-861f-4edc528178fb",
+        "componentDescriptionId": "STMicroelectronics.mbedtls.2.1.0$STMicroelectronics::Security:MbedTLS:PSA API@3.6.6#PSA interface conditions",
         "label": "MbedTLS:PSA API",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "d817e738-a43d-4ab3-9aaa-e4b8e72e485e",
-        "componentDescriptionId": "STMicroelectronics.mbedtls.2.0.0$STMicroelectronics::Security:MbedTLS:SW Crypto@3.6.5#SW Crypto conditions",
+        "id": "98fe3130-a47e-4a8a-800e-b93b64f21934",
+        "componentDescriptionId": "STMicroelectronics.mbedtls.2.1.0$STMicroelectronics::Security:MbedTLS:SW Crypto@3.6.6#SW Crypto conditions",
         "label": "MbedTLS:SW Crypto",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "c07745ab-60e1-4136-b2e5-1423c448aced",
-        "componentDescriptionId": "STMicroelectronics.stcryptolib.2.1.0$STMicroelectronics::Security:STCryptoLib:CMOX API@4.0.4#Crypto Core",
+        "id": "d476dfdb-5de1-44ab-a10f-6e68e9b322d0",
+        "componentDescriptionId": "STMicroelectronics.stcryptolib.2.3.0$STMicroelectronics::Security:STCryptoLib:CMOX API@5.0.0#Crypto Core",
         "label": "STCryptoLib:CMOX API",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "27ad2bfe-e6e3-4322-8fa2-72fd2e72f187",
-        "componentDescriptionId": "STMicroelectronics.stcryptolib.2.1.0$STMicroelectronics::Security:STCryptoLib:Core@4.0.4#Core condition",
+        "id": "62486214-9cde-4c53-b79f-3442d618e6d9",
+        "componentDescriptionId": "STMicroelectronics.stcryptolib.2.3.0$STMicroelectronics::Security:STCryptoLib:Core@5.0.0",
         "label": "STCryptoLib:Core",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "ae6ef238-3845-4ef8-a123-5d2fbbd22a9d",
-        "componentDescriptionId": "STMicroelectronics.stfcf.2.1.0$STMicroelectronics::Security:STFCF:PSA API@1.0.0#PSA interface conditions",
+        "id": "a619d4b3-d689-4952-8269-e5a000df9917",
+        "componentDescriptionId": "STMicroelectronics.stfcf.3.0.1$STMicroelectronics::Security:STFCF:PSA API@1.0.1#PSA interface conditions",
         "label": "STFCF:PSA API",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "86b50201-8a84-4a34-a461-b0f5abf8cd0e",
-        "componentDescriptionId": "STMicroelectronics.basic_stdio.2.0.0$STMicroelectronics::Utility:Basic stdio:Core@1.0.0#interface",
+        "id": "9bb9a7c1-d323-4a52-a651-071dd3e204bc",
+        "componentDescriptionId": "STMicroelectronics.basic_stdio.2.1.0$STMicroelectronics::Utility:Basic stdio:Core@1.1.0#interface",
         "label": "Basic stdio:Core",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "89126023-81a7-4c99-803a-ea58c9d75b53",
-        "componentDescriptionId": "STMicroelectronics.basic_stdio.2.0.0$STMicroelectronics::Utility:Basic stdio:itf_io&UART@1.0.0#STM32 HAL UART",
+        "id": "0e77ba14-4c45-42ab-8f76-5e23b0f40451",
+        "componentDescriptionId": "STMicroelectronics.basic_stdio.2.1.0$STMicroelectronics::Utility:Basic stdio:itf_io&UART@1.1.0#STM32 HAL UART",
         "label": "Basic stdio:UART",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//MultiInstanceSWComponent",
-        "id": "84b4072a-3e95-4589-a478-b7eb61a2cc86",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:AES@2.1.0#HAL CORE DMA Init and AES",
+        "id": "1019fc56-eeb5-4ca3-9e46-f4fa39bbf622",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:AES@2.1.0#HAL CORE DMA Init and AES",
         "label": "STM32CubeMX2 Config:AES",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//MultiInstanceSWComponent",
-        "id": "4bce2b6d-8925-42b7-9b82-294db0ba7108",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:CRC@2.1.0#HAL CORE Init and CRC",
+        "id": "5781d50c-fcd4-4fec-b777-0c90c6021722",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:CRC@2.2.0#HAL CORE Init and CRC",
         "label": "STM32CubeMX2 Config:CRC",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//MultiInstanceSWComponent",
-        "id": "399176f1-b536-43ae-842c-cfcdaf55aaab",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:HASH@2.1.0#HAL CORE DMA Init and HASH",
+        "id": "070fee4d-62c7-4d61-b1ac-2a625c54258e",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:HASH@2.2.0#HAL CORE DMA Init and HASH",
         "label": "STM32CubeMX2 Config:HASH",
         "expanded": true,
         "userAdded": true
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "3b95b892-6819-4f9a-b41d-e4308eeab8f8",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:HASH@2.0.1#HAL CORE DMA",
+        "id": "751837d7-42dc-435f-bb3e-31dc0f047fee",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 HAL:HASH@2.1.0#HAL CORE DMA",
         "label": "STM32 HAL:HASH",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "cc75c953-0fc5-4735-940d-cd8c4390fb7f",
-        "componentDescriptionId": "STMicroelectronics.led_part_drivers.2.0.0$STMicroelectronics::Board Part:LED:GPIO@1.0.0#HAL GPIO",
+        "id": "890812d4-d660-45f5-a527-2107364bee38",
+        "componentDescriptionId": "STMicroelectronics.led_part_drivers.2.2.1$STMicroelectronics::Board Part:LED:GPIO@1.0.0#HAL GPIO",
         "label": "LED:GPIO",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "d3adc1d2-01e7-4477-b7ee-0bf4b250bfa8",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:AES@2.0.1#HAL CORE DMA",
+        "id": "f2e443f0-01fe-4bcf-94cd-d50ea1d1b3da",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 HAL:AES@2.1.0#HAL CORE DMA",
         "label": "STM32 HAL:AES",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "7f113660-c606-4ec2-8832-d54282ced315",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:CORTEX@2.0.0#HAL CORTEX",
+        "id": "da1bb894-b11a-404e-8465-e25ad2fe9423",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 HAL:CORTEX@2.1.0#HAL CORTEX",
         "label": "STM32 HAL:CORTEX",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "308d7073-e6cc-438c-aa70-643806a47e0a",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:Core@2.0.0#HAL Common",
+        "id": "a52b4234-aa8a-43c2-a09f-de648db95556",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 HAL:CRC@2.0.0#HAL CRC",
+        "label": "STM32 HAL:CRC",
+        "expanded": true,
+        "userAdded": false
+      },
+      {
+        "$type": "http://st.com/schema/sw-composer#//SWComponent",
+        "id": "2eadf435-69e1-4a14-869f-4846d1b3f24b",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 HAL:Core@2.1.0#HAL Common",
         "label": "STM32 HAL:Core",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "703a26b5-0541-41d7-814c-559e938a4b3e",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:FLASH_ITF@2.1.0#HAL FLASH_ITF",
+        "id": "4e89731e-e91a-432e-ab93-dc72f1bbcdbb",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 HAL:FLASH_ITF@2.1.1#HAL FLASH_ITF",
         "label": "STM32 HAL:FLASH_ITF",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "e747000f-ddc7-4a1e-8ad2-43dd3807a438",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:GPIO@2.1.0#HAL GPIO",
+        "id": "b7615ee8-41b4-4674-aa55-cbff90d0a880",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 HAL:GPIO@2.2.0#HAL GPIO",
         "label": "STM32 HAL:GPIO",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "3baee2a9-c980-412f-921b-34f49e184583",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:ICACHE@2.1.0#HAL ICACHE",
+        "id": "2515ca7e-22e1-4df8-a16a-b0ecaadaa5d0",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 HAL:ICACHE@2.1.1#HAL ICACHE",
         "label": "STM32 HAL:ICACHE",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "963ee854-d984-4dad-a8cb-636265759ee5",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:PWR@2.0.1#HAL PWR",
+        "id": "db74eec4-8fe7-4f80-9da2-efbfafce25f9",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 HAL:PWR@2.1.0#HAL PWR",
         "label": "STM32 HAL:PWR",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "30411a14-8cd1-491f-8226-b82306387ff9",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:RCC@2.0.0#HAL RCC",
+        "id": "b1e7f36e-1ceb-4eeb-828c-b010ce2eae01",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 HAL:RCC@2.1.0#HAL RCC",
         "label": "STM32 HAL:RCC",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "10128ee2-8dd5-476f-b990-3bab4431d767",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:RNG@2.0.0#HAL RNG",
+        "id": "bcb8c6ce-3841-46fc-a8ec-09247855d4c6",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 HAL:RNG@2.1.0#HAL RNG",
         "label": "STM32 HAL:RNG",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "0e774c42-bb76-4e91-b2ce-7cb01d4f1455",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:timebases&SYSTICK@2.0.0#Timebase NONE",
+        "id": "ceb86c40-aea3-46d3-916a-8471ec09ba13",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 HAL:timebases&SYSTICK@2.0.0#Timebase NONE",
         "label": "STM32 HAL:SYSTICK",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "d6aa63ad-38e5-47e9-b964-bc6985aa4f7e",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:BUS@2.0.1#LL",
+        "id": "f8b1d5ee-059d-461e-92de-78aec0162338",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 LL:BUS@2.1.0#LL",
         "label": "STM32 LL:BUS",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "a18fa80d-909b-403b-9b97-3655b9b50293",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:EXTI@2.1.0#LL",
+        "id": "286fe511-1575-4fb9-ba26-3594196ec8ef",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 LL:CRC@2.0.0#LL",
+        "label": "STM32 LL:CRC",
+        "expanded": true,
+        "userAdded": false
+      },
+      {
+        "$type": "http://st.com/schema/sw-composer#//SWComponent",
+        "id": "090a28cb-b3ee-4e91-ac0e-431989a9eb5f",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 LL:EXTI@2.2.0#LL",
         "label": "STM32 LL:EXTI",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "910acc93-4b9f-4c89-ad55-d620c0d659b1",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:FLASH@2.1.0#LL",
+        "id": "b622b97a-6daa-49d8-b97a-118f2fdefd81",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 LL:FLASH@2.1.1#LL",
         "label": "STM32 LL:FLASH",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "679b4b8e-6c55-4f0b-9152-03b897439846",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:GPIO@2.1.0#LL",
+        "id": "49c8a4eb-38f9-408f-ab22-312da23afead",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 LL:GPIO@2.2.0#LL",
         "label": "STM32 LL:GPIO",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "923fc366-3855-4975-9a50-b23e943c6e09",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:ICACHE@2.0.0#LL",
+        "id": "96d1cf3e-8583-48c8-855f-af9e23672690",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 LL:ICACHE@2.0.0#LL",
         "label": "STM32 LL:ICACHE",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "8433f07d-ebb1-4a35-adce-11a34f892e77",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:PWR@2.0.0#LL",
+        "id": "2af96acf-e5f5-46a4-b37e-2e11c87c6dda",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 LL:PWR@2.1.0#LL",
         "label": "STM32 LL:PWR",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "e09a6fd7-7509-4e33-919b-303f875d447e",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:RCC@2.0.0#LL",
+        "id": "259b15df-6ff5-49c8-8e37-86e48218c59c",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 LL:RCC@2.1.0#LL",
         "label": "STM32 LL:RCC",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "7241a6a6-0577-476c-854a-a3df0c150474",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:RNG@2.0.0#LL",
+        "id": "58c0fcca-57f0-4b7d-96be-e86cd4864f3b",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 LL:RNG@2.0.0#LL",
         "label": "STM32 LL:RNG",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "e54eff18-0d25-4b47-ba90-2d125feef762",
-        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:SBS@2.0.0#LL",
+        "id": "3ac4a1cb-fbf4-454f-b16b-a5b63484949a",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 LL:SBS@2.1.0#LL",
         "label": "STM32 LL:SBS",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "9a8250ed-740c-41d0-881f-3ec71e978e74",
-        "componentDescriptionId": "STMicroelectronics.stfcf.2.1.0$STMicroelectronics::Security:STFCF:MbedTLS Alt Common@1.0.0",
-        "label": "STFCF:MbedTLS Alt Common",
-        "expanded": true,
-        "userAdded": false
-      },
-      {
-        "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "7088ed88-19c4-47ee-9f9f-4dc6472da74d",
-        "componentDescriptionId": "STMicroelectronics.stfcf.2.1.0$STMicroelectronics::Security:STFCF:MbedTLS Alt HAL@1.0.1#Mbed TLS Alt HAL condition",
-        "label": "STFCF:MbedTLS Alt HAL",
-        "expanded": true,
-        "userAdded": false
-      },
-      {
-        "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "5f3ee940-e65e-4204-af5d-993fd2348bb6",
-        "componentDescriptionId": "STMicroelectronics.stfcf.2.1.0$STMicroelectronics::Security:STFCF:MbedTLS Alt STCryptoLib@1.0.0#Mbed TLS Alt STCryptoLib condition",
-        "label": "STFCF:MbedTLS Alt STCryptoLib",
-        "expanded": true,
-        "userAdded": false
-      },
-      {
-        "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "321994b9-fc8d-432a-8979-75b8ea016151",
-        "componentDescriptionId": "STMicroelectronics.syscalls.2.0.0$STMicroelectronics::Utility:syscalls&Standalone syscalls@1.0.0",
+        "id": "c9990521-bb66-4e94-9781-648d0db075be",
+        "componentDescriptionId": "STMicroelectronics.syscalls.2.0.2$STMicroelectronics::Utility:syscalls&Standalone syscalls@1.0.0",
         "label": "syscalls:Standalone syscalls",
         "expanded": true,
         "userAdded": false
       },
       {
         "$type": "http://st.com/schema/sw-composer#//SWComponent",
-        "id": "7eb4c231-df1f-46e8-a0b1-711cbdd6939e",
-        "componentDescriptionId": "STMicroelectronics.syscalls.2.0.0$STMicroelectronics::Utility:sysmem&Standalone sysmem@1.0.0",
+        "id": "226973c6-7987-4404-a6ee-3b737343cc18",
+        "componentDescriptionId": "STMicroelectronics.syscalls.2.0.2$STMicroelectronics::Utility:sysmem&Standalone sysmem@1.0.0",
         "label": "sysmem:Standalone sysmem",
         "expanded": true,
         "userAdded": false
-      }
-    ]
-  },
-  "notation": {
-    "version": 1,
-    "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Diagram",
-    "$id": "bf1d493d-eaf5-4d3e-a126-b29a91669aa1",
-    "semanticElement": {
-      "uri": "1b869c2b-2b67-446b-8aba-f1d558b33106"
-    },
-    "elements": [
-      {
-        "$id": "8af9764d-3892-47a6-bd9e-929fdddca4e4",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "2c39ea13-a1e5-447b-8b3a-173d762551ac"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
       },
       {
-        "$id": "58cc7521-f085-42c5-8666-a43d24daecc1",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "ef3c438f-02ff-4cf0-85de-d001de5c2c75"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
+        "$type": "http://st.com/schema/sw-composer#//SWComponent",
+        "id": "de4c8480-893d-4202-828b-be5b3a3337e0",
+        "componentDescriptionId": "generated_STMicroelectronics.stfcf.1.1.1$STMicroelectronics::Security:STFCF:MbedTLS Alt Common@1.0.0",
+        "label": "STFCF:MbedTLS Alt Common",
+        "expanded": true,
+        "userAdded": false
       },
       {
-        "$id": "fdbcb240-4776-49fe-8f50-6015fb44b797",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "f2e71143-924f-42e3-9841-f88ada320aa4"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
+        "$type": "http://st.com/schema/sw-composer#//SWComponent",
+        "id": "256ea7e2-d1b2-483e-a92e-4d68e87f20c6",
+        "componentDescriptionId": "generated_STMicroelectronics.stfcf.1.1.1$STMicroelectronics::Security:STFCF:MbedTLS Alt HAL@1.0.2#Mbed TLS Alt HAL condition",
+        "label": "STFCF:MbedTLS Alt HAL",
+        "expanded": true,
+        "userAdded": false
       },
       {
-        "$id": "17f16575-779b-4ddb-b8d3-41c390196e02",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "760463e9-3002-451f-81af-92e19fe584dd"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "11de69b4-302f-478f-8b8d-d842882e3168",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "16ce3073-6e52-4ce9-bfde-6ef4e676ea04"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "1b5ad6d4-40ff-466b-bbc4-aee1787edc9b",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "76fac8e3-4672-4123-a94d-de79e823abd7"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "15dcac79-d384-46a8-a7aa-d21b113b6493",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "e560ab4a-80f2-4ac9-9b32-cf5a3769bb25"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "c1943ade-2608-4bb6-b8dc-c2cf2f583563",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "f9330ec5-fd04-4992-9ed3-97070983a9a0"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "a2418638-14f6-4f69-85c4-487e0e214d6a",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "67afd7c1-40b0-429e-9601-aa08f83b3f4e"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "8c373022-ce5e-4665-9af2-064ad807b3d8",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "9b7389ad-2efb-404b-8f6d-b2303befdd8d"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "3774819e-3736-4304-aa01-297535420766",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "d5dd329f-c9c1-4886-b960-b15e089d542b"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "80fb9422-8d64-4683-bf92-2df6d326ee3f",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "d260a21f-b55b-472b-b046-cef5ff96f962"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "d7946505-3c6e-4799-9ee4-9b6144d964af",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "3a611ac2-7a07-45c3-aeb0-237b28ff6150"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "5fae7d1b-5596-469a-a521-efb50979fdd3",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "ccd65679-aa08-425c-b4b0-8efd758cb6b6"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "3b48661b-86d1-4856-a2df-fd8f722a837f",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "ddae4c84-131a-4d57-b858-4ac0391f34e3"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "4924ecba-7163-455d-8e0b-04125bfde5a4",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "47f91def-c331-48aa-8744-c9331ebc9e09"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "d18ee9ad-0138-4434-9082-192e87212341",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "188b9317-7af8-49b1-92b1-0e56fe63a136"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "5644b9bd-4602-4cae-85d3-94a6513cd58b",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "ca692563-e9a6-40fb-8686-0300f05b7d31"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "9f8b897e-7096-4e59-affd-ee24090e417e",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "1787618e-f083-4a11-94b2-ec0defbee476"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "1ef82313-21db-463d-9b53-c73cdd185041",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "c8e44a83-3a28-4650-9e53-4a42071bed3b"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "6278f42f-62aa-4a34-b896-0e028436d8db",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "c9b0a7c6-a3fd-40ed-8b15-73ec9bb5c9e0"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "2ccc94ac-2881-4ed9-9b30-1fb682a13eb0",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "34b4f779-63ec-4e1e-9781-dfb1873dea3e"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "bd2d2dae-cf54-42b9-997a-27beb87600da",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "65adcdfc-1190-4c99-a3d8-f5e76197f38f"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "274181b4-db49-450c-ae03-07381e60f978",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "22f94382-d31c-4eb8-8aab-4cd283994834"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "5b4d0a7c-9dcf-41ce-b869-fc96805b2a8d",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "a14dfcaa-ef6d-4a31-a66f-187809544bbc"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "424b530a-162a-46bd-8f4a-663991888b37",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "d8073d34-7e68-4f1c-ba35-d388a59a0ea6"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "4fc663f7-a01f-4298-98c3-a1d0a93562f4",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "909f881e-0307-45c4-b7cb-b6dea2840d53"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "606a402c-e2b9-4b9f-a0cf-663d42c1b5b8",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "bbe3c5c0-be57-4dbe-9616-be0bba2128fa"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "8e457b04-4435-4667-a530-a1de6294e0b0",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "f2c9b265-7745-41a9-88b6-783b3b30d4cf"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "6fba8f67-c3fc-43a8-8231-0a62de260e35",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "d817e738-a43d-4ab3-9aaa-e4b8e72e485e"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "29d8a6ed-828e-49e5-acbb-6eb7e13d08fc",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "c07745ab-60e1-4136-b2e5-1423c448aced"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "0b8a40a8-3469-40bb-9fcc-f0cbd883b27d",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "27ad2bfe-e6e3-4322-8fa2-72fd2e72f187"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "359bd9d9-f6a3-4232-b7a8-89f0ed3f5238",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "ae6ef238-3845-4ef8-a123-5d2fbbd22a9d"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "aa2dd785-bc21-4158-b274-b7ac64215753",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "86b50201-8a84-4a34-a461-b0f5abf8cd0e"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "d4015cd1-7b41-4a30-9829-b662e5adf955",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "89126023-81a7-4c99-803a-ea58c9d75b53"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "73b39e30-7546-4899-9f81-ab391079b005",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "84b4072a-3e95-4589-a478-b7eb61a2cc86"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "dfa0d9a7-e936-4cb0-a01a-61632759670e",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "4bce2b6d-8925-42b7-9b82-294db0ba7108"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "dc7ec698-6340-441a-af31-e6790cc68615",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "399176f1-b536-43ae-842c-cfcdaf55aaab"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "cf1a75e9-71d6-4f6b-966b-39ae8538d3c3",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "3b95b892-6819-4f9a-b41d-e4308eeab8f8"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "44104dad-375a-44d5-a375-3d11dcd60e78",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "cc75c953-0fc5-4735-940d-cd8c4390fb7f"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "dc12a262-474a-4578-af39-dc0249208752",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "d3adc1d2-01e7-4477-b7ee-0bf4b250bfa8"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "a63217ea-74e2-4efb-ab3f-9578c19b292a",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "7f113660-c606-4ec2-8832-d54282ced315"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "e9f24b0c-98f7-411a-9915-e695d9a561e1",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "308d7073-e6cc-438c-aa70-643806a47e0a"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "964e5240-931c-45d1-820e-a345329fa91e",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "703a26b5-0541-41d7-814c-559e938a4b3e"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "93a99564-836f-41e7-9c07-b44afef56125",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "e747000f-ddc7-4a1e-8ad2-43dd3807a438"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "4a13bdbc-89b4-4f24-92d9-e81e8d7937f9",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "3baee2a9-c980-412f-921b-34f49e184583"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "b644f659-8243-4d49-9bd2-5cbae276899b",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "963ee854-d984-4dad-a8cb-636265759ee5"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "744467d4-018f-45dc-9654-cf410088d894",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "30411a14-8cd1-491f-8226-b82306387ff9"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "661bb435-0367-40a5-80ca-4fe823ee56a7",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "10128ee2-8dd5-476f-b990-3bab4431d767"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "1579e447-3b04-4bb3-bd82-25f414bd61cd",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "0e774c42-bb76-4e91-b2ce-7cb01d4f1455"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "61bf0b2b-16d2-43ba-b631-d59f1b154381",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "d6aa63ad-38e5-47e9-b964-bc6985aa4f7e"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "090724ca-3ab5-42ee-8c5b-1a06c9e8f698",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "a18fa80d-909b-403b-9b97-3655b9b50293"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "671b980f-f52c-4fe5-92a7-96f7be028b70",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "910acc93-4b9f-4c89-ad55-d620c0d659b1"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "1abb0efb-a809-43f7-a3a7-9e45e7554147",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "679b4b8e-6c55-4f0b-9152-03b897439846"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "d886a043-0f0f-45d2-a969-e78886f68da1",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "923fc366-3855-4975-9a50-b23e943c6e09"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "e4e6d274-3e8a-4656-bcc2-06f6082f0983",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "8433f07d-ebb1-4a35-adce-11a34f892e77"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "a3a90a99-6203-4967-beda-bbb66723b249",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "e09a6fd7-7509-4e33-919b-303f875d447e"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "72556c0d-be6b-4419-a95e-77ecfc356a88",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "7241a6a6-0577-476c-854a-a3df0c150474"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "d123fd9f-7b17-4d51-ac7d-c7caa121b4ba",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "e54eff18-0d25-4b47-ba90-2d125feef762"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "57a1a127-c24c-4744-adb4-74fdec4989b8",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "9a8250ed-740c-41d0-881f-3ec71e978e74"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "5490018a-f003-4778-be02-2952f7093c56",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "7088ed88-19c4-47ee-9f9f-4dc6472da74d"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "cc4808ea-7355-4624-9744-4b4391e122e5",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "5f3ee940-e65e-4204-af5d-993fd2348bb6"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "11e13285-3e34-44d0-bfae-a07edc114b17",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "321994b9-fc8d-432a-8979-75b8ea016151"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      {
-        "$id": "77e8f897-e3c9-4230-8684-b0eae10bf11d",
-        "$type": "http://www.eclipse.org/emfcloud/modelserver/notation#//Shape",
-        "semanticElement": {
-          "uri": "7eb4c231-df1f-46e8-a0b1-711cbdd6939e"
-        },
-        "position": {
-          "x": 0,
-          "y": 0
-        }
+        "$type": "http://st.com/schema/sw-composer#//SWComponent",
+        "id": "e07ba362-00a9-4a64-861c-bdc17464261c",
+        "componentDescriptionId": "generated_STMicroelectronics.stfcf.1.1.1$STMicroelectronics::Security:STFCF:MbedTLS Alt STCryptoLib@1.0.0#Mbed TLS Alt STCryptoLib condition",
+        "label": "STFCF:MbedTLS Alt STCryptoLib",
+        "expanded": true,
+        "userAdded": false
       }
     ]
   }
@@ -3195,11 +2512,10 @@
 {
   "software": {
     "model": {
-      "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:CORE@2.1.0#HAL Generated code": [
+      "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:CORE@2.2.0#HAL Generated code": [
         {
           "index": 0,
-          "instanceId": "395d88bc-014e-48d5-9dcd-7f84245f8d1f",
-          "name": "MyCORE_1",
+          "instanceId": "ec717ee6-23ef-491f-ad09-c3453487c2c8",
           "entity": "globalProjectComponent",
           "settings": {
             "parameters": {
@@ -3216,15 +2532,6 @@
                 }
               },
               "used_components": false,
-              "icache_feature": {
-                "use_register_callback": false,
-                "user_data": false,
-                "get_last_errors": false
-              },
-              "rcc_feature": {
-                "use_hal_rcc_reset_periph_clock_management": false,
-                "use_hal_rcc_reset_rtc_domain": false
-              },
               "adc_feature": {
                 "use_register_callback": false,
                 "user_data": false,
@@ -3237,7 +2544,7 @@
                 "user_data": false,
                 "get_last_errors": false,
                 "clk_enable_model": "HAL_CLK_ENABLE_NO",
-                "rng_recovery": true,
+                "use_hal_aes_rng_recovery": true,
                 "use_hal_aes_suspend_resume": false,
                 "use_hal_aes_ccm_algo": false,
                 "use_hal_aes_ctr_algo": false,
@@ -3249,7 +2556,7 @@
                 "use_register_callback": false,
                 "user_data": false,
                 "get_last_errors": false,
-                "rng_recovery": true,
+                "use_hal_ccb_rng_recovery": true,
                 "clk_enable_model": "HAL_CLK_ENABLE_NO"
               },
               "comp_feature": {
@@ -3361,11 +2668,16 @@
                 "clk_enable_model": "HAL_CLK_ENABLE_NO",
                 "use_hal_i3c_dma": false
               },
+              "icache_feature": {
+                "use_register_callback": false,
+                "user_data": false,
+                "get_last_errors": false
+              },
               "iwdg_feature": {
                 "use_register_callback": false,
                 "user_data": false,
-                "use_hal_iwdg_time_unit": "HAL_IWDG_TIME_UNIT_MS",
-                "use_hal_iwdg_hardware_start": false
+                "use_hal_iwdg_hardware_start": false,
+                "use_hal_iwdg_time_unit": "HAL_IWDG_TIME_UNIT_MS"
               },
               "lptim_feature": {
                 "use_register_callback": false,
@@ -3393,8 +2705,17 @@
                 "use_register_callback": false,
                 "user_data": false,
                 "get_last_errors": false,
-                "rng_recovery": true,
+                "use_hal_pka_rng_recovery": true,
                 "clk_enable_model": "HAL_CLK_ENABLE_NO"
+              },
+              "play_feature": {
+                "use_register_callback": false,
+                "user_data": false,
+                "clk_enable_model": "HAL_CLK_ENABLE_NO"
+              },
+              "rcc_feature": {
+                "use_hal_rcc_reset_periph_clock_management": false,
+                "use_hal_rcc_reset_rtc_domain": false
               },
               "rng_feature": {
                 "use_register_callback": false,
@@ -3413,8 +2734,10 @@
               "smbus_feature": {
                 "use_register_callback": false,
                 "user_data": false,
+                "use_master_alert_callback": false,
                 "clk_enable_model": "HAL_CLK_ENABLE_NO",
-                "get_last_errors": false
+                "get_last_errors": false,
+                "use_hal_smbus_dma": false
               },
               "spi_feature": {
                 "use_register_callback": false,
@@ -3450,8 +2773,8 @@
                 "use_register_callback": false,
                 "user_data": false,
                 "clk_enable_model": "HAL_CLK_ENABLE_NO",
-                "use_hal_wwdg_time_unit": "HAL_WWDG_TIME_UNIT_MS",
-                "use_hal_wwdg_hardware_start": false
+                "use_hal_wwdg_hardware_start": false,
+                "use_hal_wwdg_time_unit": "HAL_WWDG_TIME_UNIT_MS"
               },
               "xspi_feature": {
                 "use_register_callback": false,
@@ -3465,11 +2788,10 @@
           }
         }
       ],
-      "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX MPU@2.1.0#HAL CORE Init and CORTEX": [
+      "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX MPU@2.2.0#HAL CORE Init and CORTEX": [
         {
           "index": 1,
-          "instanceId": "3cf2faef-fe1b-48f2-ae0b-e87d519fdb9a",
-          "name": "MyCORTEX_MPU_1",
+          "instanceId": "3e05f803-d048-40c8-92bf-b9b6ca5eee8b",
           "entity": "peripheral.cortex_mpu",
           "settings": {
             "parameters": {
@@ -3477,129 +2799,129 @@
                 "labels": [],
                 "layer": "HAL",
                 "init_type": "called",
-                "note": "MPU default configuration:\\n\\nBecause the instruction cache is enabled, the MPU must be enabled with the OTP/RO data area defined as a non-cacheable read-only region (0x08FF FE00-0x08FF FFFF range cover the full area) if the region is effectively used"
+                "note": "When the instruction cache is enabled and your application uses the OTP/RO data area, enable the MPU and define 0x08FFFE00-0x08FFFFFF as a non-cacheable, read-only region."
               },
               "basic": {
                 "mpu_enabled": true,
                 "default_map_enabled": true,
-                "during_hardfault": false,
+                "during_hardfault": true,
                 "enable_mem_management_fault": true
               },
               "additional": {
                 "attributes": [
                   {
-                    "_foreignKey": "ATTR_0",
                     "memory_type": "NORMAL",
+                    "_foreignKey": "ATTR_0",
                     "write_policy": "NCACHEABLE"
                   },
                   {
+                    "memory_type": "DEVICE",
                     "_foreignKey": "ATTR_1",
-                    "memory_type": "DEVICE",
                     "device_attribute": "NGNRNE"
                   },
                   {
+                    "memory_type": "DEVICE",
                     "_foreignKey": "ATTR_2",
-                    "memory_type": "DEVICE",
                     "device_attribute": "NGNRNE"
                   },
                   {
+                    "memory_type": "DEVICE",
                     "_foreignKey": "ATTR_3",
-                    "memory_type": "DEVICE",
                     "device_attribute": "NGNRNE"
                   },
                   {
+                    "memory_type": "DEVICE",
                     "_foreignKey": "ATTR_4",
-                    "memory_type": "DEVICE",
                     "device_attribute": "NGNRNE"
                   },
                   {
+                    "memory_type": "DEVICE",
                     "_foreignKey": "ATTR_5",
-                    "memory_type": "DEVICE",
                     "device_attribute": "NGNRNE"
                   },
                   {
+                    "memory_type": "DEVICE",
                     "_foreignKey": "ATTR_6",
-                    "memory_type": "DEVICE",
                     "device_attribute": "NGNRNE"
                   },
                   {
-                    "_foreignKey": "ATTR_7",
                     "memory_type": "DEVICE",
+                    "_foreignKey": "ATTR_7",
                     "device_attribute": "NGNRNE"
                   }
                 ],
                 "regions": [
                   {
-                    "_foreignKey": "REGION_0",
-                    "access_permission": "ALL_RO",
-                    "attribute_number": 0,
+                    "use_region": true,
                     "base_address": 150986752,
-                    "instruction_access": false,
                     "limit_address": 150994943,
-                    "use_region": true
+                    "attribute_number": 0,
+                    "access_permission": "ALL_RO",
+                    "instruction_access": false,
+                    "_foreignKey": "REGION_0"
                   },
                   {
-                    "_foreignKey": "REGION_1",
-                    "access_permission": "ONLY_PRIV_RW",
-                    "attribute_number": 0,
+                    "use_region": false,
                     "base_address": 0,
-                    "instruction_access": true,
                     "limit_address": 31,
-                    "use_region": false
+                    "attribute_number": 0,
+                    "access_permission": "ONLY_PRIV_RW",
+                    "instruction_access": true,
+                    "_foreignKey": "REGION_1"
                   },
                   {
-                    "_foreignKey": "REGION_2",
-                    "access_permission": "ONLY_PRIV_RW",
-                    "attribute_number": 0,
+                    "use_region": false,
                     "base_address": 0,
-                    "instruction_access": true,
                     "limit_address": 31,
-                    "use_region": false
+                    "attribute_number": 0,
+                    "access_permission": "ONLY_PRIV_RW",
+                    "instruction_access": true,
+                    "_foreignKey": "REGION_2"
                   },
                   {
-                    "_foreignKey": "REGION_3",
-                    "access_permission": "ONLY_PRIV_RW",
-                    "attribute_number": 0,
+                    "use_region": false,
                     "base_address": 0,
-                    "instruction_access": true,
                     "limit_address": 31,
-                    "use_region": false
+                    "attribute_number": 0,
+                    "access_permission": "ONLY_PRIV_RW",
+                    "instruction_access": true,
+                    "_foreignKey": "REGION_3"
                   },
                   {
-                    "_foreignKey": "REGION_4",
-                    "access_permission": "ONLY_PRIV_RW",
-                    "attribute_number": 0,
+                    "use_region": false,
                     "base_address": 0,
-                    "instruction_access": true,
                     "limit_address": 31,
-                    "use_region": false
+                    "attribute_number": 0,
+                    "access_permission": "ONLY_PRIV_RW",
+                    "instruction_access": true,
+                    "_foreignKey": "REGION_4"
                   },
                   {
-                    "_foreignKey": "REGION_5",
-                    "access_permission": "ONLY_PRIV_RW",
-                    "attribute_number": 0,
+                    "use_region": false,
                     "base_address": 0,
-                    "instruction_access": true,
                     "limit_address": 31,
-                    "use_region": false
+                    "attribute_number": 0,
+                    "access_permission": "ONLY_PRIV_RW",
+                    "instruction_access": true,
+                    "_foreignKey": "REGION_5"
                   },
                   {
-                    "_foreignKey": "REGION_6",
-                    "access_permission": "ONLY_PRIV_RW",
-                    "attribute_number": 0,
+                    "use_region": false,
                     "base_address": 0,
-                    "instruction_access": true,
                     "limit_address": 31,
-                    "use_region": false
+                    "attribute_number": 0,
+                    "access_permission": "ONLY_PRIV_RW",
+                    "instruction_access": true,
+                    "_foreignKey": "REGION_6"
                   },
                   {
-                    "_foreignKey": "REGION_7",
-                    "access_permission": "ONLY_PRIV_RW",
-                    "attribute_number": 0,
+                    "use_region": false,
                     "base_address": 0,
-                    "instruction_access": true,
                     "limit_address": 31,
-                    "use_region": false
+                    "attribute_number": 0,
+                    "access_permission": "ONLY_PRIV_RW",
+                    "instruction_access": true,
+                    "_foreignKey": "REGION_7"
                   }
                 ]
               }
@@ -3607,11 +2929,10 @@
           }
         }
       ],
-      "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:ICACHE@2.1.0#HAL CORE Init and ICACHE": [
+      "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:ICACHE@2.1.1#HAL CORE Init and ICACHE": [
         {
           "index": 2,
-          "instanceId": "c7c6a261-c84a-463d-8464-f7508a996b8e",
-          "name": "MyICACHE_1",
+          "instanceId": "63f1aa71-a734-4971-ba40-1e34d37a54ba",
           "entity": "peripheral.icache",
           "settings": {
             "parameters": {
@@ -3626,40 +2947,40 @@
               "additional": {
                 "remap_regions": [
                   {
-                    "_foreignKey": "REGION_0",
+                    "use_region": false,
+                    "size": 2,
                     "base_address": 0,
+                    "remap_address": 0,
                     "master_port": 1,
                     "output_burst": "WRAP",
-                    "remap_address": 0,
-                    "size": 2,
-                    "use_region": false
+                    "_foreignKey": "REGION_0"
                   },
                   {
-                    "_foreignKey": "REGION_1",
+                    "use_region": false,
+                    "size": 2,
                     "base_address": 0,
+                    "remap_address": 0,
                     "master_port": 1,
                     "output_burst": "WRAP",
-                    "remap_address": 0,
-                    "size": 2,
-                    "use_region": false
+                    "_foreignKey": "REGION_1"
                   },
                   {
-                    "_foreignKey": "REGION_2",
+                    "use_region": false,
+                    "size": 2,
                     "base_address": 0,
+                    "remap_address": 0,
                     "master_port": 1,
                     "output_burst": "WRAP",
-                    "remap_address": 0,
-                    "size": 2,
-                    "use_region": false
+                    "_foreignKey": "REGION_2"
                   },
                   {
-                    "_foreignKey": "REGION_3",
+                    "use_region": false,
+                    "size": 2,
                     "base_address": 0,
+                    "remap_address": 0,
                     "master_port": 1,
                     "output_burst": "WRAP",
-                    "remap_address": 0,
-                    "size": 2,
-                    "use_region": false
+                    "_foreignKey": "REGION_3"
                   }
                 ],
                 "monitors": {
@@ -3679,18 +3000,17 @@
           }
         }
       ],
-      "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.1.0#HAL CORE Init GPIO and RCC": [
+      "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.2.0#HAL CORE Init GPIO and RCC": [
         {
           "index": 3,
-          "instanceId": "3abcfa66-f75e-4b76-9bab-825aac4003f0",
-          "name": "MyRCC_1",
+          "instanceId": "08ad4c55-96dc-4a93-b156-3ba2fd676820",
           "entity": "peripheral.rcc",
           "settings": {
             "parameters": {
               "info": {
                 "labels": [],
-                "layer": "HAL",
-                "init_type": "called"
+                "init_type": "called",
+                "layer": "HAL"
               },
               "basic": {
                 "periph_clocks_init": 0,
@@ -3721,21 +3041,37 @@
                   "mco1": false,
                   "mco2": false
                 },
+                "interrupts": {
+                  "psik_ready": false,
+                  "psidiv_ready": false,
+                  "psis_ready": false,
+                  "hsik_ready": false,
+                  "hsidiv_ready": false,
+                  "hsis_ready": false,
+                  "lsi_ready": false,
+                  "hse_ready": false,
+                  "lse_ready": false
+                },
+                "disable_kernel_clocks": false,
                 "audio_clock": {
                   "enable": false
                 }
               },
               "system": {
+                "nvic": {
+                  "enable_interruption": false,
+                  "enable_css_nmi": false
+                },
                 "gpio": {
                   "hse_in": {
                     "needs": [
                       {
                         "needType": "need.pinout.signals",
-                        "projectUri": "cube:431c01ff-fc91-4676-a7c7-c3cb20b9cfaf/ae8682c2-e781-47fc-b4ae-77f6bdeb6159",
-                        "componentId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.1.0#HAL CORE Init GPIO and RCC",
-                        "componentInstanceId": "3abcfa66-f75e-4b76-9bab-825aac4003f0",
+                        "projectUri": "cube:7bdc9eaf-dff9-41f9-872d-b251d65256c1/1d2a80e0-05d7-4dcd-88f4-f054f2c3f51b",
+                        "componentId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.2.0#HAL CORE Init GPIO and RCC",
+                        "componentInstanceId": "08ad4c55-96dc-4a93-b156-3ba2fd676820",
                         "selector": "OSC_IN",
-                        "id": "3178ffd5-ae52-4718-910c-b9510d366523",
+                        "id": "e6c4625c-41d1-45d7-b025-c17e13c84f2a",
                         "owner": "RCC",
                         "constraints": {
                           "mode": {
@@ -3749,11 +3085,11 @@
                     "needs": [
                       {
                         "needType": "need.pinout.signals",
-                        "projectUri": "cube:431c01ff-fc91-4676-a7c7-c3cb20b9cfaf/ae8682c2-e781-47fc-b4ae-77f6bdeb6159",
-                        "componentId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.1.0#HAL CORE Init GPIO and RCC",
-                        "componentInstanceId": "3abcfa66-f75e-4b76-9bab-825aac4003f0",
+                        "projectUri": "cube:7bdc9eaf-dff9-41f9-872d-b251d65256c1/1d2a80e0-05d7-4dcd-88f4-f054f2c3f51b",
+                        "componentId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.2.0#HAL CORE Init GPIO and RCC",
+                        "componentInstanceId": "08ad4c55-96dc-4a93-b156-3ba2fd676820",
                         "selector": "OSC_OUT",
-                        "id": "7e856bcf-5d62-46ad-9aeb-6a91e19bfc99",
+                        "id": "b6fe16d3-3caf-4c45-85f2-ac9937645aef",
                         "owner": "RCC",
                         "constraints": {
                           "mode": {
@@ -3763,19 +3099,19 @@
                       }
                     ]
                   }
-                },
-                "exti": {},
-                "nvic": {}
+                }
+              },
+              "runtime": {
+                "crypto_reset": false
               }
             }
           }
         }
       ],
-      "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX NVIC@2.1.0#HAL CORE Init and CORTEX": [
+      "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX NVIC@2.1.1#HAL CORE Init and CORTEX": [
         {
           "index": 4,
-          "instanceId": "1cad7934-9f6b-4715-9bda-53f3517ecfa3",
-          "name": "MyCORTEX_NVIC_1",
+          "instanceId": "69f560e8-bd3a-442d-ab8c-4961f86908a9",
           "entity": "peripheral.cortex_nvic",
           "settings": {
             "parameters": {
@@ -3798,17 +3134,20 @@
           }
         }
       ],
-      "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:System@2.1.0#HAL System Init": [
+      "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:System@2.2.0#HAL System Init": [
         {
           "index": 5,
-          "instanceId": "6f58ce28-8441-4f39-87bb-c8f9d93b4f61",
-          "name": "MySystem_1",
+          "instanceId": "3713c12b-cf2d-490b-9736-5b8acf394999",
           "entity": "globalProjectComponent",
           "settings": {
             "parameters": {
               "system_configuration": {
+                "early_system_init": false,
                 "icache_enable": true,
+                "mpu_rst": false,
                 "rcc_rst": false,
+                "cache_init": false,
+                "clock_config": false,
                 "use_vdd_value": false
               },
               "generated_function_calls_not_ranked": [
@@ -3922,8 +3261,12 @@
                 }
               ],
               "code_generation": {
+                "isr_handler": false,
                 "optim_enable": true,
                 "strategy": "HW",
+                "periph_init": 0,
+                "ll_timeout_mechanism": 0,
+                "default_exception_irq": false,
                 "exti_callback_user_data": false
               },
               "debug": {
@@ -3934,11 +3277,10 @@
           }
         }
       ],
-      "STMicroelectronics.syscalls.2.0.0$STMicroelectronics::Utility:STM32CubeMX2 Config:syscalls@1.0.0#Syscalls Config": [
+      "STMicroelectronics.syscalls.2.0.2$STMicroelectronics::Utility:STM32CubeMX2 Config:syscalls@1.0.0#Syscalls Config": [
         {
           "index": 6,
-          "instanceId": "6c2053fc-9c77-420a-8521-4b354f534237",
-          "name": "Mysyscalls_1",
+          "instanceId": "db8d439f-e80f-454a-91b4-714ee0749b7b",
           "entity": "unknown",
           "settings": {
             "parameters": {
@@ -3957,11 +3299,10 @@
           }
         }
       ],
-      "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:GPIO@2.1.0#HAL GPIO Init": [
+      "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:GPIO@2.2.0#HAL GPIO Init": [
         {
           "index": 7,
-          "instanceId": "4d83284e-37d2-406f-b8a1-b04574375103",
-          "name": "MyGPIO_1",
+          "instanceId": "6ff11fc6-b58c-4e4a-bb56-863f50a46fa1",
           "entity": "gpio.groups",
           "settings": {
             "parameters": {
@@ -3974,6 +3315,7 @@
               },
               "pins": [
                 {
+                  "label_name": [],
                   "_foreignKey": "PA5",
                   "basic": {
                     "mode": "OUTPUT",
@@ -3983,19 +3325,17 @@
                     "output_init_state": "RESET",
                     "output_type": "PUSHPULL",
                     "speed": "LOW"
-                  },
-                  "label_name": []
+                  }
                 }
               ]
             }
           }
         }
       ],
-      "STMicroelectronics.led_part_drivers.2.0.0$STMicroelectronics::Board Part:STM32CubeMX2 Config:LED@1.0.0#LED CFG Condition": [
+      "STMicroelectronics.led_part_drivers.2.2.1$STMicroelectronics::Board Part:STM32CubeMX2 Config:LED@1.2.0#LED CFG Condition": [
         {
           "index": 8,
-          "instanceId": "8730200a-c219-4607-a971-9849258da55d",
-          "name": "MyLED_1",
+          "instanceId": "e570f74a-e2fc-41dc-be7c-9695b4839b33",
           "entity": "partInfo",
           "settings": {
             "parameters": {
@@ -4008,7 +3348,7 @@
               "resourcesAllocation": {
                 "gpioCfg": {
                   "pinCfg": {
-                    "bindingId": "1dc8b31b-efd2-4db7-b5a5-22fa6813760d",
+                    "bindingId": "20db1668-d11a-42ff-a415-ea3ce650f699",
                     "bindingType": "bind.gpio.config",
                     "selection": "PA5",
                     "gpioGroup": "default_gpio_group_id"
@@ -4019,11 +3359,10 @@
           }
         }
       ],
-      "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:UART@2.1.0#HAL CORE GPIO DMA Init and UART": [
+      "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:UART@2.2.0#HAL CORE GPIO DMA Init and UART": [
         {
           "index": 9,
-          "instanceId": "d7c92e19-3296-4ac0-913c-ee2fb5701693",
-          "name": "MyUART_1",
+          "instanceId": "aa29ffc0-88a7-4a4f-a0a9-fddf8189936c",
           "entity": "peripheral.usart",
           "settings": {
             "parameters": {
@@ -4044,7 +3383,6 @@
               },
               "additional": {
                 "over_sampling": "16",
-                "one_bit_sampling": false,
                 "clock_prescaler": 1,
                 "enable_stop_mode": false,
                 "enable_tx_pin_level_invert": false,
@@ -4055,6 +3393,7 @@
                 "enable_fifo_mode": false,
                 "enable_receiver_timeout": false,
                 "enable_rs485_mode": false,
+                "one_bit_sampling": false,
                 "set_config_auto_baud_rate": "DISABLE"
               },
               "system": {
@@ -4063,11 +3402,11 @@
                     "needs": [
                       {
                         "needType": "need.pinout.signals",
-                        "projectUri": "cube:431c01ff-fc91-4676-a7c7-c3cb20b9cfaf/ae8682c2-e781-47fc-b4ae-77f6bdeb6159",
-                        "componentId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:UART@2.1.0#HAL CORE GPIO DMA Init and UART",
-                        "componentInstanceId": "d7c92e19-3296-4ac0-913c-ee2fb5701693",
+                        "projectUri": "cube:78e146b3-e21d-4d38-b0aa-3f914c849535/1d2a80e0-05d7-4dcd-88f4-f054f2c3f51b",
+                        "componentId": "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:UART@2.2.0#HAL CORE GPIO DMA Init and UART",
+                        "componentInstanceId": "aa29ffc0-88a7-4a4f-a0a9-fddf8189936c",
                         "selector": "TX",
-                        "id": "1a0067d7-afc7-4e89-855b-96faa39726d0",
+                        "id": "411000f7-26c1-46c6-bac9-c1978a6082b7",
                         "owner": "USART2",
                         "constraints": {
                           "mode": {
@@ -4089,11 +3428,10 @@
           }
         }
       ],
-      "STMicroelectronics.basic_stdio.2.0.0$STMicroelectronics::Utility:STM32CubeMX2 Config:Basic stdio@1.0.0#Basic stdio Config": [
+      "STMicroelectronics.basic_stdio.2.1.0$STMicroelectronics::Utility:STM32CubeMX2 Config:Basic stdio@1.0.0#Basic stdio Config": [
         {
           "index": 10,
-          "instanceId": "c876d741-b7c1-4af5-bf3b-fc1f4fa042c1",
-          "name": "MyBasic_stdio_1",
+          "instanceId": "fcc9e532-394e-420f-98d0-1e56cf67db3d",
           "entity": "unknown",
           "settings": {
             "parameters": {
@@ -4104,7 +3442,7 @@
               "resourcesAllocation": {
                 "output_interface": "UART",
                 "uart_instance": {
-                  "bindingId": "fde4386f-5e97-4cbc-a5da-4f59057ee343",
+                  "bindingId": "e54e2263-ac92-4d5e-be14-9a1cfb35e999",
                   "bindingType": "bind.peripheral.config",
                   "selection": "USART2"
                 }
@@ -4113,16 +3451,15 @@
           }
         }
       ],
-      "STMicroelectronics.stfcf.2.1.0$STMicroelectronics::Security:STM32CubeMX2 Config:STFCF@1.0.0#STFCF config condition": [
+      "STMicroelectronics.stfcf.3.0.1$STMicroelectronics::Security:STM32CubeMX2 Config:STFCF@1.1.1#STFCF config condition": [
         {
           "index": 11,
-          "instanceId": "46afc4a6-82b8-47e2-9748-6fbdc3cfbc08",
-          "name": "MySTFCF_1",
+          "instanceId": "e76ecbc0-ab46-452f-b029-3bc3450cb08a",
           "entity": "unknown",
           "settings": {
             "parameters": {
               "info": {
-                "version": "3.6.5"
+                "version": "3.6.6"
               },
               "core": {
                 "basic": {
@@ -4201,36 +3538,40 @@
                 }
               },
               "resourcesAllocation": {
-                "periph_alloc_for_rng": {
-                  "bindingId": "897f7f57-e344-49da-9438-436ab5e65907",
-                  "bindingType": "bind.peripheral.config",
-                  "selection": "RNG"
+                "hw_resources": {
+                  "periph_alloc_for_rng": {
+                    "bindingId": "a75d6a66-581c-44bc-8c42-9de96d46d064",
+                    "bindingType": "bind.peripheral.config",
+                    "selection": "RNG"
+                  },
+                  "periph_alloc_for_aes": {
+                    "bindingId": "a0d1545d-0d42-468f-9d43-127c5e08edfd",
+                    "bindingType": "bind.peripheral.config",
+                    "selection": "AES"
+                  },
+                  "periph_alloc_for_hash": {
+                    "bindingId": "6d811975-03c3-4145-bf4b-28179cd8da06",
+                    "bindingType": "bind.peripheral.config",
+                    "selection": "HASH"
+                  }
                 },
-                "periph_alloc_for_aes": {
-                  "bindingId": "c18a9901-7b33-42cd-aac4-39a0a50161f4",
-                  "bindingType": "bind.peripheral.config",
-                  "selection": "AES"
-                },
-                "periph_alloc_for_hash": {
-                  "bindingId": "0e6b37e9-ac05-4055-87c9-27362aee25a9",
-                  "bindingType": "bind.peripheral.config",
-                  "selection": "HASH"
+                "sw_resources": {
+                  "sw_alloc_stcryptolib": "stcryptolib"
                 }
               }
             }
           }
         }
       ],
-      "STMicroelectronics.stcryptolib.2.1.0$STMicroelectronics::Security:STM32CubeMX2 Config:STCryptoLib@1.0.0#Common APIs": [
+      "STMicroelectronics.stcryptolib.2.3.0$STMicroelectronics::Security:STM32CubeMX2 Config:STCryptoLib@1.1.0#Common APIs": [
         {
           "index": 12,
-          "instanceId": "55c1f123-1ed2-47eb-9e5b-6624703da448",
-          "name": "MySTCryptoLib_1",
+          "instanceId": "16f706df-3bbd-45ba-882a-af3dcccbab8e",
           "entity": "unknown",
           "settings": {
             "parameters": {
               "info": {
-                "version": "4.0.4"
+                "version": "5.0.0"
               },
               "profile": {
                 "stcryptolib_profile": "fast_and_high"
@@ -4271,6 +3612,7 @@
                   },
                   "aes_config": "fast",
                   "gcm_config": "fast",
+                  "pqc_ml_dsa_config": "fast",
                   "rsa_config": "high"
                 }
               }
@@ -4278,11 +3620,10 @@
           }
         }
       ],
-      "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:RNG@2.1.0#HAL CORE Init and RNG": [
+      "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:RNG@2.2.0#HAL CORE Init and RNG": [
         {
           "index": 13,
-          "instanceId": "5af757af-5c4b-47a3-9eff-cde24b0e9f8d",
-          "name": "MyRNG_1",
+          "instanceId": "d0c93c1f-e6ad-4d4b-ab74-8dface2e86b0",
           "entity": "peripheral.rng",
           "settings": {
             "parameters": {
@@ -4295,7 +3636,7 @@
               },
               "basic": {
                 "rng_standard": 1,
-                "rng_cand_nist_cr": 1048832,
+                "rng_cand_nist_cr": 138747648,
                 "rng_cand_nist_htcr": 43719,
                 "rng_cand_nist_nscr": 511
               },
@@ -4312,11 +3653,10 @@
           }
         }
       ],
-      "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:AES@2.1.0#HAL CORE DMA Init and AES": [
+      "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:AES@2.1.0#HAL CORE DMA Init and AES": [
         {
           "index": 14,
-          "instanceId": "396a00e1-83b9-42e9-a04e-5d7fb436549f",
-          "name": "MyAES_1",
+          "instanceId": "82ec7ad8-3c99-42a8-97fd-8bd0fbd95303",
           "entity": "peripheral.aes",
           "settings": {
             "parameters": {
@@ -4351,11 +3691,10 @@
           }
         }
       ],
-      "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:CRC@2.1.0#HAL CORE Init and CRC": [
+      "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:CRC@2.2.0#HAL CORE Init and CRC": [
         {
           "index": 15,
-          "instanceId": "6165684c-0248-404f-9a85-00664b4cd4b6",
-          "name": "MyCRC_1",
+          "instanceId": "c5bf5eab-1029-49ce-9f50-77f442fe3532",
           "entity": "peripheral.crc",
           "settings": {
             "parameters": {
@@ -4378,11 +3717,10 @@
           }
         }
       ],
-      "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:HASH@2.1.0#HAL CORE DMA Init and HASH": [
+      "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32CubeMX2 Config:HASH@2.2.0#HAL CORE DMA Init and HASH": [
         {
           "index": 16,
-          "instanceId": "c08c8ecc-0541-447b-87ec-add0fed5079e",
-          "name": "MyHASH_1",
+          "instanceId": "5f5163e3-d661-467e-ba29-fcf8a46fc010",
           "entity": "peripheral.hash",
           "settings": {
             "parameters": {
@@ -4408,33 +3746,33 @@
           }
         }
       ],
-      "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:GPIO@2.1.0#LL": [
+      "STMicroelectronics.stm32c5xx_hal_drivers.2.2.0$STMicroelectronics::Device:STM32 LL:GPIO@2.2.0#LL": [
         {
           "index": 0,
-          "needId": "3178ffd5-ae52-4718-910c-b9510d366523",
-          "rootId": "3abcfa66-f75e-4b76-9bab-825aac4003f0",
+          "needId": "e6c4625c-41d1-45d7-b025-c17e13c84f2a",
+          "rootId": "08ad4c55-96dc-4a93-b156-3ba2fd676820",
           "needType": "need.pinout.signals",
-          "parentId": "3abcfa66-f75e-4b76-9bab-825aac4003f0",
+          "parentId": "08ad4c55-96dc-4a93-b156-3ba2fd676820",
           "settings": {
             "label_name": []
           }
         },
         {
           "index": 1,
-          "needId": "7e856bcf-5d62-46ad-9aeb-6a91e19bfc99",
-          "rootId": "3abcfa66-f75e-4b76-9bab-825aac4003f0",
+          "needId": "b6fe16d3-3caf-4c45-85f2-ac9937645aef",
+          "rootId": "08ad4c55-96dc-4a93-b156-3ba2fd676820",
           "needType": "need.pinout.signals",
-          "parentId": "3abcfa66-f75e-4b76-9bab-825aac4003f0",
+          "parentId": "08ad4c55-96dc-4a93-b156-3ba2fd676820",
           "settings": {
             "label_name": []
           }
         },
         {
           "index": 2,
-          "needId": "1a0067d7-afc7-4e89-855b-96faa39726d0",
-          "rootId": "d7c92e19-3296-4ac0-913c-ee2fb5701693",
+          "needId": "411000f7-26c1-46c6-bac9-c1978a6082b7",
+          "rootId": "aa29ffc0-88a7-4a4f-a0a9-fddf8189936c",
           "needType": "need.pinout.signals",
-          "parentId": "d7c92e19-3296-4ac0-913c-ee2fb5701693",
+          "parentId": "aa29ffc0-88a7-4a4f-a0a9-fddf8189936c",
           "settings": {
             "label_name": [],
             "basic": {
@@ -4455,7 +3793,7 @@
 {
   "traits": [
     {
-      "id": "ae8682c2-e781-47fc-b4ae-77f6bdeb6159",
+      "id": "1d2a80e0-05d7-4dcd-88f4-f054f2c3f51b",
       "name": "component",
       "files": [
         "stfcf_cipher_chachapoly.cproject.yml"
@@ -4505,7 +3843,11 @@ project:
           Link-C:
             - --skip_dynamic_initialization
             - --inline
-            - --map=$Project$.$BuildType$+$TargetType$.map
+            - --map=$Project$.map
+          Link-CPP:
+            - --skip_dynamic_initialization
+            - --inline
+            - --map=$Project$.map
       for-context:
         - .release_IAR
     - setup: release_GCC
@@ -4519,6 +3861,7 @@ project:
             - -ffunction-sections
             - -std=gnu11
             - -Wall
+            - -ftls-model=local-exec
             - -fstack-usage
             - --specs=nano.specs
             - --specs=nosys.specs
@@ -4533,6 +3876,7 @@ project:
             - -fno-exceptions
             - -std=gnu++14
             - -Wall
+            - -ftls-model=local-exec
             - -fstack-usage
             - --specs=nano.specs
             - --specs=nosys.specs
@@ -4540,14 +3884,14 @@ project:
             - -Werror=implicit-function-declaration
           for-compiler: GCC
           Link-C:
-            - -Wl,-Map=$OutDir()$/$Project$.map
+            - -Wl,-Map=$Project$.map
             - -Wl,--gc-sections
             - -Wl,--start-group -lc -lm -Wl,--end-group
             - -static
             - --specs=nano.specs
             - --specs=nosys.specs
           Link-CPP:
-            - -Wl,-Map=$OutDir()$/$Project$.map
+            - -Wl,-Map=$Project$.map
             - -Wl,--gc-sections
             - -Wl,--start-group -lc -lm -lstdc++ -lsupc++ -Wl,--end-group
             - -static
@@ -4563,18 +3907,19 @@ project:
             - --specs=nosys.specs
           C:
             - -g3
-            - -O0
+            - -Og
             - -fdata-sections
             - -ffunction-sections
             - -std=gnu11
             - -Wall
+            - -ftls-model=local-exec
             - -fstack-usage
             - --specs=nano.specs
             - --specs=nosys.specs
             - -Werror=implicit-function-declaration
           CPP:
             - -g3
-            - -O0
+            - -Og
             - -fdata-sections
             - -ffunction-sections
             - -fno-cxa-atexit
@@ -4582,20 +3927,21 @@ project:
             - -fno-exceptions
             - -std=gnu++14
             - -Wall
+            - -ftls-model=local-exec
             - -fstack-usage
             - --specs=nano.specs
             - --specs=nosys.specs
             - -Werror=implicit-function-declaration
           for-compiler: GCC
           Link-C:
-            - -Wl,-Map=$OutDir()$/$Project$.map
+            - -Wl,-Map=$Project$.map
             - -Wl,--gc-sections
             - -Wl,--start-group -lc -lm -Wl,--end-group
             - -static
             - --specs=nano.specs
             - --specs=nosys.specs
           Link-CPP:
-            - -Wl,-Map=$OutDir()$/$Project$.map
+            - -Wl,-Map=$Project$.map
             - -Wl,--gc-sections
             - -Wl,--start-group -lc -lm -lstdc++ -lsupc++ -Wl,--end-group
             - -static
@@ -4633,9 +3979,9 @@ project:
             - --inline
             - --any_contingency
           Link-CPP:
+            - --map
             - --library_type=microlib
             - --symbols
-            - --map
             - --show_full_path
             - --inline
             - --any_contingency
@@ -4648,7 +3994,7 @@ project:
             - -O0
           C:
             - -g
-            - -O0
+            - -Og
             - -std=gnu11
             - -fno-exceptions
             - -fno-rtti
@@ -4656,7 +4002,7 @@ project:
             - -Wmissing-prototypes
           CPP:
             - -g
-            - -O0
+            - -Og
             - -std=gnu++14
             - -fno-exceptions
             - -fno-rtti
@@ -4671,9 +4017,9 @@ project:
             - --inline
             - --any_contingency
           Link-CPP:
+            - --map
             - --library_type=microlib
             - --symbols
-            - --map
             - --show_full_path
             - --inline
             - --any_contingency
@@ -4703,74 +4049,78 @@ project:
           Link-C:
             - --skip_dynamic_initialization
             - --inline
-            - --map=$Project$.$BuildType$+$TargetType$.map
+            - --map=$Project$.map
+          Link-CPP:
+            - --skip_dynamic_initialization
+            - --inline
+            - --map=$Project$.map
       for-context:
         - .debug_IAR
   components:
     - component: STMicroelectronics::Board Part:LED:GPIO@1.0.0
-    - component: STMicroelectronics::Board Part:STM32CubeMX2 Config:LED@1.0.0
-    - component: STMicroelectronics::CMSIS:CORE@6.2.0
-    - component: STMicroelectronics::Device:Startup@2.1.0
-    - component: STMicroelectronics::Device:STM32 HAL:AES@2.0.1
-    - component: STMicroelectronics::Device:STM32 HAL:Core@2.0.0
-    - component: STMicroelectronics::Device:STM32 HAL:CORTEX@2.0.0
+    - component: STMicroelectronics::Board Part:STM32CubeMX2 Config:LED@1.2.0
+    - component: STMicroelectronics::CMSIS:CORE@6.4.0
+    - component: STMicroelectronics::Device:Startup@2.2.0
+    - component: STMicroelectronics::Device:STM32 HAL:AES@2.1.0
+    - component: STMicroelectronics::Device:STM32 HAL:Core@2.1.0
+    - component: STMicroelectronics::Device:STM32 HAL:CORTEX@2.1.0
     - component: STMicroelectronics::Device:STM32 HAL:CRC@2.0.0
-    - component: STMicroelectronics::Device:STM32 HAL:DMA@2.1.0
-    - component: STMicroelectronics::Device:STM32 HAL:FLASH_ITF@2.1.0
-    - component: STMicroelectronics::Device:STM32 HAL:GPIO@2.1.0
-    - component: STMicroelectronics::Device:STM32 HAL:HASH@2.0.1
-    - component: STMicroelectronics::Device:STM32 HAL:ICACHE@2.1.0
-    - component: STMicroelectronics::Device:STM32 HAL:PWR@2.0.1
+    - component: STMicroelectronics::Device:STM32 HAL:DMA@2.2.0
+    - component: STMicroelectronics::Device:STM32 HAL:FLASH_ITF@2.1.1
+    - component: STMicroelectronics::Device:STM32 HAL:GPIO@2.2.0
+    - component: STMicroelectronics::Device:STM32 HAL:HASH@2.1.0
+    - component: STMicroelectronics::Device:STM32 HAL:ICACHE@2.1.1
+    - component: STMicroelectronics::Device:STM32 HAL:PWR@2.1.0
     - component: STMicroelectronics::Device:STM32 HAL:Q@2.0.0
-    - component: STMicroelectronics::Device:STM32 HAL:RCC@2.0.0
-    - component: STMicroelectronics::Device:STM32 HAL:RNG@2.0.0
+    - component: STMicroelectronics::Device:STM32 HAL:RCC@2.1.0
+    - component: STMicroelectronics::Device:STM32 HAL:RNG@2.1.0
     - component: STMicroelectronics::Device:STM32 HAL:timebases&SYSTICK@2.0.0
-    - component: STMicroelectronics::Device:STM32 HAL:UART@2.0.1
-    - component: STMicroelectronics::Device:STM32 LL:BUS@2.0.1
+    - component: STMicroelectronics::Device:STM32 HAL:UART@2.1.0
+    - component: STMicroelectronics::Device:STM32 LL:BUS@2.1.0
     - component: STMicroelectronics::Device:STM32 LL:Common@2.0.0
     - component: STMicroelectronics::Device:STM32 LL:CRC@2.0.0
-    - component: STMicroelectronics::Device:STM32 LL:DMA@2.1.0
-    - component: STMicroelectronics::Device:STM32 LL:EXTI@2.1.0
-    - component: STMicroelectronics::Device:STM32 LL:FLASH@2.1.0
-    - component: STMicroelectronics::Device:STM32 LL:GPIO@2.1.0
+    - component: STMicroelectronics::Device:STM32 LL:DMA@2.2.0
+    - component: STMicroelectronics::Device:STM32 LL:EXTI@2.2.0
+    - component: STMicroelectronics::Device:STM32 LL:FLASH@2.1.1
+    - component: STMicroelectronics::Device:STM32 LL:GPIO@2.2.0
     - component: STMicroelectronics::Device:STM32 LL:ICACHE@2.0.0
-    - component: STMicroelectronics::Device:STM32 LL:PWR@2.0.0
-    - component: STMicroelectronics::Device:STM32 LL:RCC@2.0.0
+    - component: STMicroelectronics::Device:STM32 LL:PWR@2.1.0
+    - component: STMicroelectronics::Device:STM32 LL:RCC@2.1.0
     - component: STMicroelectronics::Device:STM32 LL:RNG@2.0.0
-    - component: STMicroelectronics::Device:STM32 LL:SBS@2.0.0
-    - component: STMicroelectronics::Device:STM32 LL:USART@2.0.0
+    - component: STMicroelectronics::Device:STM32 LL:SBS@2.1.0
+    - component: STMicroelectronics::Device:STM32 LL:USART@2.0.1
     - component: STMicroelectronics::Device:STM32 LL:UTILS@2.0.0
-    - component: STMicroelectronics::Device:STM32CubeMX2 Codegen:Generated Code@2.0.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Codegen:Generated Code@2.0.1
     - component: STMicroelectronics::Device:STM32CubeMX2 Config:AES@2.1.0
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:CORE@2.1.0
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX MPU@2.1.0
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX NVIC@2.1.0
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:CRC@2.1.0
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:GPIO@2.1.0
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:HASH@2.1.0
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:ICACHE@2.1.0
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.1.0
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:RNG@2.1.0
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:System@2.1.0
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:UART@2.1.0
-    - component: STMicroelectronics::Security:MbedTLS:Core@3.6.5
-    - component: STMicroelectronics::Security:MbedTLS:MBED API@3.6.5
-    - component: STMicroelectronics::Security:MbedTLS:PSA API@3.6.5
-    - component: STMicroelectronics::Security:MbedTLS:SW Crypto@3.6.5
-    - component: STMicroelectronics::Security:STCryptoLib:CMOX API@4.0.4
-    - component: STMicroelectronics::Security:STCryptoLib:Core@4.0.4
-    - component: STMicroelectronics::Security:STFCF:MbedTLS Alt Common@1.0.0
-    - component: STMicroelectronics::Security:STFCF:MbedTLS Alt HAL@1.0.1
-    - component: STMicroelectronics::Security:STFCF:MbedTLS Alt STCryptoLib@1.0.0
-    - component: STMicroelectronics::Security:STFCF:PSA API@1.0.0
-    - component: STMicroelectronics::Security:STM32CubeMX2 Config:STCryptoLib@1.0.0
-    - component: STMicroelectronics::Security:STM32CubeMX2 Config:STFCF@1.0.0
-    - component: STMicroelectronics::Utility:Basic stdio:Core@1.0.0
-    - component: STMicroelectronics::Utility:Basic stdio:itf_io&UART@1.0.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:CORE@2.2.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX MPU@2.2.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX NVIC@2.1.1
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:CRC@2.2.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:GPIO@2.2.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:HASH@2.2.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:ICACHE@2.1.1
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.2.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:RNG@2.2.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:System@2.2.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:UART@2.2.0
+    - component: STMicroelectronics::Security:MbedTLS:Core@3.6.6
+    - component: STMicroelectronics::Security:MbedTLS:MBED API@3.6.6
+    - component: STMicroelectronics::Security:MbedTLS:PSA API@3.6.6
+    - component: STMicroelectronics::Security:MbedTLS:SW Crypto@3.6.6
+    - component: STMicroelectronics::Security:STCryptoLib:CMOX API@5.0.0
+    - component: STMicroelectronics::Security:STCryptoLib:Core@5.0.0
+    - component: STMicroelectronics::Security:STFCF:PSA API@1.0.1
+    - component: STMicroelectronics::Security:STM32CubeMX2 Config:STCryptoLib@1.1.0
+    - component: STMicroelectronics::Security:STM32CubeMX2 Config:STFCF@1.1.1
+    - component: STMicroelectronics::Utility:Basic stdio:Core@1.1.0
+    - component: STMicroelectronics::Utility:Basic stdio:itf_io&UART@1.1.0
     - component: STMicroelectronics::Utility:STM32CubeMX2 Config:Basic stdio@1.0.0
     - component: STMicroelectronics::Utility:STM32CubeMX2 Config:syscalls@1.0.0
     - component: STMicroelectronics::Utility:syscalls&Standalone syscalls@1.0.0
     - component: STMicroelectronics::Utility:sysmem&Standalone sysmem@1.0.0
+  define:
+    - USE_TRACE: 0
+    - MBEDTLS_CONFIG_FILE: '"mx_stfcf_config.h"'
   groups:
     - files:
         - file: ../../application/example.c
@@ -4792,27 +4142,24 @@ solution:
     - type: NUCLEO-C542RC
       board: NUCLEO-C542RC:NUC542RC$KR1
       device: STM32C542RCT6
-      define:
-        - USE_TRACE: 0
-        - MBEDTLS_CONFIG_FILE: '"mx_stfcf_config.h"'
   output-dirs:
-    tmpdir: project/tmp
+    tmpdir: build/tmp
     outdir: $SolutionDir()$/build/$Project$.$BuildType$
   generators:
     base-dir: $ProjectDir()$/generated
     options:
-      - generator: led_mx2codegen
-        path: $SolutionDir()$/../generated/parts/led
       - generator: stm32c5xx_hal_mx2codegen
         path: $SolutionDir()$/../generated/hal/
+      - generator: syscalls_mx2codegen
+        path: $SolutionDir()$/../generated/utilities/syscalls
+      - generator: led_mx2codegen
+        path: $SolutionDir()$/../generated/parts/led
       - generator: stcryptolib_mx2codegen
         path: $SolutionDir()$/../generated/middleware/stcryptolib
       - generator: stfcf_mx2codegen
         path: $SolutionDir()$/../generated/middleware/stfcf
       - generator: basic_stdio_mx2codegen
         path: $SolutionDir()$/../generated/utilities/basic_stdio
-      - generator: syscalls_mx2codegen
-        path: $SolutionDir()$/../generated/utilities/syscalls
   build-types:
     - type: debug_GCC
       compiler: GCC
@@ -4829,27 +4176,27 @@ solution:
   projects:
     - project: project/stfcf_cipher_chachapoly.cproject.yml
   packs:
-    - pack: STMicroelectronics::basic_stdio@2.0.0
-    - pack: STMicroelectronics::button_hw-part@2.1.0
-    - pack: STMicroelectronics::CMSIS@6.3.0
-    - pack: STMicroelectronics::crystal_hw-part@2.2.0
+    - pack: STMicroelectronics::basic_stdio@2.1.0
+    - pack: STMicroelectronics::button_hw-part@2.2.0
+    - pack: STMicroelectronics::CMSIS@6.4.0
+    - pack: STMicroelectronics::crystal_hw-part@2.3.1
     - pack: STMicroelectronics::esd_hw-part@2.2.0
     - pack: STMicroelectronics::led_hw-part@2.5.0
-    - pack: STMicroelectronics::led_part_drivers@2.0.0
-    - pack: STMicroelectronics::mbedtls@2.0.0
+    - pack: STMicroelectronics::led_part_drivers@2.2.1
+    - pack: STMicroelectronics::mbedtls@2.1.0
     - pack: STMicroelectronics::mcp2562fd_hw-part@2.1.0
     - pack: STMicroelectronics::nucleo-c542rc_hw-board@2.1.0
     - pack: STMicroelectronics::st-link_hw-part@2.1.0
-    - pack: STMicroelectronics::stcryptolib@2.1.0
-    - pack: STMicroelectronics::stfcf@2.1.0
-    - pack: STMicroelectronics::stm32c5xx_dfp@2.1.0
-    - pack: STMicroelectronics::stm32c5xx_hal_drivers@2.1.0
-    - pack: STMicroelectronics::syscalls@2.0.0
+    - pack: STMicroelectronics::stcryptolib@2.3.0
+    - pack: STMicroelectronics::stfcf@3.0.1
+    - pack: STMicroelectronics::stm32c5xx_dfp@2.2.0
+    - pack: STMicroelectronics::stm32c5xx_hal_drivers@2.2.0
+    - pack: STMicroelectronics::syscalls@2.0.2
 """
 
 ["Project Description"]
-workingAreaId = "78795b3b-266a-4f48-9e1e-152c6bd5e1f5"
+workingAreaId = "6900fd53-84bf-4c0b-b0f0-b54490e6ea1a"
 version = "1"
-mx2Version = "1.0.1"
+mx2Version = "1.2.0"
 isLinkedIoc2 = true
 isReadOnlyIoc2 = true

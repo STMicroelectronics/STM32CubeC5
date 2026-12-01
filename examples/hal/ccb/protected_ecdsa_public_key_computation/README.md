@@ -3,7 +3,7 @@
 
 # __Example: *hal_ccb_protected_ecdsa_public_key_computation*__
 
-**Example version:** 2.0.0
+**Example version:** 2.0.5
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -79,13 +79,19 @@ Supported boards include STM32 NUCLEO, DISCO, and EVAL series with CCB support. 
 <details>
   <summary>On STM32C5 series.</summary>
   <details>
-  <summary>On board NUCLEO-C5A3ZG.</summary>
+    <summary>On board NUCLEO-C5A3ZG.</summary>
 
-  | Board pin   | MCU pin | Signal name          | ARDUINO <br/> connector pin |
-  | :---:       | :---:   | :---:                | :---:        |
-  | CN5-6       | PA5     | LED                  | -            |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
   </details>
 </details>
+
+
 
 
 ## __4. Troubleshooting__

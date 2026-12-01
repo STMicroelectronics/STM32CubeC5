@@ -93,10 +93,8 @@ UINT app_usbx_device_init(VOID)
 {
   UINT status = UX_SUCCESS;
   USB_DESCRIPTOR                    usbd_desc;
-  ULONG                             report_desc_len;
-  UX_DEVICE_CLASS_CCID_PARAMETER    ccid_parameter;
-  report_desc_len = sizeof(ccid_parameter);
-  usb_device_descriptor_register_class(USBD_CLASS_TYPE_CCID, ccid_interface_app, &report_desc_len);
+  UX_DEVICE_CLASS_CCID_PARAMETER    ccid_parameter = {0};
+  usb_device_descriptor_register_class(USBD_CLASS_TYPE_CCID, ccid_interface_app, UX_NULL);
 
   usb_device_descriptor_get_framework(&usbd_desc);
 
@@ -154,6 +152,7 @@ UINT app_usbx_device_init(VOID)
   }
   return UX_SUCCESS;
 }
+
 
 /**
   * @brief  Application USBX Device De-Initialization.

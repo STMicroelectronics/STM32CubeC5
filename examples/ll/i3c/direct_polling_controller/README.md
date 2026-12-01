@@ -3,7 +3,7 @@
 
 # __Example: *ll_i3c_direct_polling_controller*__
 
-**Example version:** 2.0.0
+**Example version:** 2.0.5
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -105,42 +105,80 @@ The I3C serial clock (SCL) and data (SDA) lines can be observed by connecting an
 This section describes the exact hardware configurations of your project.
 
 <details>
-<summary>On STM32C5 series.</summary>
+  <summary>On STM32C5 series.</summary>
+  <details>
+    <summary>I3C maximum speed</summary>
 
-<details>
-  <summary>I3C maximum speed</summary>
+  The maximum speed configured for these series is 12,5MHz.
 
-The maximum speed configured for these series is 12,5MHz.
-</details>
+  </details>
 
-<details>
+  <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
-  | Board connector | MCU pin | Signal name | ARDUINO <br/> connector pin |    User Label     |
-  |:---------------:|:-------:|:-----------:|:---------------------------:|:-----------------:|
-  |     CN5-10      |   PB6   |  I3C1_SCL   |  ARDUINO CONNECTOR - D15    |       PB6         |
-  |     CN5-9       |   PB7   |  I3C1_SDA   |  ARDUINO CONNECTOR - D14    |       PB7         |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
 
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C562RE.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5A3ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
 </details>
 
-<details>
-  <summary>On board NUCLEO-C562RE.</summary>
-
-  | Board connector | MCU pin | Signal name | ARDUINO <br> connector pin |    User Label     |
-  | :-------------: | :-----: | :---------: | :------------------------: |:-----------------:|
-  |      CN5-10     |   PB6   |  I3C1_SCL   |  ARDUINO CONNECTOR - D15   |       PB6         |
-  |      CN5-9      |   PB7   |  I3C1_SDA   |  ARDUINO CONNECTOR - D14   |       PB7         |
-</details>
-
-<details>
-  <summary>On board NUCLEO-C5A3ZG.</summary>
-
-  | Board connector | MCU pin | Signal name | ARDUINO <br> connector pin |    User Label     |
-  | :-------------: | :-----: | :---------: | :------------------------: |:-----------------:|
-  |      CN10-3     |   PB6   |  I3C1_SCL   |  ARDUINO CONNECTOR - D15   |       PB6         |
-  |      CN10-5     |   PB7   |  I3C1_SDA   |  ARDUINO CONNECTOR - D14   |       PB7         |
-</details>
-</details>
 
 
 ## __4. Troubleshooting__
@@ -165,7 +203,7 @@ __Error handling__: In LL examples, error handling is controlled by the USE_LL_A
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-- You can find the application note AN5879 related to the I3C MANUAL on the [AN5879](https://www.st.com/resource/en/application_note/an5879-introduction-to-i3c-for-stm32-mcus-stmicroelectronics.pdf) website if you want to go further on some technical details of the I3C bus
+- You can find the application note AN5879 related to the I3C MANUAL on the [AN5879](https://www.st.com/resource/en/application_note/an5879-introduction-to-i3c-for-stm32-mcus.pdf) website if you want to go further on some technical details of the I3C bus
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.
 

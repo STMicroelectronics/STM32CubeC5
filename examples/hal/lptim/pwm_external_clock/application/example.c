@@ -62,20 +62,20 @@ _app_init_exit:
   */
 app_status_t app_process(void)
 {
-  /** In debug mode, it is necessary to suspend the Tick increment to prevent WakeUp by Systick interrupt.
-    * Otherwise the Systick interrupt wakes the device up within 1ms (HAL time base).
-    */
-  HAL_SuspendTick();
+  /* Enter low power Mode with WaitForInterrupt parameter, any interrupt enabled in NVIC would wake the system up. */
+  mx_pwr_enter_low_power();
 
-  /* Enter STOP Mode with WaitForInterrupt parameter, any interrupt enabled in NVIC would wake the system up. */
-  HAL_PWR_EnterStopMode(HAL_PWR_LOW_PWR_MODE_WFI, MX_PWR_STOPy_MODE);
+  if (mx_pwr_system_was_low_power() == 0U)
+  {
+    goto _app_process_exit;
+  }
+  else
+  {
+    /* Exit from low power mode */
+    mx_pwr_exit_low_power();
+  }
 
-  /* Restore the systick */
-  HAL_ResumeTick();
-
-  /* Reconfigure the clock.*/
-  mx_rcc_init();
-
+_app_process_exit:
   /* In this example, the MCU will not wake up. */
   return EXEC_STATUS_ERROR;
 } /* end app_process */

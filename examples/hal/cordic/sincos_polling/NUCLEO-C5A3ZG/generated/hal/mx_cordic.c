@@ -37,6 +37,7 @@ hal_cordic_handle_t *mx_cordic_init(void)
   {
     return NULL;
   }
+
   /* configure RCC clock activation*/
   HAL_RCC_CORDIC_EnableClock();
 

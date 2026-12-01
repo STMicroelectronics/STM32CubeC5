@@ -32,7 +32,6 @@ extern "C" {
 #include "mx_spi1.h"
 #include "mx_icache.h"
 #include "mx_rcc.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
   /* *************************************************************
@@ -63,8 +62,6 @@ extern "C" {
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for CMSIS instance
     ************************************************************* */
-
-#define MX_LPDMAX_CHY_CH  LL_LPDMA1_CH0
 
 /* Exported macros -----------------------------------------------------------*/
 

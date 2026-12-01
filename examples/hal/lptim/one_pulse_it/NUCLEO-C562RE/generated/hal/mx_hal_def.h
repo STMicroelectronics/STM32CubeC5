@@ -33,10 +33,8 @@ extern "C" {
 #include "mx_icache.h"
 #include "mx_lptim1.h"
 #include "mx_rcc.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */

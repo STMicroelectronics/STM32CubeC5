@@ -21,10 +21,10 @@
 
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
-#define DMA_ALIGNMENT         32U /* user define to adjust the data alignment to the DMA IP of the SoC */
-#define BUFFER1_SIZE_IN_WORDS 8U
-#define BUFFER2_SIZE_IN_WORDS 16U
-#define BUFFER3_SIZE_IN_WORDS 24U
+#define DMA_ACCESS_ALIGNMENT  (8U)
+#define BUFFER1_SIZE_IN_WORDS (8U)
+#define BUFFER2_SIZE_IN_WORDS (16U)
+#define BUFFER3_SIZE_IN_WORDS (24U)
 
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
@@ -57,11 +57,11 @@ const uint32_t SrcBuffer3[BUFFER3_SIZE_IN_WORDS] =
   0x51525354, 0x55565758, 0x595A5B5C, 0x5D5E5F60,
 };
 
-__attribute__((section(".bss.non_cacheable_area"), aligned(DMA_ALIGNMENT)))
+__attribute__((section("non_cacheable_area"), aligned(DMA_ACCESS_ALIGNMENT)))
 uint32_t DstBuffer1[BUFFER1_SIZE_IN_WORDS];
-__attribute__((section(".bss.non_cacheable_area"), aligned(DMA_ALIGNMENT)))
+__attribute__((section("non_cacheable_area"), aligned(DMA_ACCESS_ALIGNMENT)))
 uint32_t DstBuffer2[BUFFER2_SIZE_IN_WORDS];
-__attribute__((section(".bss.non_cacheable_area"), aligned(DMA_ALIGNMENT)))
+__attribute__((section("non_cacheable_area"), aligned(DMA_ACCESS_ALIGNMENT)))
 uint32_t DstBuffer3[BUFFER3_SIZE_IN_WORDS];
 
 volatile uint8_t TransferError;    /* Set to 1 if a transfer error is detected        */
@@ -82,7 +82,7 @@ app_status_t app_init(void)
   app_status_t return_status = EXEC_STATUS_ERROR;
 
   /** ########## Step 1 ##########
-    * Fill the DMA linkied list nodes with specifying the source address, the destination address and the data size in
+    * Fill the DMA linked list nodes by specifying the source address, the destination address and the data size in
     * bytes for each node.
     */
   if (mx_dma_node1_init(SrcBuffer1, DstBuffer1, BUFFER1_SIZE_IN_WORDS) != HAL_OK)
@@ -201,7 +201,7 @@ _app_process_exit:
 
 /**
   * ########## Step 7 ##########
-  * Deinitializes the DMA channel instance and deinitilize the DMA linked list Queue.
+  * Deinitializes the DMA channel instance and deinitializes the DMA linked list Queue.
   */
 app_status_t app_deinit(void)
 {

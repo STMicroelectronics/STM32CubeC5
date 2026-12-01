@@ -28,7 +28,7 @@ hal_comp_handle_t *pCOMP;  /* pointer referencing the COMP handle from the gener
 volatile uint8_t CompCallback;
 
 /* Private functions prototype -----------------------------------------------*/
-static void CompCpltCallback(hal_comp_handle_t *CompCallback);
+static void CompOutputTriggerCallback(hal_comp_handle_t *CompCallback);
 
 app_status_t app_init(void)
 {
@@ -45,7 +45,7 @@ app_status_t app_init(void)
     goto _app_init_exit;
   }
 
-  if (HAL_COMP_RegisterOutputTriggerCallback(pCOMP, CompCpltCallback) != HAL_OK)
+  if (HAL_COMP_RegisterOutputTriggerCallback(pCOMP, CompOutputTriggerCallback) != HAL_OK)
   {
     goto _app_init_exit;
   }
@@ -73,31 +73,30 @@ app_status_t app_process(void)
   /** ########## Step 3 ##########
     * The application switches to STOP mode.
     */
-  /** In debug mode, it is necessary to suspend the Tick increment to prevent WakeUp by Systick interrupt.
-     * Otherwise the Systick interrupt wakes the device up within 1ms (HAL time base).
-     */
-  HAL_SuspendTick();
-
   /* Enter STOP Mode with WaitForInterrupt parameter, after the system wake-up triggered by the comparator interrupt.*/
-
-  HAL_PWR_EnterStopMode(MX_PWR_LOW_PWR_MODE_ENTRY, MX_PWR_STOP_MODE);
+  mx_pwr_enter_low_power();
 
   /** ########## Step 4 ##########
      * The comparator generates an interrupt and system wakes-up from Stop mode. The CompCallback is expected.
-     * then the application re-configures the clock.
+     * Then the PWR runtime API restores the system clock.
      */
-  /* Restore the systick */
-  HAL_ResumeTick();
-
-  /* Reconfigure the clock.*/
-  mx_clock_config();
+  if (mx_pwr_system_was_low_power() == 0U)
+  {
+    goto _app_process_exit;
+  }
+  else
+  {
+    /* Exit from low power mode */
+    mx_pwr_exit_low_power();
+  }
 
   if (CompCallback)
   {
     return_status = EXEC_STATUS_OK;
   }
 
-  return  return_status;
+_app_process_exit:
+  return return_status;
 } /* end app_process */
 
 
@@ -110,7 +109,7 @@ app_status_t app_deinit(void)
 } /* end app_deinit */
 
 
-static void CompCpltCallback(hal_comp_handle_t *hComp)
+static void CompOutputTriggerCallback(hal_comp_handle_t *hComp)
 {
   CompCallback = 1U;
 }

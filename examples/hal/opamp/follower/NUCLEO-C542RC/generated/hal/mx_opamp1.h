@@ -29,14 +29,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 
-/** Primary aliases for OPAMP1_VINP0 pin */
-#define PA1_PORT                              HAL_GPIOA
-#define PA1_PIN                               HAL_GPIO_PIN_1
-
-/** Primary aliases for OPAMP1_VOUT pin */
-#define PA6_PORT                              HAL_GPIOA
-#define PA6_PIN                               HAL_GPIO_PIN_6
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

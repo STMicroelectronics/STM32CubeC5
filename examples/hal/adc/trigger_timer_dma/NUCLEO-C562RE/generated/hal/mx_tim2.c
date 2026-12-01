@@ -41,11 +41,11 @@ hal_tim_handle_t *mx_tim2_init(void)
 
   /* Timer configuration to reach the output frequency at 1 kHz */
   hal_tim_config_t config;
+  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   config.prescaler              = 2249;
   config.counter_mode           = HAL_TIM_COUNTER_UP;
   config.period                 = 0x3F;
   config.repetition_counter     = 0;
-  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   if (HAL_TIM_SetConfig(&hTIM2, &config) != HAL_OK)
   {
     return NULL;
@@ -70,6 +70,7 @@ hal_tim_handle_t *mx_tim2_init(void)
   {
     return NULL;
   }
+
   /* Master Mode Configuration */
   if (HAL_TIM_SetTriggerOutput(&hTIM2, HAL_TIM_TRGO_UPDATE) != HAL_OK)
   {

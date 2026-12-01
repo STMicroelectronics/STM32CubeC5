@@ -33,7 +33,6 @@ extern "C" {
 #include "mx_icache.h"
 #include "mx_rcc.h"
 #include "mx_tim1.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
   /* *************************************************************
@@ -64,8 +63,6 @@ extern "C" {
                 Aliases to TIM1 used in LL
     *********************************************************** */
 #define MX_TIMx  TIM1
-
-#define MX_LPDMAX_CHY_CH  LL_LPDMA1_CH0
 
 /* Exported macros -----------------------------------------------------------*/
 

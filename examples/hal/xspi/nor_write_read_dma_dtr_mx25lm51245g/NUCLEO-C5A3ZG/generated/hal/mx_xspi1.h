@@ -29,54 +29,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 
-/** Primary aliases for XSPI1_CLK pin */
-#define PF10_PORT                             HAL_GPIOF
-#define PF10_PIN                              HAL_GPIO_PIN_10
-
-/** Primary aliases for XSPI1_DQS pin */
-#define PB2_PORT                              HAL_GPIOB
-#define PB2_PIN                               HAL_GPIO_PIN_2
-
-/** Primary aliases for XSPI1_IO0 pin */
-#define PF9_PORT                              HAL_GPIOF
-#define PF9_PIN                               HAL_GPIO_PIN_9
-
-/** Primary aliases for XSPI1_IO1 pin */
-#define PF8_PORT                              HAL_GPIOF
-#define PF8_PIN                               HAL_GPIO_PIN_8
-
-/** Primary aliases for XSPI1_IO2 pin */
-#define PF7_PORT                              HAL_GPIOF
-#define PF7_PIN                               HAL_GPIO_PIN_7
-
-/** Primary aliases for XSPI1_IO3 pin */
-#define PF6_PORT                              HAL_GPIOF
-#define PF6_PIN                               HAL_GPIO_PIN_6
-
-/** Primary aliases for XSPI1_IO4 pin */
-#define PE7_PORT                              HAL_GPIOE
-#define PE7_PIN                               HAL_GPIO_PIN_7
-
-/** Primary aliases for XSPI1_IO5 pin */
-#define PE8_PORT                              HAL_GPIOE
-#define PE8_PIN                               HAL_GPIO_PIN_8
-
-/** Primary aliases for XSPI1_IO6 pin */
-#define PE9_PORT                              HAL_GPIOE
-#define PE9_PIN                               HAL_GPIO_PIN_9
-
-/** Primary aliases for XSPI1_IO7 pin */
-#define PE10_PORT                             HAL_GPIOE
-#define PE10_PIN                              HAL_GPIO_PIN_10
-
-/** Primary aliases for XSPI1_NCLK pin */
-#define PB12_PORT                             HAL_GPIOB
-#define PB12_PIN                              HAL_GPIO_PIN_12
-
-/** Primary aliases for XSPI1_NCS1 pin */
-#define PE11_PORT                             HAL_GPIOE
-#define PE11_PIN                              HAL_GPIO_PIN_11
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

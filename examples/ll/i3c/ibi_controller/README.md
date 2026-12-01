@@ -2,7 +2,7 @@
 
 # __Example: *ll_i3c_ibi_controller*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -42,7 +42,7 @@ This example demonstrates the following peripherals.
 
 __I3C__: is configured as indicated below:
 
-- The controller assigns dynamic addresses (default: 0x32 and 0x34) to two targets during ENTDAA. These addresses are set in the `TargetsDescriptor ` array in the example. You can modify these values or add more addresses by updating the entries in the `TargetsDescriptor ` array to support additional targets as needed.
+- The controller assigns dynamic addresses (default: 0x32 and 0x34) to two targets during ENTDAA. These addresses are set in the `TargetsDescriptor` array in the example. You can modify these values or add more addresses by updating the entries in the `TargetsDescriptor` array to support additional targets as needed.
 
 - The bus usage, including the I3C bus and its duty cycle timings, is calculated by STM32CubeMX2 in accordance with the I3C initialization section of the reference manual.
 
@@ -117,10 +117,10 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PB6    |   I3C1_SCL    |      PB6      |
-  |    PB7    |   I3C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
@@ -130,10 +130,10 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PB6    |   I3C1_SCL    |      PB6      |
-  |    PB7    |   I3C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
@@ -143,13 +143,41 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PB6    |   I3C1_SCL    |      PB6      |
-  |    PB7    |   I3C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+</details>
+
 </details>
 
 
@@ -178,7 +206,7 @@ __Error handling__: In LL examples, error handling is controlled by the USE_LL_A
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-- You can find the application note AN5879 related to the I3C MANUAL on the [AN5879](https://www.st.com/resource/en/application_note/an5879-introduction-to-i3c-for-stm32-mcus-stmicroelectronics.pdf) website if you want to go further on some technical details of the I3C bus
+- You can find the application note AN5879 related to the I3C MANUAL on the [AN5879](https://www.st.com/resource/en/application_note/an5879-introduction-to-i3c-for-stm32-mcus.pdf) website if you want to go further on some technical details of the I3C bus
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.
 

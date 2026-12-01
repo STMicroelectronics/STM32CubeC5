@@ -30,13 +30,6 @@ extern "C" {
 /* Exported constants --------------------------------------------------------*/
 #define USE_LPTIM1
 
-/** Primary aliases for LPTIM1_IN1 pin */
-#define PA1_PORT                              GPIOA
-#define PA1_PIN                               LL_GPIO_PIN_1
-
-/** Primary aliases for LPTIM1_IN2 pin */
-#define PD11_PORT                             GPIOD
-#define PD11_PIN                              LL_GPIO_PIN_11
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

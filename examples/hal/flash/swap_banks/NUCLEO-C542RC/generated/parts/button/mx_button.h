@@ -41,21 +41,11 @@ extern "C" {
 #define BUTTON_0_GPIO_ACTIVE_STATE  HAL_GPIO_PIN_SET
 
 #define BUTTON_0_EXTI_GETHANDLE()     mx_gpio_default_exti13_gethandle()
-
-#define BUTTON_0_DEBOUNCE_DURATION  1u
-
+#define BUTTON_0_DEBOUNCE_DURATION  1u  
  
-
-
- 
- 
-
-
 /* Exported functions ------------------------------------------------------ */
-button_t *mx_button_0_getobject(void);
+button_t *mx_button_0_getobject(void); 
  
- 
-
 #ifdef __cplusplus
 }
 #endif

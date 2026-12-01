@@ -348,6 +348,22 @@ extern "C"
   */
 
 /**
+  * @defgroup MX_CMOX_PQC_GENERATED Generated PQC customizations
+  * @{
+  */
+
+/**
+  * @brief Flag indicating the selected implementation for PQC ML-DSA.
+  * @note  Value can be
+  *        - @ref CMOX_PQC_SMALL
+  *        - @ref CMOX_PQC_FAST
+  */
+#define CMOX_PQC_IMPLEMENTATION       CMOX_PQC_FAST
+/**
+  * @}
+  */
+
+/**
   * @}
   */
 

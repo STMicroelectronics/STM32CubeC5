@@ -39,8 +39,9 @@ typedef struct
   */
 typedef enum
 {
-  I3C_TRANSFER_DAA   = 0U,  /* MX_I3Cx DAA data                  */
-  I3C_TRANSFER_TX_RX = 1U,  /* MX_I3Cx transmit and receive data */
+  I3C_TRANSFER_DAA = 0U,  /* MX_I3Cx DAA data      */
+  I3C_TRANSFER_TX  = 1U,  /* MX_I3Cx transmit data */
+  I3C_TRANSFER_RX  = 2U,  /* MX_I3Cx receive data  */
 } i3c_transfer_context_t;
 
 /* Exported constants --------------------------------------------------------*/
@@ -64,25 +65,27 @@ void I3C_AssignDynamicAddr_IT(void);
 void I3C_SetDynamicAddr(uint64_t target_address);
 
 /** brief: Builds a control-word transfer context for a sequence of private frames for the MX_I3Cx instance.
-  * param p_tc_data: Pointer to the control buffer to be filled.
-  * param p_desc:    Pointer to an array of private transfer descriptors.
+  * param tc:         Pointer to the control buffer to be filled.
+  * param desc:       Pointer to an array of private transfer descriptors.
+  * param count:      Number of descriptors in the array.
   */
-void I3C_BuildPrivateTransferContext(uint32_t *p_tc_data, const i3c_private_desc_t *p_desc);
+void I3C_BuildPrivateTransferContext(uint32_t *tc, const i3c_private_desc_t *desc, uint32_t count);
 
-/** brief: Starts a private transfer in interrupt mode for the MX_I3Cx instance.
-  * param  p_tc_data:    Pointer to the control buffer describing the transfer.
-  * param  tc_size_word: Number of control words in the control buffer.
-  * param  p_tx_data:    Pointer to the transmit payload buffer.
-  * param  tx_size_byte: Number of bytes to transmit.
-  * param  p_rx_data:    Pointer to the receive buffer.
-  * param  rx_size_byte: Number of bytes to receive.
+/** brief: Starts a private transmit in interrupt mode for the MX_I3Cx instance.
+  * param  tc:       Pointer to the TX control buffer.
+  * param  words:    Number of TX control words.
+  * param  tx:       Pointer to the transmit payload buffer.
+  * param  tx_bytes: Number of bytes to transmit.
   */
-void I3C_Transfer_IT(const uint32_t *p_tc_data,
-                     uint32_t tc_size_word,
-                     const uint8_t *p_tx_data,
-                     uint32_t tx_size_byte,
-                     uint8_t *p_rx_data,
-                     uint32_t rx_size_byte);
+void I3C_Transmit_IT(const uint32_t *tc, uint32_t words, const uint8_t *tx, uint32_t tx_bytes);
+
+/** brief: Starts a private receive in interrupt mode for the MX_I3Cx instance.
+  * param  tc:       Pointer to the RX control buffer.
+  * param  words:    Number of RX control words.
+  * param  rx:       Pointer to the receive payload buffer.
+  * param  rx_bytes: Number of bytes to receive.
+  */
+void I3C_Receive_IT(const uint32_t *tc, uint32_t words, uint8_t *rx, uint32_t rx_bytes);
 
 /**
   * brief: This function provides delay (in milliseconds) based on SysTick counter flag.

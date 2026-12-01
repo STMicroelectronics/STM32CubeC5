@@ -1,0 +1,221 @@
+<img src="doc/subbrand-stm32.svg" width="50" alt="STM32 Subbrand Logo"/>
+
+# __Example: *hal_i2c_two_boards_restart_com_it_responder*__
+
+**Example version:** 2.0.2
+
+[![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
+
+How to handle an infinite number of transmit-receive transactions between two boards based on the I2C-bus protocol with the HAL API, using interrupts and restart condition.
+
+The example implements the controller's code.
+
+**Note that the terminology Controller/Responder characterizes the role taken by each device in the I2C communication, also known as I2C master and slave in legacy terminology.**
+
+
+## __1. Detailed scenario__
+
+__Initialization phase__: At main program start, the `mx_system_init()` function is called. It initializes the peripherals, nonvolatile memory (such as flash memory, NVM, or external memories), MPU regions (if applicable), the system clock, and the SysTick.
+
+The application executes the following __example steps__:
+
+__Step 1__: configures and initializes the I2C instance and the NVIC.
+              Registers the user callbacks for I2C events: TX/RX transfer completed, transfer error, and address match detection.
+
+__Step 2__:  The responder expects to receive a message as a null-terminated string from the controller board, in interrupt mode with a repeated start condition after the slave address match event is triggered. A counter of attempts is reset when initiating the communication loop.
+
+__Step 3__: waits for one of these I2C interrupts: write transfer complete or transfer error.
+
+__Step 4__: After the slave address match event is triggered, the responder sends back the received message in interrupt mode with repeated start condition in interrupt mode.
+
+__Step 5__: waits for one of these I2C interrupts: write transfer complete or transfer error.
+              Returns to __Step2__ indefinitely if no error occurs.
+
+> **_NOTE:_** when an error occurs in the reception or transmission process, the responder restarts the reception process. The error_handler() function is called when the maximum number of attempts is reached.
+
+Address Match sequence: It is required to check the address match on the slave side before starting any communication, allowing the slave to prepare for data reception or transmission.
+
+The communication status is reported via the status LED and the variable ExecStatus.
+
+__End of example__: If no error occurs, the data is transferred infinitely between the controller and the responder. If the maximum number of attempts is reached, the data transfer is stopped and an error status is reported.
+
+If you enable **`USE_TRACE`**, you can follow these execution steps in the terminal logs:
+
+```text
+[INFO] Step 1: Device initialization COMPLETED.
+[INFO] Responder - Message received and sent back: I2C Two Boards Communication - Message A
+[INFO] Responder - Message received and sent back: I2C Two Boards Communication - Message B
+[INFO] Responder - Message received and sent back: I2C Two Boards Communication - Message A
+```
+
+The following **message sequence chart** describes the I2C communication between the controller board and the responder board.
+
+![i2C-two-boards-com-it_NominalCase](doc/i2C-two-boards-restart-com-it_NominalCase.svg)
+
+<details>
+<summary> Expand this tab to visualize the sequence chart diagram in case of a data transmission error. </summary>
+
+![i2C-two-boards-com-it_AttemptsMechanism](doc/i2C-two-boards-restart-com-it_AttemptsMechanism.svg)
+
+</details>
+
+
+## __2. Example configuration__
+
+[![Configuration Manual](doc/configure_with-ConfigurationMa.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/configure/config_toc.html "An offline version is also available in the STM32Cube firmware package.")
+
+
+__I2C__: is configured as indicated below:
+
+- The 7-bit addressing mode is selected. The responder's own address is set to 0x3FU.
+- The I2C IP is configured to run at the maximum supported speed to demonstrate its highest performance.
+  See `__I2C maximum speed__` in section [3.2 Specific board setups](#32-specific-board-setups).
+- The I2C-bus timings are calculated by STM32CubeMX2 by referring to the I2C initialization section in the reference manual.
+- The event and error interrupts of the I2C instance are configured and enabled in the NVIC.
+- The selected GPIO pins support the I2C alternate function. They are configured in open drain mode with no pull-up neither pull-down activation.
+
+> **_NOTE:_** In this use-case, internal pull-up resistors are used to set up the system easily and demonstrate the HAL API. Note that for a real I2C application, external pull-up resistors must be used to reach better performances.
+
+
+## __3. Hardware environment and setup__
+
+### __3.1. Generic Setup__
+
+The controller board is connected to the responder board through the two I2C lines and a common GND.
+
+<!--
+@startuml
+@startditaa{doc/generic_hardware_setup.png} -E -S
+    /-------------------------\                     /-------------------------\
+    |    /--------------------+                     +--------------\          |
+    |    |STM32 I2Ci          |                     |  STM32 I2Ci  |          |
+    |    |                    |                     |              |          |
+    |    |      VDD _________ |                     |              |          |
+    |    |           |    |   |                     |              |          |
+    |    |          +++  +++  |                     |              |          |
+    |    |         R| | R| |  |                     |              |          |
+    |    |          +++  +++  |                     |              |          |
+    |    |           |    |   |                     |              |          |
+    |    |I2Ci_SCL---+----*---+---------------------+ I2Ci_SCL     |          |
+    |    |           |        |                     |              |          |
+    |    |           |   c4BE |                     |              |          |
+    |    |           |        |                     |              |          |
+    |    |I2Ci_SDA---*--------+---------------------+ I2Ci_SDA     |          |
+    |    |               c4BE |                     |       c4BE   |          |
+    |    \--------------------+                     +--------------/          |
+    |                         |                     |                         |
+    |                     GND +---------------------+ GND                     |
+    |                         |                     |                         |
+    |     STM32 MCU on        |                     |     STM32 MCU on        |
+    |     Controller board    |                     |     Responder board     |
+    \-------------------------/                     \-------------------------/
+
+    /------------------------------\
+    | VDD:  Power supply           |
+    | R: Internal pull up resistor |
+    \-=----------------------------+
+
+@endditaa
+@endumldd
+-->
+
+![generic_hardware_setup](doc/generic_hardware_setup.png)
+
+### __3.2. Specific board setups__
+
+The I2C serial clock (SCL) and data (SDA) lines can be observed by connecting an oscilloscope or a logic analyzer to the corresponding board connectors.
+
+This section describes the exact hardware configurations of your project.
+
+
+<details>
+  <summary>On STM32C5 series.</summary>
+  <details>
+    <summary>On board NUCLEO-C562RE.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB7    |   I2C1_SDA    |       -       |
+  |    PB6    |   I2C1_SCL    |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB7    |   I2C1_SDA    |       -       |
+  |    PB6    |   I2C1_SCL    |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB6    |   I2C1_SCL    |       -       |
+  |    PB7    |   I2C1_SDA    |       -       |
+
+  </details>
+</details>
+
+</details>
+
+
+## __4. Troubleshooting__
+
+[![Troubleshooting](doc/debug_with-Troubleshooting.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/debug/debug_toc.html "An offline version is also available in the STM32Cube firmware package.")
+
+Here are the points of attention for this specific example:
+
+  __Buffer Size__: the example needs to ensure that the controller sends the exact number of bytes expected by the responder.
+
+  __No visible signal__: if there are no I2C signals observed, remember to check these points first:
+     - the GND pins of the controller and responder boards are connected.
+     - the internal pull-up resistors are activated for the selected I2C pins. This configuration is enabled by default.
+
+  __I2C signal quality__: if the I2C signals observed do not comply with the I2C specification, especially at high frequencies, you should try the following tips:
+     - use the oscilloscope instead of the logic analyzer for a better measuring and viewing analog characteristics of the signals SCL and SDA. Check that the grounds of the instrument and the board are well wired.
+     - replace the internal pull-up resistors with external ones. The selected values of the resistors should be compliant with the I2C specification.
+
+  __I2C Sequentiel API__: the I2C sequentiel API brings additional functionality to the I2C communication process by allowing the controller to send a repeated start condition without releasing the bus.
+     This feature is particularly useful in multi-byte read operations where the controller needs to change the direction of communication without losing control of the bus.
+
+
+## __5. See Also__
+
+[![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
+
+
+- You can find the application note AN10216-01 related to the I2C MANUAL on the [i2c-bus.org](https://www.i2c-bus.org/repeated-start-condition/) website if you want to go further on some technical details of the I2C bus (such as external pull-up resistors calculation for example).
+
+- You can refer to the *hal_i2c_two_boards_restart_com_it_controller* example pack to have a look at the controller's board application.
+
+The documentation of the drivers of the relevant STM32 series contains more detailed information.
+
+For instance for the STM32C5 series: [HAL documentation](https://dev.st.com/stm32cube-docs/stm32c5xx-hal-drivers/latest/en/index.html).
+
+More information about the STM32 ecosystem can be found in the [STM32 MCU Developer Zone](https://www.st.com/content/st_com/en/stm32-mcu-developer-zone/embedded-software.html).
+
+
+## __6. License__
+
+Copyright (c) 2026 STMicroelectronics.
+
+This software is licensed under terms that can be found in the LICENSE file in the root directory
+of this software component.
+If no LICENSE file comes with this software, it is provided AS-IS.

@@ -2,7 +2,7 @@
 
 # __Example: *hal_i3c_switch_to_controller*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -131,11 +131,11 @@ This section describes the exact hardware configurations of your project.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
-  |    PB6    |   I3C1_SCL    |      PB6      |
-  |    PB7    |   I3C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
 
   </details>
 
@@ -145,11 +145,11 @@ This section describes the exact hardware configurations of your project.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
-  |    PB6    |   I3C1_SCL    |      PB6      |
-  |    PB7    |   I3C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
 
   </details>
 
@@ -159,14 +159,43 @@ This section describes the exact hardware configurations of your project.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
-  |    PB6    |   I3C1_SCL    |      PB6      |
-  |    PB7    |   I3C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
 
   </details>
 </details>
+
 
 
 ## __4. Troubleshooting__
@@ -204,7 +233,7 @@ Here are the points of attention for this specific example:
 
 - You can refer to the *hal_i3c_switch_to_target* example pack to have a look at the controller application.
 
-- You can find the application note AN5879 related to the I3C MANUAL on the [AN5879](https://www.st.com/resource/en/application_note/an5879-introduction-to-i3c-for-stm32-mcus-stmicroelectronics.pdf) website if you want to go further on some technical details of the I3C bus
+- You can find the application note AN5879 related to the I3C MANUAL on the [AN5879](https://www.st.com/resource/en/application_note/an5879-introduction-to-i3c-for-stm32-mcus.pdf) website if you want to go further on some technical details of the I3C bus
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.
 

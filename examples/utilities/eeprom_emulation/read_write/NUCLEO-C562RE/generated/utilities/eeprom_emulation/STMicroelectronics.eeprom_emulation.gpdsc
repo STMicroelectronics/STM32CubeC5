@@ -46,6 +46,11 @@
     <accept Cclass="Utility" Cgroup="eeprom emulation" Csub="itf_crc" Cvariant="CRC"/>
     <accept Cclass="Utility" Cgroup="eeprom emulation" Csub="itf_crc" Cvariant="CRC template"/>
   </condition>
+  <condition id="TIME_interface">
+    <description>condition to include a time component</description>
+    <accept Cclass="Utility" Cgroup="eeprom emulation" Csub="itf_time" Cvariant="TIME"/>
+    <accept Cclass="Utility" Cgroup="eeprom emulation" Csub="itf_time" Cvariant="TIME template"/>
+  </condition>
   <condition id="ECC_interface">
     <description>condition to include a CRC component</description>
     <accept Cclass="Utility" Cgroup="eeprom emulation" Csub="itf_ecc" Cvariant="ECC"/>
@@ -54,6 +59,7 @@
   <condition id="FLITF_interface">
     <description>condition to include a flitf interface component</description>
     <accept Cclass="Utility" Cgroup="eeprom emulation" Csub="itf_flash" Cvariant="FLITF_EDATA"/>
+    <accept Cclass="Utility" Cgroup="eeprom emulation" Csub="itf_flash" Cvariant="FLITF_USER"/>
     <accept Cclass="Utility" Cgroup="eeprom emulation" Csub="itf_flash" Cvariant="FLASH template"/>
   </condition>
   <condition id="NVM_interface">
@@ -64,6 +70,7 @@
   <condition id="FLASH FLITF">
     <description>EEPROM_Emulation required package for FLITF</description>
     <require condition="CRC_interface"/>
+    <require condition="TIME_interface"/>
     <require condition="FLITF_interface"/>
     <require Cclass="Utility" Cgroup="eeprom emulation" Csub="algo" Cvariant="FLITF"/>
   </condition>
@@ -82,12 +89,13 @@
       <description>Selection of the EEPROM Emulation dependencies based on the selected flash type and resource allocation</description>
       <require Cclass="Utility" Cgroup="eeprom emulation" Csub="core" />
       <require Cclass="Utility" Cgroup="eeprom emulation" Csub="algo" Cvariant="FLITF" />
+      <require Cclass="Utility" Cgroup="eeprom emulation" Csub="itf_time" Cvariant="TIME" />
       <require Cclass="Utility" Cgroup="eeprom emulation" Csub="itf_flash" Cvariant="FLITF_EDATA" />
       <require Cclass="Utility" Cgroup="eeprom emulation" Csub="itf_crc" Cvariant="CRC" />
     </condition>
   </conditions>
   <components>
-    <component generator="eeprom_emulation_mx2codegen" Cclass="Utility" Cgroup="STM32CubeMX2 Config" Csub="EEPROM_Emulation"  Cversion="1.0.0" condition="EEPROM_Emulation Config">
+    <component generator="eeprom_emulation_mx2codegen" Cclass="Utility" Cgroup="STM32CubeMX2 Config" Csub="EEPROM_Emulation"  Cversion="1.1.0" condition="EEPROM_Emulation Config">
       <description>TO BE DEFINED</description>
       <files>
         <file category="header" name="eeprom_emul_conf.h" />

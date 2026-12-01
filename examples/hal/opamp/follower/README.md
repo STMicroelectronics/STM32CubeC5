@@ -2,7 +2,7 @@
 
 # __Example: *hal_opamp_follower*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -87,13 +87,44 @@ This section describes the exact hardware configurations of your project.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA1    | OPAMP1_VINP0  |      PA1      |
-  |    PA6    |  OPAMP1_VOUT  |      PA6      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA1    | OPAMP1_VINP0  |       -       |
+  |    PA6    |  OPAMP1_VOUT  |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA1    | OPAMP1_VINP0  |       -       |
+  |    PA6    |  OPAMP1_VOUT  |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA1    | OPAMP1_VINP0  |       -       |
+  |    PA6    |  OPAMP1_VOUT  |       -       |
 
   </details>
 </details>
+
+
+
+
+
 
 ## __4. Troubleshooting__
 
@@ -117,7 +148,7 @@ __Comparator Use-Case__: Although an OPAMP can be used as a standalone comparato
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-This [application note](https://www.st.com/resource/en/application_note/an5306-operational-amplifier-opamp-usage-in-stm32g4-series-stmicroelectronics.pdf)
+This [application note](https://www.st.com/resource/en/application_note/an5306-operational-amplifier-opamp-usage-in-stm32g4-series.pdf)
 explains further the OPAMP application for analog circuits.
 
 You can also refer to these other examples:

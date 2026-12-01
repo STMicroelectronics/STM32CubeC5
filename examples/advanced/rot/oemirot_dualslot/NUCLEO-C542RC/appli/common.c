@@ -21,6 +21,8 @@
 #include "common.h"
 #include "com.h"
 #include "main.h"
+#include "basic_stdio_itf_io.h"
+
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
 /* Private macro -------------------------------------------------------------*/
@@ -61,7 +63,7 @@ uint32_t Str2Int(uint8_t *pinputstr, uint32_t *pintnum)
     /* valid result */
     if (pinputstr[i] == '\0')
     {
-      *pintnum= val;
+      *pintnum = val;
       res = 1U;
     }
   }
@@ -71,20 +73,20 @@ uint32_t Str2Int(uint8_t *pinputstr, uint32_t *pintnum)
     {
       if (pinputstr[i] == '\0')
       {
-        *pintnum= val;
+        *pintnum = val;
         /* return 1 */
         res = 1U;
       }
       else if (((pinputstr[i] == 'k') || (pinputstr[i] == 'K')) && (i > 0U))
       {
         val = val << 10U;
-        *pintnum= val;
+        *pintnum = val;
         res = 1U;
       }
       else if (((pinputstr[i] == 'm') || (pinputstr[i] == 'M')) && (i > 0U))
       {
         val = val << 20U;
-        *pintnum= val;
+        *pintnum = val;
         res = 1U;
       }
       else if (ISVALIDDEC(pinputstr[i]))
@@ -111,5 +113,5 @@ uint32_t Str2Int(uint8_t *pinputstr, uint32_t *pintnum)
   */
 hal_status_t Serial_PutByte(uint8_t uParam)
 {
-  return COM_Transmit_Y(&uParam, 1U, TX_TIMEOUT);
+  return (interface_io_Send(&uParam, 1U) == 1U) ? HAL_OK : HAL_ERROR;
 }

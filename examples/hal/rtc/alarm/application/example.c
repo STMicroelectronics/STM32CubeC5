@@ -42,15 +42,22 @@ app_status_t app_init(void)
 
 app_status_t app_process(void)
 {
+  app_status_t return_status = EXEC_STATUS_OK;
+
   /** ########## Step 2 ##########
     * Starts RTC alarm A in interrupt mode.
     */
-  HAL_RTC_ALARM_Start(HAL_RTC_ALARM_A, HAL_RTC_ALARM_IT_ENABLE);
+  HAL_PWR_DisableRTCDomainWriteProtection();
+  if (HAL_RTC_ALARM_Start(HAL_RTC_ALARM_A, HAL_RTC_ALARM_IT_ENABLE) != HAL_OK)
+  {
+    HAL_PWR_EnableRTCDomainWriteProtection();
+    return_status = EXEC_STATUS_ERROR;
+  }
 
   /** ########## Step 3 ##########
     * Waits for the RTC alarm interrupt.
     */
-  while (AlarmExpired == 0U)
+  while ((AlarmExpired == 0U) && (return_status == EXEC_STATUS_OK))
   {
     /** Put the CPU in Wait For Interrupt state. The RTC alarm or a SystTick interrupt can wake up the CPU.
       * @user: This process is used to illustrate the interest of the RTC alarm. It can be replaced by your own code.
@@ -58,7 +65,9 @@ app_status_t app_process(void)
     __WFI();
   }
 
-  return EXEC_STATUS_OK;
+  HAL_PWR_EnableRTCDomainWriteProtection();
+
+  return return_status;
 } /* end app_process */
 
 
@@ -80,7 +89,7 @@ void HAL_RTC_AlarmAEventCallback(void)
   AlarmExpired = 1U;
 }
 
-/**  User hook function called before the HAL_Init() function
+/**  Pre system init hook function called in mx_system_init() function before any system initialization.
   */
 system_status_t pre_system_init_hook(void)
 {
@@ -90,6 +99,7 @@ system_status_t pre_system_init_hook(void)
     */
   HAL_PWR_DisableRTCDomainWriteProtection();
   HAL_RCC_ResetRTCDomain();
+  HAL_PWR_EnableRTCDomainWriteProtection();
 
   return SYSTEM_OK;
 }

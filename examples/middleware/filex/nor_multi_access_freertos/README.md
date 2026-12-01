@@ -2,7 +2,7 @@
 
 # __Example: *filex_nor_multi_access_freertos*__
 
-**Example version:** 2.0.0
+**Example version:** 2.0.5
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -76,26 +76,83 @@ This section describes the hardware setup principles that apply to any board.
 This section describes the exact hardware configurations of your project.
 
 <details>
-<summary>On STM32C5 series.</summary>
-<details>
-<summary>On board NUCLEO-C562RE.</summary>
-
-On the NUCLEO-C562RE board, the external W25Q128J memory is connected via the SPI interface.
+  <summary>On STM32C5 series.</summary>
+  <details>
+    <summary>On board NUCLEO-C542RC.</summary>
 
   |  MCU pin  |  Signal name  |  User Label  |
   |:---------:|:-------------:|:------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN    |
-  |    PH1    |  RCC_OSC_OUT  |   OSC_OUT    |
-  |    PA2    |   USART2_TX   |     PA2      |
-  |    PA5    |   SPI1_SCK    |     PA5      |
-  |    PA6    |   SPI1_MISO   |     PA6      |
-  |    PA7    |   SPI1_MOSI   |     PA7      |
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
   |    PC6    |     GPIO      |      -       |
+  |   PC13    |     GPIO      |      -       |
 
-The W25Q128J NOR Flash memory supports up to 133 MHz except for Read Data operation, which supports up to 50 MHz. For this example, the SPI1 clock is set to 2 MHz.
+  On the NUCLEO-C542RC board, the external W25Q128J memory is connected via the SPI interface. The W25Q128J NOR Flash memory supports up to 133 MHz, except for Read Data operation, which supports up to 50 MHz. In this example, SPI1 uses PCLK2 at 144 MHz with a prescaler of 16, resulting in a 9 MHz SPI clock.
 
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C562RE.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+  |    PC6    |     GPIO      |      -       |
+  |   PC13    |     GPIO      |      -       |
+
+  On the NUCLEO-C562RE board, the external W25Q128J memory is connected via the SPI interface.The W25Q128J NOR Flash memory supports up to 133 MHz except for Read Data operation, which supports up to 50 MHz. For this example, the SPI1 clock is set to 2 MHz.
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+  |    PA8    |     GPIO      |      -       |
+  |   PC13    |     GPIO      |      -       |
+
+  On the NUCLEO-C5K1RC board, the external W25Q128J memory is connected via SPI1 on Arduino D13/D12/D11, with chip select on Arduino D10. The W25Q128J NOR Flash memory supports up to 133 MHz except for Read Data operation, which supports up to 50 MHz. For this example, the SPI1 clock is set to 2 MHz.
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+  |    PA8    |     GPIO      |      -       |
+  |   PC13    |     GPIO      |      -       |
+
+  On the NUCLEO-C5Q1ZG board, the external W25Q128J memory is connected via SPI1 on Arduino D13/D12/D11, with chip select on Arduino D10. The W25Q128J NOR Flash memory supports up to 133 MHz except for Read Data operation, which supports up to 50 MHz. For this example, the SPI1 clock is set to 2 MHz.
+
+  </details>
 </details>
-</details>
+
+
+
+
 
 
 ## __4. Troubleshooting__
@@ -115,4 +172,3 @@ Copyright (c) 2026 STMicroelectronics.
 This software is licensed under terms that can be found in the LICENSE file in the root directory
 of this software component.
 If no LICENSE file comes with this software, it is provided AS - IS.
-

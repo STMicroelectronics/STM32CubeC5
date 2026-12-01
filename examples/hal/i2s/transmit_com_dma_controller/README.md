@@ -2,7 +2,7 @@
 
 # __Example: *hal_i2s_transmit_com_dma_controller*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -86,41 +86,62 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label  |
   |:---------:|:-------------:|:------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN    |
-  |    PH1    |  RCC_OSC_OUT  |   OSC_OUT    |
-  |    PA2    |   USART2_TX   |     PA2      |
-  |    PA5    |    I2S1_CK    |     PA5      |
-  |   PA15    |    I2S1_WS    |   NetR16_2   |
-  |    PA7    |   I2S1_SDO    |     PA7      |
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   I2S1_SDO    |      -       |
+  |   PA15    |    I2S1_WS    |      -       |
+  |    PA5    |    I2S1_CK    |      -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label  |
   |:---------:|:-------------:|:------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN    |
-  |    PH1    |  RCC_OSC_OUT  |   OSC_OUT    |
-  |    PA2    |   USART2_TX   |     PA2      |
-  |    PA5    |    I2S1_CK    |     PA5      |
-  |   PA15    |    I2S1_WS    |   NetR16_2   |
-  |    PA7    |   I2S1_SDO    |     PA7      |
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   I2S1_SDO    |      -       |
+  |   PA15    |    I2S1_WS    |      -       |
+  |    PA5    |    I2S1_CK    |      -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label  |
   |:---------:|:-------------:|:------------:|
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN  |
-  |    PH1    |  RCC_OSC_OUT  | PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX |
-  |    PA5    |    I2S1_CK    |     PA5      |
-  |   PA15    |    I2S1_WS    |   NetR53_2   |
-  |    PA7    |   I2S1_SDO    |     PA7      |
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   I2S1_SDO    |      -       |
+  |   PA15    |    I2S1_WS    |      -       |
+  |    PA5    |    I2S1_CK    |      -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   I2S1_SDO    |      -       |
+  |   PA15    |    I2S1_WS    |      -       |
+  |    PA5    |    I2S1_CK    |      -       |
 
   </details>
 </details>
+
+
+
+
+
 
 ## __4. Troubleshooting__
 

@@ -35,22 +35,11 @@ WWDG_TypeDef *mx_wwdg_init(void)
 
 system_status_t mx_wwdg_start(void)
 {
-  /* These values are calculated from the ones inputted by the user in the WWDG panel. */
-  uint32_t prescaler = 7UL;
-  uint32_t reload = 127UL;
-  uint32_t window = 127UL;
-  uint32_t early_wakeup = 0U;
-
-  if (early_wakeup != 0U)
-  {
-    LL_WWDG_EnableIT_EWKUP(WWDG);
-  }
-
   /* Enable the WWDG driver and set the reload value to work with */
-  LL_WWDG_SetControl(WWDG, reload);
+  LL_WWDG_SetControl(WWDG, 127UL);
 
   /* Write to WWDG CFR register the Prescaler and Window values to work with */
-  LL_WWDG_SetConfig(WWDG, prescaler << WWDG_CFR_WDGTB_Pos, window);
+  LL_WWDG_SetConfig(WWDG, LL_WWDG_PRESCALER_128, 127UL);
 
   return SYSTEM_OK;
 }

@@ -37,10 +37,8 @@ extern "C" {
 #include "mx_rcc.h"
 #include "mx_rng.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */

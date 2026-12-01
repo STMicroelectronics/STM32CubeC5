@@ -2,7 +2,7 @@
 
 # __Example: *ll_lptim_timeout*__
 
-**Example version:** 2.0.4
+**Example version:** 2.0.9
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -85,22 +85,14 @@ This section describes the exact hardware configurations of your project.
 
 <details>
   <summary>On STM32C5 series.</summary>
-
- **Compare register numerical application**:
-
-  The LPTIM is clocked by the LSI which is equal to 32 kHz for the STM32C5 series. The purpose is to get a 1s as timeout, so:
-
-    CMP = Timeout * LPTIM_CLK
-    CMP = 1 s * 32000 Hz
-    CMP = 32000
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PA15    |  LPTIM1_ETR   |   NetR16_2    |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PA15    |  LPTIM1_ETR   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
@@ -110,9 +102,9 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PA15    |  LPTIM1_ETR   |   NetR16_2    |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PA15    |  LPTIM1_ETR   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
@@ -122,13 +114,21 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |   PA15    |  LPTIM1_ETR   |   NetR53_2    |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PA15    |  LPTIM1_ETR   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
+  * *Compare register numerical application**:
+
+  The LPTIM is clocked by the LSI which is equal to 32 kHz for the STM32C5 series. The purpose is to get a 1s as timeout, so:
+
+    CMP = Timeout * LPTIM_CLK
+    CMP = 1 s * 32000 Hz
+    CMP = 32000
 </details>
+
 
 
 ## __4. Troubleshooting__
@@ -153,7 +153,7 @@ __Timeout management__: Polling flag instructions can cause the example to enter
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-This [application note](https://www.st.com/content/ccc/resource/technical/document/application_note/group0/bd/16/1d/53/4a/ef/4e/0e/DM00290631/files/DM00290631.pdf/jcr:content/translations/en.DM00290631.pdf)
+This [application note](https://www.st.com/resource/en/application_note/an4865-how-to-use-low-power-timer-lptim-on-stm32-mcus-and-mpus.pdf)
 explains common LPTIM usages, including timeout.
 
 You can also refer to this other example:

@@ -1,5 +1,5 @@
 # file-format: 1.0.0
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.30)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 set(CMAKE_C_COMPILER_FORCED TRUE)
@@ -10,6 +10,7 @@ include(cmake/${TOOLCHAIN_FILE})
 
 project(ll_spi_full_duplex_two_boards_com_dma_controller)
 add_executable(ll_spi_full_duplex_two_boards_com_dma_controller)
+enable_language(C CXX ASM)
 include(cmake/files.cmake)
 include(cmake/flags.cmake)
 include(cmake/components.cmake)

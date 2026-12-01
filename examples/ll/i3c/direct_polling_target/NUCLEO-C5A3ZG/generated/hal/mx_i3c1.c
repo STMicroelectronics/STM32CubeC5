@@ -40,7 +40,7 @@ I3C_TypeDef *mx_i3c1_init(void)
     * I3C1 timing_reg1 calculated by CubeMX2 with:
     * Bus available duration = 1000 ns
     */
-  LL_I3C_SetBusCharacteristic(I3C1, 0x8EU);
+  LL_I3C_SetBusCharacteristic(I3C1, 0x0000008EU);
 
   /* Set the identifier value in DCR register */
   LL_I3C_SetDeviceCharacteristics(I3C1, 198U);
@@ -61,7 +61,7 @@ I3C_TypeDef *mx_i3c1_init(void)
   /* LL_I3C_SetConfigGETMXDS(I3C1, LL_I3C_HANDOFF_ACTIVITY_STATE_0, LL_I3C_GETMXDS_FORMAT_1, LL_I3C_TURNAROUND_TIME_TSCO_LESS_12NS, 0U); */ /* Configuration matches register reset state at startup. */
 
   /* Set the FIFO configuration */
-  /* LL_I3C_ConfigTgtFifo(I3C1, LL_I3C_RXFIFO_THRESHOLD_1_8, LL_I3C_TXFIFO_THRESHOLD_1_8); */ /* Configuration matches register reset state at startup. */
+  LL_I3C_ConfigTgtFifo(I3C1, LL_I3C_TXFIFO_THRESHOLD_1_8, LL_I3C_RXFIFO_THRESHOLD_1_8);
 
   /* Enable the I3C peripheral */
   LL_I3C_Enable(I3C1);
@@ -72,30 +72,30 @@ I3C_TypeDef *mx_i3c1_init(void)
   LL_AHB2_GRP1_EnableClock(LL_AHB2_GRP1_PERIPH_GPIOB);
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PB6     ------>   I3C1_SCL   ------>  PB6
-       PB7     ------>   I3C1_SDA   ------>  PB7
+       PB7     ------>   I3C1_SDA
+       PB6     ------>   I3C1_SCL
     **/
 
   /* Configure IO output speed (Low, Medium, High or Very-High) */
-  LL_GPIO_SetPinSpeed(PB6_PORT, PB6_PIN, LL_GPIO_SPEED_FREQ_HIGH);
-  LL_GPIO_SetPinSpeed(PB7_PORT, PB7_PIN, LL_GPIO_SPEED_FREQ_HIGH);
+  LL_GPIO_SetPinSpeed(GPIOB, LL_GPIO_PIN_7, LL_GPIO_SPEED_FREQ_HIGH);
+  LL_GPIO_SetPinSpeed(GPIOB, LL_GPIO_PIN_6, LL_GPIO_SPEED_FREQ_HIGH);
 
   /* Configure IO output type (Push-Pull or Open-Drain) */
-  /* LL_GPIO_SetPinOutputType(GPIOB, PB6_PIN | PB7_PIN, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinOutputType(GPIOB, LL_GPIO_PIN_7 | LL_GPIO_PIN_6, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
 
   /* Activate the Pull-up, Pull-down resistor, or No pull for the current IO */
-  /* LL_GPIO_SetPinPull(PB6_PORT, PB6_PIN, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
-  /* LL_GPIO_SetPinPull(PB7_PORT, PB7_PIN, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_7, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_6, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
 
   /* Configure the Alternate Function in current IO */
-  LL_GPIO_SetAFPin_0_7(PB6_PORT, PB6_PIN, LL_GPIO_AF_3);
-  LL_GPIO_SetAFPin_0_7(PB7_PORT, PB7_PIN, LL_GPIO_AF_3);
+  LL_GPIO_SetAFPin_0_7(GPIOB, LL_GPIO_PIN_7, LL_GPIO_AF_3);
+  LL_GPIO_SetAFPin_0_7(GPIOB, LL_GPIO_PIN_6, LL_GPIO_AF_3);
 
   /* Configure IO direction mode (Input, Output, Alternate or Analog) */
-  LL_GPIO_SetPinMode(PB6_PORT, PB6_PIN, LL_GPIO_MODE_ALTERNATE);
-  LL_GPIO_SetPinMode(PB7_PORT, PB7_PIN, LL_GPIO_MODE_ALTERNATE);
+  LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_7, LL_GPIO_MODE_ALTERNATE);
+  LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_6, LL_GPIO_MODE_ALTERNATE);
 
   return I3C1;
 }
@@ -106,27 +106,27 @@ void mx_i3c1_deinit(void)
   LL_APB1_GRP1_ReleaseReset(LL_APB1_GRP1_PERIPH_I3C1);
 
   LL_APB1_GRP1_DisableClock(LL_APB1_GRP1_PERIPH_I3C1);
-  /* ### GPIO deinitialization of I3C1: I3C1_SCL,I3C1_SDA ########################### */
+  /* ### GPIO deinitialization of I3C1: I3C1_SDA,I3C1_SCL ########################### */
 
   /* Configure IO in Analog Mode */
-  LL_GPIO_SetPinMode(PB6_PORT, PB6_PIN, LL_GPIO_MODE_ANALOG);
-  LL_GPIO_SetPinMode(PB7_PORT, PB7_PIN, LL_GPIO_MODE_ANALOG);
+  LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_7, LL_GPIO_MODE_ANALOG);
+  LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_6, LL_GPIO_MODE_ANALOG);
 
   /* Configure the default Alternate Function in current IO */
-  LL_GPIO_SetAFPin_0_7(PB6_PORT, PB6_PIN, LL_GPIO_AF_0);
-  LL_GPIO_SetAFPin_0_7(PB7_PORT, PB7_PIN, LL_GPIO_AF_0);
+  LL_GPIO_SetAFPin_0_7(GPIOB, LL_GPIO_PIN_7, LL_GPIO_AF_0);
+  LL_GPIO_SetAFPin_0_7(GPIOB, LL_GPIO_PIN_6, LL_GPIO_AF_0);
 
   /* Configure the default value for IO Speed */
-  LL_GPIO_SetPinSpeed(PB6_PORT, PB6_PIN, LL_GPIO_SPEED_FREQ_LOW);
-  LL_GPIO_SetPinSpeed(PB7_PORT, PB7_PIN, LL_GPIO_SPEED_FREQ_LOW);
+  LL_GPIO_SetPinSpeed(GPIOB, LL_GPIO_PIN_7, LL_GPIO_SPEED_FREQ_LOW);
+  LL_GPIO_SetPinSpeed(GPIOB, LL_GPIO_PIN_6, LL_GPIO_SPEED_FREQ_LOW);
 
   /* Configure the default value IO Output Type */
-  LL_GPIO_SetPinOutputType(GPIOB, PB6_PIN | PB7_PIN, LL_GPIO_OUTPUT_PUSHPULL);
+  LL_GPIO_SetPinOutputType(GPIOB, LL_GPIO_PIN_7 | LL_GPIO_PIN_6, LL_GPIO_OUTPUT_PUSHPULL);
 
   /* Deactivate the Pull-up and Pull-down resistor for the current IO */
-  LL_GPIO_SetPinPull(PB6_PORT, PB6_PIN, LL_GPIO_PULL_NO);
-  LL_GPIO_SetPinPull(PB7_PORT, PB7_PIN, LL_GPIO_PULL_NO);
+  LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_7, LL_GPIO_PULL_NO);
+  LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_6, LL_GPIO_PULL_NO);
 
   /* Reset the IO output state */
-  LL_GPIO_WriteOutputPin(PB6_PORT, PB6_PIN | PB7_PIN, LL_GPIO_PIN_RESET);
+  LL_GPIO_WriteOutputPin(GPIOB, LL_GPIO_PIN_7 | LL_GPIO_PIN_6, LL_GPIO_PIN_RESET);
 }

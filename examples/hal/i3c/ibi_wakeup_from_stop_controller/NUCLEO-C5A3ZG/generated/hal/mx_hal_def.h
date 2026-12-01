@@ -32,12 +32,11 @@ extern "C" {
 #include "mx_gpio_default.h"
 #include "mx_i3c1.h"
 #include "mx_icache.h"
+#include "mx_pwr.h"
 #include "mx_rcc.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */
@@ -82,6 +81,12 @@ extern "C" {
     ICACHE: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_icache_init
+    ************************************************************* */
+
+  /* *************************************************************
+    PWR: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_pwr_init
     ************************************************************* */
 
   /* *************************************************************
@@ -138,6 +143,18 @@ extern "C" {
     ICACHE: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_icache_deinit
+    ************************************************************* */
+
+  /* *************************************************************
+    PWR: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_pwr_deinit
+    ************************************************************* */
+
+  /* *************************************************************
+    RCC: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_rcc_deinit
     ************************************************************* */
 
   /* *************************************************************

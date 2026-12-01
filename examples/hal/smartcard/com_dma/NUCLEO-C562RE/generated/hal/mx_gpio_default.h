@@ -33,57 +33,53 @@ extern "C" {
 /* Exported defines for gpio_default in HAL layer                             */
 /******************************************************************************/
 
-/* Primary aliases for GPIO PA0 pin */
+/* GPIO pin aliases for PA0 */
 #define PA0_PORT                                        HAL_GPIOA
 #define PA0_PIN                                         HAL_GPIO_PIN_0
 #define PA0_INIT_STATE                                  HAL_GPIO_PIN_RESET
 #define PA0_ACTIVE_STATE                                HAL_GPIO_PIN_SET
 #define PA0_INACTIVE_STATE                              HAL_GPIO_PIN_RESET
 
-/* Secondary aliases for GPIO PA0 pin */
 #define SC_RESET_PIN_PORT                               HAL_GPIOA
 #define SC_RESET_PIN_PIN                                HAL_GPIO_PIN_0
 #define SC_RESET_PIN_INIT_STATE                         HAL_GPIO_PIN_RESET
 #define SC_RESET_PIN_ACTIVE_STATE                       HAL_GPIO_PIN_SET
 #define SC_RESET_PIN_INACTIVE_STATE                     HAL_GPIO_PIN_RESET
 
-/* Primary aliases for GPIO PA4 pin */
+/* GPIO pin aliases for PA4 */
 #define PA4_PORT                                        HAL_GPIOA
 #define PA4_PIN                                         HAL_GPIO_PIN_4
 
-/* Secondary aliases for GPIO PA4 pin */
 #define SC_OFF_PIN_PORT                                 HAL_GPIOA
 #define SC_OFF_PIN_PIN                                  HAL_GPIO_PIN_4
 
-/* Primary aliases for GPIO PA5 pin */
+/* GPIO pin aliases for PA5 */
 #define PA5_PORT                                        HAL_GPIOA
 #define PA5_PIN                                         HAL_GPIO_PIN_5
 #define PA5_INIT_STATE                                  HAL_GPIO_PIN_RESET
 #define PA5_ACTIVE_STATE                                HAL_GPIO_PIN_SET
 #define PA5_INACTIVE_STATE                              HAL_GPIO_PIN_RESET
 
-/* Primary aliases for GPIO PB0 pin */
+/* GPIO pin aliases for PB0 */
 #define PB0_PORT                                        HAL_GPIOB
 #define PB0_PIN                                         HAL_GPIO_PIN_0
 #define PB0_INIT_STATE                                  HAL_GPIO_PIN_RESET
 #define PB0_ACTIVE_STATE                                HAL_GPIO_PIN_SET
 #define PB0_INACTIVE_STATE                              HAL_GPIO_PIN_RESET
 
-/* Secondary aliases for GPIO PB0 pin */
 #define SC_3_5V_PIN_PORT                                HAL_GPIOB
 #define SC_3_5V_PIN_PIN                                 HAL_GPIO_PIN_0
 #define SC_3_5V_PIN_INIT_STATE                          HAL_GPIO_PIN_RESET
 #define SC_3_5V_PIN_ACTIVE_STATE                        HAL_GPIO_PIN_SET
 #define SC_3_5V_PIN_INACTIVE_STATE                      HAL_GPIO_PIN_RESET
 
-/* Primary aliases for GPIO PC5 pin */
+/* GPIO pin aliases for PC5 */
 #define PC5_PORT                                        HAL_GPIOC
 #define PC5_PIN                                         HAL_GPIO_PIN_5
 #define PC5_INIT_STATE                                  HAL_GPIO_PIN_RESET
 #define PC5_ACTIVE_STATE                                HAL_GPIO_PIN_SET
 #define PC5_INACTIVE_STATE                              HAL_GPIO_PIN_RESET
 
-/* Secondary aliases for GPIO PC5 pin */
 #define SC_CMDVCC_PIN_PORT                              HAL_GPIOC
 #define SC_CMDVCC_PIN_PIN                               HAL_GPIO_PIN_5
 #define SC_CMDVCC_PIN_INIT_STATE                        HAL_GPIO_PIN_RESET

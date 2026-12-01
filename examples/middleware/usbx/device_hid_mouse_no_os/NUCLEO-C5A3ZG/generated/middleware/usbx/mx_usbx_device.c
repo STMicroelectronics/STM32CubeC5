@@ -69,7 +69,7 @@ UINT app_usbx_device_init(VOID)
   UINT status = UX_SUCCESS;
   USB_DESCRIPTOR                    usbd_desc;
   ULONG                             report_desc_len;
-  UX_SLAVE_CLASS_HID_PARAMETER      hid_mouse_parameter;
+  UX_SLAVE_CLASS_HID_PARAMETER      hid_mouse_parameter = {0};
   report_desc_len = usbd_hid_mouse_report_length();
   usb_device_descriptor_register_class(USBD_CLASS_TYPE_HID, hid_mouse_interface_app, &report_desc_len);
 
@@ -112,6 +112,7 @@ UINT app_usbx_device_init(VOID)
   }
   return UX_SUCCESS;
 }
+
 
 /**
   * @brief  Application USBX Device De-Initialization.

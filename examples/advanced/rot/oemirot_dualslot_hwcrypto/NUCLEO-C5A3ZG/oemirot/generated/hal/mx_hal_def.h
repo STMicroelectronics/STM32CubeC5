@@ -40,7 +40,6 @@ extern "C" {
 #include "mx_sbs.h"
 #include "mx_tamp.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
   /* ***********************************************************
@@ -60,13 +59,10 @@ extern "C" {
   * @brief  Initialize the mx_saes with HAL layer
   *         Name of the User label:
   *                   mx_rot_saes
-  *                   mysaes_1
   *                   mx_stfcf_mbedtls_alt_hal_aes
   * @retval hal_aes_handle_t Pointer on the handle on the SAES instance
   */
 #define mx_rot_saes_init mx_saes_init
-
-#define mysaes_1_init mx_saes_init
 
 #define mx_stfcf_mbedtls_alt_hal_aes_init mx_saes_init
 
@@ -108,9 +104,12 @@ extern "C" {
   * @brief  Initialize the mx_hash with HAL layer
   *         Name of the User label:
   *                   mx_rot_hash
+  *                   mx_stfcf_mbedtls_alt_hal_hash
   * @retval hal_hash_handle_t Pointer on the handle on the HASH instance
   */
 #define mx_rot_hash_init mx_hash_init
+
+#define mx_stfcf_mbedtls_alt_hal_hash_init mx_hash_init
 
   /* ***********************************************************
       ICACHE: aliases for initialization functions
@@ -132,13 +131,10 @@ extern "C" {
   * @brief  Initialize the mx_pka with HAL layer
   *         Name of the User label:
   *                   mx_rot_pka
-  *                   mypka_1
   *                   mx_stfcf_mbedtls_alt_hal_pka
   * @retval hal_pka_handle_t Pointer on the handle on the PKA instance
   */
 #define mx_rot_pka_init mx_pka_init
-
-#define mypka_1_init mx_pka_init
 
 #define mx_stfcf_mbedtls_alt_hal_pka_init mx_pka_init
 
@@ -168,9 +164,12 @@ extern "C" {
   * @brief  Initialize the mx_rng with HAL layer
   *         Name of the User label:
   *                   mx_rot_rng
+  *                   mx_stfcf_mbedtls_alt_hal_rng
   * @retval hal_rng_handle_t Pointer on the handle on the RNG instance
   */
 #define mx_rot_rng_init mx_rng_init
+
+#define mx_stfcf_mbedtls_alt_hal_rng_init mx_rng_init
 
   /* ***********************************************************
       SBS: aliases for initialization functions
@@ -220,12 +219,9 @@ extern "C" {
   * @brief  De-Initialize the mx_saes with HAL layer
   *         Name of the User label:
   *                   mx_rot_saes
-  *                   mysaes_1
   *                   mx_stfcf_mbedtls_alt_hal_aes
   */
 #define mx_rot_saes_deinit mx_saes_deinit
-
-#define mysaes_1_deinit mx_saes_deinit
 
 #define mx_stfcf_mbedtls_alt_hal_aes_deinit mx_saes_deinit
 
@@ -265,8 +261,11 @@ extern "C" {
   * @brief  De-Initialize the mx_hash with HAL layer
   *         Name of the User label:
   *                   mx_rot_hash
+  *                   mx_stfcf_mbedtls_alt_hal_hash
   */
 #define mx_rot_hash_deinit mx_hash_deinit
+
+#define mx_stfcf_mbedtls_alt_hal_hash_deinit mx_hash_deinit
 
   /* ***********************************************************
       ICACHE: aliases for De-Initialization functions
@@ -287,12 +286,9 @@ extern "C" {
   * @brief  De-Initialize the mx_pka with HAL layer
   *         Name of the User label:
   *                   mx_rot_pka
-  *                   mypka_1
   *                   mx_stfcf_mbedtls_alt_hal_pka
   */
 #define mx_rot_pka_deinit mx_pka_deinit
-
-#define mypka_1_deinit mx_pka_deinit
 
 #define mx_stfcf_mbedtls_alt_hal_pka_deinit mx_pka_deinit
 
@@ -315,8 +311,11 @@ extern "C" {
   * @brief  De-Initialize the mx_rng with HAL layer
   *         Name of the User label:
   *                   mx_rot_rng
+  *                   mx_stfcf_mbedtls_alt_hal_rng
   */
 #define mx_rot_rng_deinit mx_rng_deinit
+
+#define mx_stfcf_mbedtls_alt_hal_rng_deinit mx_rng_deinit
 
   /* ***********************************************************
       SBS: aliases for De-Initialization functions
@@ -361,13 +360,10 @@ extern "C" {
   * @brief  Get the HAL handle for SAES
   *         Name of the User label:
   *                   mx_rot_saes
-  *                   mysaes_1
   *                   mx_stfcf_mbedtls_alt_hal_aes
   * @retval hal_aes_handle_t Pointer on the handle on the SAES instance
   */
 #define mx_rot_saes_gethandle mx_saes_gethandle
-
-#define mysaes_1_gethandle mx_saes_gethandle
 
 #define mx_stfcf_mbedtls_alt_hal_aes_gethandle mx_saes_gethandle
 
@@ -397,9 +393,12 @@ extern "C" {
   * @brief  Get the HAL handle for HASH
   *         Name of the User label:
   *                   mx_rot_hash
+  *                   mx_stfcf_mbedtls_alt_hal_hash
   * @retval hal_hash_handle_t Pointer on the handle on the HASH instance
   */
 #define mx_rot_hash_gethandle mx_hash_gethandle
+
+#define mx_stfcf_mbedtls_alt_hal_hash_gethandle mx_hash_gethandle
 
   /* ***********************************************************
       ICACHE: aliases for get handle functions
@@ -417,13 +416,10 @@ extern "C" {
   * @brief  Get the HAL handle for PKA
   *         Name of the User label:
   *                   mx_rot_pka
-  *                   mypka_1
   *                   mx_stfcf_mbedtls_alt_hal_pka
   * @retval hal_pka_handle_t Pointer on the handle on the PKA instance
   */
 #define mx_rot_pka_gethandle mx_pka_gethandle
-
-#define mypka_1_gethandle mx_pka_gethandle
 
 #define mx_stfcf_mbedtls_alt_hal_pka_gethandle mx_pka_gethandle
 
@@ -433,9 +429,12 @@ extern "C" {
   * @brief  Get the HAL handle for RNG
   *         Name of the User label:
   *                   mx_rot_rng
+  *                   mx_stfcf_mbedtls_alt_hal_rng
   * @retval hal_rng_handle_t Pointer on the handle on the RNG instance
   */
 #define mx_rot_rng_gethandle mx_rng_gethandle
+
+#define mx_stfcf_mbedtls_alt_hal_rng_gethandle mx_rng_gethandle
 
   /* ***********************************************************
       USART2: aliases for get handle functions

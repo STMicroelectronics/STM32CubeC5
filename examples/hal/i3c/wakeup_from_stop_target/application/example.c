@@ -181,16 +181,17 @@ app_status_t app_process(void)
         * Enter Low power mode only after RX is armed.
         * If RX start returns an error, the code must not request low power; it retries instead.
         */
-      HAL_SuspendTick();
-      HAL_PWR_EnterStopMode(HAL_PWR_LOW_PWR_MODE_WFI, HAL_PWR_STOP_MODE);
+      mx_pwr_enter_low_power();
 
-      /* Set the sysclock source after waked-up */
-      if (HAL_RCC_SetSYSCLKSource(HAL_RCC_SYSCLK_SRC_PSIS) != HAL_OK)
+      if (mx_pwr_system_was_low_power() == 0U)
       {
-        return EXEC_STATUS_ERROR;
+        goto _app_process_exit;
       }
-
-      HAL_ResumeTick();
+      else
+      {
+        /* Exit from low power mode */
+        mx_pwr_exit_low_power();
+      }
     }
 
     /** ########## Step 4 ##########
@@ -250,6 +251,7 @@ app_status_t app_process(void)
 
   } /* end while */
 
+_app_process_exit:
   return return_status;
 } /* end app_process */
 

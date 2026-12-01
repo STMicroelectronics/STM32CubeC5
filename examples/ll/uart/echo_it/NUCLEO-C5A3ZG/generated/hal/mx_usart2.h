@@ -30,14 +30,6 @@ extern "C" {
 /* Exported constants --------------------------------------------------------*/
 #define USE_USART2
 
-/** Primary aliases for USART2_RX pin */
-#define DBGIN_VCP_RX_PORT                     GPIOA
-#define DBGIN_VCP_RX_PIN                      LL_GPIO_PIN_3
-
-/** Primary aliases for USART2_TX pin */
-#define DBGIN_VCP_TX_PORT                     GPIOA
-#define DBGIN_VCP_TX_PIN                      LL_GPIO_PIN_2
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

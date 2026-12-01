@@ -36,16 +36,10 @@
 /* Private typedef -----------------------------------------------------------*/
 
 /* Private define ------------------------------------------------------------*/
-/* @user: The maximum data bus width used by DMA in STM32 devices is 64 bits.
-          Therefore, 8-byte alignment is the minimum recommended alignment for DMA buffers across STM32 devices. */
-#define DMA_ACCESS_ALIGNMENT        (8U)
 /* Private variables ---------------------------------------------------------*/
-__attribute__((section("non_cacheable_tx_buffer"), aligned(DMA_ACCESS_ALIGNMENT)))
 uint8_t TxBuffer[BUFFER_SIZE] = {0U}; /* buffer used for write operations */
-__attribute__((section("non_cacheable_rx_buffer"), aligned(DMA_ACCESS_ALIGNMENT)))
 uint8_t RxBuffer[BUFFER_SIZE] = {0U}; /* buffer used for read operations */
 
-__attribute__((section("non_cacheable_part_obj"), aligned(DMA_ACCESS_ALIGNMENT)))
 w25n01gvxx_obj_t      *pFlashObj;
 volatile uint32_t callback_flag;
 
@@ -107,7 +101,6 @@ app_status_t app_process(void)
 {
   app_status_t return_status = EXEC_STATUS_ERROR;
   w25n01gvxx_status_t error_status;
-  w25n01gvxx_async_write_phase_t async_write_phase;
 
   /**
     * ########## Step 2 ##########
@@ -130,23 +123,25 @@ app_status_t app_process(void)
   {
     goto _app_process_exit;
   }
+
   do
   {
-    /* Handle wait state management - Poll the busy bit when necessary */
+    /* Handle wait state management - Poll the busy bit when necessary & perform the page to page transitions */
     error_status = w25n01gvxx_exec_data_handler(pFlashObj);
-    /* Get the current phase of the asynchronous write operation */
-    async_write_phase = w25n01gvxx_get_async_write_phase(pFlashObj);
-    /* wait until the asynchronous write operation is complete or an error occurs */
-  } while ((async_write_phase != W25N01GVXX_ASYNC_WRITE_IDLE) && (error_status != W25N01GVXX_ERROR));
-  if (error_status != W25N01GVXX_OK)
-  {
-    /* Timeout error */
-    goto _app_process_exit;
-  }
-
-  callback_flag = 0; /* reset flag */
-
+    /* check if an error has occurred during the asynchronous write operation */
+    if (error_status == W25N01GVXX_ERROR)
+    {
+      /* Timeout error */
+      goto _app_process_exit;
+    }
+    /* registered callback not called, transfer is still ongoing, enter low-power */
+    if (callback_flag == 0U)
+    {
+      __WFI(); /* low-power wait; woken by SPI/DMA (or SysTick) interrupt */
+    }
+  } while (callback_flag == 0U);
   PRINTF("[INFO] Step 3: Data buffer written to the flash memory.\n");
+  callback_flag = 0; /* reset callback flag to be used in step 4 */
 
   /**
     * ########## Step 4 ##########
@@ -165,7 +160,14 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  while (callback_flag == 0);
+  while (callback_flag == 0)
+  {
+    /**
+      * Enter sleep mode and wait for an DMA interrupt or a SystTick interrupt to wake up the CPU.
+      * @user: The sleep mode is used to illustrate the interest of the DMA. It can be replaced by your own code.
+      */
+    __WFI(); /* Wait for interrupt */
+  }
 
   /* Compare the two data buffers */
   if (memcmp(TxBuffer, RxBuffer, BUFFER_SIZE) != 0)

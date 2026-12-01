@@ -80,15 +80,18 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  /* Suspend Tick */
-  HAL_SuspendTick();
+  /* Enter in low power mode */
+  mx_pwr_enter_low_power();
 
-  /* Enter in Stop mode */
-  HAL_PWR_EnterStopMode(HAL_PWR_LOW_PWR_MODE_WFI, MX_PWR_STOPy_MODE);
-
-  /* Re-configure system after wake-up from stop mode */
-  HAL_ResumeTick();
-  mx_example_rcc_init();
+  if (mx_pwr_system_was_low_power() == 0U)
+  {
+    goto _app_process_exit;
+  }
+  else
+  {
+    /* Exit from low power mode */
+    mx_pwr_exit_low_power();
+  }
 
 
   /** ########## Step 3 ##########

@@ -25,6 +25,7 @@
 /* Private functions prototype------------------------------------------------*/
 /* Exported variables by reference--------------------------------------------*/
 static hal_tim_handle_t hTIM1;
+
 static hal_dma_handle_t hLPDMA1_CH0;
 
 /* Exported function definition ----------------------------------------------*/
@@ -42,11 +43,11 @@ hal_tim_handle_t *mx_tim1_init(void)
 
   /* Timer configuration to reach the output frequency at 15 Hz */
   hal_tim_config_t config;
+  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   config.prescaler              = 143;
   config.counter_mode           = HAL_TIM_COUNTER_UP;
   config.period                 = 0xFFFF;
   config.repetition_counter     = 0;
-  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   if (HAL_TIM_SetConfig(&hTIM1, &config) != HAL_OK)
   {
     return NULL;
@@ -90,6 +91,7 @@ hal_tim_handle_t *mx_tim1_init(void)
   {
     return NULL;
   }
+
   /* Capture/Compare DMA request selection */
   if (HAL_TIM_SetCaptureCompareDMAReqSource(&hTIM1, HAL_TIM_CC_DMAREQ_CC) != HAL_OK)
   {
@@ -103,30 +105,32 @@ hal_tim_handle_t *mx_tim1_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA8     ------>   TIM1_CH1   ------>  PA8
+       PA8     ------>   TIM1_CH1
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_1;
-  HAL_GPIO_Init(PA8_PORT, PA8_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_8, &gpio_config);
 
   /* Enable Timer Capture/Compare interrupt */
   HAL_CORTEX_NVIC_SetPriority(TIM1_CC_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
   HAL_CORTEX_NVIC_EnableIRQ(TIM1_CC_IRQn);
 
   /* Timer Capture/Compare 1 DMA Request Configuration */
-      if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
+
+  /* Configure the LPDMA1_CH0 DMA channel for TIM1 cc1 */
+  if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
   {
     return NULL;
   }
 
   HAL_RCC_LPDMA1_EnableClock();
 
-hal_dma_direct_xfer_config_t xfer_cfg_tim1_cc1_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_tim1_cc1_dma;
   xfer_cfg_tim1_cc1_dma.request         = HAL_LPDMA1_REQUEST_TIM1_CC1;
   xfer_cfg_tim1_cc1_dma.direction       = HAL_DMA_DIRECTION_PERIPH_TO_MEMORY;
   xfer_cfg_tim1_cc1_dma.src_inc         = HAL_DMA_SRC_ADDR_FIXED;
@@ -144,7 +148,7 @@ hal_dma_direct_xfer_config_t xfer_cfg_tim1_cc1_dma;
   HAL_CORTEX_NVIC_SetPriority(LPDMA1_CH0_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
   HAL_CORTEX_NVIC_EnableIRQ(LPDMA1_CH0_IRQn);
 
-  /* Link Capture/Compare 1 DMA request handle to the TIM handle */
+/* Link Capture/Compare 1 DMA request handle to the TIM handle */
   if (HAL_TIM_SetDMA(&hTIM1, HAL_TIM_DMA_ID_CC1, &hLPDMA1_CH0) != HAL_OK)
   {
     return NULL;
@@ -162,7 +166,7 @@ void mx_tim1_deinit(void)
   HAL_RCC_TIM1_Reset();
 
   /* De-initialize all GPIOA pins associated with TIM1 */
-  HAL_GPIO_DeInit(PA8_PORT, PA8_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_8);
 
   /* Disable Timer Capture/Compare interrupt */
   HAL_CORTEX_NVIC_DisableIRQ(TIM1_CC_IRQn);

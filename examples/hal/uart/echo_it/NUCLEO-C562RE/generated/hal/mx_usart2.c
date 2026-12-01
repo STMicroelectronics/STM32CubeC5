@@ -28,6 +28,7 @@
 static hal_uart_handle_t hUSART2;
 
 /* Exported function definition ----------------------------------------------*/
+
 /******************************************************************************/
 /* Exported functions for UART in HAL layer */
 /******************************************************************************/
@@ -71,19 +72,19 @@ hal_uart_handle_t *mx_usart2_uart_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA3     ------>   USART2_RX   ------>  PA3
-       PA2     ------>   USART2_TX   ------>  PA2
+       PA2     ------>   USART2_TX
+       PA3     ------>   USART2_RX
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_7;
-  HAL_GPIO_Init(HAL_GPIOA, PA3_PIN | PA2_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_2 | HAL_GPIO_PIN_3, &gpio_config);
 
-  /* Enable interrupt */
+  /* Enable USART instance interrupt */
   HAL_CORTEX_NVIC_SetPriority(USART2_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
   HAL_CORTEX_NVIC_EnableIRQ(USART2_IRQn);
 
@@ -92,16 +93,18 @@ hal_uart_handle_t *mx_usart2_uart_init(void)
 
 void mx_usart2_uart_deinit(void)
 {
-  /* Disable interrupt */
+  /* Disable USART instance interrupt */
   HAL_CORTEX_NVIC_DisableIRQ(USART2_IRQn);
-(void)HAL_UART_DeInit(&hUSART2);
+
+  /* De-initialize the USART instance */
+  (void)HAL_UART_DeInit(&hUSART2);
 
   HAL_RCC_USART2_Reset();
 
   HAL_RCC_USART2_DisableClock();
 
   /* De-initialize all GPIOA pins associated with USART2 */
-  HAL_GPIO_DeInit(HAL_GPIOA, PA2_PIN | PA3_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_2 | HAL_GPIO_PIN_3);
 }
 hal_uart_handle_t *mx_usart2_uart_gethandle(void)
 {

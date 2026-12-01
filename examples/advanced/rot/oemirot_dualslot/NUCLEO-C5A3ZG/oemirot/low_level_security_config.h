@@ -40,6 +40,7 @@ typedef struct
 } oemirot_mpu_init_t;
 
 #define LAST_PAGE_IN_BANK                         ((BANK_SIZE - 1) / PAGE_SIZE)
+#define LAST_HDP_BLOCK_IN_BANK                    ((BANK_SIZE - 1) / HDP_BLOCK_SIZE)
 #define SRAM_ECC                                  HAL_RAMCFG_SRAM2
 
 /* MPU configuration
@@ -230,7 +231,6 @@ static const hal_flash_itf_ob_rdp_level_t RDPLevelPrioList[NB_RDP_LEVEL] =
 /* Format the definitions for configuring supported tampers required by the HAL/LL driver */
 #define TAMP_INTERNAL_TAMPER        (HAL_TAMP_INTERNAL_TAMPER_9)
 #define TAMP_INTERNAL_IT_TAMPER     (HAL_TAMP_INTERNAL_IT_TAMPER_9)
-#define TAMP_ITAMP_NOERASE_TAMPER   (LL_TAMP_ITAMP_NOERASE_TAMPER9)
 
 /* OEMiRoT tampers configuration end */
 

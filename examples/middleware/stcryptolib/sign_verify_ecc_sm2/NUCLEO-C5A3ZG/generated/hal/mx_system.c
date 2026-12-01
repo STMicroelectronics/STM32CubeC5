@@ -108,17 +108,11 @@ system_status_t mx_system_init(void)
     return SYSTEM_PERIPHERAL_ERROR;
   }
 
-  /** RNG */
-  if (mx_rng_init() == NULL)
-  {
-    return SYSTEM_PERIPHERAL_ERROR;
-  }
-
-  /** CRC */
-  if (mx_crc_init() == NULL)
-  {
-    return SYSTEM_PERIPHERAL_ERROR;
-  }
+  /** RNG: mx_rng_init() has been generated,
+    * but it is expected that application will call it when best needed
+    * according to application needs.
+    * See Cube code generator options: Generate and call Initialization function
+    */
 
   if (post_system_init_hook() != SYSTEM_OK)
   {
@@ -127,7 +121,6 @@ system_status_t mx_system_init(void)
 
   return SYSTEM_OK;
 }
-
 /******************************************************************************/
 /*                            Systick Handler                                 */
 /******************************************************************************/

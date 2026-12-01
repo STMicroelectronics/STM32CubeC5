@@ -3,36 +3,35 @@
   * file           : mx_freertos_app.h
   * brief          : Header for mx_freertos_app.c
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
-  * This software is licensed under terms that can be found in the LICENSE file
-  * in the root directory of this software component.
-  * If no LICENSE file comes with this software, it is provided AS-IS.
+  * This software is licensed under terms that can be found in the mx_freertos_license.md file
+  * in the same directory as the generated code.
+  * If no mx_freertos_license.md file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
+/* Define to prevent recursive inclusion --------------------------------------*/
 #ifndef MX_FREERTOS_APP_H
 #define MX_FREERTOS_APP_H
 
 #ifdef __cplusplus
 extern "C" {
 #endif /* __cplusplus */
-/* Private define ------------------------------------------------------------*/
+
 #include <inttypes.h>       /* PRIx8 macros family */
 #include <stdio.h>          /* printf */
-#include "mx_hal_def.h"     /* aliases to the target-specific generated code */
+#include "mx_hal_def.h"  /* aliases to the target-specific generated code */
 #include "FreeRTOS.h"
 #include "task.h"
 #include "semphr.h"
 #include "queue.h"
 #include "mx_led.h"
 
-#define APP_DEFAULT_STACK_SIZE    (2 * configMINIMAL_STACK_SIZE)
-#define APP_HIGH_PRIORITY          5
-#define APP_LOW_PRIORITY           4
-
+/* Exported types ------------------------------------------------------------*/
 /** Direct to task notification event sent directly to the Idle task to indicate the example status.
   * Attention: configTASK_NOTIFICATION_ARRAY_ENTRIES does not need to be set to 2
   * as we process only 1 notification (success or error).
@@ -53,9 +52,12 @@ typedef enum
 #define EXAMPLE_PRIVILEGED_FUNC_END   ( uint32_t * ) 0x08007FFF
 #define EXAMPLE_PRIVILEGED_SRAM_START ( uint32_t * ) 0x20000000
 #define EXAMPLE_PRIVILEGED_SRAM_END   ( uint32_t * ) 0x20007FFF
-
-/* Private macro -------------------------------------------------------------*/
-/* Private variables ---------------------------------------------------------*/
+/* Exported constants --------------------------------------------------------*/
+#define APP_DEFAULT_STACK_SIZE    (2 * configMINIMAL_STACK_SIZE)
+#define APP_HIGH_PRIORITY          5
+#define APP_LOW_PRIORITY           4
+/* Exported macros -----------------------------------------------------------*/
+/* Exported variables --------------------------------------------------------*/
 #if defined ( __CC_ARM ) || defined(__ARMCC_VERSION)
 
 extern uint32_t Image$$ER_IROM_FREERTOS_SYSTEM_CALLS$$Base;
@@ -82,8 +84,7 @@ extern const uint32_t * __unprivileged_flash_end__;
 extern const uint32_t * __syscalls_flash_start__;
 extern const uint32_t * __syscalls_flash_end__;
 #endif
-
-/* Private prototypes --------------------------------------------------------*/
+/* Exported functions --------------------------------------------------------*/
 int32_t app_synctasks_init(void);
 void MemManage_Recover(void);
 void MemManage_Handler(void);
@@ -102,4 +103,5 @@ void MemManage_Handler(void);
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */
+
 #endif /* MX_FREERTOS_APP_H */

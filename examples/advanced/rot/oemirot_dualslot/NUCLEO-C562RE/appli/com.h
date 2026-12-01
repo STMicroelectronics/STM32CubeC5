@@ -29,7 +29,6 @@ extern "C" {
 #include "mx_hal_def.h"
 
 /* Constants used by Serial Command Line Mode */
-#define TX_TIMEOUT          ((uint32_t)100U)
 #define RX_TIMEOUT          ((uint32_t)2000U)
 
 /* Maximum Timeout values for flags waiting loops.
@@ -37,16 +36,10 @@ extern "C" {
    conditions (interrupts routines ...). */
 #define COM_UART_TIMEOUT_MAX                    1000U
 
-hal_status_t  COM_Init(void);
-hal_status_t  COM_DeInit(void);
-hal_status_t  COM_Transmit(uint8_t *Data, uint16_t uDataLength, uint32_t uTimeout);
-hal_status_t  COM_Transmit_Y(uint8_t *Data, uint16_t uDataLength, uint32_t uTimeout);
-
 hal_status_t  COM_Receive(uint8_t *Data, uint16_t uDataLength, uint32_t uTimeout);
 hal_status_t  COM_Flush(void);
-hal_status_t  COM_Transmit_Y(uint8_t *Data, uint16_t uDataLength, uint32_t uTimeout);
 hal_status_t  COM_Receive_Y(uint8_t *Data, uint16_t uDataLength, uint32_t uTimeout);
-hal_status_t  COM_Y_On(uint8_t AbortChar);
+hal_status_t  COM_Y_On(void);
 hal_status_t  COM_Y_Off(void);
 hal_status_t Ymodem_HeaderPktRxCpltCallback(uint32_t uFlashDestination, uint32_t uFileSize);
 hal_status_t Ymodem_DataPktRxCpltCallback(uint8_t *pData, uint32_t uFlashDestination, uint32_t uSize);

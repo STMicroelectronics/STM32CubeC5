@@ -1,37 +1,32 @@
 /**
   ******************************************************************************
-  * file           : mx_freertos_app.c
-  * brief          : freertos application file
+  * @file           : mx_freertos_app.c
+  * @brief          : FreeRTOS initialization
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
-  * This software is licensed under terms that can be found in the LICENSE file
-  * in the root directory of this software component.
-  * If no LICENSE file comes with this software, it is provided AS-IS.
+  * This software is licensed under terms that can be found in the mx_freertos_license.md file
+  * in the same directory as the generated code.
+  * If no mx_freertos_license.md file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
 /* Includes ------------------------------------------------------------------*/
-#include <stdio.h>
-
 #include "mx_freertos_app.h"
 
+/* Private define ------------------------------------------------------------*/
+#define NUMBER_OF_TASKS (2)
+#define EXAMPLE_SHARED_MEMORY_SIZE (512U)
+#define LED1_GPIO_Port GPIOA
 /* Private typedef -----------------------------------------------------------*/
 typedef struct
 {
   uint32_t      address;
   uint32_t      psp;
 }FaultInfo_t;
-
-/* Private define ------------------------------------------------------------*/
-#define NUMBER_OF_TASKS (2)
-
-#define EXAMPLE_SHARED_MEMORY_SIZE (512U)
-
-#define LED1_GPIO_Port GPIOA
-
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
 /* Define shared memory */
@@ -46,9 +41,6 @@ static StackType_t Task2Stack[ 2 * configMINIMAL_STACK_SIZE ] __attribute__( ( a
 
 static TaskParameters_t Task1_unprivileged_Parameters;
 static TaskParameters_t Task2_unprivileged_Parameters;
-
-/* Private macro -------------------------------------------------------------*/
-/* Private variables ---------------------------------------------------------*/
 static TaskHandle_t Main_Privileged;
 static TaskHandle_t Supervisor_Privileged;
 static TaskHandle_t TaskHandles[NUMBER_OF_TASKS];
@@ -72,8 +64,7 @@ const uint32_t * __unprivileged_flash_end__ = ( uint32_t * ) &( Image$$ER_IROM_U
 const uint32_t * __syscalls_flash_start__ = ( uint32_t * ) &( Image$$ER_IROM_FREERTOS_SYSTEM_CALLS$$Base );
 const uint32_t * __syscalls_flash_end__ = ( uint32_t * ) &( Image$$ER_IROM_FREERTOS_SYSTEM_CALLS$$Limit );
 #endif
-
-/* Private prototypes --------------------------------------------------------*/
+/* Private functions prototype -----------------------------------------------*/
 static void MainTask_entry(void *pvParameters);
 static void SupervisorTask_entry(void *pvParameters);
 static void Task1_unprivileged_entry(void *pvParameters);
@@ -81,14 +72,15 @@ static void Task2_unprivileged_entry(void *pvParameters);
 #if defined(USE_TRACE) && USE_TRACE != 0
 static const char *TaskStateToString(eTaskState state);
 #endif
+
 /**
   * @brief Initializes FreeRTOS kernel objects.
   * @param None
   * @retval int32_t Returns 0 on success, -1 on failure.
   */
-int32_t app_synctasks_init(void)
+int32_t app_synctasks_init (void)
 {
-/** ########## Step 1 ##########
+  /** ########## Step 1 ##########
   * Create a queue and three tasks.
   */
   BaseType_t ret;
@@ -128,7 +120,7 @@ int32_t app_synctasks_init(void)
   Task1_unprivileged_Parameters.pcName         = "Task1",
   Task1_unprivileged_Parameters.usStackDepth   = 2 * configMINIMAL_STACK_SIZE,
   Task1_unprivileged_Parameters.pvParameters   = NULL,
-  Task1_unprivileged_Parameters.uxPriority     = (tskIDLE_PRIORITY +1);//|portPRIVILEGE_BIT,
+  Task1_unprivileged_Parameters.uxPriority     = (tskIDLE_PRIORITY +1);
   Task1_unprivileged_Parameters.puxStackBuffer = Task1Stack,
   Task1_unprivileged_Parameters.xRegions[0]       =  xRegions_Task1[0];
   Task1_unprivileged_Parameters.xRegions[1]       =  xRegions_Task1[1];
@@ -181,8 +173,10 @@ int32_t app_synctasks_init(void)
   {
     return -1;
   }
+
   return 0;
 }
+
 /* Tasks entry function ------------------------------------------------------*/
 /**
   * @brief Function implementing the Main Task_entry thread.

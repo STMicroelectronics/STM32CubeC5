@@ -63,7 +63,7 @@ system_status_t mx_cortex_mpu_init(void)
   HAL_CORTEX_MPU_EnableRegion(HAL_CORTEX_MPU_REGION_1);
 
   /* Enables the MPU */
-  HAL_CORTEX_MPU_Enable(HAL_CORTEX_MPU_HARDFAULT_NMI_DISABLE, HAL_CORTEX_MPU_ACCESS_FAULT_ONLY_PRIV);
+  HAL_CORTEX_MPU_Enable(HAL_CORTEX_MPU_HARDFAULT_NMI_ENABLE, HAL_CORTEX_MPU_ACCESS_FAULT_ONLY_PRIV);
 
   return SYSTEM_OK;
 }
@@ -99,7 +99,7 @@ void mx_cortex_mpu_deinit(void)
   hal_cortex_mpu_region_config_t p_region_config = {0};
 
   p_region_config.base_addr = 0x00000000;
-  p_region_config.limit_addr = 0x00000000;
+  p_region_config.limit_addr = 0x0000001F;
   p_region_config.access_attr = HAL_CORTEX_MPU_REGION_ONLY_PRIV_RW;
   p_region_config.exec_attr = HAL_CORTEX_MPU_EXECUTION_ATTR_ENABLE;
   p_region_config.attr_idx = HAL_CORTEX_MPU_MEM_ATTR_0;

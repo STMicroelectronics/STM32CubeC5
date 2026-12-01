@@ -3,73 +3,74 @@
   * @file           : mx_filex_app.c
   * @brief          : FileX applicative file.
   ******************************************************************************
+  * @attention
   *
-  * Copyright (c) 2026 STMicroelectronics.
+  * Copyright (c) 2025-2026 STMicroelectronics.
   * All rights reserved.
   *
-  * This software is licensed under terms that can be found in the LICENSE file
-  * in the root directory of this software component.
-  * If no LICENSE file comes with this software, it is provided AS-IS.
+  * This software is licensed under terms that can be found in the mx_filex_license.md file
+  * in the same directory as the generated code.
+  * If no mx_filex_license.md file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
+
+
 /* Includes ------------------------------------------------------------------*/
 #include "mx_filex_app.h"
-/* Private typedef -----------------------------------------------------------*/
-
-/* Private macro -------------------------------------------------------------*/
 
 /* Private variables ---------------------------------------------------------*/
-static UCHAR fx_media_0_buffer[512];
-
 static FX_MEDIA fx_media_0;
+static ULONG fx_media_0_buffer[512 / sizeof(ULONG)];
 static FX_FILE  fx_file_0;
-VOID app_task_entry(VOID *args);
-/*
-* @brief initialize levelx and link low level interface
-* @param NULL
-*@retval 0 on success -1 otherwise
-*/
-UINT app_filex_init(void)
+
+/* Private function prototypes -----------------------------------------------*/
+/**
+  * @brief  Application FileX Initialization.
+  * @param  None
+  * @retval UINT: FX_SUCCESS on success, error code otherwise
+  */
+UINT app_filex_init(VOID)
 {
-  UINT status;
-  VOID *fx_driver_0_info_ptr;
-  MX_FILEX_MEDIA_FORMAT_CONFIG *media_0_config;
+  UINT status = FX_SUCCESS;
 
   fx_system_initialize();
 
-  /* get the context for the NOR Flash */
+  VOID *fx_driver_0_info_ptr = mx_filex_driver_0_get_ctx();
 
-  fx_driver_0_info_ptr = mx_filex_driver_0_get_ctx();
+  status = fx_media_open(&fx_media_0, volume_name_0, mx_filex_driver_0, fx_driver_0_info_ptr,
+                         (VOID *)fx_media_0_buffer, sizeof(fx_media_0_buffer));
 
-  /** ########## Step 2 ##########
-    * open the external memory.
-    */
-  status = fx_media_open(&fx_media_0, "MEDIA_0", mx_filex_driver_0,
-                         fx_driver_0_info_ptr, (VOID *)fx_media_0_buffer, sizeof(fx_media_0_buffer));
   if (status != FX_SUCCESS)
   {
-    media_0_config = mx_filex_driver_0_get_media_format_config();
+    PRINTF("[INFO] Step 2: No Filesystem found! formatting...\n");
 
-    /* Format the media */
-    status = fx_media_format(&fx_media_0, mx_filex_driver_0, fx_driver_0_info_ptr, (VOID *)fx_media_0_buffer,
-                             sizeof(fx_media_0_buffer), media_0_config->volume_name, media_0_config->number_of_fats,
-                             media_0_config->directory_entries, media_0_config->hidden_sectors,
-                             media_0_config->total_sectors, media_0_config->bytes_per_sector,
-                             media_0_config->sectors_per_cluster, media_0_config->heads,
-                             media_0_config->sectors_per_track);
+    MX_FILEX_MEDIA_FORMAT_CONFIG *media_0_format_cfg;
+    media_0_format_cfg = mx_filex_driver_0_get_media_format_config();
 
-    /* Check the media format status */
+    status = fx_media_format(&fx_media_0,
+                             mx_filex_driver_0,
+                             fx_driver_0_info_ptr,
+                             (VOID *)fx_media_0_buffer,
+                             sizeof(fx_media_0_buffer),
+                             volume_name_0,
+                             media_0_format_cfg->number_of_fats,
+                             media_0_format_cfg->directory_entries,
+                             media_0_format_cfg->hidden_sectors,
+                             media_0_format_cfg->total_sectors,
+                             media_0_format_cfg->bytes_per_sector,
+                             media_0_format_cfg->sectors_per_cluster,
+                             media_0_format_cfg->heads,
+                             media_0_format_cfg->sectors_per_track);
+
     if (status != FX_SUCCESS)
     {
       return status;
     }
-
     PRINTF("[INFO] Media formatted successfully.\n");
 
-    /* Opens the media driver. */
-    status = fx_media_open(&fx_media_0, media_0_config->volume_name, mx_filex_driver_0,
-                           fx_driver_0_info_ptr, (VOID *)fx_media_0_buffer, sizeof(fx_media_0_buffer));
+    status = fx_media_open(&fx_media_0, volume_name_0, mx_filex_driver_0, fx_driver_0_info_ptr,
+                           (VOID *)fx_media_0_buffer, sizeof(fx_media_0_buffer));
 
     if (status != FX_SUCCESS)
     {
@@ -86,15 +87,9 @@ UINT app_filex_init(void)
   return status;
 }
 
-/**
-  * @brief levelx process function
-  * @param NULL
-  *@retval 0 on success -1 otherwise
-  */
-
-UINT app_filex_process(void)
+UINT app_filex_process(VOID)
 {
-  UINT status;
+  UINT status = FX_SUCCESS;
   ULONG bytes_read;
   CHAR data[] = "This is FileX working on STM32";
   CHAR read_buffer[32];

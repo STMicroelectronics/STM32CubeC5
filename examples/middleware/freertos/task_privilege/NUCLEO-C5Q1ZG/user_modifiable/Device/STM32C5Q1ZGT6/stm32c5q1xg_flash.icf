@@ -1,0 +1,66 @@
+/**
+******************************************************************************
+* @file    stm32c5q1xg_flash.icf
+* @brief   Linker File
+******************************************************************************
+* @attention
+*
+* Copyright (c) 2026 STMicroelectronics.
+* All rights reserved.
+*
+* This software is licensed under terms that can be found in the LICENSE file
+* in the root directory of this software component.
+* If no LICENSE file comes with this software, it is provided AS-IS.
+*
+******************************************************************************
+*/
+
+define memory mem with size = 4G;
+define exported symbol __FLASH_segment_start__ = 0x08000000;
+define exported symbol __FLASH_segment_end__ = 0x080FFFFF;
+define exported symbol __SRAM_segment_start__ = 0x20000000;
+define exported symbol __SRAM_segment_end__ = 0x2001FFFF;
+
+define exported symbol __privileged_functions_start__ = __FLASH_segment_start__;
+define exported symbol __privileged_functions_end__ = 0x08007FFF;
+define exported symbol __syscalls_flash_start__ = 0x08008000;
+define exported symbol __syscalls_flash_end__ = 0x08008FFF;
+define exported symbol __unprivileged_flash_start__ = 0x08009000;
+define exported symbol __unprivileged_flash_end__ = __FLASH_segment_end__;
+define exported symbol __privileged_sram_start__ = __SRAM_segment_start__;
+define exported symbol __privileged_sram_end__ = 0x20007FFF;
+
+define region ROM_privileged = mem:[from __privileged_functions_start__ to __privileged_functions_end__];
+define region ROM_system_calls = mem:[from __syscalls_flash_start__ to __syscalls_flash_end__];
+define region ROM_unprivileged = mem:[from __unprivileged_flash_start__ to __unprivileged_flash_end__];
+define region RAM_privileged = mem:[from __privileged_sram_start__ to __privileged_sram_end__];
+define region RAM_unprivileged = mem:[from 0x20008000 to __SRAM_segment_end__];
+
+/* define blocks */
+define block HEAP with alignment = 8, size = 0x200 { };
+define block CSTACK with alignment = 8, size = 0x400 { };
+
+/* setup initialization strategies */
+initialize by copy {
+  readwrite
+};
+
+do not initialize {
+  section .noinit
+};
+
+place at start of ROM_privileged { readonly section .intvec } ;
+
+/* sections placements */
+place in ROM_privileged { readonly section privileged_functions };
+place in ROM_system_calls { readonly section freertos_system_calls };
+place in ROM_unprivileged {
+  readonly
+};
+
+place in RAM_privileged { readwrite section privileged_data };
+place in RAM_unprivileged {
+  readwrite,
+  block HEAP,
+  block CSTACK
+};

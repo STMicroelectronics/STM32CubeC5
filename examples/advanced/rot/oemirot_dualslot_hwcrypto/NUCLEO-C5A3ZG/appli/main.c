@@ -20,6 +20,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <inttypes.h>
 #include "mx_hal_def.h"
 #include "mx_system.h"
 #include "main.h"
@@ -35,30 +36,26 @@ extern ARM_DRIVER_FLASH FLASH_PRIMARY_DEV_NAME;
 extern ARM_DRIVER_FLASH FLASH_SECONDARY_DEV_NAME;
 
 /* Private includes ----------------------------------------------------------*/
-
 /* Private typedef -----------------------------------------------------------*/
-
 /* Private define ------------------------------------------------------------*/
-#define IMAGE_VERSION_ADDRESS (FLASH_BASE + FLASH_PRIMARY_APP_VERSION_OFFSET)
-#define DATA_VERSION_ADDRESS (FLASH_BASE +  FLASH_PRIMARY_DATA_VERSION_OFFSET)
+#define MPU_REGIONCOUNT 16U
 
 /* Private variables ---------------------------------------------------------*/
 uint8_t *pUserAppId;
 const uint8_t UserAppId = 'A';
-uint64_t time;
-uint32_t end;
-const version_t *imgver = (const version_t *)IMAGE_VERSION_ADDRESS;
-const version_t *datver = (const version_t *)DATA_VERSION_ADDRESS;
+version_t ver;
 /* External References -------------------------------------------------------*/
 extern const VECTOR_TABLE_Type __VECTOR_TABLE[];
 extern void SystemInit(void);
 extern __NO_RETURN void __PROGRAM_START(void);
-
 extern uint32_t __STACK_LIMIT;
 
 /* Private function prototypes -----------------------------------------------*/
 void FW_APP_PrintMainMenu(void);
 void FW_APP_Run(void);
+void read_version(void);
+void display_version(const char *label, const version_t *ver);
+static void mpu_disable_all_regions(void);
 
 /**
   * @brief  The application entry point.
@@ -66,15 +63,15 @@ void FW_APP_Run(void);
   */
 int main(void)
 {
-  /*
-   * When OEMIROT_FAST_WAKE_UP is enabled, the OEMiRoT relies on the hardware SBF (standby flag)
-   * to skip firmware image verification. The SBF flag remains set when the application is entered
-   * after a wake-up from standby mode. This allows the application to handle its own software
-   * context restoration. To maintain a secure execution environment, the user application must
-   * clear the SBF flag after it is processed.
-   *
-   * In this example, the SBF flag is simply cleared without any processing.
-   */
+  /**
+    * When OEMIROT_FAST_WAKE_UP is enabled, the OEMiRoT relies on the hardware SBF (standby flag)
+    * to skip firmware image verification. The SBF flag remains set when the application is entered
+    * after a wake-up from standby mode. This allows the application to handle its own software
+    * context restoration. To maintain a secure execution environment, the user application must
+    * clear the SBF flag after it is processed.
+    *
+    * In this example, the SBF flag is simply cleared without any processing.
+    */
   HAL_PWR_CleanPreviousSystemPowerMode();
 
   /* Set example to const : this const changes in binary without rebuild */
@@ -83,7 +80,6 @@ int main(void)
   /* MCU Configuration--------------------------------------------------------*/
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
-
   if (mx_system_init() != SYSTEM_OK)
   {
     return (-1);
@@ -92,25 +88,7 @@ int main(void)
   /* Initialize basic_stdio separately, but after system init. */
   mx_basic_stdio_init();
 
-  /* Configure Communication module */
-  COM_Init();
-
-  printf("\r\n===========================================================");
-  printf("\r\n=          (C) COPYRIGHT 2026 STMicroelectronics          =");
-  printf("\r\n=                                                         =");
-  printf("\r\n=                      Application #%c                     =", *pUserAppId);
-  printf("\r\n===========================================================");
-  printf("\r\n\r\n");
-  printf("App image version: %u.%u.%u\r\n", imgver->iv_major, imgver->iv_minor, imgver->iv_revision);
-#if (DATA_IMAGE_NUMBER == 1)
-  printf("Data image version: %u.%u.%u\r\n", datver->iv_major, datver->iv_minor, datver->iv_revision);
-#endif /* (DATA_IMAGE_NUMBER == 1) */
-#if defined(__ARMCC_VERSION)
-  printf("App SystemCoreClock: %u Hz\r\n", SystemCoreClock);
-#else
-  printf("App SystemCoreClock: %lu Hz\r\n", SystemCoreClock);
-#endif /* __ARMCC_VERSION */
-
+  /* Initialize Flash */
   if (FLASH_PRIMARY_DEV_NAME.Initialize(NULL) != ARM_DRIVER_OK)
   {
     printf("Driver Flash Init : Failed");
@@ -122,6 +100,18 @@ int main(void)
     printf("Driver External Flash Init : Failed");
   }
 #endif /* FLASH_PRIMARY_DEV_NAME != FLASH_SECONDARY_DEV_NAME */
+
+  printf("\r\n===========================================================");
+  printf("\r\n=          (C) COPYRIGHT 2026 STMicroelectronics          =");
+  printf("\r\n=                                                         =");
+  printf("\r\n=                      Application #%c                     =", *pUserAppId);
+  printf("\r\n===========================================================");
+  printf("\r\n\r\n");
+
+  /* Print versions of appli image and, if enabled, appli data image */
+  read_version();
+
+  printf("App SystemCoreClock: %" PRIu32 " Hz\r\n", SystemCoreClock);
 
   /* User App firmware runs*/
   FW_APP_Run();
@@ -145,7 +135,7 @@ void FW_APP_PrintMainMenu(void)
 #if (DATA_IMAGE_NUMBER == 1)
   printf("  Read data image --------------------------------------- 2\r\n\n");
 #endif /* (DATA_IMAGE_NUMBER == 1) */
-  printf("  Selection :\r\n\n");
+  printf("  Selection : ");
 }
 
 /**
@@ -168,6 +158,7 @@ void FW_APP_Run(void)
     /* Receive key */
     if (COM_Receive(&key, 1U, RX_TIMEOUT) == HAL_OK)
     {
+      (void)printf("%c\r\n", key);
       switch (key)
       {
         case '1' :
@@ -190,9 +181,88 @@ void FW_APP_Run(void)
 }
 
 /**
+  * @brief  Read the application image version and, if enabled, the data image version.
+  * @param  None
+  * @retval None
+  */
+void read_version(void)
+{
+  if (Driver_FLASH0.ReadData(FLASH_PRIMARY_APP_VERSION_OFFSET, &ver, sizeof(ver)) != ARM_DRIVER_OK)
+  {
+    printf("Failed to read app image version\r\n");
+  }
+  else
+  {
+    display_version("App image", &ver);
+  }
+
+#if (DATA_IMAGE_NUMBER == 1)
+  if (Driver_FLASH0.ReadData(FLASH_PRIMARY_DATA_VERSION_OFFSET, &ver, sizeof(ver)) != ARM_DRIVER_OK)
+  {
+    printf("Failed to read data image version\r\n");
+  }
+  else
+  {
+    display_version("Data image", &ver);
+  }
+#endif /* (DATA_IMAGE_NUMBER == 1) */
+}
+
+/**
+  * @brief  Display image version using the provided label.
+  * @param  label Pointer to the string identifying the image.
+  * @param  ver   Pointer to the version structure to display.
+  * @retval None
+  */
+void display_version(const char *label, const version_t *ver)
+{
+  printf("%s version: %" PRIu32 ".%" PRIu32 ".%" PRIu32 "\r\n",
+         label,
+         (uint32_t)ver->iv_major,
+         (uint32_t)ver->iv_minor,
+         (uint32_t)ver->iv_revision);
+}
+
+/**
+  * @brief  Disable all available MPU regions.
+  * @param  None
+  * @retval None
+  */
+static void mpu_disable_all_regions(void)
+{
+  uint32_t i;
+
+  /* Disable MPU */
+  HAL_CORTEX_MPU_Disable();
+
+  /* Disable all regions */
+  for (i = 0U; i < (uint32_t)MPU_REGIONCOUNT; i++)
+  {
+    HAL_CORTEX_MPU_DisableRegion((hal_cortex_mpu_region_idx_t)i);
+  }
+}
+
+/**
+  * @brief  Override the default post-system initialization hook.
+  * @param  None
+  * @retval SYSTEM_OK
+  */
+system_status_t pre_system_init_hook(void)
+{
+  /* Disable all MPU regions. */
+  mpu_disable_all_regions();
+
+  return SYSTEM_OK;
+}
+
+/**
   * @brief  This function is executed in case of error occurrence.
   * @retval None
   */
+__NO_RETURN void Error_Handler(void)
+{
+  while (1);
+}
 
 #ifdef  USE_FULL_ASSERT
 /**

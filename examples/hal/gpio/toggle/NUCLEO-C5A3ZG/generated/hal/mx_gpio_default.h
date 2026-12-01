@@ -33,14 +33,13 @@ extern "C" {
 /* Exported defines for gpio_default in HAL layer                             */
 /******************************************************************************/
 
-/* Primary aliases for GPIO PA5 pin */
+/* GPIO pin aliases for PA5 */
 #define PA5_PORT                                        HAL_GPIOA
 #define PA5_PIN                                         HAL_GPIO_PIN_5
 #define PA5_INIT_STATE                                  HAL_GPIO_PIN_RESET
 #define PA5_ACTIVE_STATE                                HAL_GPIO_PIN_SET
 #define PA5_INACTIVE_STATE                              HAL_GPIO_PIN_RESET
 
-/* Secondary aliases for GPIO PA5 pin */
 #define MX_EXAMPLE_GPIO_PORT                            HAL_GPIOA
 #define MX_EXAMPLE_GPIO_PIN                             HAL_GPIO_PIN_5
 #define MX_EXAMPLE_GPIO_INIT_STATE                      HAL_GPIO_PIN_RESET

@@ -26,7 +26,10 @@
 /* Exported variables by reference--------------------------------------------*/
 static hal_dac_handle_t hDAC1;
 
+/* DMA nodes must be 4-byte aligned. */
+__attribute__((section("non_cacheable_area"), aligned(4U)))
 static hal_dma_node_t DMA_Node_DAC1_CH1;
+
 static hal_dma_handle_t hLPDMA1_CH0;
 
 /******************************************************************************/
@@ -85,26 +88,29 @@ hal_dac_handle_t *mx_dac1_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA4     ------>   DAC1_OUT1   ------>  PA4
+       PA4     ------>   DAC1_OUT1
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ANALOG;
-  HAL_GPIO_Init(PA4_PORT, PA4_PIN, &gpio_config);
+  gpio_config.pull        = HAL_GPIO_PULL_NO;
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_4, &gpio_config);
 
   /****************************************************************************/
   /* Configuration of DMA                                                     */
   /****************************************************************************/
 
   /* ========== Channel 1 ========== */
-      if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
+
+  /* Configure the LPDMA1_CH0 DMA channel for DAC1_CH1 CH1 */
+  if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
   {
     return NULL;
   }
 
   HAL_RCC_LPDMA1_EnableClock();
 
-hal_dma_direct_xfer_config_t xfer_cfg_dac1_ch1_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_dac1_ch1_dma;
   xfer_cfg_dac1_ch1_dma.request         = HAL_LPDMA1_REQUEST_DAC1_CH1;
   xfer_cfg_dac1_ch1_dma.direction       = HAL_DMA_DIRECTION_MEMORY_TO_PERIPH;
   xfer_cfg_dac1_ch1_dma.src_inc         = HAL_DMA_SRC_ADDR_INCREMENTED;
@@ -136,7 +142,7 @@ void mx_dac1_deinit(void)
   HAL_RCC_DAC1_Reset();
 
   /* De-initialize all GPIOA pins associated with DAC1 */
-  HAL_GPIO_DeInit(PA4_PORT, PA4_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_4);
 
   /* De-initialize the DMA channel */
   HAL_DMA_DeInit(&hLPDMA1_CH0);

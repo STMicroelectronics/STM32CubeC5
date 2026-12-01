@@ -36,6 +36,8 @@ extern "C" {
 #define USBD_MSC_CLASS_ACTIVATED                0U
 #define USBD_DFU_CLASS_ACTIVATED                0U
 #define USBD_AUDIO_CLASS_ACTIVATED              0U
+#define USBD_AUDIO_RECORD_ENABLED               0U
+#define USBD_AUDIO_PLAY_ENABLED                 0U
 #define USBD_VIDEO_CLASS_ACTIVATED              0U
 #define USBD_PRINTER_CLASS_ACTIVATED            0U
 #define USBD_CCID_CLASS_ACTIVATED               0U
@@ -47,6 +49,8 @@ extern "C" {
 #define USBD_PRODUCT_STRING                     "STM32 USBD Device"
 #define USBD_SERIAL_NUMBER_STRING               "000000000001"
 #define USBD_MAX_POWER                          50
+#define USBD_FRAMEWORK_FS_MAX_LENGTH            200U
+#define USBD_FRAMEWORK_HS_MAX_LENGTH            200U
 /* Endpoint IN for CDC_ACM */
 #define USBD_CDC_ACM_EPIN_ADDR                  0x82U
 #define USBD_CDC_ACM_EPIN_TYPE                  UX_BULK_ENDPOINT

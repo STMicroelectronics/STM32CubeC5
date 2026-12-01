@@ -30,18 +30,18 @@ static UCHAR Write_buffer[] = "USBX_STM32_Host_Mass_Storage";
   */
 UINT app_filex_init(VOID)
 {
-  UINT ret = FX_SUCCESS;
+  UINT status = FX_SUCCESS;
+
   fx_system_initialize();
 
 
-  return ret;
+  return status;
 }
-
 
 UINT app_filex_process(VOID)
 {
   UINT status = FX_SUCCESS;
-  
+
   return status;
 }
 

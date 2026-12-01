@@ -2,7 +2,7 @@
 
 # __Example: *usbx_device_cdc_acm_uart_freertos*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 How to configure a USB communication device class "CDC_ACM" in RTOS mode based on the USBX stack.
 
@@ -94,18 +94,27 @@ This section describes the exact hardware configurations of your project.
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
-  | Board pin  | MCU pin | Signal name      | ARDUINO <br/> connector pin |
-  | :---:      | :---:   | :---:            | :---:       |
-  | CN5-6      | PA5     | ARDUINO LED LD1  | D13         |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PA3    |   USART2_RX   |       -       |
 
   </details>
-  </details>
+</details>
+
+</details>
+
 
 ## __4. Troubleshooting__
 
 [![Troubleshooting](doc/debug_with-Troubleshooting.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/debug/debug_toc.html "An offline version is also available in the Cube Firmware package.")
 
 Here are the points of attention for this specific example:
+
+__Project regeneration__: This example contains application code added directly to generated files. Regenerating the project may overwrite the added code in those files.
 
 __Terminal display__: If there is an issue, remember to check the serial terminal configuration. Make sure that:
 

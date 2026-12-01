@@ -2,7 +2,7 @@
 
 # __Example: *ll_rcc_clock_switch_max_default*__
 
-**Example version:** 2.0.0
+**Example version:** 2.0.5
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -43,6 +43,7 @@ Use different clock source to generate the SYSCLK.
 
 | Board            | Default SYSCLK | Max SYSCLK | MCO1 Prescaler | Default MCO1 | Max MCO1 |
 | :--------------- | :------------: | :--------: | :------------: | :----------: | :------: |
+| NUCLEO-C482RC    | 48 MHz         | 100 MHz    | /1              | 48 MHz       | 100 MHz  |
 | NUCLEO-C542RC    | 48 MHz         | 144 MHz    | /10             | 4.8 MHz      | 14.4 MHz |
 | NUCLEO-C562RE    | 48 MHz         | 144 MHz    | /10             | 4.8 MHz      | 14.4 MHz |
 | NUCLEO-C5A3ZG    | 48 MHz         | 144 MHz    | /10             | 4.8 MHz      | 14.4 MHz |
@@ -82,36 +83,73 @@ Nevertheless, an oscilloscope may also be used to monitor the system clock value
 
 This section describes the exact hardware configurations of your project.
 
+
+
+
+
 <details>
-<summary>On STM32C5 series.</summary>
-<details>
-  <summary>On board NUCLEO-C542RC.</summary>
+  <summary>On STM32C5 series.</summary>
+  <details>
+    <summary>On board NUCLEO-C542RC.</summary>
 
-  | Board connector   | MCU pin | Signal name | ARDUINO <br> connector pin |User Label|
-  | :---:             | :---:   | :---:       | :---:                      | :---:    |
-  | CN9-8             | PA8     | MCO1        | D7                         | PA8      |
-  | CN5-6             | PA5     | LED         | D13                        | PA5      |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA8    |   RCC_MCO1    |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
 
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C562RE.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA8    |   RCC_MCO1    |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5A3ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA8    |   RCC_MCO1    |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA8    |   RCC_MCO1    |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA8    |   RCC_MCO1    |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
 </details>
-<details>
-  <summary>On board NUCLEO-C562RE.</summary>
 
-  | Board connector   | MCU pin | Signal name | ARDUINO <br> connector pin |User Label|
-  | :---:             | :---:   | :---:       | :---:                      | :---:    |
-  | CN9-8             | PA8     | MCO1        | D7                         | PA8      |
-  | CN5-6             | PA5     | LED         | D13                        | PA5      |
-
-</details>
-<details>
-  <summary>On board NUCLEO-C5A3ZG.</summary>
-
-  | Board connector   | MCU pin | Signal name | ARDUINO <br> connector pin |User Label|
-  | :---:             | :---:   | :---:       | :---:                      | :---:    |
-  | CN9-8             | PA8     | MCO1        | D7                         | PA8      |
-  | CN5-6             | PA5     | LED         | D13                        | PA5      |
-
-</details>
-</details>
 
 
 ## __4. Troubleshooting__

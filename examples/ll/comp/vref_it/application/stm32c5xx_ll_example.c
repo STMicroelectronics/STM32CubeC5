@@ -61,7 +61,7 @@ void mx_compx_irqhandler(void)
     LL_EXTI_ClearRisingFlag_32_63(LL_EXTI_LINE_34);
     LL_EXTI_ClearFallingFlag_32_63(LL_EXTI_LINE_34);
     /* Call the user callback */
-    COMP_TriggerOutputCallback();
+    COMP_OutputTriggerCallback();
   }
 }
 

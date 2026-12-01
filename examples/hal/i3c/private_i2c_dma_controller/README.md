@@ -2,7 +2,7 @@
 
 # __Example: *hal_i3c_private_i2c_dma_controller*__
 
-**Example version:** 2.0.0
+**Example version:** 2.0.5
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -152,52 +152,87 @@ This section describes the exact hardware configurations of your project.
   The maximum speed configured for these series is 12,5MHz.
 
   </details>
+
   <details>
     <summary>I2C maximum speed</summary>
 
   The maximum speed configured for these series is 1MHz.
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
-  |    PB6    |   I3C1_SCL    |      PB6      |
-  |    PB7    |   I3C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
-  |    PB6    |   I3C1_SCL    |      PB6      |
-  |    PB7    |   I3C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
-  |    PB6    |   I3C1_SCL    |      PB6      |
-  |    PB7    |   I3C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
 
   </details>
 </details>
+
+</details>
+
 
 ## __4. Troubleshooting__
 
@@ -208,6 +243,7 @@ Here are the points of attention for this specific example:
   1. The example ensures that the controller sends the exact number of bytes expected by the target.
 
   2. If there are no I3C signals observed, remember to check these points first:
+
      - The GND pins of the controller and target boards are connected.
      - Use short wire as possible between the boards or twist an independent ground wire on each I3C lines
        mean one GND twist around SCL and one GND twist around SDA to help communication.
@@ -216,16 +252,16 @@ Here are the points of attention for this specific example:
 
   4. DMA requests are generated only for the data transfer. All remaining events, such as the 'transmit/receive end of transfer' or the transfer error, are managed by I2C interrupts.
 
-  6. Take care of data misalignment:
+  5. Take care of data misalignment:
   Depending on the DMA data width used, source and destination addresses must respect data alignment.
   For details, refer to the reference manual of your MCU.
 
-  7. Take care of cache coherency issue:
+  6. Take care of cache coherency issue:
   When cache memory is enabled, it is generally not in the path of DMA transfer, thus a cache coherency issue might appear.
   It might be necessary to tackle cache coherency. See H7 FAQ:
   [DMA-is-not-working-on-STM32H7-devices](https://community.st.com/s/article/FAQ-DMA-is-not-working-on-STM32H7-devices).
 
-  8. Take care of DMA ports:
+  7. Take care of DMA ports:
   Depending on STM32 series, and DMA instance used (GPDMA/HPDMA/LPDMA) specific DMA ports constraints must be respected.
   For details, refer to the reference manual of your MCU. You can also see the application note in the `__5. See Also` section.
 
@@ -234,11 +270,11 @@ Here are the points of attention for this specific example:
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-- You can find the application note AN5879 related to the I3C MANUAL on the [AN5879](https://www.st.com/resource/en/application_note/an5879-introduction-to-i3c-for-stm32-mcus-stmicroelectronics.pdf) website if you want to go further on some technical details of the I3C bus
+- You can find the application note AN5879 related to the I3C MANUAL on the [AN5879](https://www.st.com/resource/en/application_note/an5879-introduction-to-i3c-for-stm32-mcus.pdf) website if you want to go further on some technical details of the I3C bus
 
 - You can refer to the *example_hal_i2c_two_boards_com_dma_responder* example pack to have a look at the target's board application.
 
-- You can see the application note [AN5593](https://www.st.com/resource/en/application_note/an5593-how-to-use-the-gpdma-for-stm32-mcus-stmicroelectronics.pdf) to get further explanation about DMA port allocation.
+- You can see the application note [AN5593](https://www.st.com/resource/en/application_note/an5593-how-to-use-the-gpdma-for-stm32-mcus.pdf) to get further explanation about DMA port allocation.
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.
 

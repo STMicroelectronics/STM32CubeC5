@@ -37,8 +37,8 @@ system_status_t mx_tamp_init(void)
 
   HAL_RCC_RTC_EnableKernelClock();
 
-  /* Enable the interruption for TAMP */
-  HAL_CORTEX_NVIC_SetPriority(TAMP_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
+  /* Enable the interrupt for TAMP */
+  HAL_CORTEX_NVIC_SetPriority(TAMP_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_4, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
   HAL_CORTEX_NVIC_EnableIRQ(TAMP_IRQn);
 
   return SYSTEM_OK;
@@ -46,7 +46,7 @@ system_status_t mx_tamp_init(void)
 
 void mx_tamp_deinit(void)
 {
-  /* Disable the interuption for TAMP */
+  /* Disable the interrupt for TAMP */
   HAL_CORTEX_NVIC_DisableIRQ(TAMP_IRQn);
 }
 

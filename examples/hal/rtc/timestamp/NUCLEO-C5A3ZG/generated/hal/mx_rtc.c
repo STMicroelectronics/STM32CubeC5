@@ -96,14 +96,15 @@ system_status_t mx_rtc_init(void)
     return SYSTEM_PERIPHERAL_ERROR;
   }
 
-  /* Configure timestamp */
   hal_rtc_timestamp_config_t timestamp_config;
   timestamp_config.input_edge_polarity = HAL_RTC_TIMESTAMP_EDGE_RISING;
+  /* Configure the RTC_TS timestamp input edge */
   if (HAL_RTC_TIMESTAMP_SetConfig(&timestamp_config) != HAL_OK)
   {
     return SYSTEM_PERIPHERAL_ERROR;
   }
 
+  /* Enable timestamp capture on the RTC_TS pin */
   if (HAL_RTC_TIMESTAMP_EnablePinSource() != HAL_OK)
   {
     return SYSTEM_PERIPHERAL_ERROR;
@@ -122,13 +123,13 @@ system_status_t mx_rtc_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PC13    ------>   RTC_TS   ------>  PC13
+       PC13    ------>   RTC_TS
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ANALOG;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
-  HAL_GPIO_Init(PC13_PORT, PC13_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOC, HAL_GPIO_PIN_13, &gpio_config);
 
   HAL_CORTEX_NVIC_SetPriority(RTC_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
   HAL_CORTEX_NVIC_EnableIRQ(RTC_IRQn);
@@ -139,7 +140,7 @@ system_status_t mx_rtc_init(void)
 void mx_rtc_deinit(void)
 {
   /* De-initialize all GPIOC pins associated with RTC */
-  HAL_GPIO_DeInit(PC13_PORT, PC13_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOC, HAL_GPIO_PIN_13);
 
   HAL_CORTEX_NVIC_DisableIRQ(RTC_IRQn);
 }

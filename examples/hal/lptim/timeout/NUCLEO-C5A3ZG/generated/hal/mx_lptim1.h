@@ -29,14 +29,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 
-/** Primary aliases for LPTIM1_ETR pin */
-#define NETR53_2_PORT                         HAL_GPIOA
-#define NETR53_2_PIN                          HAL_GPIO_PIN_15
-
-#define MX_EXAMPLE_LPTIM_IRQN       LPTIM1_IRQn
-#define MX_EXAMPLE_LPTIM_IRQHANDLER LPTIM1_IRQHandler
-#define MYLPTIM_1_IRQN       MX_EXAMPLE_LPTIM_IRQN
-#define MYLPTIM_1_IRQHANDLER MX_EXAMPLE_LPTIM_IRQHANDLER
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

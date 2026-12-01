@@ -38,7 +38,7 @@ inline void I2S_Transmit_DMA(const void *p_data, uint32_t size_sample)
   LL_DMA_ConfigAddresses(MX_LPDMAX_CHY_CH, (uint32_t)p_data, LL_SPI_DMA_GetTxRegAddr(MX_I2Sx));
 
   /* Set the number of data at current transfer */
-  LL_DMA_SetBlkDataLength(MX_LPDMAX_CHY_CH, size_sample);
+  LL_DMA_SetBlkDataLength(MX_LPDMAX_CHY_CH, size_sample * 2U);
 
 #if defined(USE_LL_APP_ERROR) && (USE_LL_APP_ERROR == 1)
   LL_DMA_EnableIT(MX_LPDMAX_CHY_CH, (LL_DMA_IT_TC | LL_DMA_IT_DTE | LL_DMA_IT_USE));

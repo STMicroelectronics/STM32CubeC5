@@ -37,5 +37,9 @@ system_status_t mx_sbs_init(void)
 
 system_status_t mx_sbs_deinit(void)
 {
+  HAL_RCC_SBS_Reset();
+
+  HAL_RCC_SBS_DisableClock();
+
   return SYSTEM_OK;
 }

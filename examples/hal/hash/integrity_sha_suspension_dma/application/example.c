@@ -22,7 +22,7 @@
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
 #define MESSAGE_BUFFER_SIZE (32U)
-#define HASH_ALIGNMENT      (4U) /* HASH data alignment */
+#define HASH_ALIGNMENT      (8U) /* HASH data alignment */
 
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/

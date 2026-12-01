@@ -32,18 +32,11 @@ extern "C" {
 #include "mx_gpio_default.h"
 #include "mx_icache.h"
 #include "mx_lptim1.h"
+#include "mx_pwr.h"
 #include "mx_rcc.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
-  /* *************************************************************
-    LPTIM1 / LPDMA1_CH0: No software label has been defined for this peripheral instance
-      in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for Channel instance
-    ************************************************************* */
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */
@@ -89,6 +82,12 @@ extern "C" {
   * @retval hal_lptim_handle_t Pointer on the handle on the LPTIM1 instance
   */
 #define mx_example_lptim_init mx_lptim1_init
+
+  /* *************************************************************
+    PWR: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_pwr_init
+    ************************************************************* */
 
   /* ***********************************************************
       RCC: aliases for initialization functions
@@ -151,6 +150,23 @@ extern "C" {
   *                   mx_example_lptim
   */
 #define mx_example_lptim_deinit mx_lptim1_deinit
+
+  /* *************************************************************
+    PWR: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_pwr_deinit
+    ************************************************************* */
+
+  /* ***********************************************************
+      RCC: aliases for De-Initialization functions
+    *********************************************************** */
+
+/**
+  * @brief  De-Initialize the mx_rcc with HAL layer
+  *         Name of the User label:
+  *                   mx_example_rcc
+  */
+#define mx_example_rcc_deinit mx_rcc_deinit
 
   /* *************************************************************
     USART2: No software label has been defined for this peripheral instance

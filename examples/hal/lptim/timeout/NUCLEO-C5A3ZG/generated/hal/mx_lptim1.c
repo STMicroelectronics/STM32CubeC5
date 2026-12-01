@@ -26,6 +26,7 @@
 
 /* Exported variables by reference--------------------------------------------*/
 static hal_lptim_handle_t hLPTIM1;
+
 /* Exported function definition ----------------------------------------------*/
 /******************************************************************************/
 /* Exported functions for SW instance in HAL layer */
@@ -41,16 +42,16 @@ hal_lptim_handle_t *mx_lptim1_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA15    ------>   LPTIM1_ETR   ------>  NETR53_2
+       PA15    ------>   LPTIM1_ETR
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_UP;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_3;
-  HAL_GPIO_Init(NETR53_2_PORT, NETR53_2_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_15, &gpio_config);
 
   hal_lptim_config_t  config;
 
@@ -66,7 +67,7 @@ hal_lptim_handle_t *mx_lptim1_init(void)
     return NULL;
   }
 
-  /* Timer configuration with external clock */
+  /* Timer configuration to reach the output frequency at 0.49 Hz */
   config.mode               = HAL_LPTIM_TIMEOUT;
   config.clock_source       = HAL_LPTIM_CLK_INTERNAL;
   config.period             = 0xFFFF;
@@ -106,7 +107,7 @@ void mx_lptim1_deinit(void)
   HAL_RCC_LPTIM1_DisableClock();
 
   /* De-initialize all GPIOA pins associated with LPTIM1 */
-  HAL_GPIO_DeInit(NETR53_2_PORT, NETR53_2_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_15);
 
   /* Disable Timer global interrupt */
   HAL_CORTEX_NVIC_DisableIRQ(LPTIM1_IRQn);

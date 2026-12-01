@@ -25,6 +25,7 @@
 /* Private functions prototype------------------------------------------------*/
 /* Exported variables by reference--------------------------------------------*/
 static hal_aes_handle_t hAES;
+
 uint32_t AESInitVector[4] =
   {
     0x00000000, 0x00000000, 0x00000000, 0x00000002
@@ -55,6 +56,7 @@ hal_aes_handle_t *mx_aes_init(void)
   {
     return NULL;
   }
+
   return &hAES;
 }
 
@@ -71,3 +73,4 @@ hal_aes_handle_t *mx_aes_gethandle(void)
 {
   return &hAES;
 }
+

@@ -19,6 +19,9 @@
 #define EXAMPLE_H
 
 /* Includes ------------------------------------------------------------------*/
+#include <inttypes.h> /* PRIx8 macros family */
+#include <stdio.h> /* printf */
+
 #include "mx_hal_def.h"       /* aliases to the target-specific generated code */
 
 #ifdef __cplusplus
@@ -53,6 +56,17 @@ app_status_t app_process(void);
   * retval: example status (see app_status_t)
   */
 app_status_t app_deinit(void);
+
+/** logging macro - just redirects to printf()
+  * libc's stdout is redirected to UART thanks to the Basic stdio utility.
+  *
+  * @user You can enable logs by defining USE_TRACE=1 in the build options.
+  */
+#if defined(USE_TRACE) && USE_TRACE != 0
+#define PRINTF(...)    printf(__VA_ARGS__)
+#else
+#define PRINTF(...)
+#endif /* defined(USE_TRACE) && USE_TRACE != 0 */
 
 #ifdef __cplusplus
 }

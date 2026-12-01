@@ -14,7 +14,8 @@
   *
   ******************************************************************************
   */
-      /* Define to prevent recursive inclusion -------------------------------------*/
+
+/* Define to prevent recursive inclusion -------------------------------------*/
 #ifndef __MX_FILEX_INTERFACES_H__
 #define __MX_FILEX_INTERFACES_H__
 
@@ -26,6 +27,7 @@ extern "C" {
 
 /* Exported types ------------------------------------------------------------*/
 
+
 /* Exported macro ------------------------------------------------------------*/
 
 /* Exported functions prototypes ---------------------------------------------*/
@@ -33,4 +35,5 @@ extern "C" {
 #ifdef __cplusplus
 }
 #endif
+
 #endif /* __MX_FILEX_INTERFACES_H__ */

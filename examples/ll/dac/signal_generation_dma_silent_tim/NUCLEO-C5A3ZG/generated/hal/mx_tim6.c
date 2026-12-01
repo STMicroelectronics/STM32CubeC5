@@ -40,8 +40,15 @@ TIM_TypeDef *mx_tim6_init(void)
   LL_TIM_SetAutoReload(TIM6, 2399);
   /* LL_TIM_SetClockSource(TIM6, LL_TIM_CLK_INTERNAL); */ /* Configuration matches register reset state at startup. */
 
+  /* Disable update interrupt with update generation (UG)
+     by changing update request source (URS) to avoid update flag (UIF) */
+  LL_TIM_SetUpdateSource(TIM6, LL_TIM_UPDATESOURCE_COUNTER);
+  /* Generate an update event to reload the prescaler
+     and the repetition counter (if applicable) values immediately */
+  LL_TIM_GenerateEvent_UPDATE(TIM6);
+
   /* Update Event Management */
-  /* LL_TIM_SetUpdateSource(TIM6, LL_TIM_UPDATESOURCE_REGULAR); */ /* Configuration matches register reset state at startup. */
+  LL_TIM_SetUpdateSource(TIM6, LL_TIM_UPDATESOURCE_REGULAR);
   /* LL_TIM_EnableUpdateEvent(TIM6); */ /* Configuration matches register reset state at startup. */
 
   /* Master Mode Configuration */

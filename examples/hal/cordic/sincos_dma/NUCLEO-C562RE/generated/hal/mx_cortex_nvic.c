@@ -1,19 +1,20 @@
 /**
   ******************************************************************************
   * @file           : mx_cortex_nvic.c
-  * @brief          : STM32 CORTEX NVIC body
+  * @brief          : CORTEX_NVIC Peripheral initialization
   ******************************************************************************
   * @attention
   *
   * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
-  * This software is licensed under terms that can be found in the LICENSE file
-  * in the root directory of this software component.
-  * If no LICENSE file comes with this software, it is provided AS-IS.
+  * This software is licensed under terms that can be found in the mx_stm32c5xx_hal_drivers_license.md file
+  * in the same directory as the generated code.
+  * If no mx_stm32c5xx_hal_drivers_license.md file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
+
 /* Includes ------------------------------------------------------------------*/
 #include "mx_cortex_nvic.h"
 
@@ -22,50 +23,23 @@
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
 /* Private functions prototype------------------------------------------------*/
+/* Exported variables by reference--------------------------------------------*/
 
-/* Exported functions --------------------------------------------------------*/
+/******************************************************************************/
+/* Exported functions for CORTEX_NVIC in HAL layer */
+/******************************************************************************/
 system_status_t mx_cortex_nvic_init(void)
 {
   /* Configure the Priority grouping */
-  HAL_CORTEX_NVIC_SetPriorityGrouping(HAL_CORTEX_NVIC_PRIORITY_GROUP_4);
+  /* Priority grouping cannot be changed for the time being as hardcoded inside HAL_Init() */
+
+  /* Configure the Priority of timebase */
+  HAL_CORTEX_NVIC_SetPriority(SysTick_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_15, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
+
+  /* update variables used for timebase with new priorities */
+  uwTickPrio = 15;
+  uwTicksubPrio = 0;
+  uwPrioGroup = 0;
 
   return SYSTEM_OK;
 }
-
-/******************************************************************************/
-/*                            Systick Handler                                 */
-/******************************************************************************/
-/**
-  * @brief  This function handles SysTick Handler.
-  */
-void SysTick_Handler(void)
-{
-  HAL_IncTick();
-  HAL_CORTEX_SYSTICK_IRQHandler();
-}
-
-/******************************************************************************/
-/*                              NMI Handler                                   */
-/******************************************************************************/
-/**
-  * @brief  This function handles NMI Handler.
-  */
-void NMI_IRQHandler(void)
-{
-
-  // user code if required
-  while(1);
-}
-
-/**
-  * @brief  This function handles SysTick Handler.
-  */
-/*void NonMaskableInt_IRQHandler(void)
-{
-  HAL_FLASH_ITF_NMI_IRQHandler();
-  HAL_FLASH_ITF_NMI_ECC_IRQHandler();
-  HAL_RCC_NMI_IRQHandler();
-  HAL_RAMCFG_NMI_IRQHandler();
-}*/
-
-/* IRQ handler for PPPi are generated inside mx_pppi.c */

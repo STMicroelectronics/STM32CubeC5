@@ -96,11 +96,9 @@ UINT app_usbx_device_init(VOID)
 {
   UINT status = UX_SUCCESS;
   USB_DESCRIPTOR                    usbd_desc;
-  ULONG                             report_desc_len;
-  UX_DEVICE_CLASS_VIDEO_PARAMETER   video_parameter;
+  UX_DEVICE_CLASS_VIDEO_PARAMETER   video_parameter = {0};
   static UX_DEVICE_CLASS_VIDEO_STREAM_PARAMETER video_stream_parameter[USBD_VIDEO_STREAM_NUMBER] = {0};
-  report_desc_len = sizeof(video_parameter);
-  usb_device_descriptor_register_class(USBD_CLASS_TYPE_VIDEO, video_interface_app, &report_desc_len);
+  usb_device_descriptor_register_class(USBD_CLASS_TYPE_VIDEO, video_interface, UX_NULL);
 
   usb_device_descriptor_get_framework(&usbd_desc);
 
@@ -125,15 +123,14 @@ UINT app_usbx_device_init(VOID)
   video_stream_parameter[0].ux_device_class_video_stream_parameter_callbacks.ux_device_class_video_stream_request      = usbd_video_stream_request;
   video_stream_parameter[0].ux_device_class_video_stream_parameter_max_payload_buffer_nb                               = USBD_VIDEO_PAYLOAD_BUFFER_NUMBER;
   video_stream_parameter[0].ux_device_class_video_stream_parameter_max_payload_buffer_size                             = usbd_video_stream_get_max_payload_buffer_size();
+  video_stream_parameter[0].ux_device_class_video_stream_parameter_thread_entry                                        = ux_device_class_video_write_thread_entry;
+  video_stream_parameter[0].ux_device_class_video_stream_parameter_thread_stack_size                                   = UX_DEVICE_CLASS_VIDEO_THREAD_STACK_SIZE;
 
   /* Set the parameters for Video device */
   video_parameter.ux_device_class_video_parameter_streams_nb                                                           = USBD_VIDEO_STREAM_NUMBER;
   video_parameter.ux_device_class_video_parameter_streams                                                              = video_stream_parameter;
   video_parameter.ux_device_class_video_parameter_callbacks.ux_slave_class_video_instance_activate                     = usbd_video_activate;
   video_parameter.ux_device_class_video_parameter_callbacks.ux_slave_class_video_instance_deactivate                   = usbd_video_deactivate;
-
-  video_stream_parameter[0].ux_device_class_video_stream_parameter_thread_entry      = ux_device_class_video_write_thread_entry;
-  video_stream_parameter[0].ux_device_class_video_stream_parameter_thread_stack_size = UX_DEVICE_CLASS_VIDEO_THREAD_STACK_SIZE;
 
   /* Initialize the device video class */
   status = ux_device_stack_class_register(_ux_system_device_class_video_name,
@@ -155,6 +152,7 @@ UINT app_usbx_device_init(VOID)
   }
   return UX_SUCCESS;
 }
+
 
 /**
   * @brief  Application USBX Device De-Initialization.
@@ -218,7 +216,6 @@ VOID app_ux_device_thread_entry(void *argument)
       return;
     }
   }
-
   /* Suspend the USB device thread */
   vTaskSuspend(ux_device_app_thread);
 }

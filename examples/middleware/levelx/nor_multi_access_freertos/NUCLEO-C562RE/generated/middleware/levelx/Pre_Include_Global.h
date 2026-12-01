@@ -8,7 +8,7 @@
 
 
 // RTE Content
-#if (CMSIS_USE_generated_File_System_STM32CubeMX2_Config_LevelX_2_1_0)
+#if (CMSIS_USE_generated_File_System_STM32CubeMX2_Config_LevelX_2_2_1)
     #define LX_INCLUDE_USER_DEFINE_FILE
 #endif
 

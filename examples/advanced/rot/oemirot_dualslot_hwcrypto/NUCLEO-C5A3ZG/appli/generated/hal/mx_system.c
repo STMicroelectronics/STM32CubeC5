@@ -66,7 +66,8 @@ system_status_t mx_system_init(void)
 
   /* Reset of RCC clock configuration to the default reset state */
   mx_rcc_deinit();
-  
+
+  /* Initialize RCC peripheral */
   if (mx_rcc_init() != SYSTEM_OK)
   {
     return SYSTEM_CLOCK_ERROR;
@@ -96,6 +97,12 @@ system_status_t mx_system_init(void)
     return SYSTEM_PERIPHERAL_ERROR;
   }
 
+  /** SBS */
+  if (mx_sbs_init() != SYSTEM_OK)
+  {
+    return SYSTEM_PERIPHERAL_ERROR;
+  }
+
   /** CRC */
   if (mx_crc_init() == NULL)
   {
@@ -109,7 +116,6 @@ system_status_t mx_system_init(void)
 
   return SYSTEM_OK;
 }
-
 /******************************************************************************/
 /*                            Systick Handler                                 */
 /******************************************************************************/

@@ -43,7 +43,7 @@ extern "C" {
 /* Advanced Trace UART handle accessor. */
 #define ADV_TRACE_UART_GETHANDLE      mx_usart2_uart_gethandle
 
-
+#define MX_VERBOSE_LEVEL_0  (0)  /*!< Initial verbose level. */
 #define MX_TS_OFF                               (0)  /*!< Log without timestamp. */
 
 
@@ -67,6 +67,7 @@ system_status_t mx_adv_trace_init(void);
   * @note   Override this function to handle received data in the application.
   */
 void adv_trace_rx_user_callback(uint8_t *p_data, uint16_t size_byte, uint8_t error);
+
 
 
 #ifdef __cplusplus

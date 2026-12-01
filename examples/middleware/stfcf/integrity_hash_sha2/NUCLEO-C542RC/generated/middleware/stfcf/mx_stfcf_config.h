@@ -32,7 +32,6 @@ extern "C" {
 #include STFCF_USER_CONFIG_FILE
 #endif /* STFCF_USER_CONFIG_FILE */
 
-
 /* Exported constants --------------------------------------------------------*/
 #define STFCF_KEY_LOCATION PSA_KEY_LOCATION_LOCAL_STORAGE
 

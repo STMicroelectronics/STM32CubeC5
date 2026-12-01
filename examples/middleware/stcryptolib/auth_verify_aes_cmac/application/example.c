@@ -75,34 +75,18 @@ uint8_t Computed_Tag[sizeof(Expected_Tag)];
 
 
 /* Private functions prototype -----------------------------------------------*/
-/** ########## Step 1 ##########
-  * The applicative code initializes the STM32 Cryptographic library.
-  */
 app_status_t app_init(void)
 {
-  app_status_t return_status = EXEC_STATUS_ERROR;
-
-  if (cmox_initialize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    PRINTF("[ERROR] Step 1: STM32 Cryptographic library initialization ERROR.\n");
-    return_status = EXEC_STATUS_ERROR;
-  }
-  else
-  {
-    PRINTF("[INFO] Step 1: STM32 Cryptographic library initialization COMPLETED.\n");
-    return_status = EXEC_STATUS_INIT_OK;
-  }
-
-  return return_status;
+  return EXEC_STATUS_INIT_OK;
 } /* end app_init */
 
 
-/** ########## Step 2 ##########
+/** ########## Step 1 ##########
   * Demonstrates how to use the STM32 Cryptographic library to authenticate and to verify
   * a message using the AES CMAC algorithm.
   * This step is scheduled as follows:
-  * Step 2.1: Computes and verifies the message using single API call method.
-  * Step 2.2: Computes and verifies the message using multiple API calls method.
+  * Step 1.1: Computes and verifies the message using single API call method.
+  * Step 1.2: Computes and verifies the message using multiple API calls method.
   */
 app_status_t app_process(void)
 {
@@ -116,7 +100,7 @@ app_status_t app_process(void)
   /* Fault check verification variable */
   uint32_t fault_check = CMOX_MAC_AUTH_FAIL;
 
-  /** ########## Step 2.1 ##########
+  /** ########## Step 1.1 ##########
     * Computes and verifies the message using single API call method.
     */
 
@@ -158,10 +142,10 @@ app_status_t app_process(void)
   {
     goto _app_process_exit;
   }
-  PRINTF("[INFO] Step 2.1: Compute and verify the message using single API call method COMPLETED.\n");
+  PRINTF("[INFO] Step 1.1: Compute and verify the message using single API call method COMPLETED.\n");
 
   /**
-    * ########## Step 2.2 ##########
+    * ########## Step 1.2 ##########
     * Computes and verifies the message using multiple API calls method.
     */
 
@@ -320,7 +304,7 @@ app_status_t app_process(void)
   {
     goto _app_process_exit;
   }
-  PRINTF("[INFO] Step 2.2: Compute and verify the message using multiple API calls method COMPLETED.\n");
+  PRINTF("[INFO] Step 1.2: Compute and verify the message using multiple API calls method COMPLETED.\n");
 
   /* Cleanup the context */
   retval = cmox_mac_cleanup(mac_ctx);
@@ -335,18 +319,7 @@ _app_process_exit:
 } /* end app_process */
 
 
-/** ########## Step 3 ##########
-  * Deinitializes STM32 Cryptographic library before leaving the scenario.
-  */
 app_status_t app_deinit(void)
 {
-  /* No more need of cryptographic services, finalize STM32 Cryptographic library */
-  if (cmox_finalize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    return EXEC_STATUS_ERROR;
-  }
-
-  PRINTF("[INFO] Step 3: STM32 Cryptographic library deinitialization COMPLETED.\n");
-
   return EXEC_STATUS_OK;
 } /* end app_deinit */

@@ -35,49 +35,49 @@ LPTIM_TypeDef *mx_lptim1_init(void)
   /* ### LPTIM1 GPIO Configuration ########################### */
 
   /* GPIO Clocks activation */
-  LL_AHB2_GRP1_EnableClock(LL_AHB2_GRP1_PERIPH_GPIOA | LL_AHB2_GRP1_PERIPH_GPIOB);
+  LL_AHB2_GRP1_EnableClock(LL_AHB2_GRP1_PERIPH_GPIOB | LL_AHB2_GRP1_PERIPH_GPIOA);
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA15    ------>   LPTIM1_ETR   ------>  NETR16_2
+       PB13    ------>   LPTIM1_CH1
     **/
 
   /* Configure IO output speed (Low, Medium, High or Very-High) */
-  /* LL_GPIO_SetPinSpeed(NETR16_2_PORT, NETR16_2_PIN, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinSpeed(GPIOB, LL_GPIO_PIN_13, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
 
   /* Configure IO output type (Push-Pull or Open-Drain) */
-  /* LL_GPIO_SetPinOutputType(NETR16_2_PORT, NETR16_2_PIN, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinOutputType(GPIOB, LL_GPIO_PIN_13, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
 
   /* Activate the Pull-up, Pull-down resistor, or No pull for the current IO */
-  LL_GPIO_SetPinPull(NETR16_2_PORT, NETR16_2_PIN, LL_GPIO_PULL_NO);
+  /* LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_13, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
 
   /* Configure the Alternate Function in current IO */
-  LL_GPIO_SetAFPin_8_15(NETR16_2_PORT, NETR16_2_PIN, LL_GPIO_AF_3);
+  LL_GPIO_SetAFPin_8_15(GPIOB, LL_GPIO_PIN_13, LL_GPIO_AF_3);
 
   /* Configure IO direction mode (Input, Output, Alternate or Analog) */
-  /* LL_GPIO_SetPinMode(NETR16_2_PORT, NETR16_2_PIN, LL_GPIO_MODE_ALTERNATE); */ /* Configuration matches register reset state at startup. */
+  LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_13, LL_GPIO_MODE_ALTERNATE);
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PB13    ------>   LPTIM1_CH1   ------>  PB13
+       PA15    ------>   LPTIM1_ETR
     **/
 
   /* Configure IO output speed (Low, Medium, High or Very-High) */
-  /* LL_GPIO_SetPinSpeed(PB13_PORT, PB13_PIN, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_15, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
 
   /* Configure IO output type (Push-Pull or Open-Drain) */
-  /* LL_GPIO_SetPinOutputType(PB13_PORT, PB13_PIN, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinOutputType(GPIOA, LL_GPIO_PIN_15, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
 
   /* Activate the Pull-up, Pull-down resistor, or No pull for the current IO */
-  /* LL_GPIO_SetPinPull(PB13_PORT, PB13_PIN, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
+  LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_15, LL_GPIO_PULL_NO);
 
   /* Configure the Alternate Function in current IO */
-  LL_GPIO_SetAFPin_8_15(PB13_PORT, PB13_PIN, LL_GPIO_AF_3);
+  LL_GPIO_SetAFPin_8_15(GPIOA, LL_GPIO_PIN_15, LL_GPIO_AF_3);
 
   /* Configure IO direction mode (Input, Output, Alternate or Analog) */
-  LL_GPIO_SetPinMode(PB13_PORT, PB13_PIN, LL_GPIO_MODE_ALTERNATE);
+  /* LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_15, LL_GPIO_MODE_ALTERNATE); */ /* Configuration matches register reset state at startup. */
 
   LL_RCC_SetLPTIMClockSource(LL_RCC_LPTIM1_CLKSOURCE_LSI);
 
@@ -87,9 +87,19 @@ LPTIM_TypeDef *mx_lptim1_init(void)
   LL_LPTIM_Enable(LPTIM1);
   LL_LPTIM_WRITE_REG(LPTIM1, ICR, LL_LPTIM_FLAG_ALL);
   LL_LPTIM_SetRepetition(LPTIM1, 0x0000);
+
+  /* Infinite loop */
+  do
+  {
+  }
   while (LL_LPTIM_IsActiveFlag_REPOK(LPTIM1) == 0);
   LL_LPTIM_ClearFlag_REPOK(LPTIM1);
   LL_LPTIM_SetAutoReload(LPTIM1, 0x1F);
+
+  /* Infinite loop */
+  do
+  {
+  }
   while (LL_LPTIM_IsActiveFlag_ARROK(LPTIM1) == 0);
   LL_LPTIM_ClearFlag_ARROK(LPTIM1);
   LL_LPTIM_Disable(LPTIM1);
@@ -102,6 +112,11 @@ LPTIM_TypeDef *mx_lptim1_init(void)
   LL_LPTIM_Enable(LPTIM1);
   LL_LPTIM_WRITE_REG(LPTIM1, ICR, LL_LPTIM_ISR_CMP1OK);
   LL_LPTIM_OC_SetCompareCH1(LPTIM1, 16);
+
+  /* Infinite loop */
+  do
+  {
+  }
   while (LL_LPTIM_IsActiveFlag_CMP1OK(LPTIM1) == 0);
   LL_LPTIM_ClearFlag_CMP1OK(LPTIM1);
   LL_LPTIM_Disable(LPTIM1);
@@ -124,45 +139,45 @@ void mx_lptim1_deinit(void)
 
   LL_APB3_GRP1_DisableClock(LL_APB3_GRP1_PERIPH_LPTIM1);
   /* deinit GPIO configuration */
-  /* ### GPIO deinitialization of LPTIM1: LPTIM1_ETR ########################### */
-
-  /* Configure IO in Analog Mode */
-  LL_GPIO_SetPinMode(NETR16_2_PORT, NETR16_2_PIN, LL_GPIO_MODE_ANALOG);
-
-  /* Configure the default Alternate Function in current IO */
-  LL_GPIO_SetAFPin_8_15(NETR16_2_PORT, NETR16_2_PIN, LL_GPIO_AF_0);
-
-  /* Configure the default value for IO Speed */
-  LL_GPIO_SetPinSpeed(NETR16_2_PORT, NETR16_2_PIN, LL_GPIO_SPEED_FREQ_LOW);
-
-  /* Configure the default value IO Output Type */
-  LL_GPIO_SetPinOutputType(NETR16_2_PORT, NETR16_2_PIN, LL_GPIO_OUTPUT_PUSHPULL);
-
-  /* Deactivate the Pull-up and Pull-down resistor for the current IO */
-  LL_GPIO_SetPinPull(NETR16_2_PORT, NETR16_2_PIN, LL_GPIO_PULL_NO);
-
-  /* Reset the IO output state */
-  LL_GPIO_WriteOutputPin(NETR16_2_PORT, NETR16_2_PIN, LL_GPIO_PIN_RESET);
-
   /* ### GPIO deinitialization of LPTIM1: LPTIM1_CH1 ########################### */
 
   /* Configure IO in Analog Mode */
-  LL_GPIO_SetPinMode(PB13_PORT, PB13_PIN, LL_GPIO_MODE_ANALOG);
+  LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_13, LL_GPIO_MODE_ANALOG);
 
   /* Configure the default Alternate Function in current IO */
-  LL_GPIO_SetAFPin_8_15(PB13_PORT, PB13_PIN, LL_GPIO_AF_0);
+  LL_GPIO_SetAFPin_8_15(GPIOB, LL_GPIO_PIN_13, LL_GPIO_AF_0);
 
   /* Configure the default value for IO Speed */
-  LL_GPIO_SetPinSpeed(PB13_PORT, PB13_PIN, LL_GPIO_SPEED_FREQ_LOW);
+  LL_GPIO_SetPinSpeed(GPIOB, LL_GPIO_PIN_13, LL_GPIO_SPEED_FREQ_LOW);
 
   /* Configure the default value IO Output Type */
-  LL_GPIO_SetPinOutputType(PB13_PORT, PB13_PIN, LL_GPIO_OUTPUT_PUSHPULL);
+  LL_GPIO_SetPinOutputType(GPIOB, LL_GPIO_PIN_13, LL_GPIO_OUTPUT_PUSHPULL);
 
   /* Deactivate the Pull-up and Pull-down resistor for the current IO */
-  LL_GPIO_SetPinPull(PB13_PORT, PB13_PIN, LL_GPIO_PULL_NO);
+  LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_13, LL_GPIO_PULL_NO);
 
   /* Reset the IO output state */
-  LL_GPIO_WriteOutputPin(PB13_PORT, PB13_PIN, LL_GPIO_PIN_RESET);
+  LL_GPIO_WriteOutputPin(GPIOB, LL_GPIO_PIN_13, LL_GPIO_PIN_RESET);
+
+  /* ### GPIO deinitialization of LPTIM1: LPTIM1_ETR ########################### */
+
+  /* Configure IO in Analog Mode */
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_15, LL_GPIO_MODE_ANALOG);
+
+  /* Configure the default Alternate Function in current IO */
+  LL_GPIO_SetAFPin_8_15(GPIOA, LL_GPIO_PIN_15, LL_GPIO_AF_0);
+
+  /* Configure the default value for IO Speed */
+  LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_15, LL_GPIO_SPEED_FREQ_LOW);
+
+  /* Configure the default value IO Output Type */
+  LL_GPIO_SetPinOutputType(GPIOA, LL_GPIO_PIN_15, LL_GPIO_OUTPUT_PUSHPULL);
+
+  /* Deactivate the Pull-up and Pull-down resistor for the current IO */
+  LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_15, LL_GPIO_PULL_NO);
+
+  /* Reset the IO output state */
+  LL_GPIO_WriteOutputPin(GPIOA, LL_GPIO_PIN_15, LL_GPIO_PIN_RESET);
 
   /* Disable the LPTIM global interruption */
   NVIC_DisableIRQ(LPTIM1_IRQn);

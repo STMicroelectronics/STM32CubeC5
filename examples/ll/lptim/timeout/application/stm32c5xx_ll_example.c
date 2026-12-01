@@ -49,9 +49,9 @@ inline system_status_t LPTIM_Start_IT(void)
 #endif /* USE_LL_APP_TIMEOUT */
   system_status_t return_status = SYSTEM_OK;
 
-  LL_LPTIM_Enable(MX_LPTIMx);
-
   LL_LPTIM_EnableTimeout(MX_LPTIMx);
+
+  LL_LPTIM_Enable(MX_LPTIMx);
 
   LL_LPTIM_EnableIT(MX_LPTIMx, LL_LPTIM_DIER_CC1IE);
 

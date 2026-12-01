@@ -87,15 +87,15 @@ extern "C" {
 
 /* Defined, this value represents how many ticks per seconds for a specific hardware platform.
    The default is 1000 indicating 1 tick per millisecond.  */
-/* #define UX_PERIODIC_RATE 100 */
+#define UX_PERIODIC_RATE 100
 
 /* Define control transfer timeout value in millisecond.
    The default is 10000 milliseconds.  */
-/* #define UX_CONTROL_TRANSFER_TIMEOUT 10000 */
+#define UX_CONTROL_TRANSFER_TIMEOUT 10000
 
 /* Define non control transfer timeout value in millisecond.
    The default is 50000 milliseconds.  */
-/* #define UX_NON_CONTROL_TRANSFER_TIMEOUT 50000 */
+#define UX_NON_CONTROL_TRANSFER_TIMEOUT 50000
 
 /* Defined, this value forces the memory allocation scheme to enforce alignment
    of memory with the UX_SAFE_ALIGN field.
@@ -104,10 +104,11 @@ extern "C" {
 
 /* Defined, this value represents the size of the log pool.
 */
-/* #define UX_DEBUG_LOG_SIZE (16 * 1024) */
+#define UX_DEBUG_LOG_SIZE 16384
 /* Defined, this value represents minimal allocated memory alignment in number of bytes.
-   The default is UX_ALIGN_8 (0x07) to align allocated memory to 8 bytes.  */
-/* #define UX_ALIGN_MIN UX_ALIGN_8 */
+   The default is UX_ALIGN_8 (0x07) to align allocated memory to 8 bytes.
+   USBX expects an alignment mask, so convert the configured byte count to bytes - 1.  */
+#define UX_ALIGN_MIN (8U - 1U)
 
 /* Defined, the _name in structs are referenced by pointer instead of by contents.
    By default the _name is an array of string that saves characters, the contents are compared to confirm match.
@@ -116,10 +117,10 @@ extern "C" {
 /* #define UX_NAME_REFERENCED_BY_POINTER */
 /* Defined, this value is the maximum number of classes in the device stack that can be loaded by
    USBX. */
-/* #define UX_MAX_SLAVE_CLASS_DRIVER 2 */
+#define UX_MAX_SLAVE_CLASS_DRIVER 2
 
 /* Defined, this value is the maximum number of interfaces in the device framework.  */
-/* #define UX_MAX_SLAVE_INTERFACES 16 */
+#define UX_MAX_SLAVE_INTERFACES 16
 
 /* Defined, this value represents the current number of SCSI logical units represented in the device
    storage class driver.  */
@@ -127,13 +128,13 @@ extern "C" {
 
 /* Defined, this value represents the maximum number of bytes received on a control endpoint in
    the device stack. The default is 256 bytes but can be reduced in memory constrained environments.  */
-/* #define UX_SLAVE_REQUEST_CONTROL_MAX_LENGTH 256 */
+#define UX_SLAVE_REQUEST_CONTROL_MAX_LENGTH 256
 
 /* Defined, this value represents the maximum number of bytes that can be received or transmitted
    on any endpoint. This value cannot be less than the maximum packet size of any endpoint. The default
    is 4096 bytes but can be reduced in memory constrained environments. For cd-rom support in the storage
    class, this value cannot be less than 2048.  */
-/* #define UX_SLAVE_REQUEST_DATA_MAX_LENGTH 2048 */
+#define UX_SLAVE_REQUEST_DATA_MAX_LENGTH 2048
 
 /* Defined, this value will only enable the device side of usbx.  */
 #define UX_DEVICE_SIDE_ONLY
@@ -144,12 +145,12 @@ extern "C" {
 /* Works if ux_device_initialize_framework_scan_disable is defined.
    This value represents max number of endpoints (except EP0) activated at the same time.
  */
-/* #define UX_MAX_DEVICE_ENDPOINTS 6 */
+#define UX_MAX_DEVICE_ENDPOINTS 6
 
 /* Works if ux_device_initialize_framework_scan_disable is defined.
    This value represents max number of interfaces activated at the same time.
  */
-/* #define UX_MAX_DEVICE_INTERFACES 6 */
+#define UX_MAX_DEVICE_INTERFACES 6
 
 /* Defined, this macro enables device bi-directional-endpoint support.  */
 #define UX_DEVICE_BIDIRECTIONAL_ENDPOINT_SUPPORT
@@ -158,7 +159,7 @@ extern "C" {
    0 - The default, endpoint buffer is managed by core stack. Each endpoint takes ux_slave_request_data_max_length bytes.
    1 - Endpoint buffer managed by classes. In this case not all endpoints consume ux_slave_request_data_max_length bytes.
 */
-/* #define UX_DEVICE_ENDPOINT_BUFFER_OWNER 0 */
+#define UX_DEVICE_ENDPOINT_BUFFER_OWNER 0
 
 /* Defined, this enables processing of Get String Descriptor requests with zero Language ID.
    The first language ID in the language ID framework will be used if the request has a zero

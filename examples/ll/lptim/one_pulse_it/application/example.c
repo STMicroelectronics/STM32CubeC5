@@ -60,6 +60,7 @@ app_status_t app_process(void)
 {
   app_status_t return_status = EXEC_STATUS_ERROR;
 
+
   while (RepetitionCountUnderflow != 1U)
   {
     /** Put the CPU in Wait For Interrupt state. An LPTIM interrupt or a SystTick interrupt can wake up the CPU.
@@ -69,7 +70,13 @@ app_status_t app_process(void)
     __WFI();
   }
 
-  if (PulseCount == LPTIM_GetRepetitionCounter() + 1U)
+  /** Capture the expected pulse count once into a stable local. The final compare-match (CC1IF) and the update event
+    * are raised almost simultaneously, so this decouples the comparison target from interrupt timing and keeps the
+    * self-check deterministic across optimization levels.
+    */
+  uint32_t expected_pulses = LPTIM_GetRepetitionCounter() + 1U;
+
+  if (PulseCount == expected_pulses)
   {
     return_status = EXEC_STATUS_OK;
   }

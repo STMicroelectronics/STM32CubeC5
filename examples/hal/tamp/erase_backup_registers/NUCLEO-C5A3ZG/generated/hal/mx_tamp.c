@@ -17,7 +17,6 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "mx_tamp.h"
-#include "mx_rcc.h"
 
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
@@ -33,7 +32,6 @@ system_status_t mx_tamp_init(void)
 {
   hal_tamp_passive_config_t             p_passive_global_config;
   hal_tamp_passive_individual_config_t  p_passive_indiv_config;
-
   /* Disable RTC Domain Write Protection */
   HAL_PWR_DisableRTCDomainWriteProtection();
 
@@ -58,7 +56,7 @@ system_status_t mx_tamp_init(void)
     return SYSTEM_PERIPHERAL_ERROR;
   }
 
-  /* Enable the interruption for TAMP */
+  /* Enable the interrupt for TAMP */
   HAL_CORTEX_NVIC_SetPriority(TAMP_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
   HAL_CORTEX_NVIC_EnableIRQ(TAMP_IRQn);
 
@@ -67,7 +65,7 @@ system_status_t mx_tamp_init(void)
 
 void mx_tamp_deinit(void)
 {
-  /* Disable the interuption for TAMP */
+  /* Disable the interrupt for TAMP */
   HAL_CORTEX_NVIC_DisableIRQ(TAMP_IRQn);
 }
 

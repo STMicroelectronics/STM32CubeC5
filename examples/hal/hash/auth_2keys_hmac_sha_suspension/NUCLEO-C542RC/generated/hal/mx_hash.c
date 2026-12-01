@@ -80,3 +80,4 @@ void HASH_IRQHandler(void)
 {
   HAL_HASH_IRQHandler(&hHASH);
 }
+

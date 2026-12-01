@@ -69,11 +69,7 @@ UINT app_usbx_deinit(VOID)
   */
 VOID app_usbx_process(VOID)
 {
-  if (app_usbx_device_process() != UX_SUCCESS)
-  {
-    return;
-  }
-
+  app_usbx_device_process();
 }
 
 /**

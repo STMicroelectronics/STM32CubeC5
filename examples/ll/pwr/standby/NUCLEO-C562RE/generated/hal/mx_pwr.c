@@ -24,20 +24,20 @@
 /* Private functions prototype------------------------------------------------*/
 
 /******************************************************************************/
-/* Exported functions for PWR in LL layer */
+/* Exported functions for PWR in LL layer                                    */
 /******************************************************************************/
 
 system_status_t mx_pwr_init(void)
 {
   /****************************************************************************/
-  /* Wakeup Pins Configurations                                               */
+  /* Wake-up pins configuration                                               */
   /****************************************************************************/
-  /* Configuration of selected Wakeup pins with pull NO and HIGH polarity */
+  /* Configuration of selected wake-up pins with pull NO and HIGH polarity */
   /* LL_PWR_SetWakeUpPinPolarity(LL_PWR_WAKEUP_PIN_4, LL_PWR_WAKEUP_PIN_POLARITY_HIGH); */ /* Configuration matches register reset state at startup. */
   /* LL_PWR_SetWakeUpPinPull(LL_PWR_WAKEUP_PIN_4, LL_PWR_WAKEUP_PIN_PULL_NO); */ /* Configuration matches register reset state at startup. */
 
   /****************************************************************************/
-  /* Enable all configured Wakeup Pins                                        */
+  /* Enable all configured wake-up pins                                       */
   /****************************************************************************/
   LL_PWR_EnableWakeUpPin(LL_PWR_WAKEUP_PIN_4);
 
@@ -47,7 +47,7 @@ system_status_t mx_pwr_init(void)
 system_status_t mx_pwr_deinit(void)
 {
   /****************************************************************************/
-  /* Disable all configured Wakeup Pins                                       */
+  /* Disable all configured wake-up pins                                      */
   /****************************************************************************/
   LL_PWR_DisableWakeUpPin(LL_PWR_WAKEUP_PIN_4);
 

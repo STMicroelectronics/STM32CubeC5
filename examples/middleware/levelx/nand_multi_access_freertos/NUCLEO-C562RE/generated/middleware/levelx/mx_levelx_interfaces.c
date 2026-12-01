@@ -37,7 +37,7 @@ VOID *mx_lx_nand_flash_driver_0_get_ctx(VOID)
 
   /* Setup the levelx nand flash context */
   nand_flash_driver_0_ctx.nand_flash_flags = STM32_LX_NAND_FLAG_NONE;
-  
+
   nand_flash_driver_0_ctx.nand_flash_get_driver_object = (nand_flash_get_object *)mx_w25n01gvxx_0_getobject;
   nand_flash_driver_0_ctx.nand_flash_op_timeout = W25N01GVXX_SPI_POLL_TIMEOUT;
 

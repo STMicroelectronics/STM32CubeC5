@@ -24,6 +24,7 @@ extern "C" {
 #endif /* __cplusplus */
 
 /* Includes ------------------------------------------------------------------*/
+
 #include "stm32_ll.h"
 #include "mx_def.h"
 

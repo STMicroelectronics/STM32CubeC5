@@ -21,6 +21,7 @@
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
 /* Private macros ------------------------------------------------------------*/
+#define  RNG_DRDY_TIMEOUT_MS            10U
 /* Private variables ---------------------------------------------------------*/
 /* Private functions prototype------------------------------------------------*/
 /* Exported variables by reference--------------------------------------------*/
@@ -30,6 +31,7 @@ static hal_rng_handle_t hRNG;
 /******************************************************************************/
 hal_rng_handle_t *mx_rng_init(void)
 {
+uint32_t tickstart = HAL_GetTick();
   if (HAL_RCC_CK48_SetKernelClkSource(HAL_RCC_CK48_CLK_SRC_HSIDIV3) != HAL_OK)
   {
     return NULL;
@@ -43,7 +45,17 @@ hal_rng_handle_t *mx_rng_init(void)
   }
 
   /* Code HAL_RNG_Config....*/
-
+  HAL_RNG_SetCandidateGermanBSIConfig(&hRNG);
+  LL_RNG_Enable(RNG);
+  while (LL_RNG_IsActiveFlag_DRDY(RNG) == 0U)
+  {
+    /* Check for the timeout */
+    if ((HAL_GetTick() - tickstart) > RNG_DRDY_TIMEOUT_MS)
+    {
+      return NULL;
+    }
+  }
+  LL_RNG_Disable(RNG);
   return &hRNG;
 }
 

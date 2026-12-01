@@ -66,18 +66,18 @@ hal_spi_handle_t *mx_spi1_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA5     ------>   SPI1_SCK   ------>  PA5
-       PA6     ------>   SPI1_MISO   ------>  PA6
-       PA7     ------>   SPI1_MOSI   ------>  PA7
+       PA7     ------>   SPI1_MOSI
+       PA6     ------>   SPI1_MISO
+       PA5     ------>   SPI1_SCK
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_MEDIUM;
   gpio_config.alternate   = HAL_GPIO_AF_5;
-  HAL_GPIO_Init(HAL_GPIOA, PA5_PIN | PA6_PIN | PA7_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_7 | HAL_GPIO_PIN_6 | HAL_GPIO_PIN_5, &gpio_config);
 
   /* Enable the interrupt for SPI */
   HAL_CORTEX_NVIC_SetPriority(SPI1_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
@@ -98,7 +98,7 @@ void mx_spi1_deinit(void)
   HAL_RCC_SPI1_DisableClock();
 
   /* De-initialize all GPIOA pins associated with SPI1 */
-  HAL_GPIO_DeInit(HAL_GPIOA, PA5_PIN | PA6_PIN | PA7_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_5 | HAL_GPIO_PIN_6 | HAL_GPIO_PIN_7);
 }
 
 hal_spi_handle_t *mx_spi1_gethandle(void)

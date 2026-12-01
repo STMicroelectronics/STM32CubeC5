@@ -2,7 +2,7 @@
 
 # __Example: *freertos_low_power*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -65,12 +65,21 @@ This section describes the exact hardware configurations of your project.
 
   The `TIM6`, is used as a separate timebase for the HAL.
 
-  | Board pin   | MCU pin | Signal name       | ARDUINO pin |
-  | :---:       | :---:   | :---:             | :---:       |
-  | CN5-6       | PA5     | MX_STATUS_LED     | D13         |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
 </details>
+
+
+
+
+
+
 
 ## __4. Troubleshooting__
 
@@ -89,4 +98,3 @@ Copyright (c) 2026 STMicroelectronics.
 This software is licensed under terms that can be found in the LICENSE file in the root directory
 of this software component.
 If no LICENSE file comes with this software, it is provided AS-IS.
-

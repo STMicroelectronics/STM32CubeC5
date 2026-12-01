@@ -41,11 +41,11 @@ hal_tim_handle_t *mx_tim2_init(void)
 
   /* Timer configuration to reach the output frequency at 1 kHz */
   hal_tim_config_t config;
+  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   config.prescaler              = 143;
   config.counter_mode           = HAL_TIM_COUNTER_UP;
   config.period                 = 0x3E7;
   config.repetition_counter     = 0;
-  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   if (HAL_TIM_SetConfig(&hTIM2, &config) != HAL_OK)
   {
     return NULL;
@@ -110,7 +110,7 @@ hal_tim_handle_t *mx_tim2_init(void)
   {
     return NULL;
   }
-  /* Master Mode Configuration */
+
   /* ### TIM2 GPIO Configuration ########################### */
   /* GPIO Clocks activation */
   HAL_RCC_GPIOB_EnableClock();
@@ -118,28 +118,28 @@ hal_tim_handle_t *mx_tim2_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PB3     ------>   TIM2_CH2   ------>  DBGIN_SWO
-    **/
-  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
-  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
-  gpio_config.pull        = HAL_GPIO_PULL_NO;
-  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_VERY_HIGH;
-  gpio_config.alternate   = HAL_GPIO_AF_1;
-  HAL_GPIO_Init(DBGIN_SWO_PORT, DBGIN_SWO_PIN, &gpio_config);
-
-  /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
-
-       PB10    ------>   TIM2_CH3   ------>  PB10
+       PB10    ------>   TIM2_CH3
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_1;
-  HAL_GPIO_Init(PB10_PORT, PB10_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOB, HAL_GPIO_PIN_10, &gpio_config);
+
+  /**
+    [GPIO Pin] ------> [Signal Name]
+
+       PB3     ------>   TIM2_CH2
+    **/
+  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
+  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
+  gpio_config.pull        = HAL_GPIO_PULL_NO;
+  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_VERY_HIGH;
+  gpio_config.alternate   = HAL_GPIO_AF_1;
+  HAL_GPIO_Init(HAL_GPIOB, HAL_GPIO_PIN_3, &gpio_config);
 
   return &hTIM2;
 }
@@ -153,7 +153,7 @@ void mx_tim2_deinit(void)
   HAL_RCC_TIM2_Reset();
 
   /* De-initialize all GPIOB pins associated with TIM2 */
-  HAL_GPIO_DeInit(HAL_GPIOB, DBGIN_SWO_PIN | PB10_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOB, HAL_GPIO_PIN_3 | HAL_GPIO_PIN_10);
 }
 
 hal_tim_handle_t *mx_tim2_gethandle(void)

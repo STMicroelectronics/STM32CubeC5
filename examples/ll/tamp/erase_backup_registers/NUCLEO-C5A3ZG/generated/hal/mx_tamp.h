@@ -30,10 +30,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 #define USE_TAMP
-
-/** Primary aliases for TAMP_IN1 pin */
-#define PC13_PORT                             GPIOC
-#define PC13_PIN                              LL_GPIO_PIN_13
 /******************************************************************************/
 /* Exported defines for TAMP in LL layer */
 /******************************************************************************/

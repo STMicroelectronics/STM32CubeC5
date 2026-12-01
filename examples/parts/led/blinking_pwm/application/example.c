@@ -1,7 +1,7 @@
 /**
   ******************************************************************************
   * file           : example.c
-  * brief          : led blinking driven by pwm example with BSP part led
+  * brief          : led blinking driven by pwm example with led part driver
   ******************************************************************************
   *
   * Copyright (c) 2026 STMicroelectronics.

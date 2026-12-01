@@ -124,20 +124,18 @@ app_status_t app_process(void)
       /* @user: This pin is used to check the stop mode: check the STATUS_WAKE_PIN reset in STOP mode */
       HAL_GPIO_WritePin(MX_STATUS_WAKEUP_PORT, MX_STATUS_WAKEUP_PIN, MX_STATUS_WAKEUP_INACTIVE_STATE);
 
-      /** Suspend Tick increment to prevent WakeUp by Systick interrupt.
-        * Otherwise the Systick interrupt wakes the device up within 1ms (HAL time base).
-        */
-      HAL_SuspendTick();
+      /* Put the CPU in STOP mode. An UART interrupt can wake up the CPU */
+      mx_pwr_enter_low_power();
 
-      /** Put the CPU in STOP mode. An UART interrupt can wake up the CPU*/
-      HAL_PWR_EnterStopMode(HAL_PWR_LOW_PWR_MODE_WFI, HAL_PWR_STOP_MODE);
-
-      /** Resume tick then reconfigure the clock.
-        * Clock configuration needs ticks to manage timeout.
-        */
-      HAL_ResumeTick();
-      mx_clock_config();
-
+      if (mx_pwr_system_was_low_power() == 0U)
+      {
+        goto _app_process_exit;
+      }
+      else
+      {
+        /* Exit from low power mode */
+        mx_pwr_exit_low_power();
+      }
 
       /* @user: This pin is used to check the wakeup: check the STATUS_WAKE_PIN set on wakeup */
       HAL_GPIO_WritePin(MX_STATUS_WAKEUP_PORT, MX_STATUS_WAKEUP_PIN, MX_STATUS_WAKEUP_ACTIVE_STATE);
@@ -192,6 +190,7 @@ app_status_t app_process(void)
 
   } /* end while */
 
+_app_process_exit:
   return return_status;
 } /* end app_process */
 

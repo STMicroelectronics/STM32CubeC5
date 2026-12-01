@@ -80,38 +80,20 @@ const uint8_t Expected_Hash[] =
 uint8_t computed_hash[CMOX_SHA3_512_SIZE]; /* Signature length is modulus size/8U */
 
 /* Private functions prototype -----------------------------------------------*/
-
-/** ########## Step 1 ##########
-  * The applicative code initializes the STM32 Cryptographic library.
-  */
 app_status_t app_init(void)
 {
-  app_status_t return_status = EXEC_STATUS_ERROR;
-
-  /* Initialize STM32 Cryptographic library */
-  if (cmox_initialize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    PRINTF("[ERROR] Step 1: STM32 Cryptographic library initialization ERROR.\n");
-    return_status = EXEC_STATUS_ERROR;
-  }
-  else
-  {
-    PRINTF("[INFO] Step 1: STM32 Cryptographic library initialization COMPLETED.\n");
-    return_status = EXEC_STATUS_INIT_OK;
-  }
-
-  return return_status;
+  return EXEC_STATUS_INIT_OK;
 } /* end app_init */
 
 
-/** ########## Step 2 ##########
+/** ########## Step 1 ##########
   * Demonstrates how to use the STM32 Cryptographic library to digest
   * a message using the SHA3 compliant algorithm in two ways:
   *
   * This step is scheduled as follows:
-  * Step 2.1: Computes the digest using single API call method:
+  * Step 1.1: Computes the digest using single API call method:
   *           Algorithm configuration and execution is done via a single API call.
-  * Step 2.2: Computes the digest using multiple API calls method:
+  * Step 1.2: Computes the digest using multiple API calls method:
   *           Algorithm configuration and execution is done in several API calls,
   *           allowing in particular a piecemeal injection of data to process.
   */
@@ -126,7 +108,7 @@ app_status_t app_process(void)
   /* Index for piecemeal processing */
   uint32_t index;
 
-  /** ########## Step 2.1 ##########
+  /** ########## Step 1.1 ##########
     * Computes the digest using single API call method:
     * Algorithm configuration and execution is done via a single API call.
     */
@@ -154,9 +136,9 @@ app_status_t app_process(void)
   {
     goto _app_process_exit;
   }
-  PRINTF("[INFO] Step 2.1: Compute the digest using single API call method COMPLETED.\n");
+  PRINTF("[INFO] Step 1.1: Compute the digest using single API call method COMPLETED.\n");
 
-  /** ########## Step 2.2 ##########
+  /** ########## Step 1.2 ##########
     * Computes the digest using multiple API calls method:
     * Algorithm configuration and execution is done in several API calls,
     * allowing in particular a piecemeal injection of data to process.
@@ -237,7 +219,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 2.2: Compute the digest using multiple API calls method COMPLETED.\n");
+  PRINTF("[INFO] Step 1.2: Compute the digest using multiple API calls method COMPLETED.\n");
 
   return_status = EXEC_STATUS_OK;
 
@@ -246,18 +228,7 @@ _app_process_exit:
 } /* end app_process */
 
 
-/** ########## Step 3 ##########
-  * Deinitializes STM32 Cryptographic library before leaving the scenario.
-  */
 app_status_t app_deinit(void)
 {
-  /* No more need of cryptographic services, finalize STM32 Cryptographic library */
-  if (cmox_finalize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    return EXEC_STATUS_ERROR;
-  }
-
-  PRINTF("[INFO] Step 3: STM32 Cryptographic library deinitialization COMPLETED.\n");
-
   return EXEC_STATUS_OK;
 } /* end app_deinit */

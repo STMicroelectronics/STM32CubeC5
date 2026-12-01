@@ -2,7 +2,7 @@
 
 # __Example: *stcryptolib_cipher_rsa_v2_2*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -23,17 +23,11 @@ This example is scheduled as follows:
 
 __Initialization phase__: At main program start, the `mx_system_init()` function is called. It initializes the peripherals, nonvolatile memory (such as flash memory, NVM, or external memories), MPU regions (if applicable), the system clock, and the SysTick.
 
-  __Step 1__: Initialization phase
+  __Step 1__: Demonstrates single call method
 
-    Initialization of STM32 Cryptographic library.
-
-  __Step 2__: Demonstrates single call method
-
-    __Step 2.1__: Computes and verifies the message using regular private key representation COMPLETED.
-    __Step 2.2__: Computes and verifies the message using CRT private key representation COMPLETED.
-    __Step 2.3__: Computes and verifies the message using public key representation COMPLETED.
-
-  __Step 3__: Deinitializes STM32 Cryptographic library before leaving the scenario
+    __Step 1.1__: Computes and verifies the message using regular private key representation COMPLETED.
+    __Step 1.2__: Computes and verifies the message using CRT private key representation COMPLETED.
+    __Step 1.3__: Computes and verifies the message using public key representation COMPLETED.
 
  __End of example__
 
@@ -44,11 +38,9 @@ In case of successful operations:
 If you enable `USE_TRACE`, you can follow these execution steps in the terminal logs:
 
 ```text
-[INFO] Step 1: STM32 Cryptographic library initialization COMPLETED
-[INFO] Step 2.1: Compute and verify the message using regular private key representation COMPLETED.
-[INFO] Step 2.2: Compute and verify the message using CRT private key representation COMPLETED.
-[INFO] Step 2.3: Compute and verify the message using public key representation COMPLETED.
-[INFO] Step 3: STM32 Cryptographic library deinitialization COMPLETED.
+[INFO] Step 1.1: Compute and verify the message using regular private key representation COMPLETED.
+[INFO] Step 1.2: Compute and verify the message using CRT private key representation COMPLETED.
+[INFO] Step 1.3: Compute and verify the message using public key representation COMPLETED.
 ```
 
 
@@ -73,34 +65,64 @@ No generic hardware dependencies for this example.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
 </details>
+
+
+
+
 
 ## __4. Troubleshooting__
 

@@ -34,21 +34,9 @@ extern "C" {
 /* Exported macros -----------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */
 
-/** brief: Reset the MX_RCCx instance clock configuration to the default system clock (HSIDIV3 at 48 MHz).
-  */
-system_status_t RCC_ResetSystemClock(void);
-
-/** brief: MX_RCCx disable oscillator.
-  */
-void RCC_DisableOscillator(void);
-
 /** brief: Wait for approximate delay in milliseconds.
   */
 void DelayMs(uint32_t delay_ms);
-
-/** brief: Get current SYSCLK frequency based on the active system clock source.
-  */
-uint32_t RCC_GetSYSCLKFreq(void);
 
 #ifdef __cplusplus
 }

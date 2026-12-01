@@ -2,7 +2,7 @@
 
 # __Example: *hal_spi_half_duplex_two_boards_com_polling_controller*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -126,38 +126,71 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label  |
   |:---------:|:-------------:|:------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN    |
-  |    PH1    |  RCC_OSC_OUT  |   OSC_OUT    |
-  |    PA2    |   USART2_TX   |     PA2      |
-  |    PA5    |   SPI1_SCK    |     PA5      |
-  |    PA7    |   SPI1_MOSI   |     PA7      |
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label  |
   |:---------:|:-------------:|:------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN    |
-  |    PH1    |  RCC_OSC_OUT  |   OSC_OUT    |
-  |    PA2    |   USART2_TX   |     PA2      |
-  |    PA5    |   SPI1_SCK    |     PA5      |
-  |    PA7    |   SPI1_MOSI   |     PA7      |
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label  |
   |:---------:|:-------------:|:------------:|
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN  |
-  |    PH1    |  RCC_OSC_OUT  | PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX |
-  |    PA5    |   SPI1_SCK    |     PA5      |
-  |    PA7    |   SPI1_MOSI   |     PA7      |
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
 
   </details>
 </details>
+
+
+
+
+
 
 ## __4. Troubleshooting__
 
@@ -168,7 +201,7 @@ Find below the points of attention for this specific example.
 __Pins alignment__: When connecting the pins of the controller board to the ones of the responder board, the MISO line of the controller is connected to the MOSI line of the responder, and the same goes for the SCK line.
 
 __GPIO speed__: The GPIO slew rate is an important parameter that affects the performance of high-frequency signals. Refer to application note AN4899 in case of issues.
-[AN4899](https://www.st.com/resource/en/application_note/an4899-stm32-microcontroller-gpio-hardware-settings-and-lowpower-consumption-stmicroelectronics.pdf)
+[AN4899](https://www.st.com/resource/en/application_note/an4899-guidelines-for-gpio-hardware-settings-and-low-power-consumption-on-stm32-mcus.pdf)
 
 __Initial synchronization__: If the responder board is not prepared to exchange messages with the controller, the controller transmits and receives data. However, the reception buffer is empty in this case. This leads to an error during the check of the buffers. If **`USE_TRACE`** is enabled, you can see errors messages on the terminal.
 
@@ -179,7 +212,7 @@ __Transmission synchronization__: In half-duplex mode, the controller cannot che
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-[Application Note AN4899](https://www.st.com/resource/en/application_note/an4899-stm32-microcontroller-gpio-hardware-settings-and-lowpower-consumption-stmicroelectronics.pdf): STM32 microcontroller GPIO hardware settings and low-power consumption
+[Application Note AN4899](https://www.st.com/resource/en/application_note/an4899-guidelines-for-gpio-hardware-settings-and-low-power-consumption-on-stm32-mcus.pdf): STM32 microcontroller GPIO hardware settings and low-power consumption
 
 You can also refer to these examples to go further with the SPI peripheral:
 

@@ -69,36 +69,35 @@ app_status_t app_process(void)
     * The device goes in stop mode and waits for an interrupt.
     */
 
-  /** In debug mode, it is necessary to suspend the Tick increment to prevent WakeUp by Systick interrupt.
-    * Otherwise the Systick interrupt wakes the device up within 1ms (HAL time base).
-    */
-  HAL_SuspendTick();
-
-  /* Enter STOP Mode with WaitForInterrupt parameter, any interrupt enabled in NVIC would wake the system up.*/
-  HAL_PWR_EnterStopMode(HAL_PWR_LOW_PWR_MODE_WFI, MX_PWR_STOPy_MODE);
+  /* Enter low power Mode with WaitForInterrupt parameter, any interrupt enabled in NVIC would wake the system up.*/
+  mx_pwr_enter_low_power();
 
   /** ########## Step 3 ##########
     * When an interrupt occurs, the device is woken up. The LPTIM AutoReload interrupt is expected.
     */
-  /* Restore the systick */
-  HAL_ResumeTick();
-
-  /* Reconfigure the clock.*/
-  mx_rcc_init();
+  if (mx_pwr_system_was_low_power() == 0U)
+  {
+    goto _app_process_exit;
+  }
+  else
+  {
+    /* Exit from low power mode */
+    mx_pwr_exit_low_power();
+  }
 
   if (AutoReloadMatch != 1U)
   {
-    goto app_process_exit;
+    goto _app_process_exit;
   }
 
   if (HAL_LPTIM_ResetCounter(pLPTIM) != HAL_OK)
   {
-    goto app_process_exit;
+    goto _app_process_exit;
   }
 
   return_status = EXEC_STATUS_INIT_OK;
 
-app_process_exit:
+_app_process_exit:
   return return_status;
 } /* end app_process */
 

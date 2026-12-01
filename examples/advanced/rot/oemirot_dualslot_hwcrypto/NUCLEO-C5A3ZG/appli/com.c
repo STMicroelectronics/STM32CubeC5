@@ -22,98 +22,7 @@
 
 const char YMODEM_IT_MSG[] = "\r\nYmodem stop by printf\r\n";
 
-static hal_uart_handle_t   *p_uart_handle; /*!< Uart Handler*/
 static volatile uint32_t Ymodem = 0;       /*!< set to 1 when Ymodem uses UART> */
-static uint8_t Abort;
-
-/**
-  * @brief  Initialize COM module.
-  * @param  None.
-  * @retval HAL Status.
-  */
-hal_status_t  COM_Init(void)
-{
-#if defined(__GNUC__)
-  setvbuf(stdout, NULL, _IONBF, 0);
-#endif /* __GNUC__ */
-
-  p_uart_handle = mx_example_usart_init();
-
-  if (p_uart_handle == NULL)
-  {
-    return HAL_ERROR;
-  }
-
-  if (HAL_UART_EnableFifoMode(p_uart_handle) != HAL_OK)
-  {
-    return HAL_ERROR;
-  }
-
-  if (HAL_UART_DisableRxOverRunDetection(p_uart_handle) != HAL_OK)
-  {
-    return HAL_ERROR;
-  }
-
-  return HAL_OK;
-}
-
-/**
-  * @brief  DeInitialize COM module.
-  * @retval None.
-  * @retval HAL Status.
-  */
-hal_status_t  COM_DeInit(void)
-{
-  mx_example_usart_deinit();
-  return HAL_OK;
-}
-
-/**
-  * @brief Transmit Data.
-  * @param uDataLength: Data pointer to the Data to transmit.
-  * @param uTimeout: Timeout duration.
-  * @retval Status of the Transmit operation.
-  */
-hal_status_t COM_Transmit(uint8_t *Data, uint16_t uDataLength, uint32_t uTimeout)
-{
-  hal_status_t status;
-  uint32_t i;
-  if (Ymodem)
-  {
-    /* send abort Y modem transfer sequence */
-    for (i = 0; i < 5; i++)
-    {
-      status = HAL_UART_Transmit(p_uart_handle, (uint8_t *)&Abort, 1, uTimeout);
-      if (status != HAL_OK)
-      {
-        return status;
-      }
-    }
-    status = HAL_UART_Transmit(p_uart_handle, (uint8_t *)YMODEM_IT_MSG, sizeof(YMODEM_IT_MSG), uTimeout);
-    if (status != HAL_OK)
-    {
-      return status;
-    }
-    Ymodem = 0;
-  }
-  return HAL_UART_Transmit(p_uart_handle, (uint8_t *)Data, uDataLength, uTimeout);
-}
-
-/**
-  * @brief Transmit Data function for Y modem.
-  * @param uDataLength: Data pointer to the Data to transmit.
-  * @param uTimeout: Timeout duration.
-  * @retval Status of the Transmit operation.
-  */
-hal_status_t COM_Transmit_Y(uint8_t *Data, uint16_t uDataLength, uint32_t uTimeout)
-{
-  if (Ymodem)
-  {
-    return HAL_UART_Transmit(p_uart_handle, (uint8_t *)Data, uDataLength, uTimeout);
-  }
-  else
-    return HAL_ERROR;
-}
 
 /**
   * @brief Receive Data.
@@ -125,11 +34,12 @@ hal_status_t COM_Receive(uint8_t *Data, uint16_t uDataLength, uint32_t uTimeout)
 {
   if (!Ymodem)
   {
-    return HAL_UART_Receive(p_uart_handle, (uint8_t *)Data, uDataLength, uTimeout);
+    return HAL_UART_Receive(mx_example_usart_gethandle(), (uint8_t *)Data, uDataLength, uTimeout);
   }
   else
     return HAL_ERROR;
 }
+
 /**
   * @brief Receive Data function Y Modem.
   * @param uDataLength: Data pointer to the Data to receive.
@@ -140,7 +50,7 @@ hal_status_t COM_Receive_Y(uint8_t *Data, uint16_t uDataLength, uint32_t uTimeou
 {
   if (Ymodem)
   {
-    return HAL_UART_Receive(p_uart_handle, (uint8_t *)Data, uDataLength, uTimeout);
+    return HAL_UART_Receive(mx_example_usart_gethandle(), (uint8_t *)Data, uDataLength, uTimeout);
   }
   else
     return HAL_BUSY;
@@ -154,22 +64,22 @@ hal_status_t COM_Receive_Y(uint8_t *Data, uint16_t uDataLength, uint32_t uTimeou
 hal_status_t COM_Flush(void)
 {
   /* Clean the input path */
-  LL_USART_RequestRxDataFlush((USART_TypeDef *)((uint32_t)p_uart_handle->instance));
-  LL_USART_RequestTxDataFlush((USART_TypeDef *)((uint32_t)p_uart_handle->instance));
+  LL_USART_RequestRxDataFlush((USART_TypeDef *)((uint32_t)mx_example_usart_gethandle()->instance));
+  LL_USART_RequestTxDataFlush((USART_TypeDef *)((uint32_t)mx_example_usart_gethandle()->instance));
   return HAL_OK;
 }
 
-hal_status_t  COM_Y_On(uint8_t AbortChar)
+hal_status_t  COM_Y_On(void)
 {
   hal_status_t status = HAL_ERROR;
   if (!Ymodem)
   {
     Ymodem = 1;
-    Abort = AbortChar;
     status = HAL_OK;
   }
   return status;
 }
+
 hal_status_t  COM_Y_Off(void)
 {
   hal_status_t status = HAL_ERROR;

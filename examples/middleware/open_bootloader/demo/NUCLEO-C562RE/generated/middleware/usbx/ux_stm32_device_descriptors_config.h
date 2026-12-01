@@ -36,6 +36,8 @@ extern "C" {
 #define USBD_MSC_CLASS_ACTIVATED                0U
 #define USBD_DFU_CLASS_ACTIVATED                1U
 #define USBD_AUDIO_CLASS_ACTIVATED              0U
+#define USBD_AUDIO_RECORD_ENABLED               0U
+#define USBD_AUDIO_PLAY_ENABLED                 0U
 #define USBD_VIDEO_CLASS_ACTIVATED              0U
 #define USBD_PRINTER_CLASS_ACTIVATED            0U
 #define USBD_CCID_CLASS_ACTIVATED               0U
@@ -47,6 +49,8 @@ extern "C" {
 #define USBD_PRODUCT_STRING                     "STM32 DFU Device"
 #define USBD_SERIAL_NUMBER_STRING               "DFU00001"
 #define USBD_MAX_POWER                          50
+#define USBD_FRAMEWORK_FS_MAX_LENGTH            200U
+#define USBD_FRAMEWORK_HS_MAX_LENGTH            200U
 #define USBD_DFU_XFER_SIZE                      256
 #define USBD_DFU_BM_ATTRIBUTES                  11
 #define USBD_DFU_DETACH_TIMEOUT                 255

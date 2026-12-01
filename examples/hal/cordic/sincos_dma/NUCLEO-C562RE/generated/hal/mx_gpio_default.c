@@ -25,7 +25,7 @@
 /* Exported variables by reference -------------------------------------------*/
 
 /******************************************************************************/
-/* Exported functions for GPIO in HAL layer (SW instance MyGPIO_1) */
+/* Exported functions for GPIO in HAL layer                                   */
 /******************************************************************************/
 system_status_t mx_gpio_default_init(void)
 {
@@ -33,15 +33,16 @@ system_status_t mx_gpio_default_init(void)
 
   HAL_RCC_GPIOA_EnableClock();
 
-  /* PA5   --------->  PA5 */
-
+  /*
+    GPIO pin labels :
+    PA5   ---------> PA5
+    */
   /* Configure PA5 GPIO pin in output mode */
   gpio_config.mode            = HAL_GPIO_MODE_OUTPUT;
   gpio_config.speed           = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.pull            = HAL_GPIO_PULL_NO;
   gpio_config.output_type     = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.init_state      = PA5_INIT_STATE;
-
   if (HAL_GPIO_Init(PA5_PORT, PA5_PIN, &gpio_config) != HAL_OK)
   {
     return SYSTEM_PERIPHERAL_ERROR;
@@ -52,8 +53,7 @@ system_status_t mx_gpio_default_init(void)
 
 system_status_t mx_gpio_default_deinit(void)
 {
-  /* PA5   --------->  PA5 */
-
+  /* De-initialize pins of GPIOA port */
   HAL_GPIO_DeInit(PA5_PORT, PA5_PIN);
 
   return SYSTEM_OK;

@@ -67,34 +67,18 @@ uint8_t Computed_Secret[CMOX_ECC_SECP256R1_SECRET_LEN];
 
 /* Private functions prototype -----------------------------------------------*/
 
-/** ########## Step 1 ##########
-  * The applicative code initializes STM32 Cryptographic library.
-  */
 app_status_t app_init(void)
 {
-  app_status_t return_status;
-
-  if (cmox_initialize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    PRINTF("[ERROR] Step 1: STM32 Cryptographic library initialization ERROR.\n");
-    return_status = EXEC_STATUS_ERROR;
-  }
-  else
-  {
-    PRINTF("[INFO] Step 1: STM32 Cryptographic library initialization COMPLETED.\n");
-    return_status = EXEC_STATUS_INIT_OK;
-  }
-
-  return return_status;
+  return EXEC_STATUS_INIT_OK;
 } /* end app_init */
 
 
-/** ########## Step 2 ##########
+/** ########## Step 1 ##########
   * Demonstrates how to establish and to verify the exchange of
   * shared secret using ECC algorithm configuration and operation.
   * This step is scheduled as follows:
-  * Step 2.1: Establishes the shared secret using known remote public and known local Key.
-  * Step 2.2: Compares the generated secret X coordinate with the expected one.
+  * Step 1.1: Establishes the shared secret using known remote public and known local Key.
+  * Step 1.2: Compares the generated secret X coordinate with the expected one.
   */
 app_status_t app_process(void)
 {
@@ -122,7 +106,7 @@ app_status_t app_process(void)
   {
     goto _app_process_exit;
   }
-  PRINTF("[INFO] Step 2.1: Establish the shared secret using known remote public and known local Key COMPLETED.\n");
+  PRINTF("[INFO] Step 1.1: Establish the shared secret using known remote public and known local Key COMPLETED.\n");
 
   /* Verify generated data are the expected ones */
   if (memcmp(Computed_Secret, Expected_SecretX, sizeof(Expected_SecretX)) != 0)
@@ -130,7 +114,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 2.2: Compare the generated secret X coordinate with the expected one COMPLETED.\n");
+  PRINTF("[INFO] Step 1.2: Compare the generated secret X coordinate with the expected one COMPLETED.\n");
 
   /* Cleanup context */
   cmox_ecc_cleanup(&p_ecc_ctx);
@@ -140,18 +124,7 @@ _app_process_exit:
 } /* end app_process */
 
 
-/** ########## Step 3 ##########
-  * Deinitializes the STM32 Cryptographic library before leaving the scenario.
-  */
 app_status_t app_deinit(void)
 {
-  /* No more need of cryptographic services, finalize cryptographic library */
-  if (cmox_finalize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    return EXEC_STATUS_ERROR;
-  }
-
-  PRINTF("[INFO] Step 3: STM32 Cryptographic library deinitialization COMPLETED.\n");
-
   return EXEC_STATUS_OK;
 } /* end app_deinit */

@@ -32,7 +32,6 @@ extern "C" {
 #include "mx_icache.h"
 #include "mx_rcc.h"
 #include "mx_spi1.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
   /* *************************************************************
@@ -63,10 +62,6 @@ extern "C" {
                 Aliases to SPI1 used in LL
     *********************************************************** */
 #define MX_SPIx  SPI1
-
-#define MX_LPDMAX_CH1Y_CH  LL_LPDMA1_CH0
-
-#define MX_LPDMAX_CH2Y_CH  LL_LPDMA1_CH1
 
 /* Exported macros -----------------------------------------------------------*/
 

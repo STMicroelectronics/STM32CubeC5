@@ -2,7 +2,6 @@
    "general":{
       "bootpath":"OEMiRoT",
       "isolation":false,
-      "install_mode":"overwrite",
       "crypto_implementation":"sw_crypto"
    },
    "board":{
@@ -19,7 +18,8 @@
       "type":"flash",
       "block_type":"page",
       "block_size":"0x2000",
-      "prog_size":"0x10",
+      "hdp_block_size":"0x2000",
+      "prog_size":"16",
       "bank_nb":2,
       "bank_size":"0x20000",
       "total_size":"0x40000",
@@ -32,7 +32,8 @@
       "data_image_header_size":"0x20",
       "image_install_req_size":"0x10",
       "image_version_offset":"0x14",
-      "image_version_size":"0x8"
+      "image_version_size":"0x8",
+      "image_max_align_size": "0x10"
    },
    "option_bytes":{
       "default":[

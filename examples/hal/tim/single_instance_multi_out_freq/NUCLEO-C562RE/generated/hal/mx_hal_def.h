@@ -32,11 +32,9 @@ extern "C" {
 #include "mx_gpio_default.h"
 #include "mx_icache.h"
 #include "mx_rcc.h"
-#include "mx_tim1.h"
-
+#include "mx_tim2.h"
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */
@@ -78,16 +76,16 @@ extern "C" {
     ************************************************************* */
 
   /* ***********************************************************
-      TIM1: aliases for initialization functions
+      TIM2: aliases for initialization functions
     *********************************************************** */
 
 /**
-  * @brief  Initialize the mx_tim1 with HAL layer
+  * @brief  Initialize the mx_tim2 with HAL layer
   *         Name of the User label:
   *                   mx_example_tim
-  * @retval hal_tim_handle_t Pointer on the handle on the TIM1 instance
+  * @retval hal_tim_handle_t Pointer on the handle on the TIM2 instance
   */
-#define mx_example_tim_init mx_tim1_init
+#define mx_example_tim_init mx_tim2_init
 
 /* ########################################################### */
 
@@ -123,15 +121,15 @@ extern "C" {
     ************************************************************* */
 
   /* ***********************************************************
-      TIM1: aliases for De-Initialization functions
+      TIM2: aliases for De-Initialization functions
     *********************************************************** */
 
 /**
-  * @brief  De-Initialize the mx_tim1 with HAL layer
+  * @brief  De-Initialize the mx_tim2 with HAL layer
   *         Name of the User label:
   *                   mx_example_tim
   */
-#define mx_example_tim_deinit mx_tim1_deinit
+#define mx_example_tim_deinit mx_tim2_deinit
 
 /* ########################################################### */
 
@@ -144,14 +142,14 @@ extern "C" {
     ************************************************************* */
 
   /* ***********************************************************
-      TIM1: aliases for get handle functions
+      TIM2: aliases for get handle functions
     *********************************************************** *//**
-  * @brief  Get the HAL handle for TIM1
+  * @brief  Get the HAL handle for TIM2
   *         Name of the User label:
   *                   mx_example_tim
-  * @retval hal_tim_handle_t Pointer on the handle on the TIM1 instance
+  * @retval hal_tim_handle_t Pointer on the handle on the TIM2 instance
   */
-#define mx_example_tim_gethandle mx_tim1_gethandle
+#define mx_example_tim_gethandle mx_tim2_gethandle
 
 /* ########################################################### */
 

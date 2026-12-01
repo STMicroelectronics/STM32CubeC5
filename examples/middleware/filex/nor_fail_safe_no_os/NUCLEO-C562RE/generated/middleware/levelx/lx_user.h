@@ -42,9 +42,7 @@ throughout the API.
 */
 
 /* Defined, LevelX will be used in standalone mode (without RTOS) */
-/*
 #define LX_STANDALONE_ENABLE
-*/
 
 
 /* Define the logical sector size for NOR flash. The sector size is in units of 32-bit words.
@@ -61,9 +59,7 @@ sectors are all ones.
 */
 
 /* Defined, this disabled the extended NOR cache. */
-
 #define LX_NOR_DISABLE_EXTENDED_CACHE
-
 
 /* By default this value is 8, which represents a maximum of 8 sectors that
 can be cached in a NOR instance.

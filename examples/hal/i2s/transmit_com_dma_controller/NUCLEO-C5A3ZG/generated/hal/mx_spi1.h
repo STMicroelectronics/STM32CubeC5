@@ -28,18 +28,6 @@ extern "C" {
 
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
-/** Primary aliases for I2S1_CK pin */
-#define PA5_PORT                              HAL_GPIOA
-#define PA5_PIN                               HAL_GPIO_PIN_5
-
-/** Primary aliases for I2S1_WS pin */
-#define NETR53_2_PORT                         HAL_GPIOA
-#define NETR53_2_PIN                          HAL_GPIO_PIN_15
-
-/** Primary aliases for I2S1_SDO pin */
-#define PA7_PORT                              HAL_GPIOA
-#define PA7_PIN                               HAL_GPIO_PIN_7
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

@@ -88,7 +88,7 @@ app_status_t app_init(void)
   }
 
   /* Pre-compute timer counter clock for frequency calculations */
-  TimerCounterClock = HAL_RCC_TIM_GetKernelClkFreq(MX_TIMx) / (HAL_TIM_GetPrescaler(pTIM) + 1U);
+  TimerCounterClock = HAL_TIM_GetClockFreq(pTIM) / (HAL_TIM_GetPrescaler(pTIM) + 1U);
 
   /** ########## Step 2 ##########
     * Starts the timer in Input Capture DMA mode for the channel.

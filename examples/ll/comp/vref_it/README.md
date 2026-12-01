@@ -2,7 +2,7 @@
 
 # __Example: *ll_comp_vref_it*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -46,14 +46,6 @@ The comparator has configurable plus and minus inputs used for flexible voltage 
 - The interrupt generation capability of the comparator allows the system to wake up from Stop modes through the EXTI controller.
 
 The EXTI line is configured to trigger an interrupt on both rising and falling edges.
-
-__PWR__:
-
-When calling the function to enter stop mode, we need to specify the wake up parameter:
-
-- HAL_PWR_LOWPOWER_MODE_WFI (wait for interrupt).
-
-In this example, we have used the deepest Stop mode. But, the use case can work with any Stop mode valid in the STM32 series.
 
 
 ## __3. Hardware environment and setup__
@@ -103,30 +95,69 @@ Find the exact hardware configurations of your project below.
 <details>
   <summary>On STM32C5 series.</summary>
   <details>
-  <summary>On board NUCLEO-C542RC.</summary>
+    <summary>On board NUCLEO-C542RC.</summary>
 
-  | Board pin   | MCU pin | Signal name        |ARDUINO <br/> connector pin|User Label|
-  | :---:       | :---:   | :---:              | :---:                    |          |
-  |      -      | PB0     | COMP1_INP2         | -                        |PB0       |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB0    |  COMP1_INP2   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
+
   <details>
-   <summary>On board NUCLEO-C562RE.</summary>
+    <summary>On board NUCLEO-C562RE.</summary>
 
-  | Board pin   | MCU pin | Signal name        |ARDUINO <br/> connector pin|User Label|
-  | :---:       | :---:   | :---:              | :---:                    |          |
-  |      -      | PB0     | COMP1_INP2         | -                        |PB0       |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB0    |  COMP1_INP2   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
+
   <details>
-  <summary>On board NUCLEO-C5A3ZG.</summary>
+    <summary>On board NUCLEO-C5A3ZG.</summary>
 
-  | Board pin   | MCU pin | Signal name        |ARDUINO <br/> connector pin|User Label|
-  | :---:       | :---:   | :---:              | :---:                    |          |
-  |      -      | PB0     | COMP1_INP2         | -                        |PB0       |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB0    |  COMP1_INP2   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB0    |  COMP1_INP2   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
   </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB0    |  COMP1_INP2   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+</details>
+
+
+
+
 
 ## __4. Troubleshooting__
 

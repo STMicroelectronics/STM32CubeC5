@@ -2,7 +2,7 @@
 
 # __Example: *hal_lptim_encoder*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -81,34 +81,49 @@ This section describes the exact hardware configurations of your project.
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
-  | Board pin  | MCU pin | Signal name      | ARDUINO pin |
-  | :---:      | :---:   | :---:            | :---:       |
-  | CN5-6      | PA5     | MX_STATUS_LED    | -           |
-  | -          | PA1     | LPTIM_IN1        | CN12-26     |
-  | -          | PD11    | LPTIM_IN2        | CN12-13     |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PE2    |  LPTIM1_IN2   |       -       |
+  |    PA1    |  LPTIM1_IN1   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
-  | Board pin  | MCU pin | Signal name      | ARDUINO pin |
-  | :---:      | :---:   | :---:            | :---:       |
-  | CN5-6      | PA5     | MX_STATUS_LED    | -           |
-  | -          | PA1     | LPTIM_IN1        | CN12-26     |
-  | -          | PD11    | LPTIM_IN2        | CN12-13     |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PE2    |  LPTIM1_IN2   |       -       |
+  |    PA1    |  LPTIM1_IN1   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
-  | Board pin  | MCU pin | Signal name      | ARDUINO pin |
-  | :---:      | :---:   | :---:            | :---:       |
-  | CN5-6      | PA5     | MX_STATUS_LED    | -           |
-  | -          | PA1     | LPTIM_IN1        | CN12-26     |
-  | -          | PD11    | LPTIM_IN2        | CN12-13     |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |   PD11    |  LPTIM1_IN2   |       -       |
+  |   PB10    |  LPTIM1_IN1   |       -       |
 
   </details>
 </details>
+
+
+
+
 
 ## __4. Troubleshooting__
 
@@ -125,9 +140,9 @@ __HAL_Delay()__: Care must be taken when using HAL_Delay(), as it relies on the 
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-This [General-purpose timer cookbook for STM32 microcontrollers (ref. AN4776)](https://www.st.com/content/ccc/resource/technical/document/application_note/group0/91/01/84/3f/7c/67/41/3f/DM00236305/files/DM00236305.pdf/jcr:content/translations/en.DM00236305.pdf) provides a simple and clear description of the basic features and operating modes of the STM32 general-purpose timer peripherals.
+This [General-purpose timer cookbook for STM32 microcontrollers (ref. AN4776)](https://www.st.com/resource/en/application_note/an4776-how-to-use-general-purpose-timer-peripheral-on-stm32-mcus.pdf) provides a simple and clear description of the basic features and operating modes of the STM32 general-purpose timer peripherals.
 
-This [STM32 cross-series timer overview (ref. AN4013)](https://www.st.com/content/ccc/resource/technical/document/application_note/54/0f/67/eb/47/34/45/40/DM00042534.pdf/files/DM00042534.pdf/jcr:content/translations/en.DM00042534.pdf) presents an overview of the timer peripherals for the STM32 product series.
+This [STM32 cross-series timer overview (ref. AN4013)](https://www.st.com/resource/en/application_note/an4013-introduction-to-timers-for-stm32-mcus.pdf) presents an overview of the timer peripherals for the STM32 product series.
 
 More information about the STM32Cube Drivers can be found in the drivers' user manual of the STM32 series you are using.
 

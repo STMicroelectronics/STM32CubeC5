@@ -2,7 +2,7 @@
 
 # __Example: *usbx_device_hid_mouse_freertos*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 How to configure a USB Human Interface Device "HID" mouse in RTOS mode based on USBX stack.
 
@@ -21,7 +21,9 @@ The application executes the following __example steps__:
 
 - __Step 3__: Initialization of USBX HID Device Mouse Class.
 
-__End of example__: After Step 3, the example is completed and the HID mouse class is ready to interact with the host.
+- __Step 4__: Get mouse position (continuously reports to the host).
+
+__End of example__: After Step 3, the HID mouse class is initialized. Step 4 runs continuously, handling interaction with the host.
 
 In case of successful operations:
 
@@ -68,39 +70,55 @@ This section describes the exact hardware configurations of your project.
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
-  |  Board connector  |  MCU pin  |  Signal name  |  ARDUINO <br/> connector pin  |
-  |:-----------------:|:---------:|:-------------:|:----------------------------: |
-  |         -         |    PA5    | MX_STATUS_LED |              -                |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PC13    |     GPIO      |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
-  | Board connector   | MCU pin | Signal name     | ARDUINO Uno V3 <br/> connector pin|
-  | :---:             | :---:   | :---:           | :---:                             |
-  | CN7-11            | PA5     | MX_STATUS_LED   | Not exposed                       |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PC13    |     GPIO      |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
-  |  Board connector  |  MCU pin  |  Signal name  |  ARDUINO <br/> connector pin  |
-  |:-----------------:|:---------:|:-------------:|:----------------------------: |
-  |         -         |    PA5    |MX_STATUS_LED  |              -                |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PC13    |     GPIO      |       -       |
 
   </details>
 </details>
+
+
+
+
 
 ## __4. Troubleshooting__
 
 [![Troubleshooting](doc/debug_with-Troubleshooting.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/debug/debug_toc.html "An offline version is also available in the Cube Firmware package.")
 
 Here are the points of attention for this specific example:
+  1. This example contains application code added directly to generated files. Regenerating the project may overwrite the added code in those files.
 
-  1. If there is an issue, remember to check that:
+  2. If there is an issue, remember to check that:
     - The STM32 is powered.
     - The STM32 USB connector is connected to a USB port in the host.
-  2. Depending on STM32 series, and USB instance used (FS/HS) specific USB configurations must be respected (Endpoint Max Packet Size, Clock)
+  3. Depending on STM32 series, and USB instance used (FS/HS) specific USB configurations must be respected (Endpoint Max Packet Size, Clock)
 
 For details, refer to the reference manual of your MCU.
 

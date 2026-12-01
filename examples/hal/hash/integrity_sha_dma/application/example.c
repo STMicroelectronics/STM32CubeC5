@@ -22,19 +22,20 @@
 /* Private define ------------------------------------------------------------*/
 #define MESSAGE_BUFFER_SIZE_BYTE (32U)
 
+#define HASH_ALIGNMENT         (8U) /* HASH data alignment */
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
 hal_hash_handle_t *pHASH;
 
 /* Message to be computed */
-__attribute__((aligned(256)))
+__attribute__((aligned(HASH_ALIGNMENT)))
 const uint8_t Message [4] =
 {
   0x86, 0x46, 0xc6, 0x0
 };
 
 /* The expected message of the compute process */
-__attribute__((aligned(256)))
+__attribute__((aligned(HASH_ALIGNMENT)))
 const uint8_t ExpectedHash [MESSAGE_BUFFER_SIZE_BYTE] =
 {
   0xba, 0x78, 0x16, 0xbf, 0x8f, 0x01, 0xcf, 0xea, 0x41, 0x41, 0x40, 0xde,
@@ -43,7 +44,7 @@ const uint8_t ExpectedHash [MESSAGE_BUFFER_SIZE_BYTE] =
 };
 
 /* The input message to be hashed by the update process */
-__attribute__((aligned(256)))
+__attribute__((aligned(HASH_ALIGNMENT)))
 const uint8_t Msg65Input [65] =
 {
   0x52, 0x43, 0x31, 0x5f, 0x53, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x61, 0x50, 0x72, 0x6f, 0x6a, 0x65,
@@ -54,7 +55,7 @@ const uint8_t Msg65Input [65] =
 };
 
 /* The expected message of the update process */
-__attribute__((aligned(256)))
+__attribute__((aligned(HASH_ALIGNMENT)))
 const uint8_t Msg65expectedSHA256 [MESSAGE_BUFFER_SIZE_BYTE] =
 {
   0xf6, 0x9c, 0x82, 0x20, 0x48, 0x97, 0x13, 0x5e, 0xbc, 0x18, 0xb3, 0xf3, 0x16,
@@ -63,12 +64,12 @@ const uint8_t Msg65expectedSHA256 [MESSAGE_BUFFER_SIZE_BYTE] =
 };
 
 /* The HASH message output of update process */
-__attribute__((aligned(256)))
+__attribute__((aligned(HASH_ALIGNMENT)))
 uint8_t SHA256_Output [MESSAGE_BUFFER_SIZE_BYTE] = {0};
 uint32_t SHA256_OutputSize;
 
 /* The HASH message output of compute process */
-__attribute__((section("non_cacheable_area"), aligned(256)))
+__attribute__((section("non_cacheable_area"), aligned(HASH_ALIGNMENT)))
 uint8_t computed_hash_message [MESSAGE_BUFFER_SIZE_BYTE] = {0};
 uint32_t ComputedSize;
 

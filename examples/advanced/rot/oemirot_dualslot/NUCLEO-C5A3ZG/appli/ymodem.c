@@ -23,8 +23,12 @@
 #include "ymodem.h"
 #include "string.h"
 #include "main.h"
+#include "basic_stdio_itf_io.h"
+#include <inttypes.h>
+
 /* Private const -------------------------------------------------------------*/
 const char BACK_SLASH_POINT[] = "\b.";
+
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
 /* Private macro -------------------------------------------------------------*/
@@ -175,7 +179,7 @@ void Ymodem_Init(void)
     while (1U);
   }
 
-  if (COM_Y_On(CA) != HAL_OK)
+  if (COM_Y_On() != HAL_OK)
   {
     while (1U);
   }
@@ -288,8 +292,8 @@ COM_StatusTypeDef Ymodem_Receive(uint32_t *puSize, uint32_t uFlashDestination)
                     else
                     {
                       /* End session */
-                      COM_Transmit_Y(&tmp, 1U, NAK_TIMEOUT);
-                      COM_Transmit_Y(&tmp, 1U, NAK_TIMEOUT);
+                      interface_io_Send(&tmp, 1U);
+                      interface_io_Send(&tmp, 1U);
                       cause = 2;
                       break;
                     }
@@ -322,8 +326,8 @@ COM_StatusTypeDef Ymodem_Receive(uint32_t *puSize, uint32_t uFlashDestination)
                   else /* An error occurred while writing to Flash memory */
                   {
                     /* End session */
-                    COM_Transmit_Y(&tmp, 1U, NAK_TIMEOUT);
-                    COM_Transmit_Y(&tmp, 1U, NAK_TIMEOUT);
+                    interface_io_Send(&tmp, 1U);
+                    interface_io_Send(&tmp, 1U);
                     cause = 4;
                   }
                 }
@@ -354,17 +358,15 @@ COM_StatusTypeDef Ymodem_Receive(uint32_t *puSize, uint32_t uFlashDestination)
           {
             Serial_PutByte(CRC16); /* Ask for a packet */
             /* Replace C char by . on display console */
-            COM_Transmit_Y((uint8_t *)BACK_SLASH_POINT, sizeof(BACK_SLASH_POINT) - 1, TX_TIMEOUT);
+            interface_io_Send((uint8_t *)BACK_SLASH_POINT, sizeof(BACK_SLASH_POINT) - 1);
           }
           break;
       }
     }
   }
   COM_Y_Off();
-#if defined(__ARMCC_VERSION)
-  printf("e_result = %x , %u\n", e_result, cause);
-#else
-  printf("e_result = %x , %lu\n", e_result, cause);
-#endif /* __ARMCC_VERSION */
+
+  printf("e_result = %" PRIx32 "  , %" PRIu32 "\n", (uint32_t)e_result, (uint32_t)cause);
+
   return e_result;
 }

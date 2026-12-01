@@ -1,5 +1,5 @@
 # file-format: 1.0.0
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.30)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 set(CMAKE_C_COMPILER_FORCED TRUE)
@@ -10,6 +10,7 @@ include(cmake/${TOOLCHAIN_FILE})
 
 project(hal_ccb_protected_rsa_modular_exp_blob_creation)
 add_executable(hal_ccb_protected_rsa_modular_exp_blob_creation)
+enable_language(C CXX ASM)
 include(cmake/files.cmake)
 include(cmake/flags.cmake)
 include(cmake/components.cmake)

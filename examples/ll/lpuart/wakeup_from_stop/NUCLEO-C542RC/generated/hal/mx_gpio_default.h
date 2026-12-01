@@ -33,28 +33,26 @@ extern "C" {
 /* Exported defines for gpio_default in LL layer                             */
 /******************************************************************************/
 
-/* Primary aliases for GPIO PA5 pin */
+/* GPIO pin aliases for PA5 */
 #define PA5_PORT                                        GPIOA
 #define PA5_PIN                                         LL_GPIO_PIN_5
 #define PA5_INIT_STATE                                  LL_GPIO_PIN_RESET
 #define PA5_ACTIVE_STATE                                LL_GPIO_PIN_SET
 #define PA5_INACTIVE_STATE                              LL_GPIO_PIN_RESET
 
-/* Secondary aliases for GPIO PA5 pin */
 #define MX_STATUS_LED_PORT                              GPIOA
 #define MX_STATUS_LED_PIN                               LL_GPIO_PIN_5
 #define MX_STATUS_LED_INIT_STATE                        LL_GPIO_PIN_RESET
 #define MX_STATUS_LED_ACTIVE_STATE                      LL_GPIO_PIN_SET
 #define MX_STATUS_LED_INACTIVE_STATE                    LL_GPIO_PIN_RESET
 
-/* Primary aliases for GPIO PB0 pin */
+/* GPIO pin aliases for PB0 */
 #define PB0_PORT                                        GPIOB
 #define PB0_PIN                                         LL_GPIO_PIN_0
 #define PB0_INIT_STATE                                  LL_GPIO_PIN_RESET
 #define PB0_ACTIVE_STATE                                LL_GPIO_PIN_SET
 #define PB0_INACTIVE_STATE                              LL_GPIO_PIN_RESET
 
-/* Secondary aliases for GPIO PB0 pin */
 #define MX_STATUS_WAKEUP_PORT                           GPIOB
 #define MX_STATUS_WAKEUP_PIN                            LL_GPIO_PIN_0
 #define MX_STATUS_WAKEUP_INIT_STATE                     LL_GPIO_PIN_RESET

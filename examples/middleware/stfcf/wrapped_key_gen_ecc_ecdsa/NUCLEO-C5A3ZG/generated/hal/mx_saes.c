@@ -35,7 +35,6 @@ hal_aes_handle_t *mx_saes_init(void)
   {
     return NULL;
   }
-
   if (HAL_RCC_CK48_SetKernelClkSource(HAL_RCC_CK48_CLK_SRC_HSIDIV3) != HAL_OK)
   {
     return NULL;
@@ -57,3 +56,4 @@ hal_aes_handle_t *mx_saes_gethandle(void)
 {
   return &hSAES;
 }
+

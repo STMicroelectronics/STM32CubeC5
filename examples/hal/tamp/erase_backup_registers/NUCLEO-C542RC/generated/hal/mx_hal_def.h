@@ -35,10 +35,8 @@ extern "C" {
 #include "mx_rtc.h"
 #include "mx_tamp.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */

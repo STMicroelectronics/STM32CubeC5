@@ -32,14 +32,6 @@ extern "C" {
 
 /* Aliases of channels labels */
 #define MX_LPTIM_X_CHANNEL  LL_LPTIM_CHANNEL_CH2
-
-/** Primary aliases for LPTIM1_IN1 pin */
-#define PB10_PORT                             GPIOB
-#define PB10_PIN                              LL_GPIO_PIN_10
-
-/** Primary aliases for LPTIM1_CH2 pin */
-#define PB4_PORT                              GPIOB
-#define PB4_PIN                               LL_GPIO_PIN_4
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

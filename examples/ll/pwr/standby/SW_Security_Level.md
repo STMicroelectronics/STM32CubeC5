@@ -9,9 +9,9 @@
 
 [STM32Trust software security policies](https://wiki.st.com/stm32mcu/wiki/Security:STM32Trust_software_security_policies) define four levels of SW Security classification, each level defines a set of security policies for the applicable SW.
 
-| SW                                | SW Security Level
-|:---------                         |:-------|
-| example_ll_pwr_standby   | Not applicable|
+| SW                       | SW Security Level |
+|:------------------       |:------------------|
+| example_ll_pwr_standby   | Not applicable    |
 
 
 <BR>

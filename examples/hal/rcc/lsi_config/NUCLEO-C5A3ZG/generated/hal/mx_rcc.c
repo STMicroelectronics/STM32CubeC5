@@ -48,7 +48,7 @@ system_status_t mx_rcc_init(void)
     return SYSTEM_CLOCK_ERROR;
   }
 
-    hal_rcc_psi_config_t config_psi;
+  hal_rcc_psi_config_t config_psi;
   config_psi.psi_source = HAL_RCC_PSI_SRC_HSE;
   config_psi.psi_ref = HAL_RCC_PSI_REF_48MHZ;
   config_psi.psi_out = HAL_RCC_PSI_OUT_144MHZ;
@@ -58,6 +58,16 @@ system_status_t mx_rcc_init(void)
   }
 
   if (HAL_RCC_PSIS_Enable() != HAL_OK)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
+
+  /** Frequency will be increased */
+  if (HAL_FLASH_ITF_SetLatency(HAL_FLASH, HAL_FLASH_ITF_LATENCY_4) != HAL_OK)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
+  if (HAL_FLASH_ITF_SetProgrammingDelay(HAL_FLASH, HAL_FLASH_ITF_PROGRAM_DELAY_2) != HAL_OK)
   {
     return SYSTEM_CLOCK_ERROR;
   }
@@ -73,15 +83,10 @@ system_status_t mx_rcc_init(void)
     return SYSTEM_CLOCK_ERROR;
   }
 
-  /** Frequency will be increased */
-  HAL_FLASH_ITF_SetLatency(HAL_FLASH, HAL_FLASH_ITF_LATENCY_4);
-
   if (HAL_RCC_SetSYSCLKSource(HAL_RCC_SYSCLK_SRC_PSIS) != HAL_OK)
   {
     return SYSTEM_CLOCK_ERROR;
   }
-
-  HAL_FLASH_ITF_SetProgrammingDelay(HAL_FLASH, HAL_FLASH_ITF_PROGRAM_DELAY_2);
 
   if (HAL_UpdateCoreClock() != HAL_OK)
   {
@@ -102,16 +107,16 @@ system_status_t mx_rcc_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA8     ------>   RCC_MCO1   ------>  PA8
+       PA8     ------>   RCC_MCO1
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_0;
-  HAL_GPIO_Init(PA8_PORT, PA8_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_8, &gpio_config);
 
   HAL_RCC_SetConfigMCO(HAL_RCC_MCO1_SRC_LSI, HAL_RCC_MCO1_PRESCALER1);
 

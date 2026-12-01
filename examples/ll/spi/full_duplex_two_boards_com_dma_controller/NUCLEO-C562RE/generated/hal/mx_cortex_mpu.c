@@ -52,7 +52,7 @@ system_status_t mx_cortex_mpu_init(void)
   STM32_SET_BIT(MPU->RLAR, MPU_RLAR_EN_Msk);
 
   /* Enables the MPU */
-  ARM_MPU_Enable(0x00 | MPU_CTRL_PRIVDEFENA_Msk);
+  ARM_MPU_Enable(MPU_CTRL_HFNMIENA_Msk | MPU_CTRL_PRIVDEFENA_Msk);
 
   return SYSTEM_OK;
 }

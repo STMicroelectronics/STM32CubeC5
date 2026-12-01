@@ -47,7 +47,7 @@ hal_status_t HAL_InitTick(hal_tick_freq_t tick_freq, uint32_t tick_priority)
   */
 uint32_t HAL_GetTick(void)
 {
-  static uint32_t m_uTick = 0U;
+  static uint32_t m_utick = 0U;
   static uint32_t t1 = 0U, tdelta = 0U;
   uint32_t t2;
   t2 =  SysTick->VAL;
@@ -64,9 +64,9 @@ uint32_t HAL_GetTick(void)
   if (tdelta > (SystemCoreClock / (1000U)))
   {
     tdelta = 0U;
-    m_uTick ++;
+    m_utick ++;
   }
 
   t1 = t2;
-  return m_uTick;
+  return m_utick;
 }

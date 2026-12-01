@@ -305,17 +305,14 @@
   <condition id="NO OS">
     <description>NO MW used for HAL OS</description>
     <require condition="STM32C5"/>
-    <require Cclass="Device" Cgroup="STM32 HAL" Csub="template"/>
   </condition>
   <condition id="MW FreeRTOS">
     <description>MW FreeRTOS used for HAL OS</description>
     <require condition="STM32C5"/>
-    <require Cclass="Device" Cgroup="STM32 HAL" Csub="template"/>
   </condition>
   <condition id="TEMPLATE OS">
     <description>TEMPLATE OS used for HAL OS</description>
     <require condition="STM32C5"/>
-    <require Cclass="Device" Cgroup="STM32 HAL" Csub="template"/>
   </condition>
     <condition id="HAL CORE">
       <description>STMicroelectronics STM32C5 and HAL system</description>
@@ -439,10 +436,9 @@
       <require condition="HAL CORE"/>
       <require Cclass="Device" Cgroup="STM32 LL" Csub="PLAY"/>
     </condition>
-    <condition id="HAL CORE GPIO Init and SMBUS">
+    <condition id="HAL CORE GPIO DMA Init and SMBUS">
       <description>STMicroelectronics HAL SMBUS Init dependencies</description>
-      <require condition="CMSIS Core"/>
-      <require condition="HAL GPIO Init"/>
+      <require condition="HAL CORE GPIO DMA Init"/>
       <require condition="HAL System Init"/>
       <require Cclass="Device" Cgroup="STM32 LL" Csub="I2C"/>
     </condition>
@@ -560,7 +556,6 @@
       <require condition="CMSIS Core"/>
       <require Cclass="Device" Cgroup="STM32 LL" Csub="UTILS"/>
       <require Cclass="Device" Cgroup="STM32CubeMX2 Codegen" Csub="Generated Code"/>
-      <require Cclass="Device" Cgroup="STM32 HAL" Csub="timebases" Cvariant="SYSTICK"/>
     </condition>
     <condition id="Use mutex">
       <description>STMicroelectronics HAL condition to check if USE_HAL_MUTEX is enabled</description>
@@ -572,20 +567,9 @@
       <files>
         <file category="header" name="mx_hal_def.h" />
         <file category="header" name="stm32c5xx_hal_conf.h" />
-        <file category="header" name="stm32c5xx_hal_conf.h" />
-        <file category="header" name="stm32c5xx_hal_conf.h" />
-        <file category="header" name="stm32c5xx_hal_conf.h" />
-        <file category="header" name="stm32c5xx_hal_conf.h" />
-        <file category="header" name="stm32c5xx_hal_conf.h" />
-        <file category="header" name="stm32c5xx_hal_conf.h" />
-        <file category="header" name="stm32c5xx_hal_conf.h" />
-        <file category="header" name="stm32c5xx_hal_conf.h" />
-        <file category="header" name="stm32c5xx_hal_conf.h" />
-        <file category="header" name="stm32c5xx_hal_conf.h" />
-        <file category="header" name="stm32c5xx_hal_conf.h" />
       </files>
     </component>
-    <component generator="stm32c5xx_hal_mx2codegen" Cclass="Device" Cgroup="STM32CubeMX2 Config" Csub="CORTEX NVIC"   Cversion="2.2.0" condition="HAL CORE Init and CORTEX">
+    <component generator="stm32c5xx_hal_mx2codegen" Cclass="Device" Cgroup="STM32CubeMX2 Config" Csub="CORTEX NVIC"   Cversion="2.1.1" condition="HAL CORE Init and CORTEX">
       <description>TO BE DEFINED</description>
       <files>
         <file category="source" name="mx_cortex_nvic.c" />
@@ -599,7 +583,7 @@
         <file category="header" name="mx_crc.h" />
       </files>
     </component>
-    <component generator="stm32c5xx_hal_mx2codegen" Cclass="Device" Cgroup="STM32CubeMX2 Config" Csub="FLASH"   Cversion="2.2.0" condition="HAL CORE Init and FLASH">
+    <component generator="stm32c5xx_hal_mx2codegen" Cclass="Device" Cgroup="STM32CubeMX2 Config" Csub="FLASH"   Cversion="2.1.1" condition="HAL CORE Init and FLASH">
       <description>TO BE DEFINED</description>
       <files>
         <file category="source" name="mx_flash.c" />
@@ -613,7 +597,7 @@
         <file category="header" name="mx_hash.h" />
       </files>
     </component>
-    <component generator="stm32c5xx_hal_mx2codegen" Cclass="Device" Cgroup="STM32CubeMX2 Config" Csub="ICACHE"   Cversion="2.2.0" condition="HAL CORE Init and ICACHE">
+    <component generator="stm32c5xx_hal_mx2codegen" Cclass="Device" Cgroup="STM32CubeMX2 Config" Csub="ICACHE"   Cversion="2.1.1" condition="HAL CORE Init and ICACHE">
       <description>TO BE DEFINED</description>
       <files>
         <file category="source" name="mx_icache.c" />
@@ -629,9 +613,6 @@
     </component>
     <component generator="stm32c5xx_hal_mx2codegen" Cclass="Device" Cgroup="STM32CubeMX2 Config" Csub="RCC"   Cversion="2.2.0" condition="HAL CORE Init GPIO and RCC">
       <description>TO BE DEFINED</description>
-        <Pre_Include_Global_h>
-          #define USE_EXTERNAL_ENV
-        </Pre_Include_Global_h>
       <files>
         <file category="source" name="mx_rcc.c" />
         <file category="header" name="mx_rcc.h" />
@@ -657,7 +638,6 @@
         <file category="source" name="mx_system.c" />
         <file category="header" name="mx_system.h" />
         <file category="header" name="mx_def.h" />
-        <file category="header" name="stm32_external_env.h" />
         <file category="other" name="mx_stm32c5xx_hal_drivers_license.md" />
       </files>
     </component>

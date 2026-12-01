@@ -124,11 +124,14 @@ app_status_t app_process(void)
 {
   app_status_t return_status = EXEC_STATUS_ERROR;
 
-  /** Enable the DAC channel using DMA transfer
+  /** Enable the DAC channel using DMA transfer in silent mode
     * The size of the buffer to be transferred through DMA is in bytes so the type of variable and the number of
     * elements in the buffer must be taken into account.
+    * The silent mode disables the DMA half-transfer and transfer-complete interrupts, so the periodic waveform
+    * generation is not disturbed by any interrupt.
     */
-  if (HAL_DAC_StartChannel_DMA(pDAC, MX_DAC_CHANNEL, SineWave, BUFFER_SIZE * sizeof(*SineWave)) != HAL_OK)
+  if (HAL_DAC_StartChannel_DMA_Opt(pDAC, MX_DAC_CHANNEL, SineWave, BUFFER_SIZE * sizeof(*SineWave),
+                                   HAL_DAC_OPT_DMA_IT_SILENT) != HAL_OK)
   {
     goto _app_process_exit;
   }

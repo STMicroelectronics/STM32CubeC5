@@ -2,7 +2,7 @@
 
 # __Example: *ll_pwr_stop1*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -95,6 +95,48 @@ Measurement procedure:
 - Start the measurement.
 
 <details>
+  <summary>On STM32A4 series.</summary>
+  <details>
+    <summary>On board NUCLEO-A482RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PD8    |     GPIO      | MX_STATUS_LED |
+  |    PF0    |  RCC_OSC_IN   |       -       |
+  |    PF1    |  RCC_OSC_OUT  |       -       |
+  |   PC13    |     GPIO      |       -       |
+
+  </details>
+</details>
+<details>
+  <summary>On STM32A5 series.</summary>
+  <details>
+    <summary>On board NUCLEO-A5A3ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PC13    |     GPIO      |       -       |
+
+  </details>
+</details>
+<details>
+  <summary>On STM32C4 series.</summary>
+  <details>
+    <summary>On board NUCLEO-C482RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PD8    |     GPIO      | MX_STATUS_LED |
+  |    PF0    |  RCC_OSC_IN   |       -       |
+  |    PF1    |  RCC_OSC_OUT  |       -       |
+  |   PC13    |     GPIO      |       -       |
+
+  </details>
+</details>
+<details>
   <summary>On STM32C5 series.</summary>
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
@@ -111,6 +153,7 @@ Measurement procedure:
   |    Stop1 Mode   |        47 uA        |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
@@ -126,6 +169,7 @@ Measurement procedure:
   |    Stop1 Mode   |        46 uA        |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
@@ -139,6 +183,47 @@ Measurement procedure:
   |       Mode      | Typical consumption |
   |:---------------:|:-------------------:|
   |    Stop1 Mode   |        70 uA        |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC13    |     GPIO      |       -       |
+
+  |       Mode      | Measured consumption |
+  |:---------------:|:--------------------:|
+  |   Stop1 Mode    |         80 uA        |
+
+(*) Typical consumptions are not yet available
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC13    |     GPIO      |       -       |
+  |   PG14    |     GPIO      |       -       |
+  |   PG15    |     GPIO      |       -       |
+
+**Note:** PG14 and PG15 are configured in analog mode as a workaround for the limitation described in section 2.3.1, "Leakage may occur if PG14 and PG15 are not properly configured", of the *STM32C5P1xx/5Q1xx Device Errata
+Sheet*. This configuration is required to achieve the typical consumption on NUCLEO-C5Q1ZG.
+
+  |       Mode      | Measured consumption |
+  |:---------------:|:--------------------:|
+  |    Stop1 Mode   |         180 uA       |
+
+(*) Typical consumptions are not yet available
 
   </details>
 </details>
@@ -173,7 +258,7 @@ __Pins in analog mode__: The lowest power consumption for GPIO pins is achieved 
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-[Application Note 4991](https://www.st.com/resource/en/application_note/an4991-how-to-wake-up-an-stm32xx-series-microcontroller-from-lowpower-mode-with-the-usart-or-the-lpuart-stmicroelectronics.pdf): How to wake up an STM32 microcontroller from low-power mode with the USART or the LPUART
+[Application Note 4991](https://www.st.com/resource/en/application_note/an4991-how-to-wake-up-an-stm32-microcontroller-from-low-power-mode-with-the-usart-or-the-lpuart.pdf): How to wake up an STM32 microcontroller from low-power mode with the USART or the LPUART
 
 [Getting Started with PWR](https://wiki.st.com/stm32mcu/wiki/Getting_started_with_PWR): This article explains low-power modes, and provides code examples.
 

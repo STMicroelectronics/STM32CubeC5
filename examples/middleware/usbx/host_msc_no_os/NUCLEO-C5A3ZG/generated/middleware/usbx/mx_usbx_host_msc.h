@@ -35,6 +35,7 @@ extern "C" {
 /* Exported functions prototypes ---------------------------------------------*/
 UINT usbh_msc_process(VOID);
 VOID _ux_host_class_storage_driver_entry(FX_MEDIA *media);
+UINT  _fx_partition_offset_calculate(void  *partition_sector, UINT partition, ULONG *partition_start, ULONG *partition_size);
 /* Exported defines ----------------------------------------------------------*/
 
 #ifdef __cplusplus

@@ -33,29 +33,6 @@ extern ARM_DRIVER_FLASH FLASH_SECONDARY_DEV_NAME;
 extern uint32_t total_size_received;
 
 /* Private define ------------------------------------------------------------*/
-#define MENU_NUM_START 1
-#define MENU_NUM_RESET_INSTALLATION         MENU_NUM_START
-#define MENU_NUM_DOWNLOAD_APP_IMAGE         (MENU_NUM_RESET_INSTALLATION + 1)
-#if (DATA_IMAGE_NUMBER == 1)
-#define MENU_NUM_DOWNLOAD_DATA_IMAGE        (MENU_NUM_DOWNLOAD_APP_IMAGE + 1)
-#else
-#define MENU_NUM_DOWNLOAD_DATA_IMAGE        (MENU_NUM_DOWNLOAD_APP_IMAGE)
-#endif /* (DATA_IMAGE_NUMBER == 1) */
-#define MENU_NUM_REQUEST_APP_IMAGE_INSTALL  (MENU_NUM_DOWNLOAD_DATA_IMAGE + 1)
-#if (DATA_IMAGE_NUMBER == 1)
-#define MENU_NUM_REQUEST_DATA_IMAGE_INSTALL (MENU_NUM_REQUEST_APP_IMAGE_INSTALL + 1)
-#else
-#define MENU_NUM_REQUEST_DATA_IMAGE_INSTALL (MENU_NUM_REQUEST_APP_IMAGE_INSTALL)
-#endif /* (DATA_IMAGE_NUMBER == 1) */
-#if !defined(OVERWRITE_ONLY)
-#define MENU_NUM_VALIDATE_APP_IMAGE         (MENU_NUM_REQUEST_DATA_IMAGE_INSTALL + 1)
-#if (DATA_IMAGE_NUMBER == 1)
-#define MENU_NUM_VALIDATE_DATA_IMAGE        (MENU_NUM_VALIDATE_APP_IMAGE + 1)
-#else
-#define MENU_NUM_VALIDATE_DATA_IMAGE        (MENU_NUM_VALIDATE_APP_IMAGE)
-#endif /* DATA_IMAGE_NUMBER == 1 */
-#endif /* !defined(OVERWRITE_ONLY) */
-
 static uint32_t m_uFileSizeYmodem = 0U;    /* !< Ymodem File size*/
 static uint32_t m_uNbrBlocksYmodem = 0U;   /* !< Ymodem Number of blocks*/
 static uint32_t m_uPacketsReceived = 0U;   /* !< Ymodem packets received*/
@@ -80,12 +57,12 @@ static hal_status_t FW_UPDATE_DownloadAppImage(void);
 #if (DATA_IMAGE_NUMBER == 1)
 static hal_status_t FW_UPDATE_DownloadDataImage(void);
 #endif /* (DATA_IMAGE_NUMBER == 1) */
-#if !defined(OVERWRITE_ONLY)
+#if (INSTALLATION_MODE == INSTALLATION_MODE_SWAP)
 static void FW_UPDATE_ValidAppImage(void);
 #if (DATA_IMAGE_NUMBER == 1)
 static void FW_UPDATE_ValidDataImage(void);
 #endif /* (DATA_IMAGE_NUMBER == 1) */
-#endif /* !defined(OVERWRITE_ONLY) */
+#endif /* (INSTALLATION_MODE == INSTALLATION_MODE_SWAP) */
 
 /**
   * @brief  Runs the firmware update menu processing.
@@ -110,38 +87,39 @@ void FW_UPDATE_Run(void)
     /* Receive key */
     if (COM_Receive(&key, 1U, RX_TIMEOUT) == HAL_OK)
     {
+      (void)printf("%c\r\n\n", key);
       switch (key)
       {
-        case '0' + MENU_NUM_RESET_INSTALLATION:
-          printf("  -- Install image : reboot\r\n\n");
-          NVIC_SystemReset();
-          break;
         case '0' + MENU_NUM_DOWNLOAD_APP_IMAGE:
           FW_UPDATE_DownloadAppImage();
           break;
+
+        case '0' + MENU_NUM_REQUEST_APP_IMAGE_INSTALL:
+          FW_UPDATE_Request_AppImage_Install();
+          break;
+#if (INSTALLATION_MODE == INSTALLATION_MODE_SWAP)
+        case '0' + MENU_NUM_VALIDATE_APP_IMAGE:
+          FW_UPDATE_ValidAppImage();
+          break;
+#endif /* (INSTALLATION_MODE == INSTALLATION_MODE_SWAP) */
 #if (DATA_IMAGE_NUMBER == 1)
         case '0' + MENU_NUM_DOWNLOAD_DATA_IMAGE:
           FW_UPDATE_DownloadDataImage();
           break;
-#endif /* DATA_IMAGE_NUMBER == 1 */
-        case '0' + MENU_NUM_REQUEST_APP_IMAGE_INSTALL:
-          FW_UPDATE_Request_AppImage_Install();
-          break;
-#if (DATA_IMAGE_NUMBER == 1)
+
         case '0' + MENU_NUM_REQUEST_DATA_IMAGE_INSTALL:
           FW_UPDATE_Request_DataImage_Install();
           break;
-#endif /* DATA_IMAGE_NUMBER == 1 */
-#if !defined(OVERWRITE_ONLY)
-        case '0' + MENU_NUM_VALIDATE_APP_IMAGE:
-          FW_UPDATE_ValidAppImage();
-          break;
-#if (DATA_IMAGE_NUMBER == 1)
+#if (INSTALLATION_MODE == INSTALLATION_MODE_SWAP)
         case '0' + MENU_NUM_VALIDATE_DATA_IMAGE:
           FW_UPDATE_ValidDataImage();
           break;
+#endif /* (INSTALLATION_MODE == INSTALLATION_MODE_SWAP) */
 #endif /* DATA_IMAGE_NUMBER == 1 */
-#endif /* !defined(OVERWRITE_ONLY) */
+        case '0' + MENU_NUM_RESET_INSTALLATION:
+          printf("  -- Install image : reboot\r\n\n");
+          NVIC_SystemReset();
+          break;
         case 'x' :
           exit = 1U;
           break;
@@ -167,7 +145,7 @@ static hal_status_t FW_UPDATE_DownloadAppImage(void)
   ARM_FLASH_INFO *data = FLASH_SECONDARY_DEV_NAME.GetInfo();
 
   /* Print Firmware Update welcome message */
-  printf("Download app image\r\n");
+  printf("  Download app image\r\n\r\n");
 
   /* Get Info about the download area */
   fw_image_dwl_area.DownloadAddr =  FLASH_SECONDARY_APP_SLOT_OFFSET;
@@ -201,7 +179,7 @@ static hal_status_t FW_UPDATE_DownloadDataImage(void)
   ARM_FLASH_INFO *data = FLASH_SECONDARY_DEV_NAME.GetInfo();
 
   /* Print Firmware Update welcome message */
-  printf("Download data image\r\n");
+  printf("  Download data image\r\n\r\n");
 
   /* Get Info about the download area */
   fw_image_dwl_area.DownloadAddr =  FLASH_SECONDARY_DATA_SLOT_OFFSET;
@@ -231,11 +209,7 @@ static void FW_UPDATE_Request_DataImage_Install(void)
   uint32_t MagicAddress = FLASH_SECONDARY_DATA_INSTALL_REQ_OFFSET;
 
   /* Write the magic to trigger installation at next reset */
-#if defined(__ARMCC_VERSION)
-  printf("  Write magic trailer at %x\r\n\n", MagicAddress);
-#else
-  printf("  Write magic trailer at %lx\r\n\n", MagicAddress);
-#endif /* __ARMCC_VERSION */
+  printf("  Write magic trailer at %" PRIx32 "\r\n\n", MagicAddress);
 
   if (FLASH_SECONDARY_DEV_NAME.ProgramData(MagicAddress, MagicTrailerValue, sizeof(MagicTrailerValue)) != ARM_DRIVER_OK)
   {
@@ -243,8 +217,7 @@ static void FW_UPDATE_Request_DataImage_Install(void)
   }
 }
 #endif /* (DATA_IMAGE_NUMBER == 1) */
-
-#if !defined(OVERWRITE_ONLY)
+#if (INSTALLATION_MODE == INSTALLATION_MODE_SWAP)
 /**
   * @brief  Write Confirm Flag for the image.
   * @param  None
@@ -257,7 +230,10 @@ static void FW_UPDATE_ValidAppImage(void)
 
   if (FLASH_PRIMARY_DEV_NAME.ProgramData(ConfirmAddress, FlagPattern, sizeof(FlagPattern)) == ARM_DRIVER_OK)
   {
-    printf("  --  Confirm flag correctly written %" PRIx32 " %" PRIx32 "\r\n\n", ConfirmAddress, (uint32_t)FlagPattern[0]);
+    printf(
+      "  --  Confirm flag correctly written %" PRIx32 " %" PRIx32 "\r\n\n",
+      ConfirmAddress,
+      (uint32_t)FlagPattern[0]);
   }
   else
   {
@@ -273,7 +249,10 @@ static void FW_UPDATE_ValidDataImage(void)
 
   if (FLASH_PRIMARY_DEV_NAME.ProgramData(ConfirmAddress, FlagPattern, sizeof(FlagPattern)) == ARM_DRIVER_OK)
   {
-    printf("  --  Confirm flag correctly written %" PRIx32 " %" PRIx32 "\r\n\n", ConfirmAddress, (uint32_t)FlagPattern[0]);
+    printf(
+      "  --  Confirm flag correctly written %" PRIx32 " %" PRIx32 "\r\n\n",
+      ConfirmAddress,
+      (uint32_t)FlagPattern[0]);
   }
   else
   {
@@ -281,8 +260,7 @@ static void FW_UPDATE_ValidDataImage(void)
   }
 }
 #endif /* (DATA_IMAGE_NUMBER == 1) */
-#endif /* !defined(OVERWRITE_ONLY) */
-
+#endif /* (INSTALLATION_MODE == INSTALLATION_MODE_SWAP) */
 /**
   * @brief  Display the FW_UPDATE Main Menu choices on HyperTerminal.
   * @param  None.
@@ -291,25 +269,21 @@ static void FW_UPDATE_ValidDataImage(void)
 static void FW_UPDATE_PrintWelcome(void)
 {
   printf("\r\n================ New firmware image =======================\r\n\n");
-  printf("  Reset to trigger installation ------------------------- %d\r\n\n", MENU_NUM_RESET_INSTALLATION);
   printf("  Download app image ------------------------------------ %d\r\n\n", MENU_NUM_DOWNLOAD_APP_IMAGE);
-#if (DATA_IMAGE_NUMBER == 1)
-  printf("  Download data image ----------------------------------- %d\r\n\n",
-         MENU_NUM_DOWNLOAD_DATA_IMAGE);
-  printf("  Request installation of app image --------------------- %d\r\n\n",
-         MENU_NUM_REQUEST_APP_IMAGE_INSTALL);
-  printf("  Request installation of data image -------------------- %d\r\n\n",
-         MENU_NUM_REQUEST_DATA_IMAGE_INSTALL);
-#else
   printf("  Request installation of app image --------------------- %d\r\n\n", MENU_NUM_REQUEST_APP_IMAGE_INSTALL);
-#endif /* (DATA_IMAGE_NUMBER == 1) */
-#if !defined(OVERWRITE_ONLY)
+#if (INSTALLATION_MODE == INSTALLATION_MODE_SWAP)
   printf("  Validate app image ------------------------------------ %d\r\n\n", MENU_NUM_VALIDATE_APP_IMAGE);
+#endif /* (INSTALLATION_MODE == INSTALLATION_MODE_SWAP)*/
 #if (DATA_IMAGE_NUMBER == 1)
+  printf("  Download data image ----------------------------------- %d\r\n\n", MENU_NUM_DOWNLOAD_DATA_IMAGE);
+  printf("  Request installation of data image -------------------- %d\r\n\n", MENU_NUM_REQUEST_DATA_IMAGE_INSTALL);
+#if (INSTALLATION_MODE == INSTALLATION_MODE_SWAP)
   printf("  Validate data image ----------------------------------- %d\r\n\n", MENU_NUM_VALIDATE_DATA_IMAGE);
-#endif  /* (DATA_IMAGE_NUMBER == 1) */
-#endif /* !defined(OVERWRITE_ONLY) */
+#endif /* (INSTALLATION_MODE == INSTALLATION_MODE_SWAP) */
+#endif /* (DATA_IMAGE_NUMBER == 1) */
+  printf("  Reset to trigger installation ------------------------- %d\r\n\n", MENU_NUM_RESET_INSTALLATION);
   printf("  Previous menu ----------------------------------------- x\r\n\n");
+  printf("  Selection : ");
 }
 
 /**
@@ -321,11 +295,7 @@ static void FW_UPDATE_Request_AppImage_Install(void)
   uint32_t MagicAddress = FLASH_SECONDARY_APP_INSTALL_REQ_OFFSET;
 
   /* Write the magic to trigger installation at next reset */
-#if defined(__ARMCC_VERSION)
-  printf("  Write magic trailer at %x\r\n\n", MagicAddress);
-#else
-  printf("  Write magic trailer at %lx\r\n\n", MagicAddress);
-#endif /* __ARMCC_VERSION */
+  printf("  Write magic trailer at %" PRIx32 "\r\n\n", MagicAddress);
 
   if (FLASH_SECONDARY_DEV_NAME.ProgramData(MagicAddress, MagicTrailerValue, sizeof(MagicTrailerValue)) != ARM_DRIVER_OK)
   {
@@ -374,11 +344,7 @@ static hal_status_t FW_UPDATE_DownloadNewFirmware(sfu_fw_image_flash_t *pFwImage
   if (e_result == COM_OK)
   {
     printf("  -- -- Programming completed successfully!\r\n\n");
-#if defined(__ARMCC_VERSION)
-    printf("  -- -- Bytes: %u\r\n\n", u_fw_size);
-#else
-    printf("  -- -- Bytes: %lu\r\n\n", u_fw_size);
-#endif /*  __ARMCC_VERSION */
+    printf("  -- -- Bytes: %" PRIu32 "\r\n\n", u_fw_size);
     ret = HAL_OK;
   }
   else if (e_result == COM_ABORT)
@@ -451,13 +417,13 @@ hal_status_t Ymodem_DataPktRxCpltCallback(uint8_t *pData, uint32_t uFlashDestina
 
     m_uPacketsReceived = 0U;
   }
-  /*Adjust dimension to 64-bit length */
+  /*Adjust size to match flash minimum write size */
   if ((uSize %  m_uFlashMinWriteSize) != 0U)
   {
     memset(&pData[uSize], 0xff, (m_uFlashMinWriteSize - (uSize %  m_uFlashMinWriteSize)));
     uSize += (m_uFlashMinWriteSize - (uSize %  m_uFlashMinWriteSize));
   }
-  /* Write Data in Flash - size has to be 64-bit aligned */
+  /* Write Data in Flash */
   ret = FLASH_SECONDARY_DEV_NAME.ProgramData(uFlashDestination, pData, uSize);
   if (ret != ARM_DRIVER_OK)
   {

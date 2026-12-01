@@ -2,7 +2,7 @@
 
 # __Example: *ll_lptim_set_once_it*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -96,23 +96,15 @@ This section describes the exact hardware configurations of your project.
 
 <details>
   <summary>On STM32C5 series.</summary>
-
- **Compare register numerical application**:
-
-  The LPTIM is clocked by the LSI which is equal to 32 kHz for the STM32C5 series. The purpose is to get a 500 microseconds delay, so:
-
-    CMP = delay * LPTIM_CLK
-    CMP = 0.0005s * 32000 Hz
-    CMP = 16
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PA15    |  LPTIM1_ETR   |   NetR16_2    |
-  |   PB13    |  LPTIM1_CH1   |     PB13      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PB13    |  LPTIM1_CH1   |       -       |
+  |   PA15    |  LPTIM1_ETR   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
@@ -122,15 +114,35 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PA15    |  LPTIM1_ETR   |   NetR16_2    |
-  |   PB13    |  LPTIM1_CH1   |     PB13      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PB13    |  LPTIM1_CH1   |       -       |
+  |   PA15    |  LPTIM1_ETR   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
 
+  <details>
+    <summary>On board NUCLEO-C5A3ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PB13    |  LPTIM1_CH1   |       -       |
+  |   PA15    |  LPTIM1_ETR   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+  * *Compare register numerical application**:
+
+  The LPTIM is clocked by the LSI which is equal to 32 kHz for the STM32C5 series. The purpose is to get a 500 microseconds delay, so:
+
+    CMP = delay * LPTIM_CLK
+    CMP = 0.0005s * 32000 Hz
+    CMP = 16
 </details>
+
 
 
 ## __4. Troubleshooting__
@@ -150,7 +162,7 @@ __Clock accuracy__: The LPTIM may use the LSI clock as input clock. If used, the
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-This [application note](https://www.st.com/content/ccc/resource/technical/document/application_note/group0/bd/16/1d/53/4a/ef/4e/0e/DM00290631/files/DM00290631.pdf/jcr:content/translations/en.DM00290631.pdf)
+This [application note](https://www.st.com/resource/en/application_note/an4865-how-to-use-low-power-timer-lptim-on-stm32-mcus-and-mpus.pdf)
 explains common LPTIM usages, including timeout.
 
 You can also refer to this other example:

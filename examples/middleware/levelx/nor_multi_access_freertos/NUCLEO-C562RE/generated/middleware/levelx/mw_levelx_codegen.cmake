@@ -1,7 +1,7 @@
 # origin-pack: generated_STMicroelectronics::levelx@0.0.1
 # file-format: 1.0.0
 project(generated_STMicroelectronics_levelx_0_0_1)
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.30)
 add_library(generated_STMicroelectronics_levelx_0_0_1 INTERFACE)
 
 # List of all CMSIS properties that influence conditions for this package
@@ -23,7 +23,7 @@ endif()
 
 # Enable all components in this package
 if(CMSIS_ENTIRE_generated_STMicroelectronics_levelx_0_0_1)
-  list(APPEND CMSIS_COMPONENTS_LIST "Cvendor:STMicroelectronics#Cclass:File System#Cgroup:STM32CubeMX2 Config#Csub:LevelX#Cversion:2.1.0#generated:true")
+  list(APPEND CMSIS_COMPONENTS_LIST "Cvendor:STMicroelectronics#Cclass:File System#Cgroup:STM32CubeMX2 Config#Csub:LevelX#Cversion:2.2.1#generated:true")
 endif()
 
 # All conditions used by this package
@@ -74,6 +74,18 @@ message(DEBUG "CMSIS condition generated_STMicroelectronics.levelx.0.0.1_USE_MX6
 # description: 
 set(generated_STMicroelectronics.levelx.0.0.1_USE_MX66UW1G45G_POLLING "1")
 message(DEBUG "CMSIS condition generated_STMicroelectronics.levelx.0.0.1_USE_MX66UW1G45G_POLLING enabled")
+
+
+# condition: generated_STMicroelectronics.levelx.0.0.1:USE NAND CUSTOM INTERFACE ENV
+# description: 
+set(generated_STMicroelectronics.levelx.0.0.1_USE_NAND_CUSTOM_INTERFACE_ENV "1")
+message(DEBUG "CMSIS condition generated_STMicroelectronics.levelx.0.0.1_USE_NAND_CUSTOM_INTERFACE_ENV enabled")
+
+
+# condition: generated_STMicroelectronics.levelx.0.0.1:USE NOR CUSTOM INTERFACE ENV
+# description: 
+set(generated_STMicroelectronics.levelx.0.0.1_USE_NOR_CUSTOM_INTERFACE_ENV "1")
+message(DEBUG "CMSIS condition generated_STMicroelectronics.levelx.0.0.1_USE_NOR_CUSTOM_INTERFACE_ENV enabled")
 
 
 # condition: generated_STMicroelectronics.levelx.0.0.1:USE W25N01GVXX DMA NO OS
@@ -130,9 +142,9 @@ set(generated_STMicroelectronics.levelx.0.0.1_levelx_freertos_condition "$<AND:$
 message(DEBUG "CMSIS condition generated_STMicroelectronics.levelx.0.0.1_levelx_freertos_condition enabled")
 
 # Files and components in this package
-if("Cvendor:STMicroelectronics#Cclass:File System#Cgroup:STM32CubeMX2 Config#Csub:LevelX#Cversion:2.1.0#generated:true" IN_LIST CMSIS_COMPONENTS_LIST)  # TO BE DEFINED
-  message(DEBUG "Using component generated_File_System_STM32CubeMX2_Config_LevelX_2_1_0")
-  target_compile_definitions(generated_STMicroelectronics_levelx_0_0_1 INTERFACE "$<${generated_STMicroelectronics.levelx.0.0.1_LX_Core_condition}:-DCMSIS_USE_generated_File_System_STM32CubeMX2_Config_LevelX_2_1_0=1>")
+if("Cvendor:STMicroelectronics#Cclass:File System#Cgroup:STM32CubeMX2 Config#Csub:LevelX#Cversion:2.2.1#generated:true" IN_LIST CMSIS_COMPONENTS_LIST)  # TO BE DEFINED
+  message(DEBUG "Using component generated_File_System_STM32CubeMX2_Config_LevelX_2_2_1")
+  target_compile_definitions(generated_STMicroelectronics_levelx_0_0_1 INTERFACE "$<${generated_STMicroelectronics.levelx.0.0.1_LX_Core_condition}:-DCMSIS_USE_generated_File_System_STM32CubeMX2_Config_LevelX_2_2_1=1>")
   target_include_directories(generated_STMicroelectronics_levelx_0_0_1 INTERFACE "$<${generated_STMicroelectronics.levelx.0.0.1_LX_Core_condition}:${CMAKE_CURRENT_LIST_DIR}/.>")
   target_sources(generated_STMicroelectronics_levelx_0_0_1 INTERFACE "$<${generated_STMicroelectronics.levelx.0.0.1_LX_Core_condition}:${CMAKE_CURRENT_LIST_DIR}/mx_levelx_app.c>")
   target_sources(generated_STMicroelectronics_levelx_0_0_1 INTERFACE "$<${generated_STMicroelectronics.levelx.0.0.1_LX_Core_condition}:${CMAKE_CURRENT_LIST_DIR}/mx_levelx_interfaces.c>")

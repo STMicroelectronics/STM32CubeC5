@@ -74,7 +74,7 @@ app_status_t app_init(void)
       goto _app_init_exit;
     }
 
-    TimerCounterClock = HAL_RCC_TIM_GetKernelClkFreq(MX_TIMX) / (MX_TIM_PRESCALER + 1);
+    TimerCounterClock = HAL_TIM_GetClockFreq(pTim) / (HAL_TIM_GetPrescaler(pTim) + 1U);
 
     return_status = EXEC_STATUS_INIT_OK;
   }

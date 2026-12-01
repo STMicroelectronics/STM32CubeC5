@@ -2,7 +2,7 @@
 
 # __Example: *hal_cordic_sincos_dma*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the Cube Firmware package.")
 
@@ -83,12 +83,42 @@ This section describes the exact hardware configurations of your project.
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
-  | Board connector   | MCU pin | Signal name      | ARDUINO pin |
-  | :---:             | :---:   | :---:            | :---:       |
-  | CN5-6             | PA5     | MX_STATUS_LED    | D13         |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
 
   </details>
 </details>
+
+
+
+
+</details>
+
 
 ## __4. Troubleshooting__
 
@@ -108,9 +138,9 @@ __DMA ports selection__: Depending on the STM32 series, and DMA instance used (G
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-- [Application Note AN5325](https://www.st.com/resource/en/application_note/an5325-how-to-use-the-cordic-to-perform-mathematical-functions-on-stm32-mcus-stmicroelectronics.pdf): How to use the CORDIC to perform mathematical functions on STM32 MCUs
+- [Application Note AN5325](https://www.st.com/resource/en/application_note/an5325-how-to-use-the-cordic-to-perform-mathematical-functions-on-stm32-mcus.pdf): How to use the CORDIC to perform mathematical functions on STM32 MCUs
 
-- You can see the application note [AN5593](https://www.st.com/resource/en/application_note/an5593-how-to-use-the-gpdma-for-stm32-mcus-stmicroelectronics.pdf) to get further explanation about DMA port allocation.
+- You can see the application note [AN5593](https://www.st.com/resource/en/application_note/an5593-how-to-use-the-gpdma-for-stm32-mcus.pdf) to get further explanation about DMA port allocation.
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.
 

@@ -37,14 +37,6 @@ system_status_t mx_system_init(void)
   }
 
   /*
-    startup system section
-  */
-  if (HAL_Init() != HAL_OK)
-  {
-    return SYSTEM_STARTUP_ERROR;
-  }
-
-  /*
     Interruptions section
   */
   if (mx_cortex_nvic_init() != SYSTEM_OK)
@@ -58,14 +50,6 @@ system_status_t mx_system_init(void)
   if (mx_rcc_peripherals_clock_config() != SYSTEM_OK)
   {
     return SYSTEM_CLOCK_ERROR;
-  }
-
-  /*
-    Power section
-  */
-  if (mx_pwr_init() != SYSTEM_OK)
-  {
-    return SYSTEM_POWER_ERROR;
   }
 
   /*
@@ -84,21 +68,6 @@ system_status_t mx_system_init(void)
   }
 
   return SYSTEM_OK;
-}
-
-/******************************************************************************/
-/*                            Systick Handler                                 */
-/******************************************************************************/
-/**
-  * @brief   This function handles SysTick Handler
-  * @warning Systick_Handler is generated as NVIC peripheral has not been activated
-  *          By default it is generated in HAL.
-  *          It must be located into mx_cortex_nvic.c file
-  */
-void SysTick_Handler(void)
-{
-  HAL_IncTick();
-  HAL_CORTEX_SYSTICK_IRQHandler();
 }
 
 /**

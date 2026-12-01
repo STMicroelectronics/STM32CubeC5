@@ -29,10 +29,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 
-/** Primary aliases for USART2_TX pin */
-#define DBGIN_VCP_TX_PORT                     HAL_GPIOA
-#define DBGIN_VCP_TX_PIN                      HAL_GPIO_PIN_2
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

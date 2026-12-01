@@ -29,14 +29,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 
-/** Primary aliases for TIM2_CH2 pin */
-#define DBGIN_SWO_PORT                        HAL_GPIOB
-#define DBGIN_SWO_PIN                         HAL_GPIO_PIN_3
-
-/** Primary aliases for TIM2_CH3 pin */
-#define PB10_PORT                             HAL_GPIOB
-#define PB10_PIN                              HAL_GPIO_PIN_10
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

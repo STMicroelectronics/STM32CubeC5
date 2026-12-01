@@ -73,6 +73,10 @@ hal_eth_handle_t *mx_eth1_init(void)
   hal_eth_tx_channel_config_t eth_tx_channel_config;
   /* Ethernet DMA-Rx Channel Config */
   hal_eth_rx_channel_config_t eth_rx_channel_config;
+  /* Ethernet VLAN MAC Config */
+  hal_eth_mac_vlan_config_t eth_mac_vlan_config;
+  /* Ethernet Tx VLAN config */
+  hal_eth_tx_queue_vlan_config_t vlan_tx_cfg;
 
   /****************************************************************************/
   /* Configuration of Clocks                                                  */
@@ -100,115 +104,115 @@ hal_eth_handle_t *mx_eth1_init(void)
   /****************************************************************************/
   /* ### ETH1 GPIO Configuration ########################### */
   /* GPIO Clocks activation */
-  HAL_RCC_GPIOA_EnableClock();
+  HAL_RCC_GPIOG_EnableClock();
 
   HAL_RCC_GPIOC_EnableClock();
 
-  HAL_RCC_GPIOE_EnableClock();
+  HAL_RCC_GPIOA_EnableClock();
 
   HAL_RCC_GPIOD_EnableClock();
 
-  HAL_RCC_GPIOG_EnableClock();
+  HAL_RCC_GPIOE_EnableClock();
 
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA10    ------>   ETH1_CLK   ------>  PA10
+       PG12    ------>   ETH1_RMII_TXD1
+       PG13    ------>   ETH1_RMII_TXD0
+       PG11    ------>   ETH1_RMII_TX_EN
+    **/
+  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
+  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
+  gpio_config.pull        = HAL_GPIO_PULL_NO;
+  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
+  gpio_config.alternate   = HAL_GPIO_AF_10;
+  HAL_GPIO_Init(HAL_GPIOG, HAL_GPIO_PIN_12 | HAL_GPIO_PIN_13 | HAL_GPIO_PIN_11, &gpio_config);
+
+  /**
+    [GPIO Pin] ------> [Signal Name]
+
+       PC5     ------>   ETH1_RMII_RXD1
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
   gpio_config.alternate   = HAL_GPIO_AF_13;
-  HAL_GPIO_Init(PA10_PORT, PA10_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOC, HAL_GPIO_PIN_5, &gpio_config);
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PC1     ------>   ETH1_MDC   ------>  PC1
-    **/
-  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
-  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
-  gpio_config.pull        = HAL_GPIO_PULL_NO;
-  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
-  gpio_config.alternate   = HAL_GPIO_AF_10;
-  HAL_GPIO_Init(PC1_PORT, PC1_PIN, &gpio_config);
-
-  /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
-
-       PE12    ------>   ETH1_MDIO   ------>  PE12
-    **/
-  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
-  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
-  gpio_config.pull        = HAL_GPIO_PULL_NO;
-  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
-  gpio_config.alternate   = HAL_GPIO_AF_10;
-  HAL_GPIO_Init(PE12_PORT, PE12_PIN, &gpio_config);
-
-  /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
-
-       PD1     ------>   ETH1_RMII_CRS_DV   ------>  PD1
-    **/
-  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
-  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
-  gpio_config.pull        = HAL_GPIO_PULL_NO;
-  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
-  gpio_config.alternate   = HAL_GPIO_AF_10;
-  HAL_GPIO_Init(PD1_PORT, PD1_PIN, &gpio_config);
-
-  /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
-
-       PA1     ------>   ETH1_RMII_REF_CLK   ------>  PA1
-    **/
-  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
-  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
-  gpio_config.pull        = HAL_GPIO_PULL_NO;
-  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
-  gpio_config.alternate   = HAL_GPIO_AF_10;
-  HAL_GPIO_Init(PA1_PORT, PA1_PIN, &gpio_config);
-
-  /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
-
-       PC4     ------>   ETH1_RMII_RXD0   ------>  PC4
+       PC4     ------>   ETH1_RMII_RXD0
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
   gpio_config.alternate   = HAL_GPIO_AF_12;
-  HAL_GPIO_Init(PC4_PORT, PC4_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOC, HAL_GPIO_PIN_4, &gpio_config);
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PC5     ------>   ETH1_RMII_RXD1   ------>  PC5
-    **/
-  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
-  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
-  gpio_config.pull        = HAL_GPIO_PULL_NO;
-  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
-  gpio_config.alternate   = HAL_GPIO_AF_13;
-  HAL_GPIO_Init(PC5_PORT, PC5_PIN, &gpio_config);
-
-  /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
-
-       PG11    ------>   ETH1_RMII_TX_EN   ------>  PG11
-       PG13    ------>   ETH1_RMII_TXD0   ------>  PG13
-       PG12    ------>   ETH1_RMII_TXD1   ------>  PG12
+       PA1     ------>   ETH1_RMII_REF_CLK
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
   gpio_config.alternate   = HAL_GPIO_AF_10;
-  HAL_GPIO_Init(HAL_GPIOG, PG11_PIN | PG13_PIN | PG12_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_1, &gpio_config);
+
+  /**
+    [GPIO Pin] ------> [Signal Name]
+
+       PD1     ------>   ETH1_RMII_CRS_DV
+    **/
+  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
+  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
+  gpio_config.pull        = HAL_GPIO_PULL_NO;
+  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
+  gpio_config.alternate   = HAL_GPIO_AF_10;
+  HAL_GPIO_Init(HAL_GPIOD, HAL_GPIO_PIN_1, &gpio_config);
+
+  /**
+    [GPIO Pin] ------> [Signal Name]
+
+       PE12    ------>   ETH1_MDIO
+    **/
+  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
+  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
+  gpio_config.pull        = HAL_GPIO_PULL_NO;
+  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
+  gpio_config.alternate   = HAL_GPIO_AF_10;
+  HAL_GPIO_Init(HAL_GPIOE, HAL_GPIO_PIN_12, &gpio_config);
+
+  /**
+    [GPIO Pin] ------> [Signal Name]
+
+       PC1     ------>   ETH1_MDC
+    **/
+  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
+  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
+  gpio_config.pull        = HAL_GPIO_PULL_NO;
+  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
+  gpio_config.alternate   = HAL_GPIO_AF_10;
+  HAL_GPIO_Init(HAL_GPIOC, HAL_GPIO_PIN_1, &gpio_config);
+
+  /**
+    [GPIO Pin] ------> [Signal Name]
+
+       PA10    ------>   ETH1_CLK
+    **/
+  gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
+  gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
+  gpio_config.pull        = HAL_GPIO_PULL_NO;
+  gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
+  gpio_config.alternate   = HAL_GPIO_AF_13;
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_10, &gpio_config);
 
   if (HAL_ETH_Init(&hETH1, HAL_ETH1) != HAL_OK)
   {
@@ -248,6 +252,49 @@ hal_eth_handle_t *mx_eth1_init(void)
    * MAC Configuration.
    */
   if(HAL_ETH_MAC_SetConfig(&hETH1, &eth_mac_config) != HAL_OK)
+  {
+    HAL_ETH_DeInit(&hETH1);
+    return NULL;
+  }
+
+  /*
+   * Call the Ethernet HAL API HAL_ETH_MAC_GetConfigVlan() to get the
+   * VLAN configuration.
+   */
+  HAL_ETH_MAC_GetConfigVlan(&hETH1, &eth_mac_vlan_config);
+
+  eth_mac_vlan_config.vlan_tag_mode                              = HAL_ETH_MAC_VLAN_TAG_DOUBLE;
+  eth_mac_vlan_config.tx_vlan_tag_input                          = HAL_ETH_MAC_TX_VLAN_TAG_INPUT_PACKET;
+  eth_mac_vlan_config.svlan_ctrl                                 = HAL_ETH_MAC_SVLAN_ENABLE;
+
+  /* Rx VLAN configuration */
+  eth_mac_vlan_config.rx_vlan_config.vlan_tag_in_status_ctrl     = HAL_ETH_RX_VLAN_TAG_BOTH_STATUS_ENABLE;
+
+  eth_mac_vlan_config.rx_vlan_config.vlan_tag_strip              = HAL_ETH_RX_VLAN_TAG_STRIP_NONE;
+
+  eth_mac_vlan_config.rx_vlan_config.inner_vlan_tag_strip        = HAL_ETH_RX_INNER_VLAN_TAG_STRIP_NONE;
+
+  /* Tx inner VLAN tag configuration */
+  eth_mac_vlan_config.tx_inner_vlan_config.inner_vlan_tag_input  = HAL_ETH_MAC_TX_INNER_VLAN_TAG_INPUT_MAC;
+  eth_mac_vlan_config.tx_inner_vlan_config.inner_vlan_tag_type   = HAL_ETH_VLAN_TAG_TYPE_CVLAN;
+  eth_mac_vlan_config.tx_inner_vlan_config.inner_vlan_tag_ctrl   = HAL_ETH_VLAN_TAG_CTRL_INSERT;
+  eth_mac_vlan_config.tx_inner_vlan_config.inner_vlan_tag        = 0x40C8U;
+
+  /*
+   * Call the Ethernet HAL API HAL_ETH_MAC_SetConfigVlan() to set the
+   * VLAN configuration.
+   */
+  if (HAL_ETH_MAC_SetConfigVlan(&hETH1, &eth_mac_vlan_config) != HAL_OK)
+  {
+    HAL_ETH_DeInit(&hETH1);
+    return NULL;
+  }
+
+  HAL_ETH_GetConfigVlanTxQueue(&hETH1, HAL_ETH_TX_Q_NONE, &vlan_tx_cfg);
+
+  vlan_tx_cfg.vlan_tag_type                                 = HAL_ETH_VLAN_TAG_TYPE_CVLAN;
+
+  if (HAL_ETH_SetConfigVlanTxQueue(&hETH1, HAL_ETH_TX_Q_NONE, &vlan_tx_cfg) != HAL_OK)
   {
     HAL_ETH_DeInit(&hETH1);
     return NULL;
@@ -330,20 +377,20 @@ void mx_eth1_deinit(void)
   /* Deinitialize the ETH peripheral */
   (void)HAL_ETH_DeInit(&hETH1);
 
-  /* De-initialize all GPIOA pins associated with ETH1 */
-  HAL_GPIO_DeInit(HAL_GPIOA, PA1_PIN | PA10_PIN);
+  /* De-initialize all GPIOG pins associated with ETH1 */
+  HAL_GPIO_DeInit(HAL_GPIOG, HAL_GPIO_PIN_11 | HAL_GPIO_PIN_12 | HAL_GPIO_PIN_13);
 
   /* De-initialize all GPIOC pins associated with ETH1 */
-  HAL_GPIO_DeInit(HAL_GPIOC, PC1_PIN | PC4_PIN | PC5_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOC, HAL_GPIO_PIN_1 | HAL_GPIO_PIN_4 | HAL_GPIO_PIN_5);
 
-  /* De-initialize all GPIOE pins associated with ETH1 */
-  HAL_GPIO_DeInit(PE12_PORT, PE12_PIN);
+  /* De-initialize all GPIOA pins associated with ETH1 */
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_1 | HAL_GPIO_PIN_10);
 
   /* De-initialize all GPIOD pins associated with ETH1 */
-  HAL_GPIO_DeInit(PD1_PORT, PD1_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOD, HAL_GPIO_PIN_1);
 
-  /* De-initialize all GPIOG pins associated with ETH1 */
-  HAL_GPIO_DeInit(HAL_GPIOG, PG11_PIN | PG12_PIN | PG13_PIN);
+  /* De-initialize all GPIOE pins associated with ETH1 */
+  HAL_GPIO_DeInit(HAL_GPIOE, HAL_GPIO_PIN_12);
 }
 
 hal_eth_handle_t *mx_eth1_gethandle(void)

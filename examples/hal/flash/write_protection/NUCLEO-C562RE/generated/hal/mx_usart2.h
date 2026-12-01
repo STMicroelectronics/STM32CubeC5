@@ -29,10 +29,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 
-/** Primary aliases for USART2_TX pin */
-#define PA2_PORT                              HAL_GPIOA
-#define PA2_PIN                               HAL_GPIO_PIN_2
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

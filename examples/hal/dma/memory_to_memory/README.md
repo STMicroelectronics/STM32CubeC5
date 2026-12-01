@@ -2,7 +2,7 @@
 
 # __Example: *hal_dma_memory_to_memory*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -44,14 +44,14 @@ and the **status LED** remains turned on in case of success.
 The `SrcBuffer` variable is declared as const to ensure that the integrated development environment places it in the flash memory section during preprocessing.
 The `DstBuffer` variable is a buffer shared between the CPU and the DMA.
 
-When the data cache is enabled, inconsistent data values can occur if the CPU and DMA access the same resources. This issue arises because the CPU accesses cached data, while the DMA accesses data directly from memory. As a result, discrepancies between the data accessed by the CPU and DMA can occur. To address this issue, place shared variables in a non cacheable area. Therefore, the `DstBuffer` variable is located in a non cacheable area called `.bss.non_cacheable_area`, and non cacheable attributes are applied to it using the memory protection unit (MPU) during system initialization in `mx_system_init()`, before starting the application scenario.
+When the data cache is enabled, inconsistent data values can occur if the CPU and DMA access the same resources. This issue arises because the CPU accesses cached data, while the DMA accesses data directly from memory. As a result, discrepancies between the data accessed by the CPU and DMA can occur. To address this issue, place shared variables in a non cacheable area. Therefore, the `DstBuffer` variable is located in a non cacheable area called `non_cacheable_area`, and non cacheable attributes are applied to it using the memory protection unit (MPU) during system initialization in `mx_system_init()`, before starting the application scenario.
 
 According to the previous description, three types of alignment must be considered in these kind of examples:
 
 - MPU region alignment (when data cache available):
 For Cortex M33, each MPU region must have a size that is a power of two and a base address aligned to that size. In practice, if a region is 2^n bytes, its start address must be a multiple of 2^n.
 In this example, the non cacheable region is 1 KB, so the base address is a multiple of 1 KB, as recommended by ARM. This is considered in the linker files of supported integrated development environments.
-The base address and size of the MPU region and the `.bss.non_cacheable_area` must be identical.
+The base address and size of the MPU region and the `non_cacheable_area` must be identical.
 
 - DMA access alignment:
 For DMA, the buffer address and its size should be aligned to the DMA transfer width, for example, 4-byte alignment for 32-bit transfers, so the controller can generate efficient, valid bus accesses.  This is considered in the declaration of the `DstBuffer` variable in the example.c.
@@ -72,6 +72,8 @@ JTAG/SWD probe may be used to check variables and buffers.
 
 ### __3.2. Specific board setups__
 
+
+
 <details>
   <summary>On STM32C5 series.</summary>
   <details>
@@ -80,17 +82,47 @@ JTAG/SWD probe may be used to check variables and buffers.
   For C5 devices, there is no data cache (DCACHE). Therefore, there is no memory protection unit (MPU) configuration. However, the linker files retain the non cacheable section named `RAM_NON_CACHEABLE` to maintain code portability across series. This section is also kept as a reference for educational purposes.
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
 
   </details>
 </details>
+
+
+
+
+
+</details>
+
 
 ## __4. Troubleshooting__
 
@@ -125,9 +157,9 @@ For details, refer to the reference manual of your MCU. You can also see the app
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-- [Application Note AN2548](https://www.st.com/resource/en/application_note/cd00160362-using-the-stm32f0f1f3gxlx-series-dma-controller-stmicroelectronics.pdf): Using the STM32F0/F1/F3/Gx/Lx Series DMA controller
-- [Application Note AN4031](https://www.st.com/resource/en/application_note/dm00046011-using-the-stm32f2-stm32f4-and-stm32f7-series-dma-controller-stmicroelectronics.pdf): Using the STM32F2, STM32F4 and STM32F7 Series DMA controller
-- [Application Note AN5593](https://www.st.com/resource/en/application_note/an5593-how-to-use-the-gpdma-for-stm32u5-series-microcontrollers-stmicroelectronics.pdf): How to use the GPDMA for STM32U5 Series microcontrollers
+- [Application Note AN2548](https://www.st.com/resource/en/application_note/an2548-introduction-to-dma-controller-for-stm32-mcus.pdf): Using the STM32F0/F1/F3/Gx/Lx Series DMA controller
+- [Application Note AN4031](https://www.st.com/resource/en/application_note/an4031-using-the-stm32f2-stm32f4-and-stm32f7-series-dma-controller.pdf): Using the STM32F2, STM32F4 and STM32F7 Series DMA controller
+- [Application Note AN5593](https://www.st.com/resource/en/application_note/an5593-how-to-use-the-gpdma-for-stm32-mcus.pdf): How to use the GPDMA for STM32U5 Series microcontrollers
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.
 

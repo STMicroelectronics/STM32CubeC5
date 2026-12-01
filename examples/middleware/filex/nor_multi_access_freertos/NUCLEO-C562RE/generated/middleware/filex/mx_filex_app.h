@@ -1,20 +1,22 @@
 /**
   ******************************************************************************
-  * @file    mx_filex_app.h
-  * @brief   FileX applicative header file
+  * @file           : mx_filex_app.h
+  * @brief          : Header for mx_filex_app.c file.
+  *                  This file contains the common defines of the application.
   ******************************************************************************
-    * @attention
+  * @attention
   *
-  * Copyright (c) 2026 STMicroelectronics.
+  * Copyright (c) 2025-2026 STMicroelectronics.
   * All rights reserved.
   *
-  * This software is licensed under terms that can be found in the LICENSE file
-  * in the root directory of this software component.
-  * If no LICENSE file comes with this software, it is provided AS-IS.
+  * This software is licensed under terms that can be found in the mx_filex_license.md file
+  * in the same directory as the generated code.
+  * If no mx_filex_license.md file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
 /* Define to prevent recursive inclusion -------------------------------------*/
+
 #ifndef __MX_FILEX_APP_H__
 #define __MX_FILEX_APP_H__
 
@@ -37,9 +39,6 @@ extern "C" {
 
 /* Exported constants --------------------------------------------------------*/
 #define APP_DEFAULT_STACK_SIZE    ( configMINIMAL_STACK_SIZE)
-#define APP_TASK_PRIORITY       5
-#define MAIN_TASK_PRIORITY      10
-
 /** Direct to task notification event sent directly to the Idle task to indicate the example status.
   * Attention: configTASK_NOTIFICATION_ARRAY_ENTRIES does not need to be set to 2
   * as we process only 1 notification (success or error).
@@ -52,10 +51,13 @@ typedef enum
 } ExampleStatusNotification_t;
 /* Exported macros -----------------------------------------------------------*/
 #define TIMEOUT              10000
+
+/* Exported macro ------------------------------------------------------------*/
+
 /* Exported functions prototypes ---------------------------------------------*/
 UINT app_filex_init(VOID);
-
 /* Private defines -----------------------------------------------------------*/
+
 /** logging macro - just redirects to printf()
   * libc's stdout is redirected to UART thanks to the Basic stdio utility.
   *
@@ -69,4 +71,4 @@ UINT app_filex_init(VOID);
 #ifdef __cplusplus
 }
 #endif
-#endif /* __APP_FILEX_H__ */
+#endif /* __MX_FILEX_APP_H__ */

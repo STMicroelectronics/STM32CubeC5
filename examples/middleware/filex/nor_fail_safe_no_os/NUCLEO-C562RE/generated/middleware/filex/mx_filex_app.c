@@ -18,78 +18,82 @@
 #include "mx_filex_app.h"
 #include "stm32_hal.h"
 
-/* Private typedef -----------------------------------------------------------*/
-
-/* Private macro -------------------------------------------------------------*/
-
 /* Private variables ---------------------------------------------------------*/
-static UCHAR fx_media_0_buffer[512];
-uint32_t fx_fault_tolerance_buffer[1024];
 static FX_MEDIA fx_media_0;
+static ULONG fx_media_0_buffer[512 / sizeof(ULONG)];
 extern hal_flash_handle_t *pFLASH;
-/*
-* @brief initialize levelx and link low level interface
-* @param NULL
-*@retval 0 on success -1 otherwise
-*/
+uint32_t fx_fault_tolerance_buffer[1024];
+
+/* Private function prototypes -----------------------------------------------*/
+/**
+  * @brief  Application FileX Initialization.
+  * @param  None
+  * @retval UINT: FX_SUCCESS on success, error code otherwise
+  */
 UINT app_filex_init(void)
 {
-  UINT status;
+  UINT status = FX_SUCCESS;
   uint32_t reset_value;
-  VOID *fx_driver_0_info_ptr;
-  MX_FILEX_MEDIA_FORMAT_CONFIG *media_0_config;
 
   fx_system_initialize();
 
   /* get the context for the NOR Flash */
-  fx_driver_0_info_ptr = mx_filex_driver_0_get_ctx();
+  VOID *fx_driver_0_info_ptr = mx_filex_driver_0_get_ctx();
 
   /** ########## Step 2 ##########
-    * open the external memory.
-    */
-  status = fx_media_open(&fx_media_0, "MEDIA_0", mx_filex_driver_0,
-                         fx_driver_0_info_ptr, (VOID *)fx_media_0_buffer, sizeof(fx_media_0_buffer));
+  * open the external memory.
+  */
+  status = fx_media_open(&fx_media_0, volume_name_0, mx_filex_driver_0, fx_driver_0_info_ptr,
+                         (VOID *)fx_media_0_buffer, sizeof(fx_media_0_buffer));
   if (status != FX_SUCCESS)
   {
     /* Media formatting behavior:
-     * - FLASH_USER_ADDR holds a persistent reset counter.
-     * - Only when the counter == 1 and fx_media_open() fails,
-     *   the media is formatted to create the filesystem.
-     * - For counter > 1, no automatic format is done to keep user data.
-     */
+    * - FLASH_USER_ADDR holds a persistent reset counter.
+    * - Only when the counter == 1 and fx_media_open() fails,
+    *   the media is formatted to create the filesystem.
+    * - For counter > 1, no automatic format is done to keep user data.
+    */
     if (*(__IO uint32_t *)FLASH_USER_ADDR == 1)
     {
       PRINTF("[INFO] Step2: No Filesystem found! formatting...\r\n");
-      media_0_config = mx_filex_driver_0_get_media_format_config();
+      MX_FILEX_MEDIA_FORMAT_CONFIG *media_0_format_cfg;
+      media_0_format_cfg = mx_filex_driver_0_get_media_format_config();
 
-      /* Format the media */
-      status = fx_media_format(&fx_media_0, mx_filex_driver_0, fx_driver_0_info_ptr, (VOID *)fx_media_0_buffer,
-                               sizeof(fx_media_0_buffer), media_0_config->volume_name, media_0_config->number_of_fats,
-                               media_0_config->directory_entries, media_0_config->hidden_sectors,
-                               media_0_config->total_sectors, media_0_config->bytes_per_sector,
-                               media_0_config->sectors_per_cluster, media_0_config->heads,
-                               media_0_config->sectors_per_track);
+      status = fx_media_format(&fx_media_0,
+                               mx_filex_driver_0,
+                               fx_driver_0_info_ptr,
+                               (VOID *)fx_media_0_buffer,
+                               sizeof(fx_media_0_buffer),
+                               volume_name_0,
+                               media_0_format_cfg->number_of_fats,
+                               media_0_format_cfg->directory_entries,
+                               media_0_format_cfg->hidden_sectors,
+                               media_0_format_cfg->total_sectors,
+                               media_0_format_cfg->bytes_per_sector,
+                               media_0_format_cfg->sectors_per_cluster,
+                               media_0_format_cfg->heads,
+                               media_0_format_cfg->sectors_per_track);
 
-     /* Check the media format status */
-     if (status != FX_SUCCESS)
-     {
-       return status;
-     }
+      /* Check the media format status */
+      if (status != FX_SUCCESS)
+      {
+        return status;
+      }
 
-     PRINTF("[INFO] Media formatted successfully.\r\n");
+      PRINTF("[INFO] Media formatted successfully.\r\n");
 
-     /* Opens the media driver. */
-     status = fx_media_open(&fx_media_0, media_0_config->volume_name, mx_filex_driver_0,
-                            fx_driver_0_info_ptr, (VOID *)fx_media_0_buffer, sizeof(fx_media_0_buffer));
+      /* Opens the media driver. */
+      status = fx_media_open(&fx_media_0, volume_name_0, mx_filex_driver_0, fx_driver_0_info_ptr,
+                             (VOID *)fx_media_0_buffer, sizeof(fx_media_0_buffer));
 
-     if (status != FX_SUCCESS)
-     {
-       return status;
-     }
+      if (status != FX_SUCCESS)
+      {
+        return status;
+      }
 
-     PRINTF("[INFO] Step2: Media opened successfully.\r\n");
+      PRINTF("[INFO] Step2: Media opened successfully.\r\n");
     }
-    else 
+    else
     {
       reset_value = 0U;
 
@@ -262,5 +266,5 @@ UINT app_filex_process(void)
 
   PRINTF("[INFO]: Media closed successfully.\r\n");
 
-  return FX_SUCCESS;
+  return status;
 }

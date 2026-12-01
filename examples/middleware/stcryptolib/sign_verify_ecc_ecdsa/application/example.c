@@ -99,10 +99,7 @@ hal_rng_handle_t *pRNG;  /* pointer referencing the PPP handle from the generate
 
 
 /** ########## Step 1 ##########
-  * The applicative code initializes STM32 Cryptographic library and the RNG instance.
-  * As it is a description:
-  * Step 1.1: Initializes the STM32 Cryptographic library.
-  * Step 1.2: Initializes the RNG instance.
+  * The applicative code initializes the RNG instance.
   */
 app_status_t app_init(void)
 {
@@ -110,31 +107,14 @@ app_status_t app_init(void)
   /* Init the RNG */
   hrng = mx_example_rng_init();
 
-  /** ########## Step 1.1 ##########
-    * Initializes the STM32 Cryptographic library.
-    */
-  if (cmox_initialize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    PRINTF("[ERROR] Step 1.1: STM32 Cryptographic library initialization ERROR.\n");
-    return_status = EXEC_STATUS_ERROR;
-  }
-  else
-  {
-    PRINTF("[INFO] Step 1.1: STM32 Cryptographic library initialization COMPLETED.\n");
-    return_status = EXEC_STATUS_INIT_OK;
-  }
-
-  /** ########## Step 1.2 ##########
-    * Initializes the RNG instance.
-    */
   if (hrng != NULL)
   {
-    PRINTF("[INFO] Step 1.2: RNG initialization COMPLETED.\n");
+    PRINTF("[INFO] Step 1: RNG initialization COMPLETED.\n");
     return_status = EXEC_STATUS_INIT_OK;
   }
   else
   {
-    PRINTF("[ERROR] Step 1.2: RNG initialization ERROR.\n");
+    PRINTF("[ERROR] Step 1: RNG initialization ERROR.\n");
     return_status = EXEC_STATUS_ERROR;
   }
 
@@ -328,27 +308,12 @@ _app_process_exit:
 
 
 /** ########## Step 3 ##########
-  * Deinitializes STM32 Cryptographic library and the RNG instance before leaving the scenario.
-  * As it is a description:
-  * Step 3.1: Deinitializes the STM32 Cryptographic library.
-  * Step 3.2: Deinitializes the RNG instance.
+  * Deinitializes the RNG instance before leaving the scenario.
   */
 app_status_t app_deinit(void)
 {
-  /** ########## Step 3.1 ##########
-    * Deinitializes the STM32 Cryptographic library.
-    */
-  if (cmox_finalize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    return EXEC_STATUS_ERROR;
-  }
-  PRINTF("[INFO] Step 3.1: STM32 Cryptographic library deinitialization COMPLETED.\n");
-
-  /** ########## Step 3.2 ##########
-    * Deinitializes the RNG instance.
-    */
   mx_example_rng_deinit();
-  PRINTF("[INFO] Step 3.2: RNG deinitialization COMPLETED.\n");
+  PRINTF("[INFO] Step 3: RNG deinitialization COMPLETED.\n");
 
   return EXEC_STATUS_OK;
 } /* end app_deinit */

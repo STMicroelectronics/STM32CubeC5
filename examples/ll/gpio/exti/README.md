@@ -2,7 +2,7 @@
 
 # __Example: *ll_gpio_exti*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -103,31 +103,66 @@ This section describes the exact hardware configurations of your project.
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
-  | Board pin   | MCU pin |    Signal name       | ARDUINO <br/> connector pin |        User Label       |
-  |   :---:     |  :---:  |       :---:          |           :---:             |          :---:          |
-  |   CN5-6     | PA5     |    MX_STATUS_LED     |         D13 - CN5-6         |     MX_STATUS_LED       |
-  |     -       | PC13    |   EXTI_TRIGGER_PIN   |             -               | MX_EXAMPLE_EXTI_TRIGGER |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC13    |     GPIO      |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
-  | Board pin   | MCU pin |    Signal name       | ARDUINO <br/> connector pin |        User Label       |
-  |   :---:     |  :---:  |       :---:          |           :---:             |          :---:          |
-  |   CN5-6     | PA5     |    MX_STATUS_LED     |         D13 - CN5-6         |     MX_STATUS_LED       |
-  |     -       | PC13    |   EXTI_TRIGGER_PIN   |             -               | MX_EXAMPLE_EXTI_TRIGGER |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC13    |     GPIO      |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
-  | Board pin   | MCU pin |    Signal name       | ARDUINO <br/> connector pin |        User Label       |
-  |   :---:     |  :---:  |       :---:          |           :---:             |          :---:          |
-  |   CN5-6     | PA5     |    MX_STATUS_LED     |         D13 - CN5-6         |     MX_STATUS_LED       |
-  |     -       | PC13    |   EXTI_TRIGGER_PIN   |             -               | MX_EXAMPLE_EXTI_TRIGGER |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC13    |     GPIO      |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC13    |     GPIO      |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC13    |     GPIO      |       -       |
 
   </details>
 </details>
+
+
+
 
 
 ## __4. Troubleshooting__

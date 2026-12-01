@@ -3,9 +3,9 @@
 
 # __Example: *hal_ccb_protected_ecc_scalar_mul_blob_use*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
-[![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/read/read_toc.html "An offline version is also available in the STM32Cube firmware package.")
+[![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
 
 This example demonstrates how to securely create and use a protected ECC scalar multiplication key blob using the STM32 HAL CCB driver. A symmetric user key is used as a wrapping key to generate the ECC scalar multiplication key blob according to ECC curve parameters. The example then performs ECC scalar multiplication using the protected blob and verifies the result against expected values. The resulting blob contains pointers to reserved output buffers for IV, Tag, and the wrapped scalar K, enabling secure ECC scalar multiplication operations only.
@@ -55,11 +55,12 @@ If you enable `USE_TRACE`, you can follow these execution steps in the terminal 
 [![Configuration Manual](doc/configure_with-ConfigurationMa.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
 The CCB peripheral is used to securely manage cryptographic operations, with a focus in this example on:
- - ECC scalar multiplication
- - Symmetric key wrapping
- 
+
+- ECC scalar multiplication
+- Symmetric key wrapping
+
 See also ccb_protected_ecc_scalar_mul_blob_creation for more details about blob creation.
- 
+
 
 The CCB integrates and orchestrates several auxiliary cryptographic modules:
 
@@ -91,12 +92,15 @@ Supported boards include STM32 NUCLEO, DISCO, and EVAL series with CCB support. 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
 </details>
+
+
+
 
 
 ## __4. Troubleshooting__

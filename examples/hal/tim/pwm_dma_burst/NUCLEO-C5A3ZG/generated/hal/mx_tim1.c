@@ -25,6 +25,7 @@
 /* Private functions prototype------------------------------------------------*/
 /* Exported variables by reference--------------------------------------------*/
 static hal_tim_handle_t hTIM1;
+
 static hal_dma_handle_t hLPDMA1_CH0;
 
 /* Exported function definition ----------------------------------------------*/
@@ -42,11 +43,11 @@ hal_tim_handle_t *mx_tim1_init(void)
 
   /* Timer configuration to reach the output frequency at 122 Hz */
   hal_tim_config_t config;
+  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   config.prescaler              = 17;
   config.counter_mode           = HAL_TIM_COUNTER_UP;
   config.period                 = 0xFFFF;
   config.repetition_counter     = 0;
-  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   if (HAL_TIM_SetConfig(&hTIM1, &config) != HAL_OK)
   {
     return NULL;
@@ -138,6 +139,7 @@ hal_tim_handle_t *mx_tim1_init(void)
   {
     return NULL;
   }
+
   /* DMA Burst Configuration */
   hal_tim_dmaburst_config_t dmaburst;
   dmaburst.address = HAL_TIM_DMABURST_BASE_ADDR_CCR2;
@@ -155,28 +157,30 @@ hal_tim_handle_t *mx_tim1_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA9     ------>   TIM1_CH2   ------>  PA9
-       PA10    ------>   TIM1_CH3   ------>  PA10
-       PA11    ------>   TIM1_CH4   ------>  USB_FS_N
+       PA11    ------>   TIM1_CH4
+       PA10    ------>   TIM1_CH3
+       PA9     ------>   TIM1_CH2
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_1;
-  HAL_GPIO_Init(HAL_GPIOA, PA9_PIN | PA10_PIN | USB_FS_N_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_11 | HAL_GPIO_PIN_10 | HAL_GPIO_PIN_9, &gpio_config);
 
   /* Timer Update DMA Request Configuration */
-      if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
+
+  /* Configure the LPDMA1_CH0 DMA channel for TIM1 upd */
+  if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
   {
     return NULL;
   }
 
   HAL_RCC_LPDMA1_EnableClock();
 
-hal_dma_direct_xfer_config_t xfer_cfg_tim1_upd_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_tim1_upd_dma;
   xfer_cfg_tim1_upd_dma.request         = HAL_LPDMA1_REQUEST_TIM1_UPD;
   xfer_cfg_tim1_upd_dma.direction       = HAL_DMA_DIRECTION_MEMORY_TO_PERIPH;
   xfer_cfg_tim1_upd_dma.src_inc         = HAL_DMA_SRC_ADDR_INCREMENTED;
@@ -194,7 +198,7 @@ hal_dma_direct_xfer_config_t xfer_cfg_tim1_upd_dma;
   HAL_CORTEX_NVIC_SetPriority(LPDMA1_CH0_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
   HAL_CORTEX_NVIC_EnableIRQ(LPDMA1_CH0_IRQn);
 
-  /* Link Update DMA request handle to the TIM handle */
+/* Link Update DMA request handle to the TIM handle */
   if (HAL_TIM_SetDMA(&hTIM1, HAL_TIM_DMA_ID_UPD, &hLPDMA1_CH0) != HAL_OK)
   {
     return NULL;
@@ -212,7 +216,7 @@ void mx_tim1_deinit(void)
   HAL_RCC_TIM1_Reset();
 
   /* De-initialize all GPIOA pins associated with TIM1 */
-  HAL_GPIO_DeInit(HAL_GPIOA, PA9_PIN | PA10_PIN | USB_FS_N_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_9 | HAL_GPIO_PIN_10 | HAL_GPIO_PIN_11);
 
   /* De-initialize the DMA channel */
   HAL_DMA_DeInit(&hLPDMA1_CH0);

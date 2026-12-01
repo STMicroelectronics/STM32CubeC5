@@ -32,7 +32,6 @@ extern "C" {
 #include "mx_gpio_default.h"
 #include "mx_icache.h"
 #include "mx_rcc.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
   /* *************************************************************
@@ -125,6 +124,17 @@ extern "C" {
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_icache_deinit
     ************************************************************* */
+
+  /* ***********************************************************
+      RCC: aliases for De-Initialization functions
+    *********************************************************** */
+
+/**
+  * @brief  De-Initialize the mx_rcc with LL layer
+  *         Name of the User label:
+  *                   MX_RCCx
+  */
+#define mx_rccx_deinit mx_rcc_deinit
 
 /* ########################################################### */
 

@@ -2,7 +2,7 @@
 
 # __Example: *button_async_gpio_control*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -45,7 +45,7 @@ If you enable `USE_TRACE`, you can follow these execution steps in the terminal 
 
 __GPIO__:
 
-- The pin must be configured as an input with no pull-up or pull-down resistor.
+- The button pin must be configured as an input. The NUCLEO-C5K1RC uses a pull-down; the other boards use no pull-up or pull-down resistor.
 - The pin must have an external interrupt capability.
 
 __EXTI__:
@@ -74,11 +74,12 @@ This section describes the exact hardware configurations of your project.
   |:---------:|:-------------:|:-------------:|
   |   PC13    |     GPIO      |   MX_BUTTON   |
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
@@ -86,11 +87,12 @@ This section describes the exact hardware configurations of your project.
   |:---------:|:-------------:|:-------------:|
   |   PC13    |     GPIO      |   MX_BUTTON   |
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
@@ -98,12 +100,46 @@ This section describes the exact hardware configurations of your project.
   |:---------:|:-------------:|:-------------:|
   |   PC13    |     GPIO      |   MX_BUTTON   |
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |   PC13    |     GPIO      |   MX_BUTTON   |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  The onboard B1 button is connected to PC13, which is not available on an Arduino connector.
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |   PC13    |     GPIO      |   MX_BUTTON   |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  The onboard B1 button is connected to PC13, which is not available on an Arduino connector.
 
   </details>
 </details>
+
+
+
+
 
 ## __4. Troubleshooting__
 
@@ -122,7 +158,7 @@ This is especially visible when the trace is activated and on boards without har
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-The following application note discusses external interrupts, LEDs, and buttons on STM8: [Using the GPIOs and interrupt controller to drive LEDs on STM8 Nucleo-64](https://www.st.com/content/ccc/resource/technical/document/application_note/group0/5b/78/6a/67/4d/af/41/c1/DM00513070/files/DM00513070.pdf/jcr:content/translations/en.DM00513070.pdf).
+The following application note discusses external interrupts, LEDs, and buttons on STM8: [AN5178: Using the GPIOs and interrupt controller to drive LEDs on STM8 Nucleo-64 boards](https://www.st.com/resource/en/application_note/an5178-using-the-gpios-and-interrupt-controller-to-drive-leds-on-stm8-nucleo64-boards.pdf).
 
 You can also refer to this other example:
 

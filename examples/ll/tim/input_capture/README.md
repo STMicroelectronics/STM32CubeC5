@@ -2,7 +2,7 @@
 
 # __Example: *ll_tim_input_capture*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -40,13 +40,14 @@ The capture compare register is configured to trigger on the rising edge, captur
 
 The maximum period value is set respectively to 0xFFFF or 0xFFFFFFFF for 16bits or 32bits timers.
 
-In this example, the timer's internal input clock (tim_ker_ck) equals the system core clock:
+The timer's internal input clock (tim_ker_ck) is derived from the system clock. The exact relation depends on the STM32 series.
 
-> tim_ker_ck = SystemCoreClock
+The timer's counter clock (tim_cnt_ck) is obtained by dividing tim_ker_ck with the timer prescaler:
 
-This is achieved by setting:
+> tim_cnt_ck = tim_ker_ck / (TIMx_PSC + 1)
 
-- The AHB prescaler to 1
+The application reads both tim_ker_ck (from the clock tree configuration) and the timer prescaler (from the TIMx_PSC register) at runtime.
+So, the frequency computation remains correct when the clock tree or the timer prescaler is changed in STM32CubeMX2.
 
 
 __GPIO__:
@@ -67,9 +68,11 @@ The purpose of the input capture configuration is to analyze an incoming signal 
   To measure the frequency of the input signal, we need to measure the time between two rising edges.
   When a rising edge is detected, the timer counter value (TIM_CNT) is saved into the capture compare register.
 
-  When the first rising edge occurs, the counter value is recorded. Another counter value is recorded after the second rising edge occurs. The difference between these two counter values is then calculated. This difference in the counter values will give us the frequency.
+  When the first rising edge occurs, the counter value is recorded. Another counter value is recorded after the second rising edge occurs. The difference between these two counter values is then calculated. This difference is the signal period expressed in timer's counter clock cycles, which gives us the frequency.
 
-  The interrupt callback function is called whenever a rising edge is detected. When called the first time, `capture_index` is 0, so `ic_value1` will be recorded. When called after the second rising edge, `capture_index` is 1, so `ic_value2` will be recorded. We will then calculate the difference between the two input capture values.
+  The interrupt callback function is called whenever a rising edge is detected. When called the first time, `capture_idx` is 0, so `ic_value1` will be recorded. When called after the second rising edge, `capture_idx` is 1, so `ic_value2` will be recorded. We will then calculate the difference between the two input capture values.
+
+  In the timing diagram below, the first rising edge captures TIMx_CNT = 0003 and the second rising edge captures TIMx_CNT = 0008. The signal period is diff_Capture = 0008 - 0003 = 5 timer's counter clock cycles.
 
   The timer's internal input clock (tim_ker_ck) is calculated based on the setup we have done for our timer. The frequency is equal to the reference clock divided by the difference. This is because the counter value depends on the timer clock.
 
@@ -177,27 +180,28 @@ So, the system clock configuration is a critical setup step.
   <details>
     <summary>Common configuration.</summary>
 
-  Timer's counter clock configuration with prescalers set to 1:
+  Timer's counter clock configuration:
 
-  - The AHB clock (HCLK) and system core clock are set to system clock (SYSCLK).
-  - The timer's internal input clock (tim_ker_ck) is set to its respective clock (PCLK).
+    - The timer's internal input clock (tim_ker_ck) is the AHB clock (HCLK).
+    - HCLK depends on the system clock (sys_clk) according to this formula:
+      HCLK = sys_clk / HPRE
+      With HPRE the AHB prescaler.
 
-      tim_ker_ck = HCLK = SYSCLK (system clock)
-
-      So, tim_ker_ck = HCLK in Hz
+      So, tim_ker_ck = HCLK = sys_clk / HPRE in Hz
 
   To obtain the timer's counter clock frequency (tim_cnt_ck), the timer prescaler register (TIM_PSC) is computed as follows:
 
-      TIM_PSC = (HCLK / tim_cnt_ck ) - 1
-<!--
+      TIM_PSC = ( (sys_clk / HPRE) / tim_cnt_ck ) - 1
+
+Standard STM32C5xx timer clock distribution diagram:
+    <!--
 @startuml
 @startditaa{doc/stm32c5_peripherals_clocks.png}
 
-           +---------------+
-  SYSCLCK  |  AHB          |  HCLK
-  ---------+  PRESC        +----+------------------ To TIMx
-  |  / 1,2,...512 |
-           +---------------+
+               +---------------+
+  sys_clk      |     HPRE      |      tim_ker_ck (HCLK)
+------------+->+ / 1,2,...,512 +-----------------+->
+               +---------------+       To TIMx
 
 @endditaa
 @enduml
@@ -206,48 +210,99 @@ So, the system clock configuration is a critical setup step.
 
 In this configuration:
 
-- The HCLK is set to 144MHz.
-- The timer counter clock is set to 1 MHz.
+  - The sys_clk is set to 144 MHz.
+  - The AHB prescaler (HPRE) is set to 1, so tim_ker_ck = HCLK = 144 MHz.
+  - The timer counter clock is set to 1 MHz.
 
-To obtain a timer counter clock at 1MHz with the prescaler set to 1 and the HCLK set to 144MHz, the timer prescaler must be:
+To obtain a timer counter clock at 1 MHz with the tim_ker_ck set to 144 MHz, the timer prescaler must be:
 
-      timer_prescaler = (144 MHz / 1 MHz) - 1 = 143
+      timer_prescaler = (HCLK / 1 MHz) - 1
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA8    |   TIM1_CH1    |      PA8      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA8    |   TIM1_CH1    |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
+  For this board, HCLK is 144 MHz. The timer prescaler is:
+
+      timer_prescaler = (144 MHz / 1 MHz) - 1 = 143
+
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA8    |   TIM1_CH1    |      PA8      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA8    |   TIM1_CH1    |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
+  For this board, HCLK is 144 MHz. The timer prescaler is:
+
+      timer_prescaler = (144 MHz / 1 MHz) - 1 = 143
+
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA8    |   TIM1_CH1    |      PA8      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA8    |   TIM1_CH1    |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  For this board, HCLK is 144 MHz. The timer prescaler is:
+
+      timer_prescaler = (144 MHz / 1 MHz) - 1 = 143
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA8    |   TIM1_CH1    |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  For this board, HCLK is 200 MHz, leading to get:
+
+    timer_prescaler = (200 MHz / 1 MHz) - 1 = 199
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA8    |   TIM1_CH1    |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  For this board, HCLK is 200 MHz. The timer prescaler is:
+
+    timer_prescaler = (200 MHz / 1 MHz) - 1 = 199
 
   </details>
 </details>
+
+</details>
+
 
 ## __4. Troubleshooting__
 
@@ -255,20 +310,22 @@ To obtain a timer counter clock at 1MHz with the prescaler set to 1 and the HCLK
 
 Here are the points of attention for this specific example:
 
-__System clock__: The timer clock depends on the system clock configuration. Changing the CPU clock or the peripheral bus' clock affects the frequency.
+__System clock__: The timer clock depends on the system clock configuration. The example reads the timer kernel clock and the timer prescaler at runtime, so the computed frequency follows the STM32CubeMX2 configuration. However, changing the CPU clock, the bus clocks, or the timer prescaler changes the timer's counter clock, and therefore the measurement precision and the minimal measurable frequency.
 
 
 ## __5. See Also__
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-You can also refer to this other example:
+You can also refer to these other examples:
 
-- ll_tim_pwm_output.
+- ll_tim_pwm_output: demonstrates how to use the TIM peripheral to generate a PWM signal.
 
-This [General-purpose timer cookbook for STM32 microcontrollers (ref. AN4776)](https://www.st.com/content/ccc/resource/technical/document/application_note/group0/91/01/84/3f/7c/67/41/3f/DM00236305/files/DM00236305.pdf/jcr:content/translations/en.DM00236305.pdf) provides a simple and clear description of the basic features and operating modes of the STM32 general-purpose timer peripherals.
+- hal_tim_input_capture: demonstrates the same input capture frequency measurement with the HAL API.
 
-This [STM32 cross-series timer overview (ref. AN4013)](https://www.st.com/content/ccc/resource/technical/document/application_note/54/0f/67/eb/47/34/45/40/DM00042534.pdf/files/DM00042534.pdf/jcr:content/translations/en.DM00042534.pdf) presents an overview of the timer peripherals for the STM32 product series.
+This [General-purpose timer cookbook for STM32 microcontrollers (ref. AN4776)](https://www.st.com/resource/en/application_note/an4776-how-to-use-general-purpose-timer-peripheral-on-stm32-mcus.pdf) provides a simple and clear description of the basic features and operating modes of the STM32 general-purpose timer peripherals.
+
+This [STM32 cross-series timer overview (ref. AN4013)](https://www.st.com/resource/en/application_note/an4013-introduction-to-timers-for-stm32-mcus.pdf) presents an overview of the timer peripherals for the STM32 product series.
 
 More information about the STM32Cube Drivers can be found in the drivers' user manual of the STM32 series you are using.
 

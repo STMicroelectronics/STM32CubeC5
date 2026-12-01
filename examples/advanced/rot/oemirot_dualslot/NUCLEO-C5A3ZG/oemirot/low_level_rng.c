@@ -26,44 +26,40 @@ extern void Error_Handler(void);
 
 void RNG_Init(void)
 {
-  uint32_t dummy;
-  hal_rng_handle_t *p_hrng;
-
+  hal_rng_handle_t *p_hrng = NULL;
   p_hrng = mx_rot_rng_init();
-
   if (p_hrng == NULL)
   {
     Error_Handler();
   }
-
-  /* first random number generated after setting the RNGEN bit must not be used */
-  (void)HAL_RNG_GenerateRandomNumber(p_hrng, &dummy, 1U, RNG_GENERATION_TIMEOUT);
 }
 
 void RNG_GetBytes(uint8_t *output, size_t length, size_t *output_length)
 {
-  int32_t ret = 0;
-  uint32_t tries = 0U;
   uint32_t i = 0U;
-  __IO uint8_t random[4U] = {0U};
+  uint8_t random[4U] = {0U};
   uint32_t *p_rnd = (uint32_t *)random;
-  *output_length = 0;
+
   hal_rng_handle_t *p_hrng = mx_rot_rng_gethandle();
 
-  /* Get Random byte */
-  while ((*output_length < length) && (ret == 0))
+  if ((output == NULL) || (output_length == NULL))
+  {
+    Error_Handler();
+  }
+
+  *output_length = 0;
+
+  while (*output_length < length)
   {
     if (HAL_RNG_GenerateRandomNumber(p_hrng, p_rnd, 1U, RNG_GENERATION_TIMEOUT) != HAL_OK)
     {
-      /* retry when random number generated are not immediately available */
-      if (tries < 3U)
+      if (HAL_RNG_GetLastErrorCodes(p_hrng) != HAL_RNG_ERROR_SEED)
       {
-        (void)HAL_RNG_RecoverSeedError(p_hrng);
-        tries++;
+        Error_Handler();
       }
-      else
+      if (HAL_RNG_RecoverSeedError(p_hrng) != HAL_OK)
       {
-        ret = -1;
+        Error_Handler();
       }
     }
     else
@@ -75,12 +71,5 @@ void RNG_GetBytes(uint8_t *output, size_t length, size_t *output_length)
         random[i] = 0;
       }
     }
-  }
-
-  /* Ensure no errors occurred during RNG operation */
-  if ((LL_RNG_IsActiveFlag_CECS(RNG) != 0UL)
-      || (LL_RNG_IsActiveFlag_SECS(RNG) != 0UL))
-  {
-    *output_length = 0;
   }
 }

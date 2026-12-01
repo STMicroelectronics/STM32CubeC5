@@ -2,7 +2,7 @@
 
 # __Example: *lwip_tcp_echo_freertos*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -97,7 +97,7 @@ This section describes how to configure the example for different network enviro
 
 - **Two STM32 MCUs running the example:**
 
-<!--
+  <!--
     @startuml
     @startditaa{doc/ASCII_ditaa_network_setup1.png}
         +-------------------------+        +---------------- +
@@ -117,19 +117,20 @@ This section describes how to configure the example for different network enviro
         +-------------------------+        +---------------- +
     @endditaa
     @enduml
-    -->
-    ![network setup 1](doc/ASCII_ditaa_network_setup1.png)
+  -->
 
-    On the first STM32 MCU:
-    - Set `APP_LWIP_MDNS_HOSTNAME` to `stm32_host_custom_1`.
-    - Set `APP_TCP_ECHO_REMOTE_SERVER_ADDR` to `stm32_host_custom_2`.
+  ![network setup 1](doc/ASCII_ditaa_network_setup1.png)
 
-    On the second STM32 MCU:
-    - Set `APP_LWIP_MDNS_HOSTNAME` to `stm32_host_custom_2`.
-    - Set `APP_TCP_ECHO_REMOTE_SERVER_ADDR` to `stm32_host_custom_1`.
+  On the first STM32 MCU:
+  - Set `APP_LWIP_MDNS_HOSTNAME` to `stm32_host_custom_1`.
+  - Set `APP_TCP_ECHO_REMOTE_SERVER_ADDR` to `stm32_host_custom_2`.
+
+  On the second STM32 MCU:
+  - Set `APP_LWIP_MDNS_HOSTNAME` to `stm32_host_custom_2`.
+  - Set `APP_TCP_ECHO_REMOTE_SERVER_ADDR` to `stm32_host_custom_1`.
 
 - **One STM32 MCU and a PC on LAN (PC runs echo server/client):**
-<!--
+  <!--
     @startuml
     @startditaa{doc/ASCII_ditaa_network_setup2.png}
         +-------------------------+        +---------------- +
@@ -149,20 +150,20 @@ This section describes how to configure the example for different network enviro
         +-------------------------+        +---------------- +
     @endditaa
     @enduml
-    -->
-    ![network setup 2](doc/ASCII_ditaa_network_setup2.png)
+  -->
+  ![network setup 2](doc/ASCII_ditaa_network_setup2.png)
 
-    - Running a TCP Echo Server on Linux on port 4242:
+  - Running a TCP Echo Server on Linux on port 4242:
 
-        ```sh
+      ```sh
         SERVER_PORT=4242
         socat TCP4-LISTEN:$SERVER_PORT,fork EXEC:cat
-        ```
+      ```
 
-    - On the STM32 MCU:
-        - Set `APP_LWIP_MDNS_HOSTNAME` to `stm32_host_custom_1`.
-        - Set `APP_TCP_ECHO_REMOTE_SERVER_ADDR` to the Linux computer's IP address, for example, `192.168.1.3`.
-        - Set `APP_TCP_ECHO_REMOTE_SERVER_PORT` to the Linux computer's TCP echo server port, previously set to `4242`.
+  - On the STM32 MCU:
+    - Set `APP_LWIP_MDNS_HOSTNAME` to `stm32_host_custom_1`.
+    - Set `APP_TCP_ECHO_REMOTE_SERVER_ADDR` to the Linux computer's IP address, for example, `192.168.1.3`.
+    - Set `APP_TCP_ECHO_REMOTE_SERVER_PORT` to the Linux computer's TCP  echo server port, previously set to `4242`.
 
     - Running a TCP Echo Client on Linux to send 10 Mbit of random data:
 
@@ -173,7 +174,7 @@ This section describes how to configure the example for different network enviro
         ```
 
 - **One STM32 MCU and a remote TCP echo server on the internet:**
-<!--
+  <!--
     @startuml
     @startditaa{doc/ASCII_ditaa_network_setup3.png}
         +-------------------------+        |-----------------|        +-----------+        +------------------+
@@ -185,12 +186,12 @@ This section describes how to configure the example for different network enviro
         +-------------------------+        +---------------- +        +-----------+        +------------------+
     @endditaa
     @enduml
-    -->
-    ![network setup 3](doc/ASCII_ditaa_network_setup3.png)
+  -->
+  ![network setup 3](doc/ASCII_ditaa_network_setup3.png)
 
-    - On the STM32 MCU:
-        - Set `APP_TCP_ECHO_REMOTE_SERVER_ADDR` to the remote server address, for example, `tcpbin.com`.
-        - Set `APP_TCP_ECHO_REMOTE_SERVER_PORT` to the remote server's TCP echo port, for example, `4242`.
+  - On the STM32 MCU:
+    - Set `APP_TCP_ECHO_REMOTE_SERVER_ADDR` to the remote server address, for example, `tcpbin.com`.
+    - Set `APP_TCP_ECHO_REMOTE_SERVER_PORT` to the remote server's TCP echo port, for example, `4242`.
 
 
 ## __3. Hardware environment and setup__
@@ -200,6 +201,32 @@ This section describes how to configure the example for different network enviro
 ### __3.2. Specific board setups__
 
 FreeRTOS exclusively uses the SysTick as its timebase. Thus, `TIM6` is used as a separate timebase for the HAL.
+
+<details>
+  <summary>On STM32C5 series.</summary>
+  <details>
+    <summary>On board NUCLEO-C5A3ZG.</summary>
+
+  |  MCU pin  |    Signal name    |  User Label   |
+  |:---------:|:-----------------:|:-------------:|
+  |    PA5    |       GPIO        | MX_STATUS_LED |
+  |    PH0    |    RCC_OSC_IN     |       -       |
+  |    PH1    |    RCC_OSC_OUT    |       -       |
+  |    PA2    |     USART2_TX     |       -       |
+  |   PG12    |  ETH1_RMII_TXD1   |       -       |
+  |   PG13    |  ETH1_RMII_TXD0   |       -       |
+  |   PG11    |  ETH1_RMII_TX_EN  |       -       |
+  |    PC5    |  ETH1_RMII_RXD1   |       -       |
+  |    PC4    |  ETH1_RMII_RXD0   |       -       |
+  |    PA1    | ETH1_RMII_REF_CLK |       -       |
+  |    PD1    | ETH1_RMII_CRS_DV  |       -       |
+  |   PE12    |     ETH1_MDIO     |       -       |
+  |    PC1    |     ETH1_MDC      |       -       |
+  |   PA10    |     ETH1_CLK      |       -       |
+
+  </details>
+</details>
+
 
 
 ## __4. Troubleshooting__

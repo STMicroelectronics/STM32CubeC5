@@ -79,39 +79,22 @@ uint8_t Computed_Random[sizeof(knownRandom)];
 /* Private functions prototype -----------------------------------------------*/
 
 
-/** ########## Step 1 ##########
-  * The applicative code initializes the STCryptoLib.
-  */
 app_status_t app_init(void)
 {
-  app_status_t return_status = EXEC_STATUS_ERROR;
-
-  /* Initialize STCryptoLib */
-  if (cmox_initialize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    PRINTF("[ERROR] Step 1: STCryptoLib initialization ERROR.\n");
-    return_status = EXEC_STATUS_ERROR;
-  }
-  else
-  {
-    PRINTF("[INFO] Step 1: STCryptoLib initialization COMPLETED.\n");
-    return_status = EXEC_STATUS_INIT_OK;
-  }
-
-  return return_status;
+  return EXEC_STATUS_INIT_OK;
 } /* end app_init */
 
 
-/** ########## Step 2 ##########
+/** ########## Step 1 ##########
   * Demonstrates how to use the STCryptoLib to generate a random numbers
   * based on known input entropy, nonce and personalization.
   *
   * This step is scheduled as follows:
-  * Step 2.1: Initializes the DRBG context with entropy, nonce and personalization string parameters.
-  * Step 2.2: Reseeds the DRBG with reseed parameters.
-  * Step 2.3: Generates random data.
-  * Step 2.4: Verifies generated data.
-  * Step 2.5: Cleans the DRBG context.
+  * Step 1.1: Initializes the DRBG context with entropy, nonce and personalization string parameters.
+  * Step 1.2: Reseeds the DRBG with reseed parameters.
+  * Step 1.3: Generates random data.
+  * Step 1.4: Verifies generated data.
+  * Step 1.5: Cleans the DRBG context.
   */
 app_status_t app_process(void)
 {
@@ -137,7 +120,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 2.1: DRBG context initialization COMPLETED.\n");
+  PRINTF("[INFO] Step 1.1: DRBG context initialization COMPLETED.\n");
 
   /* Reseed the DRBG with reseed parameters */
   retval = cmox_drbg_reseed(p_drbg_ctx,                                     /* DRBG context */
@@ -148,7 +131,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 2.2: Reseed the DRBG with reseed parameters COMPLETED.\n");
+  PRINTF("[INFO] Step 1.2: Reseed the DRBG with reseed parameters COMPLETED.\n");
 
   /* Generate 1st random data */
   retval = cmox_drbg_generate(p_drbg_ctx,                                  /* DRBG context */
@@ -172,7 +155,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 2.3: Generate random data COMPLETED.\n");
+  PRINTF("[INFO] Step 1.3: Generate random data COMPLETED.\n");
 
   /* Verify generated random data are conform to the expected known random.*/
   if (memcmp(Computed_Random, knownRandom, sizeof(knownRandom)) != 0)
@@ -180,7 +163,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 2.4: Verify generated data COMPLETED.\n");
+  PRINTF("[INFO] Step 1.4: Verify generated data COMPLETED.\n");
 
   /* Cleanup the context */
   retval = cmox_drbg_cleanup(p_drbg_ctx);
@@ -189,7 +172,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 2.5: Clean-up the DRBG context COMPLETED.\n");
+  PRINTF("[INFO] Step 1.5: Clean-up the DRBG context COMPLETED.\n");
 
   return_status = EXEC_STATUS_OK;
 
@@ -198,18 +181,7 @@ _app_process_exit:
 } /* end app_process */
 
 
-/** ########## Step 3 ##########
-  * Deinitializes the STCryptoLib before leaving the scenario.
-  */
 app_status_t app_deinit(void)
 {
-  /* No more need of cryptographic services, finalize STCryptoLib */
-  if (cmox_finalize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    return EXEC_STATUS_ERROR;
-  }
-
-  PRINTF("[INFO] Step 3: STCryptoLib deinitialization COMPLETED.\n");
-
   return EXEC_STATUS_OK;
 } /* end app_deinit */

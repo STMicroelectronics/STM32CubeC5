@@ -29,37 +29,16 @@ ROM 0x8000000 0x100000
     .ANY (+RO)
   }
 
-  ; Non-cacheable TX buffer: 4 KB at start of RAM
-  ER_NONCACHEABLE_TX 0x20000000 ALIGN 32 0x1000
-  {
-    *(.bss.non_cacheable_tx_buffer)
-  }
-
-  ; Non-cacheable RX buffer: 4 KB after TX buffer
-  ER_NONCACHEABLE_RX 0x20001000 ALIGN 32 0x1000
-  {
-    *(.bss.non_cacheable_rx_buffer)
-  }
-
-  ; Non-cacheable Part obj: 256 Bytes after RX buffer
-  ER_NONCACHEABLE_PART_OBJ 0x20002000 ALIGN 32 0x100
-  {
-    *(.bss.non_cacheable_part_obj)
-  }
-
-  ; Main RAM region after non-cacheable buffers
-  RAM 0x20002100 0x3DF00
+  RAM 0x20000000 0x40000
   {
     .ANY (+RW +ZI)
   }
 
-  ; Place stack at end of RAM
-  ARM_LIB_STACK 0x20040000 - __STACK_SIZE EMPTY __STACK_SIZE
+  ARM_LIB_HEAP AlignExpr(+0, 8) EMPTY  __HEAP_SIZE
   {
   }
 
-  ; Place heap just before stack
-  ARM_LIB_HEAP 0x20040000 - __STACK_SIZE - __HEAP_SIZE EMPTY __HEAP_SIZE
+  ARM_LIB_STACK AlignExpr(+0, 8) EMPTY  __STACK_SIZE
   {
   }
 }

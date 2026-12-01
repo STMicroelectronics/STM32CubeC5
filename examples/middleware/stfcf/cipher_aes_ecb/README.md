@@ -2,7 +2,7 @@
 
 # __Example: *stfcf_cipher_aes_ecb*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -25,6 +25,7 @@ It can be adapted to the KWE implementation when hardware such as CCB or SAES is
 ## __1. Detailed scenario__
 
 This example demonstrates two steps of using the PSA Cryptographic services:
+
   1. An encryption of a known plaintext, followed by the verification of the generated ciphertext.
   2. An decryption of a known ciphertext, followed by the verification of the generated plaintext.
 
@@ -50,6 +51,7 @@ __End of example__:
 
 
 If you enable `USE_TRACE`, you can follow these execution steps in the terminal logs:
+
 ```text
 [INFO] Step 1.1: RNG initialization COMPLETED.
 [INFO] Step 1.2: PSA key configuration COMPLETED.
@@ -66,6 +68,7 @@ If you enable `USE_TRACE`, you can follow these execution steps in the terminal 
 
 
 This example uses the following peripherals:
+
   - RNG
   - USART: 115,200 bits/s, 8 bits, no parity, one stop bit, and no flow control.
   - GPIO
@@ -87,34 +90,62 @@ No generic hardware dependencies for this example.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
 </details>
+
+
 
 ## __4. Troubleshooting__
 
@@ -125,7 +156,7 @@ No generic hardware dependencies for this example.
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-> **_NOTE:_** NIST vectors examples for AES ECB are taken from NIST Special Publication 800-38A F.1.5 ECB-AES256.Encrypt, available at: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf
+> **_NOTE:_** NIST vectors examples for AES ECB are taken from NIST Special Publication 800-38A F.1.5 ECB-AES256.Encrypt, available at [sp800-38a](https://csrc.nist.gov/publications/detail/sp/800-38a/final).
 
 
 ## __6. License__

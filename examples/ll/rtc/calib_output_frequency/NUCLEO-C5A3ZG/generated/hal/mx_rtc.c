@@ -59,10 +59,8 @@ system_status_t mx_rtc_init(void)
   }
 
   /* Configure mode and RTC prescalers */
-  uint32_t asynchronous_prescaler = 128 - 1;
-  uint32_t synchronous_prescaler = 256 - 1;
-  LL_RTC_SetPrescalers(asynchronous_prescaler, synchronous_prescaler);
-  LL_RTC_SetBinaryMode(LL_RTC_BINARY_NONE);
+  /* LL_RTC_SetPrescalers(128U - 1U, 256U - 1U); */ /* Configuration matches register reset state at startup. */
+  /* LL_RTC_SetBinaryMode(LL_RTC_BINARY_NONE); */ /* Configuration matches register reset state at startup. */
 
   /* Exit init mode */
   timeout = 1000;

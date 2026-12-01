@@ -25,7 +25,7 @@
 /* Private functions prototype------------------------------------------------*/
 /* Exported variables by reference--------------------------------------------*/
 /******************************************************************************/
-/* Exported functions for MPU in HAL layer (SW instance MyCORTEX_MPU_1) */
+/* Exported functions for CORTEX_MPU in HAL layer */
 /******************************************************************************/
 
 system_status_t mx_cortex_mpu_init(void)
@@ -53,7 +53,7 @@ system_status_t mx_cortex_mpu_init(void)
   HAL_CORTEX_MPU_EnableRegion(HAL_CORTEX_MPU_REGION_0);
 
   /* Enables the MPU */
-  HAL_CORTEX_MPU_Enable(HAL_CORTEX_MPU_HARDFAULT_NMI_DISABLE, HAL_CORTEX_MPU_ACCESS_FAULT_ONLY_PRIV);
+  HAL_CORTEX_MPU_Enable(HAL_CORTEX_MPU_HARDFAULT_NMI_ENABLE, HAL_CORTEX_MPU_ACCESS_FAULT_ONLY_PRIV);
 
   return SYSTEM_OK;
 }
@@ -89,7 +89,7 @@ void mx_cortex_mpu_deinit(void)
   hal_cortex_mpu_region_config_t p_region_config = {0};
 
   p_region_config.base_addr = 0x00000000;
-  p_region_config.limit_addr = 0x00000000;
+  p_region_config.limit_addr = 0x0000001F;
   p_region_config.access_attr = HAL_CORTEX_MPU_REGION_ONLY_PRIV_RW;
   p_region_config.exec_attr = HAL_CORTEX_MPU_EXECUTION_ATTR_ENABLE;
   p_region_config.attr_idx = HAL_CORTEX_MPU_MEM_ATTR_0;
@@ -102,7 +102,4 @@ void mx_cortex_mpu_deinit(void)
   HAL_CORTEX_MPU_SetConfigRegion(HAL_CORTEX_MPU_REGION_5, &p_region_config);
   HAL_CORTEX_MPU_SetConfigRegion(HAL_CORTEX_MPU_REGION_6, &p_region_config);
   HAL_CORTEX_MPU_SetConfigRegion(HAL_CORTEX_MPU_REGION_7, &p_region_config);
-
-  /* Enables the MPU */
-  HAL_CORTEX_MPU_Enable(HAL_CORTEX_MPU_HARDFAULT_NMI_DISABLE, HAL_CORTEX_MPU_ACCESS_FAULT_ONLY_PRIV);
 }

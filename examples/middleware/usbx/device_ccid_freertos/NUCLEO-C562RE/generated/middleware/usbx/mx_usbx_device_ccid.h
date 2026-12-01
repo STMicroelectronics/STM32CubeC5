@@ -72,7 +72,6 @@ UINT usbd_ccid_secure(ULONG slot, UX_DEVICE_CLASS_CCID_MESSAGES *io_msg);
 UINT usbd_ccid_mechanical(ULONG slot, UX_DEVICE_CLASS_CCID_MESSAGES *io_msg);
 UINT usbd_ccid_abort(ULONG slot, UX_DEVICE_CLASS_CCID_MESSAGES *io_msg);
 UINT usbd_ccid_set_data_rate_and_clock_frequency(ULONG slot, UX_DEVICE_CLASS_CCID_MESSAGES *io_msg);
-
 VOID usbd_ccid_thread_entry(VOID *args);
 VOID usbd_ccid_apdu_process(CCID_APDU_Command *, CCID_APDU_Response *);
 VOID usbd_ccid_apdu_read_data(CCID_APDU_Command *apdu_cmd, CCID_APDU_Response *apdu_rsp);

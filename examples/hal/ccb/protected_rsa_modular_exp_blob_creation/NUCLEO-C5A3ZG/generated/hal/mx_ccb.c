@@ -36,7 +36,6 @@ hal_ccb_handle_t *mx_ccb_init(void)
   {
     return NULL;
   }
-
   if (mx_rcc_ccb_clock_config() != SYSTEM_OK)
   {
     return NULL;

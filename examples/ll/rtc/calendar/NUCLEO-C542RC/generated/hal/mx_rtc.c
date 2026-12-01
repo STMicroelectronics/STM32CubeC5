@@ -59,20 +59,13 @@ system_status_t mx_rtc_init(void)
   }
 
   /* Configure mode and RTC prescalers */
-  uint32_t asynchronous_prescaler = 127 - 1;
-  uint32_t synchronous_prescaler = 255 - 1;
-  LL_RTC_SetPrescalers(asynchronous_prescaler, synchronous_prescaler);
-  LL_RTC_SetBinaryMode(LL_RTC_BINARY_NONE);
+  LL_RTC_SetPrescalers(127U - 1U, 255U - 1U);
+  /* LL_RTC_SetBinaryMode(LL_RTC_BINARY_NONE); */ /* Configuration matches register reset state at startup. */
 
   /* Configure calendar */
-  uint32_t calendar_date = 0x31U;
-  uint32_t calendar_hours = 0x12U;
-  uint32_t calendar_minutes = 0x0U;
-  uint32_t calendar_seconds = 0x0U;
-
-  LL_RTC_SetHourFormatAndShadowRegBypass(LL_RTC_HOUR_FORMAT_24HOUR, LL_RTC_SHADOW_REG_KEEP);
-  LL_RTC_DATE_Config(LL_RTC_WEEKDAY_SATURDAY, calendar_date, LL_RTC_MONTH_JULY, 0x25);
-  LL_RTC_TIME_Config(LL_RTC_TIME_FORMAT_AM_24H, calendar_hours, calendar_minutes, calendar_seconds);
+  /* LL_RTC_SetHourFormatAndShadowRegBypass(LL_RTC_HOUR_FORMAT_24HOUR, LL_RTC_SHADOW_REG_KEEP); */ /* Configuration matches register reset state at startup. */
+  LL_RTC_DATE_Config(LL_RTC_WEEKDAY_SATURDAY, 0x31U, LL_RTC_MONTH_JULY, 0x25U);
+  LL_RTC_TIME_Config(LL_RTC_TIME_FORMAT_AM_24H, 0x12U, 0x0U, 0x0U);
 
   /* Exit init mode */
   timeout = 1000;

@@ -100,7 +100,7 @@ app_status_t app_deinit(void)
 
 
 /* User callback */
-void COMP_TriggerOutputCallback()
+void COMP_OutputTriggerCallback()
 {
   /* The comparator input crossed (rising or falling edge) the internal reference voltage VrefInt. */
   COMP_OutputTrigger = 1U;

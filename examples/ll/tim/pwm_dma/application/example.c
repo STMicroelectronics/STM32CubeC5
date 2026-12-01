@@ -21,11 +21,16 @@
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
 #define BUFFER_SIZE 3U
+/* @user: The maximum data bus width used by DMA in STM32 devices is 64 bits.
+          Therefore, 8-byte alignment is the minimum recommended alignment for DMA
+          buffers across STM32 devices. */
+#define DMA_ALIGNMENT        (8U)
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
 
 /* Compare buffer */
-uint32_t CompareBuffer[BUFFER_SIZE] =
+__attribute__((aligned(DMA_ALIGNMENT)))
+const uint32_t CompareBuffer[BUFFER_SIZE] =
 {
   MX_PERIOD_VALUE * 1 / 4,
   MX_PERIOD_VALUE * 2 / 4,

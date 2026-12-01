@@ -62,9 +62,17 @@ extern "C" {
 #define FLOW_STEP_MPU_I_EN_R4       0x0001cf0eU        /*!< Step MPU Region 4 Init enable value */
 #define FLOW_STEP_MPU_I_EN_R5       0x00043d7aU        /*!< Step MPU Region 5 Init enable value */
 #define FLOW_STEP_MPU_I_EN_R6       0x0051445dU        /*!< Step MPU Region 6 Init enable value */
+#define FLOW_STEP_MPU_I_EN_R7       0x0U
+#define FLOW_STEP_MPU_I_EN_R8       0x0U
+#define FLOW_STEP_MPU_I_EN_R9       0x0U
+#define FLOW_STEP_MPU_I_EN_R10      0x0U
 #define FLOW_STEP_MPU_I_EN          0x0000e3dcU        /*!< Step MPU Init enable value */
 /* ------ App ------------------------------------------------------------------------------------------------------ */
 #define FLOW_STEP_MPU_A_EN_R1       0x000ac741U        /*!< Step MPU Region 1 App enable value */
+#define FLOW_STEP_MPU_A_EN_R2       0x0U
+#define FLOW_STEP_MPU_A_EN_R3       0x0U
+#define FLOW_STEP_MPU_A_EN_R4       0x0U
+#define FLOW_STEP_MPU_A_EN_R5       0x0U
 /* ---- Check ------------------------------------------------------------------------------------------------------ */
 /* ------ Init ----------------------------------------------------------------------------------------------------- */
 #define FLOW_STEP_MPU_I_CH_R0       0x0001d0eeU        /*!< Step MPU Region 0 Init check value */
@@ -74,9 +82,17 @@ extern "C" {
 #define FLOW_STEP_MPU_I_CH_R4       0x0003da37U        /*!< Step MPU Region 4 Init check value */
 #define FLOW_STEP_MPU_I_CH_R5       0x0001fe01U        /*!< Step MPU Region 5 Init check value */
 #define FLOW_STEP_MPU_I_CH_R6       0x0052a4e2U        /*!< Step MPU Region 6 Init check value */
+#define FLOW_STEP_MPU_I_CH_R7       0x0U
+#define FLOW_STEP_MPU_I_CH_R8       0x0U
+#define FLOW_STEP_MPU_I_CH_R9       0x0U
+#define FLOW_STEP_MPU_I_CH_R10      0x0U
 #define FLOW_STEP_MPU_I_CH          0x0002e8fbU        /*!< Step MPU Init check value */
 /* ------ App ------------------------------------------------------------------------------------------------------ */
 #define FLOW_STEP_MPU_A_CH_R1       0x000b3642U        /*!< Step MPU Region 1 App check value */
+#define FLOW_STEP_MPU_A_CH_R2       0x0U
+#define FLOW_STEP_MPU_A_CH_R3       0x0U
+#define FLOW_STEP_MPU_A_CH_R4       0x0U
+#define FLOW_STEP_MPU_A_CH_R5       0x0U
 #else
 /* ---- Enable ----------------------------------------------------------------------------------------------------- */
 /* ------ Init ----------------------------------------------------------------------------------------------------- */
@@ -87,9 +103,17 @@ extern "C" {
 #define FLOW_STEP_MPU_I_EN_R4       0x0U
 #define FLOW_STEP_MPU_I_EN_R5       0x0U
 #define FLOW_STEP_MPU_I_EN_R6       0x0U
+#define FLOW_STEP_MPU_I_EN_R7       0x0U
+#define FLOW_STEP_MPU_I_EN_R8       0x0U
+#define FLOW_STEP_MPU_I_EN_R9       0x0U
+#define FLOW_STEP_MPU_I_EN_R10      0x0U
 #define FLOW_STEP_MPU_I_EN          0x0U
 /* ------ App ------------------------------------------------------------------------------------------------------ */
 #define FLOW_STEP_MPU_A_EN_R1       0x0U
+#define FLOW_STEP_MPU_A_EN_R2       0x0U
+#define FLOW_STEP_MPU_A_EN_R3       0x0U
+#define FLOW_STEP_MPU_A_EN_R4       0x0U
+#define FLOW_STEP_MPU_A_EN_R5       0x0U
 /* ---- Check ------------------------------------------------------------------------------------------------------ */
 /* ------ Init ----------------------------------------------------------------------------------------------------- */
 #define FLOW_STEP_MPU_I_CH_R0       0x0U
@@ -99,9 +123,17 @@ extern "C" {
 #define FLOW_STEP_MPU_I_CH_R4       0x0U
 #define FLOW_STEP_MPU_I_CH_R5       0x0U
 #define FLOW_STEP_MPU_I_CH_R6       0x0U
+#define FLOW_STEP_MPU_I_CH_R7       0x0U
+#define FLOW_STEP_MPU_I_CH_R8       0x0U
+#define FLOW_STEP_MPU_I_CH_R9       0x0U
+#define FLOW_STEP_MPU_I_CH_R10      0x0U
 #define FLOW_STEP_MPU_I_CH          0x0U
 /* ------ App ------------------------------------------------------------------------------------------------------ */
 #define FLOW_STEP_MPU_A_CH_R1       0x0U
+#define FLOW_STEP_MPU_A_CH_R2       0x0U
+#define FLOW_STEP_MPU_A_CH_R3       0x0U
+#define FLOW_STEP_MPU_A_CH_R4       0x0U
+#define FLOW_STEP_MPU_A_CH_R5       0x0U
 #endif /* OEMIROT_MPU_ENABLE */
 
 /* -- SAU ---------------------------------------------------------------------------------------------------------- */
@@ -190,7 +222,11 @@ extern "C" {
 #define FLOW_CTRL_MPU_I_EN_R4       (FLOW_CTRL_MPU_I_EN_R3 ^     FLOW_STEP_MPU_I_EN_R4)
 #define FLOW_CTRL_MPU_I_EN_R5       (FLOW_CTRL_MPU_I_EN_R4 ^     FLOW_STEP_MPU_I_EN_R5)
 #define FLOW_CTRL_MPU_I_EN_R6       (FLOW_CTRL_MPU_I_EN_R5 ^     FLOW_STEP_MPU_I_EN_R6)
-#define FLOW_CTRL_MPU_I_EN          (FLOW_CTRL_MPU_I_EN_R6 ^     FLOW_STEP_MPU_I_EN)
+#define FLOW_CTRL_MPU_I_EN_R7       (FLOW_CTRL_MPU_I_EN_R6 ^     FLOW_STEP_MPU_I_EN_R7)
+#define FLOW_CTRL_MPU_I_EN_R8       (FLOW_CTRL_MPU_I_EN_R7 ^     FLOW_STEP_MPU_I_EN_R8)
+#define FLOW_CTRL_MPU_I_EN_R9       (FLOW_CTRL_MPU_I_EN_R8 ^     FLOW_STEP_MPU_I_EN_R9)
+#define FLOW_CTRL_MPU_I_EN_R10      (FLOW_CTRL_MPU_I_EN_R9 ^     FLOW_STEP_MPU_I_EN_R10)
+#define FLOW_CTRL_MPU_I_EN          (FLOW_CTRL_MPU_I_EN_R10 ^    FLOW_STEP_MPU_I_EN)
 
 #define FLOW_CTRL_SAU_I_EN          (FLOW_CTRL_MPU_I_EN ^        FLOW_STEP_SAU_I_EN)
 
@@ -217,7 +253,11 @@ extern "C" {
 #define FLOW_CTRL_MPU_I_CH_R4       (FLOW_CTRL_MPU_I_CH_R3 ^     FLOW_STEP_MPU_I_CH_R4)
 #define FLOW_CTRL_MPU_I_CH_R5       (FLOW_CTRL_MPU_I_CH_R4 ^     FLOW_STEP_MPU_I_CH_R5)
 #define FLOW_CTRL_MPU_I_CH_R6       (FLOW_CTRL_MPU_I_CH_R5 ^     FLOW_STEP_MPU_I_CH_R6)
-#define FLOW_CTRL_MPU_I_CH          (FLOW_CTRL_MPU_I_CH_R6 ^     FLOW_STEP_MPU_I_CH)
+#define FLOW_CTRL_MPU_I_CH_R7       (FLOW_CTRL_MPU_I_CH_R6 ^     FLOW_STEP_MPU_I_CH_R7)
+#define FLOW_CTRL_MPU_I_CH_R8       (FLOW_CTRL_MPU_I_CH_R7 ^     FLOW_STEP_MPU_I_CH_R8)
+#define FLOW_CTRL_MPU_I_CH_R9       (FLOW_CTRL_MPU_I_CH_R8 ^     FLOW_STEP_MPU_I_CH_R9)
+#define FLOW_CTRL_MPU_I_CH_R10      (FLOW_CTRL_MPU_I_CH_R9 ^     FLOW_STEP_MPU_I_CH_R10)
+#define FLOW_CTRL_MPU_I_CH          (FLOW_CTRL_MPU_I_CH_R10 ^    FLOW_STEP_MPU_I_CH)
 
 #define FLOW_CTRL_SAU_I_CH          (FLOW_CTRL_MPU_I_CH ^        FLOW_STEP_SAU_I_CH)
 
@@ -237,8 +277,12 @@ extern "C" {
 
 /* Flow control Stage 3 Appli */
 #define FLOW_CTRL_MPU_A_EN_R1       (FLOW_CTRL_STAGE_2 ^         FLOW_STEP_MPU_A_EN_R1)
+#define FLOW_CTRL_MPU_A_EN_R2       (FLOW_CTRL_MPU_A_EN_R1 ^     FLOW_STEP_MPU_A_EN_R2)
+#define FLOW_CTRL_MPU_A_EN_R3       (FLOW_CTRL_MPU_A_EN_R2 ^     FLOW_STEP_MPU_A_EN_R3)
+#define FLOW_CTRL_MPU_A_EN_R4       (FLOW_CTRL_MPU_A_EN_R3 ^     FLOW_STEP_MPU_A_EN_R4)
+#define FLOW_CTRL_MPU_A_EN_R5       (FLOW_CTRL_MPU_A_EN_R4 ^     FLOW_STEP_MPU_A_EN_R5)
 
-#define FLOW_CTRL_FLASH_A_EN_B1     (FLOW_CTRL_MPU_A_EN_R1 ^     FLOW_STEP_FLASH_A_EN_B1)
+#define FLOW_CTRL_FLASH_A_EN_B1     (FLOW_CTRL_MPU_A_EN_R5 ^     FLOW_STEP_FLASH_A_EN_B1)
 #define FLOW_CTRL_FLASH_A_EN_B2     (FLOW_CTRL_FLASH_A_EN_B1 ^   FLOW_STEP_FLASH_A_EN_B2)
 
 #define FLOW_CTRL_FLASH_ECC_A_EN    (FLOW_CTRL_FLASH_A_EN_B2 ^   FLOW_STEP_FLASH_ECC_A_EN)
@@ -247,8 +291,12 @@ extern "C" {
 
 /* Flow control Stage 4 Appli */
 #define FLOW_CTRL_MPU_A_CH_R1       (FLOW_CTRL_STAGE_3_A ^       FLOW_STEP_MPU_A_CH_R1)
+#define FLOW_CTRL_MPU_A_CH_R2       (FLOW_CTRL_MPU_A_CH_R1 ^     FLOW_STEP_MPU_A_CH_R2)
+#define FLOW_CTRL_MPU_A_CH_R3       (FLOW_CTRL_MPU_A_CH_R2 ^     FLOW_STEP_MPU_A_CH_R3)
+#define FLOW_CTRL_MPU_A_CH_R4       (FLOW_CTRL_MPU_A_CH_R3 ^     FLOW_STEP_MPU_A_CH_R4)
+#define FLOW_CTRL_MPU_A_CH_R5       (FLOW_CTRL_MPU_A_CH_R4 ^     FLOW_STEP_MPU_A_CH_R5)
 
-#define FLOW_CTRL_FLASH_A_CH_B1     (FLOW_CTRL_MPU_A_CH_R1 ^     FLOW_STEP_FLASH_A_CH_B1)
+#define FLOW_CTRL_FLASH_A_CH_B1     (FLOW_CTRL_MPU_A_CH_R5 ^     FLOW_STEP_FLASH_A_CH_B1)
 #define FLOW_CTRL_FLASH_A_CH_B2     (FLOW_CTRL_FLASH_A_CH_B1 ^   FLOW_STEP_FLASH_A_CH_B2)
 
 #define FLOW_CTRL_FLASH_ECC_A_CH    (FLOW_CTRL_FLASH_A_CH_B2 ^   FLOW_STEP_FLASH_ECC_A_CH)

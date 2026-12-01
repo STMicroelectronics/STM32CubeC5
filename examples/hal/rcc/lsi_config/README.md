@@ -2,7 +2,7 @@
 
 # __Example: *hal_rcc_lsi_config*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -82,6 +82,8 @@ Nevertheless, an oscilloscope may also be used to monitor the system clock value
 
 This section describes the exact hardware configurations of your project.
 
+
+
 <details>
   <summary>On STM32C5 series.</summary>
   <details>
@@ -90,37 +92,69 @@ This section describes the exact hardware configurations of your project.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA8    |   RCC_MCO1    |      PA8      |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PA8    |   RCC_MCO1    |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA8    |   RCC_MCO1    |      PA8      |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PA8    |   RCC_MCO1    |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA8    |   RCC_MCO1    |      PA8      |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
+  |    PA8    |   RCC_MCO1    |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PA8    |   RCC_MCO1    |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PA8    |   RCC_MCO1    |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
 </details>
+
+
+
+
 
 ## __4. Troubleshooting__
 
@@ -136,7 +170,7 @@ __LSI state__: For some series, LSI is part of the RTC domain and access to it m
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
 You can find more information on the reference manual of your chosen MCU, in the *reset and clock control (RCC)* section.
-For example, here is the [STM32U575/585 RefMan](https://www.st.com/resource/en/reference_manual/rm0456-stm32u575585-armbased-32bit-mcus-stmicroelectronics.pdf).
+For example, here is the [STM32C5 Reference Manual](https://www.st.com/resource/en/reference_manual/rm0522-stm32c5-arm-based-32-bit-mcus.pdf).
 
 More information about the STM32Cube Drivers can be found in the drivers' user manual of the STM32 series you are using.
 

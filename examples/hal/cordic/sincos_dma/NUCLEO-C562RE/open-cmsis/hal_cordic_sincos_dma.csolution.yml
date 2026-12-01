@@ -3,8 +3,6 @@ solution:
   target-types:
     - type: NUCLEO-C562RE
       device: STM32C562RET6
-      define:
-        - USE_EXTERNAL_ENV
   output-dirs:
     tmpdir: build/tmp
     outdir: $SolutionDir()$/build/$Project$.$BuildType$
@@ -12,18 +10,14 @@ solution:
     base-dir: $ProjectDir()$/generated
     options:
       - generator: stm32c5xx_hal_mx2codegen
-        path: ../generated/hal
+        path: $SolutionDir()$/../generated/hal/
+      - generator: syscalls_mx2codegen
+        path: $SolutionDir()$/../generated/utilities/syscalls
       - generator: led_mx2codegen
-        path: $SolutionDir()$/../generated/parts
+        path: $SolutionDir()$/../generated/parts/led
   build-types:
     - type: release_AC6
       compiler: AC6
-    - type: release_IAR
-      compiler: IAR
-    - type: release_GCC
-      compiler: GCC
-    - type: debug_GCC
-      compiler: GCC
   packs:
     - pack: STMicroelectronics::CMSIS
       path: ../../../../../../arch/cmsis

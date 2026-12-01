@@ -31,10 +31,8 @@ extern "C" {
 #include "mx_gpio_default.h"
 #include "mx_pwr.h"
 #include "mx_rcc.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */
@@ -57,11 +55,17 @@ extern "C" {
   */
 #define mx_extix_init mx_gpio_default_init
 
-  /* *************************************************************
-    PWR: No software label has been defined for this peripheral instance
-      in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for mx_pwr_init
-    ************************************************************* */
+  /* ***********************************************************
+      PWR: aliases for initialization functions
+    *********************************************************** */
+
+/**
+  * @brief  Initialize the mx_pwr with HAL layer
+  *         Name of the User label:
+  *                   MX_PWRx
+  * @retval system_status_t Value based on the system_status_t
+  */
+#define mx_pwrx_init mx_pwr_init
 
   /* ***********************************************************
       RCC: aliases for initialization functions
@@ -96,11 +100,27 @@ extern "C" {
   */
 #define mx_extix_deinit mx_gpio_default_deinit
 
-  /* *************************************************************
-    PWR: No software label has been defined for this peripheral instance
-      in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for mx_pwr_deinit
-    ************************************************************* */
+  /* ***********************************************************
+      PWR: aliases for De-Initialization functions
+    *********************************************************** */
+
+/**
+  * @brief  De-Initialize the mx_pwr with HAL layer
+  *         Name of the User label:
+  *                   MX_PWRx
+  */
+#define mx_pwrx_deinit mx_pwr_deinit
+
+  /* ***********************************************************
+      RCC: aliases for De-Initialization functions
+    *********************************************************** */
+
+/**
+  * @brief  De-Initialize the mx_rcc with HAL layer
+  *         Name of the User label:
+  *                   MX_RCCx
+  */
+#define mx_rccx_deinit mx_rcc_deinit
 
 /* ########################################################### */
 

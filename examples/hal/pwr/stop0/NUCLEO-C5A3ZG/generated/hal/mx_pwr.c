@@ -24,7 +24,7 @@
 /* Private functions prototype------------------------------------------------*/
 
 /******************************************************************************/
-/* Exported functions for PWR in HAL layer */
+/* Exported functions for PWR in HAL layer                                    */
 /******************************************************************************/
 
 system_status_t mx_pwr_init(void)
@@ -32,8 +32,7 @@ system_status_t mx_pwr_init(void)
   /****************************************************************************/
   /* Configuration of RAM retention                                           */
   /****************************************************************************/
-  /* By default, all RAM retention is enabled */
-  /* For SRAM2 in STOP mode, memory retention is disabled on all pages */
+  /* For SRAM2 in stop mode, memory retention is disabled on all pages */
   HAL_PWR_LP_DisableMemoryPageRetention(HAL_PWR_MEMORY_RETENTION_SRAM2_STOP, 1, 3);
 
   /****************************************************************************/

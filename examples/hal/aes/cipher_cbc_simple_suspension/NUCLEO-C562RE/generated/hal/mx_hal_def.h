@@ -36,10 +36,8 @@ extern "C" {
 #include "mx_rng.h"
 #include "mx_tim2.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */

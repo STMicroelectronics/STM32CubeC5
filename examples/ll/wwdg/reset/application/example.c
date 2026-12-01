@@ -25,11 +25,14 @@
 #define PROCESS_LOOP_NUMBER 3
 
 #define WWDG_AVOID_OVERLAP_MS 50    /* Time value to avoid MX_WWDGx overlap                     */
-#define WWDG_MIN_TIME_VALUE   78    /* Minimum time value before MX_WWDGx refreshing is allowed */
-#define WWDG_MAX_TIME_VALUE   209   /* Maximum time value before a MX_WWDGx reset               */
+#define WWDG_MIN_TIME_VALUE   0x7FU /* Counter value used to refresh MX_WWDGx                  */
+#define WWDG_MAX_TIME_VALUE   0x3FU /* Counter value below 0x40 to trigger an MX_WWDGx reset   */
 
-/* Delay corresponding to the mean of the MX_WWDGx timeout and window delays */
-#define WWDG_VALID_REFRESH    ((2 * WWDG_MAX_TIME_VALUE - WWDG_MIN_TIME_VALUE) / 2)
+#define WWDG_MIN_REFRESH_TIME_MS 40U  /* Lower delay bound used to calculate the refresh interval */
+#define WWDG_MAX_REFRESH_TIME_MS 100U /* Upper delay bound used to calculate the refresh interval */
+
+/* Refresh interval kept below the WWDG timeout at the maximum supported PCLK */
+#define WWDG_VALID_REFRESH    ((2U * WWDG_MAX_REFRESH_TIME_MS - WWDG_MIN_REFRESH_TIME_MS) / 2U)
 
 /* Private variables ---------------------------------------------------------*/
 uint8_t WWDG_RestartFromWWDGReset = 0;  /* Flag to know if the device restart due to MX_WWDGx reset */

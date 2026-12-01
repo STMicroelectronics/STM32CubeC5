@@ -26,6 +26,7 @@
 /* Exported variables by reference--------------------------------------------*/
 /* Handle for USART */
 static hal_usart_handle_t hUSART2;
+
 /* Exported function definition ----------------------------------------------*/
 /******************************************************************************/
 /* Exported functions for USART in HAL layer */
@@ -69,32 +70,33 @@ hal_usart_handle_t *mx_usart2_usart_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PC12    ------>   USART2_CK   ------>  PC12
-       PC11    ------>   USART2_RX   ------>  PC11
-       PC10    ------>   USART2_TX   ------>  PC10
+       PC10    ------>   USART2_TX
+       PC11    ------>   USART2_RX
+       PC12    ------>   USART2_CK
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_7;
-  HAL_GPIO_Init(HAL_GPIOC, PC12_PIN | PC11_PIN | PC10_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOC, HAL_GPIO_PIN_10 | HAL_GPIO_PIN_11 | HAL_GPIO_PIN_12, &gpio_config);
 
   return &hUSART2;
 }
 
 void mx_usart2_usart_deinit(void)
 {
-(void)HAL_USART_DeInit(&hUSART2);
+  /* De-initialize the USART instance */
+  (void)HAL_USART_DeInit(&hUSART2);
 
   HAL_RCC_USART2_Reset();
 
   HAL_RCC_USART2_DisableClock();
 
   /* De-initialize all GPIOC pins associated with USART2 */
-  HAL_GPIO_DeInit(HAL_GPIOC, PC10_PIN | PC11_PIN | PC12_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOC, HAL_GPIO_PIN_10 | HAL_GPIO_PIN_11 | HAL_GPIO_PIN_12);
 }
 
 hal_usart_handle_t *mx_usart2_usart_gethandle(void)

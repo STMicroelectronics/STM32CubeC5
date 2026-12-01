@@ -33,7 +33,7 @@ extern "C" {
 /* Exported defines for gpio_default in HAL layer                             */
 /******************************************************************************/
 
-/* Primary aliases for GPIO PC6 pin */
+/* GPIO pin aliases for PC6 */
 #define PC6_PORT                                        HAL_GPIOC
 #define PC6_PIN                                         HAL_GPIO_PIN_6
 #define PC6_INIT_STATE                                  HAL_GPIO_PIN_SET

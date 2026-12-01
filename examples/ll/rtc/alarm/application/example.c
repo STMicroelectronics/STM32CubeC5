@@ -51,7 +51,6 @@ app_status_t app_process(void)
     */
   /* Disable MX_RTCx Domain Write Protection */
   PWR_DisableRTCDomainWriteProtection();
-
   RTC_StartAlarm_IT();
 
   /** ########## Step 3 ##########
@@ -60,7 +59,8 @@ app_status_t app_process(void)
   while (AlarmExpired == 0U)
   {
     /** Put the CPU in Wait For Interrupt state. The MX_RTCx alarm or a SystTick interrupt can wake up the CPU.
-      * @user: This process is used to illustrate the interest of the MX_RTCx alarm. It can be replaced by your own code.
+      * @user: This process is used to illustrate the interest of the MX_RTCx alarm.
+      * It can be replaced by your own code.
       */
     __WFI();
   }
@@ -87,4 +87,19 @@ void RTC_AlarmEventCallback(void)
 {
   /* Asynchronous processing related to step 3 */
   AlarmExpired = 1U;
+}
+
+/**  Pre system init hook function called in mx_system_init() function before any system initialization.
+  */
+system_status_t pre_system_init_hook(void)
+{
+  /** Reset the backup domain to prevent reusing any previous RTC calendar and alarm. So RTC peripheral registers and
+    * RTC clock source (LSE or LSI) will be in their reset state whatever was programmed before.
+    * This is implemented before the LSE or the LSI is properly configured in `system_clock_config()`.
+    */
+  PWR_DisableRTCDomainWriteProtection();
+  PWR_ForceRTCDomainReset();
+  PWR_EnableRTCDomainWriteProtection();
+
+  return SYSTEM_OK;
 }

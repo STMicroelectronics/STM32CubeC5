@@ -62,6 +62,16 @@ system_status_t mx_rcc_init(void)
     return SYSTEM_CLOCK_ERROR;
   }
 
+  /** Frequency will be increased */
+  if (HAL_FLASH_ITF_SetLatency(HAL_FLASH, HAL_FLASH_ITF_LATENCY_4) != HAL_OK)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
+  if (HAL_FLASH_ITF_SetProgrammingDelay(HAL_FLASH, HAL_FLASH_ITF_PROGRAM_DELAY_2) != HAL_OK)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
+
   /** Initializes the CPU, AHB and APB busses clocks */
   hal_rcc_bus_clk_config_t config_bus;
   config_bus.hclk_prescaler  = HAL_RCC_HCLK_PRESCALER1;
@@ -73,15 +83,10 @@ system_status_t mx_rcc_init(void)
     return SYSTEM_CLOCK_ERROR;
   }
 
-  /** Frequency will be increased */
-  HAL_FLASH_ITF_SetLatency(HAL_FLASH, HAL_FLASH_ITF_LATENCY_4);
-
   if (HAL_RCC_SetSYSCLKSource(HAL_RCC_SYSCLK_SRC_PSIS) != HAL_OK)
   {
     return SYSTEM_CLOCK_ERROR;
   }
-
-  HAL_FLASH_ITF_SetProgrammingDelay(HAL_FLASH, HAL_FLASH_ITF_PROGRAM_DELAY_2);
 
   if (HAL_UpdateCoreClock() != HAL_OK)
   {

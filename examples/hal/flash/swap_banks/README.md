@@ -2,7 +2,7 @@
 
 # __Example: *hal_flash_swap_banks*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the Cube firmware package.")
 
@@ -130,37 +130,73 @@ No specific hardware setup is needed for this example.
 This section describes the exact hardware configurations of your project.
 
 <details>
-<summary>On STM32C5 series.</summary>
+  <summary>On STM32C5 series.</summary>
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
-  | Board pin   | MCU pin | Signal name          | ARDUINO  | connector pin |
-  | :---:       | :---:   | :---:                | :---:    |  :---:        |
-  | CN5-6       | PA5     | MX_STATUS_LED        | D13      | CN5-6         |
-  | CN7-23      | PC13    | BUTTON_USER_PIN      | -        | -             |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |   PC13    |     GPIO      |   MX_BUTTON   |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
 
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
-  | Board pin   | MCU pin | Signal name          | ARDUINO  | connector pin |
-  | :---:       | :---:   | :---:                | :---:    |  :---:        |
-  | CN5-6       | PA5     | MX_STATUS_LED        | D13      | CN5-6         |
-  | CN7-23      | PC13    | BUTTON_USER_PIN      | -        | -             |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |   PC13    |     GPIO      |   MX_BUTTON   |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
 
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
-  | Board pin   | MCU pin | Signal name          | ARDUINO  | connector pin |
-  | :---:       | :---:   | :---:                | :---:    |  :---:        |
-  | CN5-6       | PA5     | MX_STATUS_LED        | D13      | CN5-6         |
-  | CN7-23      | PC13    | BUTTON_USER_PIN      | -        | -             |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |   PC13    |     GPIO      |   MX_BUTTON   |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |   PC13    |     GPIO      |   MX_BUTTON   |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |   PC13    |     GPIO      |   MX_BUTTON   |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
 </details>
+
 
 
 ## __4. Troubleshooting__
@@ -182,7 +218,7 @@ __Runtime issues:__ In case of issue, verify first that both banks are correctly
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the Cube firmware package.")
 
-Other application notes related to the [STM32F7](https://www.st.com/resource/en/application_note/dm00266999-stm32f7-series-flash-memory-dual-bank-mode-stmicroelectronics.pdf)
+Other application notes related to the [STM32F7](https://www.st.com/resource/en/application_note/an4826-stm32f7-series-flash-memory-dual-bank-mode.pdf)
 feature are also available.
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.

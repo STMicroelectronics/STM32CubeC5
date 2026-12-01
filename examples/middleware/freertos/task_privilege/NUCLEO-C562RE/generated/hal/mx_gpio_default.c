@@ -54,7 +54,7 @@ system_status_t mx_gpio_default_init(void)
 system_status_t mx_gpio_default_deinit(void)
 {
   /* De-initialize pins of GPIOA port */
-  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_5);
+  HAL_GPIO_DeInit(PA5_PORT, PA5_PIN);
 
   return SYSTEM_OK;
 }

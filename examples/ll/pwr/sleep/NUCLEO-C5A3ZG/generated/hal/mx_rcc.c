@@ -44,9 +44,9 @@
 system_status_t mx_rcc_init(void)
 {
   /* LL_RCC_HSIDIV3_Enable();
-  while(LL_RCC_HSIDIV3_IsReady() != 1U)
-  {
-  }
+  do
+  {}
+  while(LL_RCC_HSIDIV3_IsReady() != 1U);
   */
 
   /** Initializes the CPU, AHB and APB busses clocks */
@@ -54,14 +54,18 @@ system_status_t mx_rcc_init(void)
                         LL_RCC_APB2_PRESCALER_1 | LL_RCC_APB3_PRESCALER_1);
 
   /* LL_RCC_SetSysClkSource(LL_RCC_SYS_CLKSOURCE_HSIDIV3); */
-  /* Wait till System clock is ready */
-  /* while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSIDIV3)
-  {
-  }
+  /*
+  do
+  {}
+  while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSIDIV3);
   */
 
-  /** Frequency will be decreased */
+  /** Frequency has been decreased */
   LL_FLASH_SetLatency(FLASH, LL_FLASH_LATENCY_4WS);
+  if (LL_FLASH_GetLatency(FLASH) != LL_FLASH_LATENCY_4WS)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
   LL_FLASH_SetProgrammingDelay(FLASH, LL_FLASH_PROGRAM_DELAY_2);
 
   LL_SetSystemCoreClock(48000000U);
@@ -78,15 +82,21 @@ LL_RCC_WRITE_REG(CIER, RCC_CIER_Rst); /* Disable all interrupts */
 
   /* Reset System clock */
   LL_RCC_HSIDIV3_Enable();
-  while(LL_RCC_HSIDIV3_IsReady() != 1U)
+
+  /* Infinite loop */
+  do
   {
   }
+  while(LL_RCC_HSIDIV3_IsReady() != 1U);
 
   LL_RCC_SetSysClkSource(LL_RCC_SYS_CLKSOURCE_HSIDIV3);
   /* Wait till System clock is ready */
-  while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSIDIV3)
+
+  /* Infinite loop */
+  do
   {
   }
+  while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSIDIV3);
 
   /* Reset all bus dividers */
   LL_RCC_ConfigBusClock((uint32_t)LL_RCC_HCLK_PRESCALER_1 | (uint32_t)LL_RCC_APB1_PRESCALER_1 |

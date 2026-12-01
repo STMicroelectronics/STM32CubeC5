@@ -1,7 +1,7 @@
 # origin-pack: generated_STMicroelectronics::lwip@2.0.0
 # file-format: 1.0.0
 project(generated_STMicroelectronics_lwip_2_0_0)
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.30)
 add_library(generated_STMicroelectronics_lwip_2_0_0 INTERFACE)
 
 # List of all CMSIS properties that influence conditions for this package
@@ -27,7 +27,7 @@ endif()
 
 # Enable all components in this package
 if(CMSIS_ENTIRE_generated_STMicroelectronics_lwip_2_0_0)
-  list(APPEND CMSIS_COMPONENTS_LIST "Cvendor:STMicroelectronics#Cclass:Network#Cgroup:STM32CubeMX2 Config#Csub:LwIP#Cversion:2.1.0#generated:true")
+  list(APPEND CMSIS_COMPONENTS_LIST "Cvendor:STMicroelectronics#Cclass:Network#Cgroup:STM32CubeMX2 Config#Csub:LwIP#Cversion:2.5.0#generated:true")
 endif()
 
 # All conditions used by this package
@@ -54,9 +54,9 @@ set(generated_STMicroelectronics.lwip.2.0.0_lwip_condition "$<AND:$<NOT:$<STREQU
 message(DEBUG "CMSIS condition generated_STMicroelectronics.lwip.2.0.0_lwip_condition enabled")
 
 # Files and components in this package
-if("Cvendor:STMicroelectronics#Cclass:Network#Cgroup:STM32CubeMX2 Config#Csub:LwIP#Cversion:2.1.0#generated:true" IN_LIST CMSIS_COMPONENTS_LIST)  # TO BE DEFINED
-  message(DEBUG "Using component generated_Network_STM32CubeMX2_Config_LwIP_2_1_0")
-  target_compile_definitions(generated_STMicroelectronics_lwip_2_0_0 INTERFACE "$<${generated_STMicroelectronics.lwip.2.0.0_lwip_condition}:-DCMSIS_USE_generated_Network_STM32CubeMX2_Config_LwIP_2_1_0=1>")
+if("Cvendor:STMicroelectronics#Cclass:Network#Cgroup:STM32CubeMX2 Config#Csub:LwIP#Cversion:2.5.0#generated:true" IN_LIST CMSIS_COMPONENTS_LIST)  # TO BE DEFINED
+  message(DEBUG "Using component generated_Network_STM32CubeMX2_Config_LwIP_2_5_0")
+  target_compile_definitions(generated_STMicroelectronics_lwip_2_0_0 INTERFACE "$<${generated_STMicroelectronics.lwip.2.0.0_lwip_condition}:-DCMSIS_USE_generated_Network_STM32CubeMX2_Config_LwIP_2_5_0=1>")
   target_include_directories(generated_STMicroelectronics_lwip_2_0_0 INTERFACE "$<${generated_STMicroelectronics.lwip.2.0.0_lwip_condition}:${CMAKE_CURRENT_LIST_DIR}/.>")
   target_sources(generated_STMicroelectronics_lwip_2_0_0 INTERFACE "$<${generated_STMicroelectronics.lwip.2.0.0_lwip_condition}:${CMAKE_CURRENT_LIST_DIR}/mx_lwip.c>")
 endif()

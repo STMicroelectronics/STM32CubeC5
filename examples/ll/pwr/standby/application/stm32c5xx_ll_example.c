@@ -23,6 +23,23 @@
 /* Private functions prototype -----------------------------------------------*/
 /* Private functions ---------------------------------------------------------*/
 
+/** brief:  System configuration for typical power consumption.
+  * retval: system status
+  */
+system_status_t PWR_SystemOptimization(void)
+{
+  if (mx_rccx_init() != SYSTEM_OK)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
+
+  if (mx_pwrx_init() != SYSTEM_OK)
+  {
+    return SYSTEM_POWER_ERROR;
+  }
+  return SYSTEM_OK;
+}
+
 /** brief: Clear Standby flag.
   */
 inline void PWR_ClearStandbyFlag(void)

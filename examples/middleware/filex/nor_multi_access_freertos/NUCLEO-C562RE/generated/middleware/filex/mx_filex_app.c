@@ -1,40 +1,35 @@
 /**
   ******************************************************************************
-  * @file    mx_filex_app.c
-  * @brief   FileX applicative file
+  * @file           : mx_filex_app.c
+  * @brief          : FileX applicative file.
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2026 STMicroelectronics.
+  * Copyright (c) 2025-2026 STMicroelectronics.
   * All rights reserved.
   *
-  * This software is licensed under terms that can be found in the LICENSE file
-  * in the root directory of this software component.
-  * If no LICENSE file comes with this software, it is provided AS-IS.
+  * This software is licensed under terms that can be found in the mx_filex_license.md file
+  * in the same directory as the generated code.
+  * If no mx_filex_license.md file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
+
+
 /* Includes ------------------------------------------------------------------*/
 #include "mx_filex_app.h"
-/* Private includes ----------------------------------------------------------*/
-
-/* Private typedef -----------------------------------------------------------*/
 
 /* Private define ------------------------------------------------------------*/
 extern TaskHandle_t BackgroundTask;
-/* Private macro -------------------------------------------------------------*/
 
 /* Private variables ---------------------------------------------------------*/
-/* Define FileX global data structures.  */
 static FX_MEDIA fx_media_0;
 static FX_FILE  fx_file_one;
 static FX_FILE  fx_file_two;
-static UCHAR fx_media_0_buffer[512];
-
-/* The applicative tasks demonstrating the nor_multi_access_freertos usage */
+static ULONG fx_media_0_buffer[512 / sizeof(ULONG)];
+TaskHandle_t task_0;
+TaskHandle_t task_1;
 TaskHandle_t main_task;
-TaskHandle_t app_task_one;
-TaskHandle_t app_task_two;
 
 /* Declaration of the Event Group */
 EventGroupHandle_t xEventGroup;
@@ -45,39 +40,34 @@ const EventBits_t xBit2 = (1 << 1);
 const EventBits_t xBit3 = (1 << 2);
 
 /* Private function prototypes -----------------------------------------------*/
-VOID main_task_entry(VOID *args);
+VOID fx_task_entry(VOID *args);
 VOID app_task_entry_one(VOID *args);
 VOID app_task_entry_two(VOID *args);
-
-/** @brief  Application FileX Initialization.
-  * @param memory_ptr: memory pointer
-  * @retval int
-  */
-/** ########## Step 1 ##########
-  * Creates a event and 3 tasks with the same priority.
+/**
+  * @brief  Application FileX Initialization.
+  * @param  None
+  * @retval UINT: FX_SUCCESS on success, error code otherwise
   */
 UINT app_filex_init(VOID)
 {
   UINT ret;
-
-  /* Create the 1st concurrent thread.  */
-  ret = xTaskCreate(app_task_entry_one, "App Task one", APP_DEFAULT_STACK_SIZE, (VOID *) NULL,
-                    APP_TASK_PRIORITY, &app_task_one);
+  /* Create the main FileX task if init code is generated */
+  ret = xTaskCreate(fx_task_entry, "fx_main_task", 1024, NULL, 10, &main_task);
   if (ret != pdPASS)
   {
     return FX_PTR_ERROR;
   }
-  /* Create the 2nd concurrent thread */
-  ret = xTaskCreate(app_task_entry_two, "App Task two", APP_DEFAULT_STACK_SIZE, (VOID *) NULL,
-                    APP_TASK_PRIORITY, &app_task_two);
+  /* Create per-interface FileX task */
+  ret = xTaskCreate(app_task_entry_one, "app_task_entry_one", 1024, NULL, 5, &task_0);
+
   if (ret != pdPASS)
   {
     return FX_PTR_ERROR;
   }
 
-  /* Create the main thread.  */
-  ret = xTaskCreate(main_task_entry, "Main Task ", APP_DEFAULT_STACK_SIZE, (VOID *) NULL,
-                    MAIN_TASK_PRIORITY, &main_task);
+  /* Create per-interface FileX task */
+  ret = xTaskCreate(app_task_entry_two, "app_task_entry_two", 1024, NULL, 5, &task_0);
+
   if (ret != pdPASS)
   {
     return FX_PTR_ERROR;
@@ -90,38 +80,40 @@ UINT app_filex_init(VOID)
 
   /* Initializes FileX.*/
   fx_system_initialize();
-
   return FX_SUCCESS;
 }
 
 /** ########## Step 3 ##########
   * Use 'task entry' to initialize the nor flash driver and open it as a FileX Media.
   */
-VOID main_task_entry(VOID *args)
+VOID fx_task_entry(VOID *args)
 {
-  UINT status = FX_SUCCESS;
-  VOID *fx_driver_0_info_ptr;
-  MX_FILEX_MEDIA_FORMAT_CONFIG *media_0_config;
+  UINT status;
+  VOID *fx_driver_0_info_ptr = mx_filex_driver_0_get_ctx();
 
-  /* get the context for the NOR Flash */
-  fx_driver_0_info_ptr = mx_filex_driver_0_get_ctx();
-
-  /* Opens the fx_media_0 driver. */
-
-  status = fx_media_open(&fx_media_0, "STM32_fx_media_0", mx_filex_driver_0, fx_driver_0_info_ptr,
-                         (VOID *) fx_media_0_buffer, sizeof(fx_media_0_buffer));
+  status = fx_media_open(&fx_media_0, volume_name_0, mx_filex_driver_0, fx_driver_0_info_ptr,
+                         (VOID *)fx_media_0_buffer, sizeof(fx_media_0_buffer));
 
   if (status != FX_SUCCESS)
   {
-    media_0_config = mx_filex_driver_0_get_media_format_config();
+    PRINTF("[INFO] Step 2: No Filesystem found! formatting...\n");
+    MX_FILEX_MEDIA_FORMAT_CONFIG *media_0_format_cfg;
+    media_0_format_cfg = mx_filex_driver_0_get_media_format_config();
 
-    /* Format the media */
-    status = fx_media_format(&fx_media_0, mx_filex_driver_0, fx_driver_0_info_ptr, (VOID *)fx_media_0_buffer,
-                             sizeof(fx_media_0_buffer), media_0_config->volume_name, media_0_config->number_of_fats,
-                             media_0_config->directory_entries, media_0_config->hidden_sectors,
-                             media_0_config->total_sectors, media_0_config->bytes_per_sector,
-                             media_0_config->sectors_per_cluster, media_0_config->heads,
-                             media_0_config->sectors_per_track);
+    status = fx_media_format(&fx_media_0,
+                             mx_filex_driver_0,
+                             fx_driver_0_info_ptr,
+                             (VOID *)fx_media_0_buffer,
+                             sizeof(fx_media_0_buffer),
+                             volume_name_0,
+                             media_0_format_cfg->number_of_fats,
+                             media_0_format_cfg->directory_entries,
+                             media_0_format_cfg->hidden_sectors,
+                             media_0_format_cfg->total_sectors,
+                             media_0_format_cfg->bytes_per_sector,
+                             media_0_format_cfg->sectors_per_cluster,
+                             media_0_format_cfg->heads,
+                             media_0_format_cfg->sectors_per_track);
 
     if (status != FX_SUCCESS)
     {
@@ -130,8 +122,8 @@ VOID main_task_entry(VOID *args)
 
     PRINTF("[INFO] Media formatted successfully.\n");
 
-    status = fx_media_open(&fx_media_0, "STM32_fx_media_0", mx_filex_driver_0, fx_driver_0_info_ptr,
-                           (VOID *) fx_media_0_buffer, sizeof(fx_media_0_buffer));
+    status = fx_media_open(&fx_media_0, volume_name_0, mx_filex_driver_0, fx_driver_0_info_ptr,
+                           (VOID *)fx_media_0_buffer, sizeof(fx_media_0_buffer));
 
     if (status != FX_SUCCESS)
     {
@@ -177,8 +169,8 @@ VOID main_task_entry(VOID *args)
     * Complete the scenario by ensuring that the media is properly closed.
     */
 
-  vTaskDelete(app_task_one);
-  vTaskDelete(app_task_two);
+  vTaskDelete(task_0);
+  vTaskDelete(task_1);
 
 
   while (1)

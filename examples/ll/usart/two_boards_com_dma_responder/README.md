@@ -2,7 +2,7 @@
 
 # __Example: *ll_usart_two_boards_com_dma_responder*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -106,20 +106,18 @@ This section describes the hardware setup principles that apply to any board.
 
 This section describes the exact hardware configurations of your project.
 
-<!-- YOUR BOARDS ADDED HERE BY README GENERATION -->
-
-<details>
+  <details>
   <summary>On STM32C5 series.</summary>
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PC12    |   USART2_CK   |     PC12      |
-  |   PC11    |   USART2_RX   |     PC11      |
-  |   PC10    |   USART2_TX   |     PC10      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PC10    |   USART2_TX   |       -       |
+  |   PC11    |   USART2_RX   |       -       |
+  |   PC12    |   USART2_CK   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
@@ -129,11 +127,11 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PC12    |   USART3_CK   |     PC12      |
-  |   PC11    |   USART3_RX   |     PC11      |
-  |   PC10    |   USART3_TX   |     PC10      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PC10    |   USART3_TX   |       -       |
+  |   PC11    |   USART3_RX   |       -       |
+  |   PC12    |   USART3_CK   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
@@ -143,15 +141,46 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |   PC12    |   USART3_CK   |     PC12      |
-  |   PC11    |   USART3_RX   |     PC11      |
-  |   PC10    |   USART3_TX   |     PC10      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PC10    |   USART3_TX   |       -       |
+  |   PC11    |   USART3_RX   |       -       |
+  |   PC12    |   USART3_CK   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA6    |   USART1_TX   |       -       |
+  |   PA10    |   USART1_RX   |       -       |
+  |    PA8    |   USART1_CK   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA6    |   USART1_TX   |       -       |
+  |    PA7    |   USART1_RX   |       -       |
+  |    PA8    |   USART1_CK   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
 </details>
+
+
+
 
 
 ## __4. Troubleshooting__
@@ -171,7 +200,7 @@ __Error handling__: In LL examples, error handling is controlled by the USE_LL_A
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-This [application note](https://www.st.com/resource/en/application_note/an5701-stm32cube-mcu-package-examples-for-stm32u5-series-stmicroelectronics.pdf)
+This [application note](https://www.st.com/resource/en/application_note/an5701-introduction-to-stm32cube-mcu-package-examples-for-stm32u5-mcus.pdf)
 explains further this XXX feature.
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.

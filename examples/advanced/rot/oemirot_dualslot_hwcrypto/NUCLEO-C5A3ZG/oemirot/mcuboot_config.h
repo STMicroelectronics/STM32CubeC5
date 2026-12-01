@@ -88,10 +88,19 @@ extern "C" {
   } while (0)
 
 /*
- * Installation mode configuration
+ * Installation mode
  */
+#define INSTALLATION_MODE_OVERWRITE      (0x1U) /* Installed image is definitive */
+#define INSTALLATION_MODE_SWAP           (0x2U) /* Installed image is reverted if it is not confirmed */
+#define INSTALLATION_MODE                INSTALLATION_MODE_OVERWRITE
+
+#if (INSTALLATION_MODE == INSTALLATION_MODE_OVERWRITE)
 #define MCUBOOT_OVERWRITE_ONLY
-/* #define MCUBOOT_SWAP_USING_MOVE */
+#elif (INSTALLATION_MODE == INSTALLATION_MODE_SWAP)
+#define MCUBOOT_SWAP_USING_MOVE
+#else
+#error "Installation mode not supported"
+#endif /* INSTALLATION_MODE */
 
 /*
  * Application image number:

@@ -36,10 +36,8 @@ extern "C" {
 #include "mx_rng.h"
 #include "mx_tim6.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */
@@ -56,17 +54,11 @@ extern "C" {
       As a result, no aliases are generated for mx_cortex_nvic_init
     ************************************************************* */
 
-  /* ***********************************************************
-      ETH1: aliases for initialization functions
-    *********************************************************** */
-
-/**
-  * @brief  Initialize the mx_eth1 with HAL layer
-  *         Name of the User label:
-  *                   mx_lwip_example_eth
-  * @retval hal_eth_handle_t Pointer on the handle on the ETH1 instance
-  */
-#define mx_lwip_example_eth_init mx_eth1_init
+  /* *************************************************************
+    ETH1: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_eth1_init
+    ************************************************************* */
 
   /* ***********************************************************
       gpio_default: aliases for initialization functions
@@ -126,16 +118,11 @@ extern "C" {
       As a result, no aliases are generated for mx_cortex_nvic_deinit
     ************************************************************* */
 
-  /* ***********************************************************
-      ETH1: aliases for De-Initialization functions
-    *********************************************************** */
-
-/**
-  * @brief  De-Initialize the mx_eth1 with HAL layer
-  *         Name of the User label:
-  *                   mx_lwip_example_eth
-  */
-#define mx_lwip_example_eth_deinit mx_eth1_deinit
+  /* *************************************************************
+    ETH1: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_eth1_deinit
+    ************************************************************* */
 
   /* ***********************************************************
       gpio_default: aliases for De-Initialization functions
@@ -152,6 +139,12 @@ extern "C" {
     ICACHE: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_icache_deinit
+    ************************************************************* */
+
+  /* *************************************************************
+    RCC: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_rcc_deinit
     ************************************************************* */
 
   /* *************************************************************
@@ -176,15 +169,11 @@ extern "C" {
 
 /* ########### Aliases to get HAL handle functions ########### */
 
-  /* ***********************************************************
-      ETH1: aliases for get handle functions
-    *********************************************************** *//**
-  * @brief  Get the HAL handle for ETH1
-  *         Name of the User label:
-  *                   mx_lwip_example_eth
-  * @retval hal_eth_handle_t Pointer on the handle on the ETH1 instance
-  */
-#define mx_lwip_example_eth_gethandle mx_eth1_gethandle
+  /* *************************************************************
+    ETH1: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_eth1_gethandle
+    ************************************************************* */
 
   /* *************************************************************
     ICACHE: No software label has been defined for this peripheral instance

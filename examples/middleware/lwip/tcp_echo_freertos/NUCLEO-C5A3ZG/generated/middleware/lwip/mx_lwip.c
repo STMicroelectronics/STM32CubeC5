@@ -1,4 +1,4 @@
-  /**
+/**
   ******************************************************************************
   * @file           : mx_lwip.c
   * @brief          : LwIP STM32 interface initialization.
@@ -17,7 +17,6 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "mx_lwip.h"
-#include "lwip/api.h"
 #include "lwip/netif.h"
 #include "lwip/pbuf.h"
 #include "lwip/etharp.h"
@@ -25,6 +24,7 @@
 #include "lwip/ethip6.h"
 #endif /* LWIP_IPV6 && LWIP_ETHERNET */
 #include "lwip/memp.h"
+#include "lwip/api.h"
 #include "lwip/netifapi.h"
 #include "FreeRTOS.h"
 #include "task.h"
@@ -39,7 +39,8 @@
 #define ETH_INTERFACE_1_TX_CHANNEL HAL_ETH_TX_CHANNEL_0
 #define ETH_INTERFACE_1_NETIF_HOSTNAME_PREFIX "stm32_host_mx_1"
 #define ETH_INTERFACE_1_NETIF_NAME            "01"
-#define ETH_INTERFACE_1_VLAN_ID 0U
+#define ETH_INTERFACE_1_VLAN_ENABLE 0U
+#define ETH_INTERFACE_1_VLAN_TAG 0U
 
 #define ETH_INTERFACE_DESC_SIZE_ALIGN_BYTE 1
 
@@ -59,17 +60,18 @@
 
 /* Private variables ---------------------------------------------------------*/
 lwip_eth_interface_netif_context_t netif_context_1;
-TaskHandle_t xLinkMonitorTaskHandle1;
 lwip_eth_interface_hardware_t eth_interface_hardware_1;
 char netif_1_hostname[ETH_INTERFACE_MAX_HOSTNAME_LEN] = {0};
 
 /* Private function prototypes -----------------------------------------------*/
+#if defined(LWIP_IGMP) && (LWIP_IGMP == 1)
 static err_t mx_lwip_igmp_mac_filter(struct netif *netif,
                                      const ip4_addr_t *group,
                                      enum netif_mac_filter_action action);
+#endif /* defined(LWIP_IGMP) && (LWIP_IGMP == 1) */
 
 /* Functions Definition ------------------------------------------------------*/
-
+#if defined(LWIP_IGMP) && (LWIP_IGMP == 1)
 static err_t mx_lwip_igmp_mac_filter(struct netif *netif,
                                      const ip4_addr_t *group,
                                      enum netif_mac_filter_action action)
@@ -79,6 +81,7 @@ static err_t mx_lwip_igmp_mac_filter(struct netif *netif,
   (void) action;
   return ERR_OK;
 }
+#endif /* defined(LWIP_IGMP) && (LWIP_IGMP == 1) */
 
 /**
   * @brief  LwIP initialisation function.
@@ -134,6 +137,7 @@ err_t mx_lwip_init_interface_1(struct netif *p_netif)
     return ERR_VAL;
   }
 
+  /* Initialize the PHY only once for interfaces sharing the same PHY. */
   phy_status = mx_phy1_init();
   if (phy_status != MX_PHY_STATUS_OK)
   {
@@ -148,8 +152,9 @@ err_t mx_lwip_init_interface_1(struct netif *p_netif)
   /* Save the netif pointer. */
   p_netif_context->p_netif = p_netif;
 
-  /* Configure VLAN ID. */
-  p_netif_context->vlan_id = ETH_INTERFACE_1_VLAN_ID;
+  /* Configure VLAN behavior. */
+  p_netif_context->vlan_enable = (ETH_INTERFACE_1_VLAN_ENABLE != 0U);
+  p_netif_context->vlan_tag = (uint16_t)ETH_INTERFACE_1_VLAN_TAG;
 
   /* Configure hardware interface. */
   eth_interface_hardware_1.p_phy = mx_phy1_get_interface();
@@ -210,6 +215,7 @@ void mx_lwip_deinit_interface_1(struct netif *p_netif)
   if (err == ERR_OK)
   {
     memset(&netif_context_1, 0, sizeof(lwip_eth_interface_netif_context_t));
+    /* Deinitialize the PHY only once for interfaces sharing the same PHY. */
     (void) mx_phy1_deinit();
   }
 }

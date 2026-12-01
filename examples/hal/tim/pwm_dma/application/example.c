@@ -27,13 +27,14 @@
 /* Private variables ---------------------------------------------------------*/
 hal_tim_handle_t *pTIM;   /* pointer referencing the TIM handle from the generated code */
 
-/* Compare buffer */
+/* Compare buffer: 25%, 50% and 75% duty cycles.
+   The PWM period lasts (ARR + 1) counter ticks, so the CCR values are computed from (MX_PERIOD_VALUE + 1). */
 __attribute__((aligned(DMA_ALIGNMENT)))
 const uint32_t CompareBuffer[BUFFER_SIZE_WORD] =
 {
-  (MX_PERIOD_VALUE * 1U) / 4U,
-  (MX_PERIOD_VALUE * 2U) / 4U,
-  (MX_PERIOD_VALUE * 3U) / 4U
+  ((MX_PERIOD_VALUE + 1U) * 1U) / 4U,
+  ((MX_PERIOD_VALUE + 1U) * 2U) / 4U,
+  ((MX_PERIOD_VALUE + 1U) * 3U) / 4U
 };
 
 /* Private functions prototype -----------------------------------------------*/

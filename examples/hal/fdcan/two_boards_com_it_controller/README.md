@@ -2,7 +2,7 @@
 
 # __Example: *hal_fdcan_two_boards_com_it_controller*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -113,11 +113,10 @@ If not, you can use an external FDCAN transceiver like [MIKROE - MCP2542 CLICK](
 
 To connect the module, please follow these wiring indications:
 
-- Connect GND, 5V and 3V3 on the MCP2545 CLICK board.
-- Connect MCP2545 CLICK TX pin to FDCAN RX pin.
-- Connect MCP2545 CLICK RX pin to FDCAN TX pin.
+- Connect GND, 5V and 3V3 on the MCP2542 CLICK board.
+- Connect MCP2542 CLICK TX pin to FDCAN RX pin.
+- Connect MCP2542 CLICK RX pin to FDCAN TX pin.
 
-<!-- YOUR BOARDS ADDED HERE BY README GENERATION -->
 <details>
   <summary>On STM32C5 series.</summary>
   <details>
@@ -126,29 +125,74 @@ To connect the module, please follow these wiring indications:
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
-  |    PB9    |   FDCAN1_TX   |      PB9      |
-  |    PB8    |   FDCAN1_RX   |      PB8      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB8    |   FDCAN1_RX   |       -       |
+  |    PB9    |   FDCAN1_TX   |       -       |
 
   An FDCAN transceiver is present on this board, FDCAN signals are available on a dedicated connector.
+
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
-  |    PB9    |   FDCAN1_TX   |      PB9      |
-  |    PB8    |   FDCAN1_RX   |      PB8      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB8    |   FDCAN1_RX   |       -       |
+  |    PB9    |   FDCAN1_TX   |       -       |
 
   An FDCAN transceiver is present on this board, FDCAN signals are available on a dedicated connector.
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB8    |   FDCAN1_RX   |       -       |
+  |    PB9    |   FDCAN1_TX   |       -       |
+
+  An FDCAN transceiver is present on this board, FDCAN signals are available on a dedicated connector.
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB8    |   FDCAN1_RX   |       -       |
+  |    PB9    |   FDCAN1_TX   |       -       |
+
+  An FDCAN transceiver is present on this board, FDCAN signals are available on a dedicated connector.
+
   </details>
 </details>
+
+
+
+
+
+
+
+
+
+
 
 ## __4. Troubleshooting__
 
@@ -165,7 +209,7 @@ As FDCAN frame length can be variable, you must prepare an Rx buffer with the ma
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-This [application note](https://www.st.com/resource/en/application_note/an5348-introduction-to-fdcan-peripherals-for-stm32-product-classes-stmicroelectronics.pdf)
+This [application note](https://www.st.com/resource/en/application_note/an5348-introduction-to-fdcan-peripherals-for-stm32-mcus.pdf)
 explains in details CAN IP features and its applications.
 
 This [application note](https://www.st.com/resource/en/product_training/STM32G4-Peripheral-Flexible_Datarate_Controller_Area_Network_FDCAN.pdf)

@@ -33,14 +33,9 @@ extern "C" {
 /* Aliases of channels labels */
 #define MX_LPTIM_X_CHANNEL  LL_LPTIM_CHANNEL_CH1
 
-/** Primary aliases for LPTIM1_CH1 pin */
-#define PB13_PORT                             GPIOB
-#define PB13_PIN                              LL_GPIO_PIN_13
+/* LPTIM1 IC1 / LPDMA1_CH0 DMA channel aliases */
+#define MX_DMAX_CHY_CH                        LL_LPDMA1_CH0
 
-#define MX_LPTIMX_IRQN       LPDMA1_CH0_IRQn
-#define MX_LPTIMX_IRQHANDLER LPDMA1_CH0_IRQHandler
-#define MYLPTIM_1_IRQN       MX_LPTIMX_IRQN
-#define MYLPTIM_1_IRQHANDLER MX_LPTIMX_IRQHANDLER
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

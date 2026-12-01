@@ -33,12 +33,10 @@ extern "C" {
 #include "mx_icache.h"
 #include "mx_rcc.h"
 #include "mx_tim1.h"
-#include "mx_tim2.h"
+#include "mx_tim12.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */
@@ -92,16 +90,16 @@ extern "C" {
 #define mx_example_tim_encoder_interface_init mx_tim1_init
 
   /* ***********************************************************
-      TIM2: aliases for initialization functions
+      TIM12: aliases for initialization functions
     *********************************************************** */
 
 /**
-  * @brief  Initialize the mx_tim2 with HAL layer
+  * @brief  Initialize the mx_tim12 with HAL layer
   *         Name of the User label:
   *                   mx_example_tim_emulator_encoder
-  * @retval hal_tim_handle_t Pointer on the handle on the TIM2 instance
+  * @retval hal_tim_handle_t Pointer on the handle on the TIM12 instance
   */
-#define mx_example_tim_emulator_encoder_init mx_tim2_init
+#define mx_example_tim_emulator_encoder_init mx_tim12_init
 
   /* *************************************************************
     USART2: No software label has been defined for this peripheral instance
@@ -154,15 +152,15 @@ extern "C" {
 #define mx_example_tim_encoder_interface_deinit mx_tim1_deinit
 
   /* ***********************************************************
-      TIM2: aliases for De-Initialization functions
+      TIM12: aliases for De-Initialization functions
     *********************************************************** */
 
 /**
-  * @brief  De-Initialize the mx_tim2 with HAL layer
+  * @brief  De-Initialize the mx_tim12 with HAL layer
   *         Name of the User label:
   *                   mx_example_tim_emulator_encoder
   */
-#define mx_example_tim_emulator_encoder_deinit mx_tim2_deinit
+#define mx_example_tim_emulator_encoder_deinit mx_tim12_deinit
 
   /* *************************************************************
     USART2: No software label has been defined for this peripheral instance
@@ -191,14 +189,14 @@ extern "C" {
 #define mx_example_tim_encoder_interface_gethandle mx_tim1_gethandle
 
   /* ***********************************************************
-      TIM2: aliases for get handle functions
+      TIM12: aliases for get handle functions
     *********************************************************** *//**
-  * @brief  Get the HAL handle for TIM2
+  * @brief  Get the HAL handle for TIM12
   *         Name of the User label:
   *                   mx_example_tim_emulator_encoder
-  * @retval hal_tim_handle_t Pointer on the handle on the TIM2 instance
+  * @retval hal_tim_handle_t Pointer on the handle on the TIM12 instance
   */
-#define mx_example_tim_emulator_encoder_gethandle mx_tim2_gethandle
+#define mx_example_tim_emulator_encoder_gethandle mx_tim12_gethandle
 
   /* *************************************************************
     USART2: No software label has been defined for this peripheral instance

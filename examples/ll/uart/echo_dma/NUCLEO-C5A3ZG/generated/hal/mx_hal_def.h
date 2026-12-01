@@ -33,7 +33,6 @@ extern "C" {
 #include "mx_icache.h"
 #include "mx_rcc.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
   /* *************************************************************
@@ -64,10 +63,6 @@ extern "C" {
                 Aliases to USART2 used in LL
     *********************************************************** */
 #define MX_UARTx  USART2
-
-#define MX_LPDMAX_CH1Y_CH  LL_LPDMA1_CH0
-
-#define MX_LPDMAX_CH2Y_CH  LL_LPDMA1_CH1
 
 /* Exported macros -----------------------------------------------------------*/
 

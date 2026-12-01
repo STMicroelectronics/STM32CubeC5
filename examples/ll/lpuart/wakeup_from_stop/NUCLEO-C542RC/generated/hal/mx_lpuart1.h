@@ -30,14 +30,6 @@ extern "C" {
 /* Exported constants --------------------------------------------------------*/
 #define USE_LPUART1
 
-/** Primary aliases for LPUART1_RX pin */
-#define PB7_PORT                              GPIOB
-#define PB7_PIN                               LL_GPIO_PIN_7
-
-/** Primary aliases for LPUART1_TX pin */
-#define PB6_PORT                              GPIOB
-#define PB6_PIN                               LL_GPIO_PIN_6
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

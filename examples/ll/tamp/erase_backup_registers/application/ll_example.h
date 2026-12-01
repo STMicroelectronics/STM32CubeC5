@@ -44,6 +44,14 @@ void TAMP_WriteBackupRegisterValue(uint32_t reg_idx, uint32_t data_value);
   */
 void PWR_EnableRTCDomainWriteProtection(void);
 
+/** brief:  Enable the MX_RTCx domain write protection.
+  */
+void PWR_EnableRTCDomainWriteProtection(void);
+
+/** brief:  Force a reset of the MX_RTCx domain.
+  */
+void PWR_ForceRTCDomainReset(void);
+
 /** brief:  Retrieve the value of the backup register.
   * param:  data_value Data value to be written in backup register.
   * retval: uint32_t Data value of the backup register.

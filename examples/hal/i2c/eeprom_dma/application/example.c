@@ -48,9 +48,9 @@ volatile uint8_t TransferError;      /* Set to 1 if a transmission or a receptio
   * - Aligned for DMA constraints.
   * - Mandatory with data cache enabled, harmless otherwise: portable across STM32 series.
   */
-__attribute__((section(".bss.non_cacheable_area"), aligned(DMA_ALIGNMENT)))
+__attribute__((section("non_cacheable_area"), aligned(DMA_ALIGNMENT)))
 uint8_t TxBuffer[BUFFER_SIZE]; /* Transmit buffer used for EEPROM write operations */
-__attribute__((section(".bss.non_cacheable_area"), aligned(DMA_ALIGNMENT)))
+__attribute__((section("non_cacheable_area"), aligned(DMA_ALIGNMENT)))
 uint8_t RxBuffer[BUFFER_SIZE]; /* Receive buffer used for EEPROM read operations */
 
 /* Private functions prototype -----------------------------------------------*/

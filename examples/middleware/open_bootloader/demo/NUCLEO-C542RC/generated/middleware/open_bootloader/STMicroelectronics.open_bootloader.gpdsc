@@ -14,6 +14,18 @@
     <description>Open Bootloader ready to use files on STM2C5</description>
     <require Dvendor="STMicroelectronics:13" Dname="STM32C5*"/>
   </condition>
+  <condition id="OpenBL_G5">
+    <description>Open Bootloader ready to use files on STM32G5</description>
+    <require Dvendor="STMicroelectronics:13" Dname="STM32G5[3456]*"/>
+  </condition>
+  <condition id="OpenBL_V8">
+    <description>Open Bootloader ready to use files on STM32V8</description>
+    <require Dvendor="STMicroelectronics:13" Dname="STM32V8*"/>
+  </condition>
+  <condition id="OpenBL_H7P">
+    <description>Open Bootloader ready to use files on STM32H7P</description>
+    <require Dvendor="STMicroelectronics:13" Dname="STM32H7P*"/>
+  </condition>
   <condition id="Use EXTMEM"/>
   <condition id="Use full features">
     <description>OpenBootloader global configuration :dependency to different files</description>
@@ -78,7 +90,7 @@
   </conditions>
 
   <components>
-    <component generator="openbootloader_mx2codegen" Cclass="BOOTLOADER" Cgroup="STM32CubeMX2 Config" Csub="OpenBootloader"   Cversion="7.0.0" condition="Use full features">
+    <component generator="openbootloader_mx2codegen" Cclass="BOOTLOADER" Cgroup="STM32CubeMX2 Config" Csub="OpenBootloader"   Cversion="7.2.0" condition="Use full features">
       <description>TO BE DEFINED</description>
       <files>
         <file category="source" name="mx_openbl_user.c" />
@@ -86,6 +98,7 @@
         <file category="header" name="openbl_conf.h" />
         <file category="source" name="mx_openbl.c" />
         <file category="header" name="mx_openbl.h" />
+        <file category="other" name="mx_open_bootloader_license.md" />
       </files>
     </component>
   </components>

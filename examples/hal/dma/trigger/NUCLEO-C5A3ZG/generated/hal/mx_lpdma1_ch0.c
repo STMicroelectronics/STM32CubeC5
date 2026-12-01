@@ -30,7 +30,7 @@ static hal_dma_handle_t hLPDMA1_CH0;
   */
 hal_dma_handle_t *mx_lpdma1_ch0_init(void)
 {
-if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
+  if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
   {
     return NULL;
   }

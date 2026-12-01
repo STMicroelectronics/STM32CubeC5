@@ -26,6 +26,7 @@
 
 /* Exported variables by reference--------------------------------------------*/
 static hal_lptim_handle_t hLPTIM1;
+
 /* Exported function definition ----------------------------------------------*/
 /******************************************************************************/
 /* Exported functions for SW instance in HAL layer */
@@ -47,7 +48,7 @@ hal_lptim_handle_t *mx_lptim1_init(void)
     return NULL;
   }
 
-  /* Timer configuration with external clock */
+  /* Timer configuration to reach the output frequency at 0.2 Hz */
   config.mode               = HAL_LPTIM_CONTINUOUS;
   config.clock_source       = HAL_LPTIM_CLK_INTERNAL;
   config.period             = 0xA000;

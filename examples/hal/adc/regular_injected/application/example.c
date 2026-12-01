@@ -22,6 +22,8 @@
 /* Private define ------------------------------------------------------------*/
 /* Assumption: pin Vref+ connected to Vdd at board level */
 #define VREFPLUS_APPLI    VDD_VALUE
+/* Timeout used when waiting for the first regular conversion (unit: milliseconds). */
+#define ADC_REG_CONVERSION_TIMEOUT_MS  100U
 /* ADC group injected sequencer rank 1*/
 #define SEQUENCER_RANK_1  1U
 /* ADC group injected sequencer rank 2*/
@@ -106,6 +108,11 @@ app_status_t app_init(void)
     goto _app_init_exit;
   }
 
+  if (HAL_ADC_REG_PollForConv(pADC, 1000U) != HAL_OK)
+  {
+    goto _app_init_exit;
+  }
+
   PRINTF("[INFO] Step 3: ADC start regular conversion COMPLETED.\n");
 _app_init_exit:
   return return_status;
@@ -115,11 +122,18 @@ _app_init_exit:
 app_status_t app_process(void)
 {
   app_status_t return_status = EXEC_STATUS_ERROR;
-  AdcTransferComplete = 0;
+  AdcTransferComplete = 0U;
 
   /** ########## Step 4 ##########
-    * The ADC conversion is started in it mode for injected channels
-    */
+    * Waits for a regular conversion completed in continuous conversion mode.
+    * Then starts the ADC injected conversion in interrupt mode.
+  */
+
+  if (HAL_ADC_REG_PollForConv(pADC, ADC_REG_CONVERSION_TIMEOUT_MS) != HAL_OK)
+  {
+    PRINTF("[ERROR] Step 4: ADC regular conversion error detected \n");
+    goto _app_process_exit;
+  }
 
   /* Start the the ADC injected conversions (one conversion after each MX_ADCx start) in interrupt mode*/
   if (HAL_ADC_INJ_StartConv_IT(pADC) != HAL_OK)
@@ -127,16 +141,6 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
   PRINTF("[INFO] Step 4: ADC start injected conversion COMPLETED.\n");
-  /* ADC conversion data of channel to a GPIO. */
-  adc_conv_data_gpio_raw = HAL_ADC_REG_ReadConversionData(pADC);
-  /* ADC conversion data of channel VrefInt . */
-  adc_conv_data_vrefint_raw = HAL_ADC_INJ_ReadConversionDataRank(pADC, SEQUENCER_RANK_1);
-  /* ADC conversion data of channel temperature sensor   . */
-  adc_conv_data_tempsensor_raw = HAL_ADC_INJ_ReadConversionDataRank(pADC, SEQUENCER_RANK_2);
-
-  PRINTF("[INFO] Step 5: ADC conversion DONE.  Raw ADC value gpio = 0x%" PRIx16 "  Raw ADC value vref = 0x%"
-         PRIx16 "  Raw ADC value temperature = 0x%" PRIx16 "  \n", \
-         adc_conv_data_gpio_raw, adc_conv_data_vrefint_raw, adc_conv_data_tempsensor_raw);
 
   /** Awaiting the Step 4 ADC completion (or error): asynchronous ADC interrupt callback.
     * Print the results: the raw ADC value and the computed corresponding voltage.
@@ -157,6 +161,15 @@ app_status_t app_process(void)
     PRINTF("[ERROR] Step 5: ADC Error detected \n");
     goto _app_process_exit;
   }
+
+  /* Read conversion data only after the corresponding conversion completion. */
+  adc_conv_data_gpio_raw = HAL_ADC_REG_ReadConversionData(pADC);
+  adc_conv_data_vrefint_raw = HAL_ADC_INJ_ReadConversionDataRank(pADC, SEQUENCER_RANK_1);
+  adc_conv_data_tempsensor_raw = HAL_ADC_INJ_ReadConversionDataRank(pADC, SEQUENCER_RANK_2);
+
+  PRINTF("[INFO] Step 5: ADC conversion DONE.  Raw ADC value gpio = 0x%" PRIx16 "  Raw ADC value vref = 0x%"
+         PRIx16 "  Raw ADC value temperature = 0x%" PRIx16 "  \n", \
+         adc_conv_data_gpio_raw, adc_conv_data_vrefint_raw, adc_conv_data_tempsensor_raw);
 
   /* Computation of ADC conversions raw data to physical values*/
   /* - Retrieves GPIO voltage in mV from regular conversions.*/

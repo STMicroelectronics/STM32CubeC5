@@ -57,10 +57,9 @@ hal_status_t mx_iwdg_start(void);
 hal_iwdg_handle_t *mx_iwdg_gethandle(void);
 
 /******************************************************************************/
-/*                     Independent watchdog interrupt                    */
+/*                       Independent watchdog interrupt                       */
 /******************************************************************************/
 void IWDG_IRQHandler(void);
-
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

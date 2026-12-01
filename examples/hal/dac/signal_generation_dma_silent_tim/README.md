@@ -2,7 +2,7 @@
 
 # __Example: *hal_dac_signal_generation_dma_silent_tim*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the Cube firmware package.")
 
@@ -21,7 +21,7 @@ __Step 1__: The DAC, DMA and TIM are initialized by app_init().
 __Step 2__: Converts the data from millivolts to raw data because the DAC cannot handle directly millivolts data but only
 raw data between 0 and the maximum DAC resolution.
 
-__Step 3__: The DAC conversion is started using the DMA feature and the TIM to trigger the DAC conversion.
+__Step 3__: The DAC conversion is started using the DMA feature in silent mode and the TIM to trigger the DAC conversion.
 
 __End of example__: The DAC conversion is repeated endlessly. Thanks to a circular buffer, each time the TIMER triggers the
 DAC, the DAC triggers the DMA to get a new value to convert.
@@ -47,6 +47,12 @@ __DAC__: The peripheral is configured with specific parameters:
   - Output buffer enabled,
   - Circular buffer.
   The DAC uses the DMA feature to transfer data to be converted.
+
+  The DAC channel is started with `HAL_DAC_StartChannel_DMA_Opt()` using the `HAL_DAC_OPT_DMA_IT_SILENT` option.
+  This "silent" mode disables the DMA half-transfer and transfer-complete interrupts that are normally generated
+  at each DMA transfer. Without this option, those periodic interrupts would disturb the regularity of the
+  generated waveform. In silent mode, the DAC keeps converting and the DMA keeps feeding it in the background,
+  with no interrupt generated during normal operation (DMA errors are still reported).
 
 __DMA__: Configured to transfer data from the memory to the DAC each time the DAC conversion is triggered. Data is
 stored as a buffer and the address of the element to be transferred is incremented after each transfer.
@@ -265,34 +271,52 @@ This section describes the exact hardware configurations of your project.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA4    |   DAC1_OUT1   |      PA4      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA4    |   DAC1_OUT1   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA4    |   DAC1_OUT1   |      PA4      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA4    |   DAC1_OUT1   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA4    |   DAC1_OUT1   |      PA4      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA4    |   DAC1_OUT1   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA4    |   DAC1_OUT1   |       -       |
 
   </details>
 </details>
+
+
+
+
 
 ## __4. Troubleshooting__
 
@@ -306,11 +330,11 @@ check the datasheet and the reference manual corresponding to your MCU.
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the Cube firmware package.")
 
-- [Application Note AN4566](https://www.st.com/content/ccc/resource/technical/document/application_note/6f/35/61/e9/8a/28/48/8c/DM00129215.pdf/files/DM00129215.pdf/jcr:content/translations/en.DM00129215.pdf): How to improve DAC performance in STM32 microcontrollers
+- [Application Note AN4566](https://www.st.com/resource/en/application_note/an4566-how-to-extend-the-dac-performance-on-stm32-mcus.pdf): How to improve DAC performance in STM32 microcontrollers
 
-- [Application Note AN3126](https://www.st.com/content/ccc/resource/technical/document/application_note/05/fb/41/91/39/02/4d/1e/CD00259245.pdf/files/CD00259245.pdf/jcr:content/translations/en.CD00259245.pdf): How to use DAC for audio and waveform generation in STM32 products.
+- [Application Note AN3126](https://www.st.com/resource/en/application_note/an3126-how-to-use-dac-for-audio-and-waveform-generation-on-stm32-mcus-and-mpus.pdf): How to use DAC for audio and waveform generation in STM32 products.
 
-- [Application Note AN4013](https://www.st.com/resource/en/application_note/dm00042534-stm32-cross-series-timer-overview-stmicroelectronics.pdf): How to configure the Timer
+- [Application Note AN4013](https://www.st.com/resource/en/application_note/an4013-introduction-to-timers-for-stm32-mcus.pdf): How to configure the Timer
 
 You can also refer to these other examples:
 

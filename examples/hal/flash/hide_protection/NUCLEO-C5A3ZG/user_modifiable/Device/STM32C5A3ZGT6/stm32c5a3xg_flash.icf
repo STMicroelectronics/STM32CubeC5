@@ -1,0 +1,67 @@
+/**
+******************************************************************************
+* @file    stm32c5a3xg_flash.icf
+* @brief   Linker File
+******************************************************************************
+* @attention
+*
+* Copyright (c) 2026 STMicroelectronics.
+* All rights reserved.
+*
+* This software is licensed under terms that can be found in the LICENSE file
+* in the root directory of this software component.
+* If no LICENSE file comes with this software, it is provided AS-IS.
+*
+******************************************************************************
+*/
+
+define memory mem with size = 4G;
+define region ROM = mem:[from 0x8000000 size 0x18000];
+/* not accessible in HDP level 2 and 3 */
+define region ROM_HDP = mem:[from 0x0807C000 size 0x2000];
+/* not accessible in HDP level 3 */
+define region ROM_HDP_EXT = mem:[from 0x0807E000 size 0x2000];
+/* accessible in HDP level 1, 2 and 3 */
+define region ROM_NON_HDP = mem:[from 0x0807A000 size 0x2000];
+define region RAM   = mem:[from 0x20000000 size 0x40000];
+
+/* define blocks */
+define block HEAP with alignment = 8, size = 0x200 { };
+define block CSTACK with alignment = 8, size = 0x400 { };
+define block HDP with alignment = 8 { readonly section hdp_area, readonly section hdp_area.*, readonly section hdp_area_code* };
+define block HDPEXT with alignment = 8 { readonly section hdpext_area, readonly section hdpext_area.*, readonly section hdpext_area_code* };
+define block NON_HDP with alignment = 8 { readonly section non_hdp_area, readonly section non_hdp_area.*, readonly section non_hdp_area_code* };
+
+/* setup initialization strategies */
+initialize by copy {
+  readwrite
+};
+
+do not initialize {
+  section .noinit
+};
+
+place at start of ROM { readonly section .intvec } ;
+
+/* sections placements */
+place in ROM {
+  readonly
+};
+
+place in ROM_HDP {
+  block HDP
+};
+
+place in ROM_HDP_EXT {
+  block HDPEXT
+};
+
+place in ROM_NON_HDP {
+  block NON_HDP
+};
+
+place in RAM {
+  readwrite,
+  block HEAP,
+  block CSTACK
+};

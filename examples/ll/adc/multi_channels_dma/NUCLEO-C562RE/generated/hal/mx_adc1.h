@@ -31,9 +31,8 @@ extern "C" {
 /* Exported constants --------------------------------------------------------*/
 #define USE_ADC1
 
-/** Primary aliases for ADC1_IN4 pin */
-#define PA4_PORT                              GPIOA
-#define PA4_PIN                               LL_GPIO_PIN_4
+/* ADC1 / LPDMA1_CH0 DMA channel aliases */
+#define MX_LPDMAX_CHY_CH                      LL_LPDMA1_CH0
 
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
@@ -52,6 +51,16 @@ ADC_TypeDef *mx_adc1_init(void);
   * @brief  De-initialize adc1 instance and return it.
   */
 void mx_adc1_deinit(void);
+
+/******************************************************************************/
+/*          ADC1 global interrupt is managed directly in user code.           */
+/******************************************************************************/
+/* void ADC1_IRQHandler(void); */
+
+/******************************************************************************/
+/*     LPDMA1 channel0 global interrupt is managed directly in user code.     */
+/******************************************************************************/
+/* void LPDMA1_CH0_IRQHandler(void); */
 
 #ifdef __cplusplus
 }

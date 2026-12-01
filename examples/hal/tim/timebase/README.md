@@ -2,7 +2,7 @@
 
 # __Example: *hal_tim_timebase*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -105,6 +105,7 @@ So, the system clock configuration is a critical setup step.
 
 This section focuses on the clock settings as this is critical to obtain the desired timebase.
 
+
 <details>
   <summary>On STM32C5 series.</summary>
   <details>
@@ -112,9 +113,9 @@ This section focuses on the clock settings as this is critical to obtain the des
 
   The AHB and APB clocks prescalers are set to 1:
 
-  - The AHB clock (HCLK) is equal to the system clock (SYSCLK)
+    - The AHB clock (HCLK) is equal to the system clock (SYSCLK)
 
-  - The timer's input clock (tim_ker_ck) is equal to its dedicated APB clock (PCLK).
+    - The timer's input clock (tim_ker_ck) is equal to its dedicated APB clock (PCLK).
 
     tim_ker_ck = PCLK = HCLK = SYSCLK (system clock)
 
@@ -122,10 +123,10 @@ This section focuses on the clock settings as this is critical to obtain the des
 
   To get the timer's counter clock frequency (tim_cnt_ck), the timer prescaler is computed as follows:
 
-    timer_prescaler = (HCLK / tim_cnt_ck ) - 1
+      timer_prescaler = (HCLK / tim_cnt_ck) - 1
 
   Typical clock diagram for STM32C5xx MCU peripherals:
-<!--
+    <!--
 @startuml
 @startditaa{doc/stm32c5xx_peripherals_clocks.png}
  +---------+
@@ -154,50 +155,100 @@ This section focuses on the clock settings as this is critical to obtain the des
 
 Numerical values:
 
-  - The HCLK is set to 144 MHz
-  - The timer's counter clock is set to 10 kHz
+    - The timer's counter clock is set to 10 kHz
 
-        timer_prescaler = (144 MHz / 10 kHz) - 1 = 14399
+For each board, use its configured HCLK to calculate the timer prescaler:
+
+  timer_prescaler = (HCLK / 10 kHz) - 1
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  For this board, HCLK is 144 MHz. The timer prescaler is:
+
+      timer_prescaler = (144 MHz / 10 kHz) - 1 = 14399
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   Timer resources used:
 
-   - TIM2
+     - TIM2
+
+  For this board, HCLK is 144 MHz. The timer prescaler is:
+
+      timer_prescaler = (144 MHz / 10 kHz) - 1 = 14399
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  For this board, HCLK is 144 MHz. The timer prescaler is:
+
+      timer_prescaler = (144 MHz / 10 kHz) - 1 = 14399
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  For this board, HCLK is 200 MHz. The timer prescaler is:
+
+      timer_prescaler = (200 MHz / 10 kHz) - 1 = 19999
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  For this board, HCLK is 200 MHz. The timer prescaler is:
+
+    timer_prescaler = (200 MHz / 10 kHz) - 1 = 19999
 
   </details>
 </details>
+</details>
+
 
 ## __4. Troubleshooting__
 
@@ -213,13 +264,9 @@ Find below the points of attention for this specific example.
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-This [General-purpose timer cookbook for STM32 microcontrollers (ref. AN4776)](https://www.st.com/content/ccc/resource/technical/document/application_note/group0/91/01/84/3f/7c/67/41/3f/DM00236305/files/DM00236305.pdf/jcr:content/translations/en.DM00236305.pdf) provides a simple and clear description of the basic features and operating modes of the STM32 general-purpose timer peripherals.
+This [General-purpose timer cookbook for STM32 microcontrollers (ref. AN4776)](https://www.st.com/resource/en/application_note/an4776-how-to-use-general-purpose-timer-peripheral-on-stm32-mcus.pdf) provides a simple and clear description of the basic features and operating modes of the STM32 general-purpose timer peripherals.
 
-This [STM32 cross-series timer overview (ref. AN4013)](https://www.st.com/content/ccc/resource/technical/document/application_note/54/0f/67/eb/47/34/45/40/DM00042534.pdf/files/DM00042534.pdf/jcr:content/translations/en.DM00042534.pdf) presents an overview of the timer peripherals for the STM32 product series.
-
-This [General-purpose timer cookbook for STM32 microcontrollers (ref. AN4776)](https://www.st.com/content/ccc/resource/technical/document/application_note/group0/91/01/84/3f/7c/67/41/3f/DM00236305/files/DM00236305.pdf/jcr:content/translations/en.DM00236305.pdf) provides a simple and clear description of the basic features and operating modes of the STM32 general-purpose timer peripherals.
-
-This [STM32 cross-series timer overview (ref. AN4013)](https://www.st.com/content/ccc/resource/technical/document/application_note/54/0f/67/eb/47/34/45/40/DM00042534.pdf/files/DM00042534.pdf/jcr:content/translations/en.DM00042534.pdf) presents an overview of the timer peripherals for the STM32 product series.
+This [STM32 cross-series timer overview (ref. AN4013)](https://www.st.com/resource/en/application_note/an4013-introduction-to-timers-for-stm32-mcus.pdf) presents an overview of the timer peripherals for the STM32 product series.
 
 More information about the STM32Cube Drivers can be found in the drivers' user manual of the STM32 series you are using.
 

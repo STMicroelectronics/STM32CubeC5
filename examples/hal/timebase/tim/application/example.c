@@ -36,7 +36,7 @@ app_status_t app_init(void)
 {
   app_status_t return_status = EXEC_STATUS_ERROR;
 
-  if (HAL_InitTick(HAL_TICK_FREQ_100HZ, USE_HAL_TICK_INT_PRIORITY) != HAL_OK)
+  if (HAL_InitTick(HAL_TICK_FREQ_100HZ, uwTickPrio) != HAL_OK)
   {
     goto _app_init_tick;
   }

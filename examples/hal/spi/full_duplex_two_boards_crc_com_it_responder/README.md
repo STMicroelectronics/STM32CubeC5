@@ -2,7 +2,7 @@
 
 # __Example: *hal_spi_full_duplex_two_boards_crc_com_it_responder*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the Cube Firmware package.")
 
@@ -79,8 +79,8 @@ For the current project, the clock polarity is set to LOW, while the clock phase
 
 The SPI is configured with these specific CRC (Cyclic Redundancy Check) parameters to ensure data integrity.
 
-  - CRC length is set to 32 bits
-  - CRC polynomial is custom defined to 65799 (0x00010107)
+  - CRC length is set to 16 bits
+  - CRC polynomial is custom defined to 263 (0x0107)
 
 
 ## __3. Hardware environment and setup__
@@ -129,49 +129,82 @@ This section describes the exact hardware configurations of your project.
 
 <details>
   <summary>On STM32C5 series.</summary>
-
- SPI GPIO pins are configured in medium speed to support high frequency.
-Refer to application note AN4899 in case of issues.
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
   |  MCU pin  |  Signal name  |  User Label  |
   |:---------:|:-------------:|:------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN    |
-  |    PH1    |  RCC_OSC_OUT  |   OSC_OUT    |
-  |    PA2    |   USART2_TX   |     PA2      |
-  |    PA5    |   SPI1_SCK    |     PA5      |
-  |    PA6    |   SPI1_MISO   |     PA6      |
-  |    PA7    |   SPI1_MOSI   |     PA7      |
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label  |
   |:---------:|:-------------:|:------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN    |
-  |    PH1    |  RCC_OSC_OUT  |   OSC_OUT    |
-  |    PA2    |   USART2_TX   |     PA2      |
-  |    PA5    |   SPI1_SCK    |     PA5      |
-  |    PA6    |   SPI1_MISO   |     PA6      |
-  |    PA7    |   SPI1_MOSI   |     PA7      |
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label  |
   |:---------:|:-------------:|:------------:|
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN  |
-  |    PH1    |  RCC_OSC_OUT  | PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX |
-  |    PA5    |   SPI1_SCK    |     PA5      |
-  |    PA6    |   SPI1_MISO   |     PA6      |
-  |    PA7    |   SPI1_MOSI   |     PA7      |
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+
+  </details>
+ SPI GPIO pins are configured in medium speed to support high frequency.
+Refer to application note AN4899 in case of issues.
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
 
   </details>
 </details>
+
+
+
+
+
 
 ## __4. Troubleshooting__
 
@@ -182,7 +215,7 @@ Find below the points of attention for this specific example.
 __Pins alignment__: When connecting the pins of the responder board to the ones of the controller board, the MOSI and MISO lines should not be crossed. So, the MISO line of the controller is connected to the MISO line of the responder, and the same goes for the MOSI line.
 
 __GPIO speed__: The GPIO slew rate is an important parameter that affects the performance of high-frequency signals. Refer to application note AN4899 in case of issues.
-[AN4899](https://www.st.com/resource/en/application_note/an4899-stm32-microcontroller-gpio-hardware-settings-and-lowpower-consumption-stmicroelectronics.pdf)
+[AN4899](https://www.st.com/resource/en/application_note/an4899-guidelines-for-gpio-hardware-settings-and-low-power-consumption-on-stm32-mcus.pdf)
 
 __Initial synchronization__: If the responder board is not prepared to exchange messages with the controller, the controller transmits and receives data. However, the reception buffer is empty in this case. This leads to an error during the check of the buffers. If **`USE_TRACE`** is enabled, you can see errors messages on the terminal.
 
@@ -193,7 +226,7 @@ __LED twinkling__: Most boards have a LED connected to the same pin as SPI SCK f
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-[Application Note AN4899](https://www.st.com/resource/en/application_note/an4899-stm32-microcontroller-gpio-hardware-settings-and-lowpower-consumption-stmicroelectronics.pdf): STM32 microcontroller GPIO hardware settings and low-power consumption
+[Application Note AN4899](https://www.st.com/resource/en/application_note/an4899-guidelines-for-gpio-hardware-settings-and-low-power-consumption-on-stm32-mcus.pdf): STM32 microcontroller GPIO hardware settings and low-power consumption
 
 You can also refer to these examples to go further with the SPI peripheral:
 

@@ -40,7 +40,6 @@ hal_aes_handle_t *mx_saes_init(void)
   {
     return NULL;
   }
-
   if (HAL_RCC_CK48_SetKernelClkSource(HAL_RCC_CK48_CLK_SRC_HSIDIV3) != HAL_OK)
   {
     return NULL;
@@ -55,7 +54,11 @@ hal_aes_handle_t *mx_saes_init(void)
     return NULL;
   }
 
-  HAL_AES_SetHWKey(&hSAES, HAL_AES_KEY_SIZE_256BIT, HAL_AES_KEY_SELECT_DHUK, HAL_AES_KEY_MODE_WRAPPED);
+  if (HAL_AES_SetHWKey(&hSAES, HAL_AES_KEY_SIZE_256BIT, HAL_AES_KEY_SELECT_DHUK, HAL_AES_KEY_MODE_WRAPPED) != HAL_OK)
+  {
+    return NULL;
+  }
+
   return &hSAES;
 }
 
@@ -68,3 +71,4 @@ hal_aes_handle_t *mx_saes_gethandle(void)
 {
   return &hSAES;
 }
+

@@ -300,7 +300,7 @@ static void AppSntpSetSystemTime(u32_t sec, u32_t usec)
 
   AppSntpClientConvertRtcToUnixTime(&RtcOldTime, &RtcOldDate, (int32_t *)&old_sec);
 
-  APP_LOG_INFO(APP_NAME, "SNTP callback - Corrected time : %ld sec\n", (int32_t)sec - (int32_t)old_sec);
+  APP_LOG_INFO(APP_NAME, "SNTP callback - Corrected time : %" PRId32 " sec\n", (int32_t)sec - (int32_t)old_sec);
 
 }
 

@@ -29,14 +29,6 @@ extern "C" {
 
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
-/** Primary aliases for RCC_OSC_IN pin */
-#define PH0_OSC_IN_PORT                       HAL_GPIOH
-#define PH0_OSC_IN_PIN                        HAL_GPIO_PIN_0
-
-/** Primary aliases for RCC_OSC_OUT pin */
-#define PH1_OSC_OUT_PORT                      HAL_GPIOH
-#define PH1_OSC_OUT_PIN                       HAL_GPIO_PIN_1
 /* Exported macros -----------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */
 /******************************************************************************/
@@ -53,9 +45,6 @@ system_status_t mx_rcc_ccb_clock_deactivate(void);
 
 system_status_t mx_rcc_pka_clock_config(void);
 system_status_t mx_rcc_pka_clock_deactivate(void);
-
-system_status_t mx_rcc_tamp_clock_config(void);
-system_status_t mx_rcc_tamp_clock_deactivate(void);
 
 system_status_t mx_rcc_hse_clock_config(uint32_t nb_resources);
 system_status_t mx_rcc_hse_clock_deactivate(void);

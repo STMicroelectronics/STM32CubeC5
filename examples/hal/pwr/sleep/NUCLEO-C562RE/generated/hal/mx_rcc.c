@@ -39,7 +39,7 @@
   *            APB1 Prescaler                 = 1
   *            APB2 Prescaler                 = 1
   *            APB3 Prescaler                 = 1
-  *            Flash Latency(WS)              = 4
+  *            Flash Latency(WS)              = 1
   */
 system_status_t mx_rcc_init(void)
 {
@@ -64,9 +64,15 @@ system_status_t mx_rcc_init(void)
     return SYSTEM_CLOCK_ERROR;
   }
 
-  /** Frequency will be decreased */
-  HAL_FLASH_ITF_SetLatency(HAL_FLASH, HAL_FLASH_ITF_LATENCY_4);
-  HAL_FLASH_ITF_SetProgrammingDelay(HAL_FLASH, HAL_FLASH_ITF_PROGRAM_DELAY_2);
+  /** Frequency has been decreased */
+  if (HAL_FLASH_ITF_SetLatency(HAL_FLASH, HAL_FLASH_ITF_LATENCY_1) != HAL_OK)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
+  if (HAL_FLASH_ITF_SetProgrammingDelay(HAL_FLASH, HAL_FLASH_ITF_PROGRAM_DELAY_0) != HAL_OK)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
 
   if (HAL_UpdateCoreClock() != HAL_OK)
   {

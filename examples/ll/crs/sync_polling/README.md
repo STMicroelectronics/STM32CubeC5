@@ -2,7 +2,7 @@
 
 # __Example: *ll_crs_sync_polling*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -59,20 +59,16 @@ This section describes the exact hardware configurations of your project.
 
 <details>
   <summary>On STM32C5 series.</summary>
-
- For the NUCLEO-C562RE, the HSI48 clock is referred as HSI_DIV3.
-
-  The LSE clock drive capability is configured to medium high to provide a stronger signal and enhanced robustness.
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PC14    | RCC_OSC32_IN  |   OSC32_IN    |
-  |   PC15    | RCC_OSC32_OUT |   OSC32_OUT   |
-  |    PA9    |   RCC_MCO2    |      PA9      |
+  |    PA9    |   RCC_MCO2    |       -       |
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
@@ -82,11 +78,11 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PC14    | RCC_OSC32_IN  |   OSC32_IN    |
-  |   PC15    | RCC_OSC32_OUT |   OSC32_OUT   |
-  |    PA9    |   RCC_MCO2    |      PA9      |
+  |    PA9    |   RCC_MCO2    |       -       |
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
@@ -94,17 +90,48 @@ This section describes the exact hardware configurations of your project.
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
-  |  MCU pin  |  Signal name  |   User Label   |
-  |:---------:|:-------------:|:--------------:|
-  |    PH0    |  RCC_OSC_IN   |   PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT   |
-  |   PC14    | RCC_OSC32_IN  | PC14_OSC32_IN  |
-  |   PC15    | RCC_OSC32_OUT | PC15_OSC32_OUT |
-  |    PA9    |   RCC_MCO2    |      PA9       |
-  |    PA5    |     GPIO      | MX_STATUS_LED  |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA9    |   RCC_MCO2    |       -       |
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+ For the NUCLEO-C562RE, the HSI48 clock is referred as HSI_DIV3.
+
+  The LSE clock drive capability is configured to medium high to provide a stronger signal and enhanced robustness.
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA9    |   RCC_MCO2    |       -       |
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA9    |   RCC_MCO2    |       -       |
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
 </details>
+
 
 
 ## __4. Troubleshooting__

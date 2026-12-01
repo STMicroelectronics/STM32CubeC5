@@ -30,22 +30,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 #define USE_RCC
-
-/** Primary aliases for RCC_OSC_IN pin */
-#define PH0_OSC_IN_PORT                       GPIOH
-#define PH0_OSC_IN_PIN                        LL_GPIO_PIN_0
-
-/** Primary aliases for RCC_OSC_OUT pin */
-#define PH1_OSC_OUT_PORT                      GPIOH
-#define PH1_OSC_OUT_PIN                       LL_GPIO_PIN_1
-
-/** Primary aliases for RCC_OSC32_IN pin */
-#define PC14_OSC32_IN_PORT                    GPIOC
-#define PC14_OSC32_IN_PIN                     LL_GPIO_PIN_14
-
-/** Primary aliases for RCC_OSC32_OUT pin */
-#define PC15_OSC32_OUT_PORT                   GPIOC
-#define PC15_OSC32_OUT_PIN                    LL_GPIO_PIN_15
 /* Exported macros -----------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */
 /******************************************************************************/

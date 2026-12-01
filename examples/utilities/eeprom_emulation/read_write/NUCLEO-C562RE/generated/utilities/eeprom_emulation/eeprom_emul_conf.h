@@ -35,7 +35,7 @@ extern "C" {
 
 
 /*!<  EEPROM emulation start address */
-#define EE_START_PAGE_ADDRESS         (0x9000000)
+#define EE_START_PAGE_ADDRESS         (0x9000000U)
 
 
 /*!< Start address of the flash */
@@ -46,14 +46,19 @@ extern "C" {
 
 
 /*!<  Total number of variables stored in EEPROM emulation */
-#define EE_NB_OF_VARIABLES            (1000)
+#define EE_NB_OF_VARIABLES            (1000U)
 
 /*!<  Number of guard pages used to reduce frequent transfers */
 #define EE_GUARD_PAGES_NUMBER         (1U)
 
 /*!<  Requested number of EEPROM emulation cycles. The minimum value is 1 for 10 Kcycles by default.
       Higher values increase the number of required pages. */
-#define EE_CYCLES_NUMBER              (1)
+#define EE_CYCLES_NUMBER              (1U)
+
+/*!<  Time budget, in milliseconds, granted to a single call of EE_CleanUpProgressive().
+      A smaller value improves application responsiveness by splitting the page transfer
+      into shorter slices, at the cost of more calls to complete the cleanup. */
+#define EE_CLEANUP_PROGRESSIVE_TIME_MS (100UL)
 
 #ifdef __cplusplus
 }

@@ -26,6 +26,7 @@
 /* Exported variables by reference--------------------------------------------*/
 /* Handle for USART */
 static hal_usart_handle_t hUSART3;
+
 /* Exported function definition ----------------------------------------------*/
 /******************************************************************************/
 /* Exported functions for USART in HAL layer */
@@ -69,20 +70,20 @@ hal_usart_handle_t *mx_usart3_usart_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PC12    ------>   USART3_CK   ------>  PC12
-       PC11    ------>   USART3_RX   ------>  PC11
-       PC10    ------>   USART3_TX   ------>  PC10
+       PC10    ------>   USART3_TX
+       PC11    ------>   USART3_RX
+       PC12    ------>   USART3_CK
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_7;
-  HAL_GPIO_Init(HAL_GPIOC, PC12_PIN | PC11_PIN | PC10_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOC, HAL_GPIO_PIN_10 | HAL_GPIO_PIN_11 | HAL_GPIO_PIN_12, &gpio_config);
 
-  /* Enable interrupt */
+  /* Enable USART instance interrupt */
   HAL_CORTEX_NVIC_SetPriority(USART3_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
   HAL_CORTEX_NVIC_EnableIRQ(USART3_IRQn);
 
@@ -91,16 +92,18 @@ hal_usart_handle_t *mx_usart3_usart_init(void)
 
 void mx_usart3_usart_deinit(void)
 {
-  /* Disable interrupt */
+  /* Disable USART instance interrupt */
   HAL_CORTEX_NVIC_DisableIRQ(USART3_IRQn);
-(void)HAL_USART_DeInit(&hUSART3);
+
+  /* De-initialize the USART instance */
+  (void)HAL_USART_DeInit(&hUSART3);
 
   HAL_RCC_USART3_Reset();
 
   HAL_RCC_USART3_DisableClock();
 
   /* De-initialize all GPIOC pins associated with USART3 */
-  HAL_GPIO_DeInit(HAL_GPIOC, PC10_PIN | PC11_PIN | PC12_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOC, HAL_GPIO_PIN_10 | HAL_GPIO_PIN_11 | HAL_GPIO_PIN_12);
 }
 
 hal_usart_handle_t *mx_usart3_usart_gethandle(void)

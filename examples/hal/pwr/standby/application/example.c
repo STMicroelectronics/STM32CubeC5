@@ -16,6 +16,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "example.h"
+#include "pwr_optim_example.h"
 
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
@@ -32,14 +33,16 @@ app_status_t app_init(void)
 {
   app_status_t return_status = EXEC_STATUS_ERROR;
 
-  /* Configures the system to reach the typical product consumption */
-  if (mx_rccx_init() != SYSTEM_OK)
+  /* Configures the system to reach the typical product consumption and the wake-up source */
+  if (PWR_SystemOptimization() != SYSTEM_OK)
   {
     goto _app_init_exit;
   }
 
-  /* Configures the system to reach the typical product consumption and the wake-up source */
-  if (mx_pwrx_init() != SYSTEM_OK)
+  /* PWR_SystemOptimization() disables all GPIO port clocks (including the one driving
+     the status LED). Re-initialize the status LED so its port clock is enabled
+     again and the pin configured. */
+  if (mx_gpio_status_led_init() != SYSTEM_OK)
   {
     goto _app_init_exit;
   }

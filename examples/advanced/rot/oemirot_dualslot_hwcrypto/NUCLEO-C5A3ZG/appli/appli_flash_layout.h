@@ -27,11 +27,10 @@ extern "C" {
 /* THEY ARE UPDATED AUTOMATICALLY BY APPLI PREBUILD: DO NOT MODIFY!           */
 /******************************************************************************/
 
-/* Images installation mode
-   OVERWRITE_ONLY Defined: the FW installation uses overwrite method.
-   OVERWRITE_ONLY UnDefined: The FW installation uses swap mode. */
-
-#define OVERWRITE_ONLY
+/* Installation mode */
+#define INSTALLATION_MODE_OVERWRITE                       (0x1U)
+#define INSTALLATION_MODE_SWAP                            (0x2U)
+#define INSTALLATION_MODE                                 INSTALLATION_MODE_OVERWRITE
 
 /* Data Images number
    0: no image
@@ -39,22 +38,22 @@ extern "C" {
 #define DATA_IMAGE_NUMBER                                 (0x0U)
 
 /* Data image primary slot offset */
-#define FLASH_PRIMARY_DATA_SLOT_OFFSET                    (0x18000U)
+#define FLASH_PRIMARY_DATA_SLOT_OFFSET                    (0x1C000U)
 
 /* Data image primary slot size */
 #define FLASH_PRIMARY_DATA_SLOT_SIZE                      (0x0U)
 
 /* App image primary slot offset */
-#define FLASH_PRIMARY_APP_SLOT_OFFSET                     (0x18000U)
+#define FLASH_PRIMARY_APP_SLOT_OFFSET                     (0x1C000U)
 
 /* App image primary slot size */
-#define FLASH_PRIMARY_APP_SLOT_SIZE                       (0x74000U)
+#define FLASH_PRIMARY_APP_SLOT_SIZE                       (0x72000U)
 
 /* App image secondary slot offset */
-#define FLASH_SECONDARY_APP_SLOT_OFFSET                   (0x8C000U)
+#define FLASH_SECONDARY_APP_SLOT_OFFSET                   (0x8E000U)
 
 /* App image secondary slot size */
-#define FLASH_SECONDARY_APP_SLOT_SIZE                     (0x74000U)
+#define FLASH_SECONDARY_APP_SLOT_SIZE                     (0x72000U)
 
 /* Data image secondary slot offset */
 #define FLASH_SECONDARY_DATA_SLOT_OFFSET                  (0x100000U)
@@ -63,10 +62,10 @@ extern "C" {
 #define FLASH_SECONDARY_DATA_SLOT_SIZE                    (0x0U)
 
 /* App image header size */
-#define APP_IMAGE_HEADER_SIZE                             0x400
+#define APP_IMAGE_HEADER_SIZE                             (0x400U)
 
 /* Data image header size */
-#define DATA_IMAGE_HEADER_SIZE                            0x20
+#define DATA_IMAGE_HEADER_SIZE                            (0x20U)
 
 /* App image secondary magic install request offset */
 #define FLASH_SECONDARY_APP_INSTALL_REQ_OFFSET            (0xFFFF0U)
@@ -74,17 +73,17 @@ extern "C" {
 /* Data image secondary magic install request offset */
 #define FLASH_SECONDARY_DATA_INSTALL_REQ_OFFSET           (0x0U)
 
-#if !defined(OVERWRITE_ONLY)
+#if (INSTALLATION_MODE == INSTALLATION_MODE_SWAP)
 /* App image primary confirmation flag offset */
-#define FLASH_PRIMARY_APP_CONFIRM_OFFSET                  (0x8BFE0U)
+#define FLASH_PRIMARY_APP_CONFIRM_OFFSET                  (0x8DFE0U)
 
 /* Data image primary confirmation flag offset */
 #define FLASH_PRIMARY_DATA_CONFIRM_OFFSET                 (0x0U)
 
-#endif /* !defined (OVERWRITE_ONLY) */
+#endif /* (INSTALLATION_MODE == INSTALLATION_MODE_SWAP) */
 
 /* App image primary version offset */
-#define FLASH_PRIMARY_APP_VERSION_OFFSET                  (0x18014U)
+#define FLASH_PRIMARY_APP_VERSION_OFFSET                  (0x1C014U)
 
 /* Data image primary version offset */
 #define FLASH_PRIMARY_DATA_VERSION_OFFSET                 (0x0U)
@@ -100,10 +99,10 @@ extern "C" {
 /******************************************************************************/
 
 /* Flash total size */
-#define FLASH_TOTAL_SIZE                                  (0x100000)
+#define FLASH_TOTAL_SIZE                                  (0x100000U)
 
 /* Flash programmation granularity */
-#define FLASH_PROG_SIZE                                   (0x10)
+#define FLASH_PROG_SIZE                                   (0x10U)
 
 #ifdef __cplusplus
 }

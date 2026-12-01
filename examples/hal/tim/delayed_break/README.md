@@ -2,6 +2,8 @@
 
 # __Example: *hal_tim_delayed_break*__
 
+**Example version:** 2.0.5
+
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
 How to configure the TIM peripheral to generate 3 PWM signals with, respectively, IMMEDIATE, DELAY1, DELAY2 break modes for the 3 channels.
@@ -172,8 +174,8 @@ Once the TIM_BKIN is disconnected from GND, the PWM is automatically re-enabled.
 
   Timer's counter clock configuration with prescalers and APB prescalers set to 1:
 
-  - The AHB clock (HCLK) and system core clock are set to system clock (SYSCLK).
-  - The timer's internal input clock (tim_ker_ck) is set to its respective APB clock (PCLK).
+    - The AHB clock (HCLK) and system core clock are set to system clock (SYSCLK).
+    - The timer's internal input clock (tim_ker_ck) is set to its respective APB clock (PCLK).
 
       tim_ker_ck = PCLK = HCLK = SYSCLK (system clock)
 
@@ -182,8 +184,7 @@ Once the TIM_BKIN is disconnected from GND, the PWM is automatically re-enabled.
   To obtain the timer's counter clock frequency (tim_cnt_ck), the timer prescaler register (TIM_PSC) is computed as follows:
 
       TIM_PSC = (HCLK / tim_cnt_ck ) - 1
-
-<!--
+    <!--
 @startuml
 @startditaa{doc/stm32c5_peripherals_clocks.png}
   +---------+
@@ -212,10 +213,34 @@ Once the TIM_BKIN is disconnected from GND, the PWM is automatically re-enabled.
 
 In this configuration:
 
-- The tim_ker_ck is set to 144MHz.
-- The timer counter clock is set to 1 MHz.
+  - The timer counter clock is set to 1 MHz.
 
-To obtain a timer counter clock at 1MHz with the APB prescaler set to 1 and the HCLK set to 144MHz, the timer prescaler must be:
+For each board, use its configured HCLK to calculate the timer prescaler:
+
+      timer_prescaler = (HCLK / 1 MHz) - 1
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C542RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA6    |   TIM1_BKIN   |       -       |
+  |   PA10    |   TIM1_CH3    |       -       |
+  |    PA9    |   TIM1_CH2    |       -       |
+  |    PA8    |   TIM1_CH1    |       -       |
+
+  The selected timer is TIM1, with:
+
+    - TIM1_CH1 for channel 1X
+    - TIM1_CH2 for channel 2X
+    - TIM1_CH3 for channel 3X
+
+  For this board, HCLK is 144 MHz. The timer prescaler is:
 
       timer_prescaler = (144 MHz / 1 MHz) - 1 = 143
 
@@ -228,44 +253,33 @@ To obtain a timer counter clock at 1MHz with the APB prescaler set to 1 and the 
   </details>
 
   <details>
-    <summary>On board NUCLEO-C542RC.</summary>
-
-  |  MCU pin  |  Signal name  |  User Label   |
-  |:---------:|:-------------:|:-------------:|
-  |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA8    |   TIM1_CH1    |      PA8      |
-  |    PA9    |   TIM1_CH2    |      PA9      |
-  |    PA10   |   TIM1_CH3    |      PA10     |
-  |    PA6    |   TIM1_BKIN   |      PA6      |
-
-  The selected timer is TIM1, with:
-
-  - TIM1_CH1 for channel 1X
-  - TIM1_CH2 for channel 2X
-  - TIM1_CH3 for channel 3X
-
-  </details>
-
-  <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA8    |   TIM1_CH1    |      PA8      |
-  |    PA9    |   TIM1_CH2    |      PA9      |
-  |    PA10   |   TIM1_CH3    |      PA10     |
-  |    PA6    |   TIM1_BKIN   |      PA6      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA6    |   TIM1_BKIN   |       -       |
+  |   PA10    |   TIM1_CH3    |       -       |
+  |    PA9    |   TIM1_CH2    |       -       |
+  |    PA8    |   TIM1_CH1    |       -       |
 
   The selected timer is TIM1, with:
 
-  - TIM1_CH1 for channel 1X
-  - TIM1_CH2 for channel 2X
-  - TIM1_CH3 for channel 3X
+    - TIM1_CH1 for channel 1X
+    - TIM1_CH2 for channel 2X
+    - TIM1_CH3 for channel 3X
+
+  For this board, HCLK is 144 MHz. The timer prescaler is:
+
+      timer_prescaler = (144 MHz / 1 MHz) - 1 = 143
+
+  Tdts = 1 / f_tim_ker_ck
+       = 1 / 144000000 = 6.94
+
+  Tdelay1 = 60 * 6.94 ns = 416.4 ns
+  Tdelay2 = 120 * 6.94 ns = 832.8 ns
 
   </details>
 
@@ -275,20 +289,82 @@ To obtain a timer counter clock at 1MHz with the APB prescaler set to 1 and the 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA8    |   TIM1_CH1    |      PA8      |
-  |    PA9    |   TIM1_CH2    |      PA9      |
-  |    PA10   |   TIM1_CH3    |      PA10     |
-  |    PA6    |   TIM1_BKIN   |      PA6      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA6    |   TIM1_BKIN   |       -       |
+  |   PA10    |   TIM1_CH3    |       -       |
+  |    PA9    |   TIM1_CH2    |       -       |
+  |    PA8    |   TIM1_CH1    |       -       |
 
   The selected timer is TIM1, with:
 
-  - TIM1_CH1 for channel 1X
-  - TIM1_CH2 for channel 2X
-  - TIM1_CH3 for channel 3X
+    - TIM1_CH1 for channel 1X
+    - TIM1_CH2 for channel 2X
+    - TIM1_CH3 for channel 3X
+
+  For this board, HCLK is 144 MHz. The timer prescaler is:
+
+      timer_prescaler = (144 MHz / 1 MHz) - 1 = 143
+
+  Tdts = 1 / f_tim_ker_ck
+       = 1 / 144000000 = 6.94
+
+  Tdelay1 = 60 * 6.94 ns = 416.4 ns
+  Tdelay2 = 120 * 6.94 ns = 832.8 ns
 
   </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA6    |   TIM8_BKIN   |       -       |
+  |   PB15    |   TIM8_CH3    |       -       |
+  |    PB4    |   TIM8_CH2    |       -       |
+  |    PB3    |   TIM8_CH1    |       -       |
+
+  For this board, HCLK is 200 MHz. The timer prescaler is:
+
+      timer_prescaler = (200 MHz / 1 MHz) - 1 = 199
+
+  Tdts = 1 / f_tim_ker_ck
+       = 1 / 200000000 = 5
+
+  Tdelay1 = 60 * 5 ns = 300 ns
+  Tdelay2 = 120 * 5 ns = 600 ns
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA6    |   TIM8_BKIN   |       -       |
+  |    PB5    |   TIM8_CH3    |       -       |
+  |    PB4    |   TIM8_CH2    |       -       |
+  |   PB10    |   TIM8_CH1    |       -       |
+
+  For this board, HCLK is 200 MHz. The timer prescaler is:
+
+      timer_prescaler = (200 MHz / 1 MHz) - 1 = 199
+
+  Tdts = 1 / f_tim_ker_ck
+       = 1 / 200000000 = 5
+
+  Tdelay1 = 60 * 5 ns = 300 ns
+  Tdelay2 = 120 * 5 ns = 600 ns
+
+  </details>
+</details>
+
 </details>
 
 
@@ -309,9 +385,9 @@ You can also refer to this other example:
 
 - hal_tim_pwm_output: demonstrates how to use the TIM peripheral to output a PWM signal.
 
-This [General-purpose timer cookbook for STM32 microcontrollers (ref. AN4776)](https://www.st.com/content/ccc/resource/technical/document/application_note/group0/91/01/84/3f/7c/67/41/3f/DM00236305/files/DM00236305.pdf/jcr:content/translations/en.DM00236305.pdf) provides a simple and clear description of the basic features and operating modes of the STM32 general-purpose timer peripherals.
+This [General-purpose timer cookbook for STM32 microcontrollers (ref. AN4776)](https://www.st.com/resource/en/application_note/an4776-how-to-use-general-purpose-timer-peripheral-on-stm32-mcus.pdf) provides a simple and clear description of the basic features and operating modes of the STM32 general-purpose timer peripherals.
 
-This [STM32 cross-series timer overview (ref. AN4013)](https://www.st.com/content/ccc/resource/technical/document/application_note/54/0f/67/eb/47/34/45/40/DM00042534.pdf/files/DM00042534.pdf/jcr:content/translations/en.DM00042534.pdf) presents an overview of the timer peripherals for the STM32 product series.
+This [STM32 cross-series timer overview (ref. AN4013)](https://www.st.com/resource/en/application_note/an4013-introduction-to-timers-for-stm32-mcus.pdf) presents an overview of the timer peripherals for the STM32 product series.
 
 More information about the STM32Cube Drivers can be found in the drivers' user manual of the STM32 series you are using.
 

@@ -33,14 +33,13 @@ extern "C" {
 /* Exported defines for gpio_default in LL layer                             */
 /******************************************************************************/
 
-/* Primary aliases for GPIO PA5 pin */
+/* GPIO pin aliases for PA5 */
 #define PA5_PORT                                        GPIOA
 #define PA5_PIN                                         LL_GPIO_PIN_5
 #define PA5_INIT_STATE                                  LL_GPIO_PIN_RESET
 #define PA5_ACTIVE_STATE                                LL_GPIO_PIN_SET
 #define PA5_INACTIVE_STATE                              LL_GPIO_PIN_RESET
 
-/* Secondary aliases for GPIO PA5 pin */
 #define MX_STATUS_LED_PORT                              GPIOA
 #define MX_STATUS_LED_PIN                               LL_GPIO_PIN_5
 #define MX_STATUS_LED_INIT_STATE                        LL_GPIO_PIN_RESET

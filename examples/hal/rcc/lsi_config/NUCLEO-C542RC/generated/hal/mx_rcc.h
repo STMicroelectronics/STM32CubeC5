@@ -29,18 +29,6 @@ extern "C" {
 
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
-/** Primary aliases for RCC_OSC_IN pin */
-#define OSC_IN_PORT                           HAL_GPIOH
-#define OSC_IN_PIN                            HAL_GPIO_PIN_0
-
-/** Primary aliases for RCC_OSC_OUT pin */
-#define OSC_OUT_PORT                          HAL_GPIOH
-#define OSC_OUT_PIN                           HAL_GPIO_PIN_1
-
-/** Primary aliases for RCC_MCO1 pin */
-#define PA8_PORT                              HAL_GPIOA
-#define PA8_PIN                               HAL_GPIO_PIN_8
 /* Exported macros -----------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */
 /******************************************************************************/

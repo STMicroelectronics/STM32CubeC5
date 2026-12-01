@@ -2,7 +2,7 @@
 
 # __Example: *ll_i3c_private_it_controller*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -21,13 +21,13 @@ __Initialization phase__: At main program start, the `mx_system_init()` function
 
 The application executes the following __example steps__:
 
-__Step 1__: Initialization of the I3C peripheral and configuration of the transfer context.
+__Step 1__: Initialization of the I3C peripheral and configuration of separate private write and read transfer contexts, each with its own control buffer and descriptor.
 
 __Step 2__: Initiates and manages the Dynamic Address Assignment (DAA) process for the controller. The DAA process is executed only once per power-up in app_process.
 
-__Step 3__: The controller initiates communication in private IT mode by alternately sending a fixed-size payload (`TxBufferA` or `TxBufferB`) to the target and receiving data in `RxBuffer`. The attempt counter is reset at the start of each communication loop.
+__Step 3__: The controller starts a private write in IT mode, alternately sending a fixed-size payload (`TxBufferA` or `TxBufferB`) to the target. The attempt counter is reset at the start of each communication loop.
 
-__Step 4__: Waits for one of these I3C interrupts: transfer complete or transfer error.
+__Step 4__: The controller waits for write completion or an error. On successful completion, it starts a separate private read into `RxBuffer`, then waits for read completion or an error. The target must have armed and preloaded its TX before the read starts; separating the transfers does not provide a target-ready handshake.
 
 __Step 5__: The controller checks that the sent and received buffers match.
               Returns to __Step3__ indefinitely if no error occurs.
@@ -120,10 +120,10 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PB6    |   I3C1_SCL    |      PB6      |
-  |    PB7    |   I3C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
@@ -133,10 +133,10 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PB6    |   I3C1_SCL    |      PB6      |
-  |    PB7    |   I3C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
@@ -146,14 +146,41 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PB6    |   I3C1_SCL    |      PB6      |
-  |    PB7    |   I3C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB6    |   I3C1_SCL    |       -       |
+  |    PB7    |   I3C1_SDA    |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
 </details>
+
 
 
 ## __4. Troubleshooting__
@@ -172,7 +199,7 @@ Here are the points of attention for this specific example:
      - Use the shortest possible wires between the boards to improve signal integrity.
 
 
-  4. For correct synchronization, always run the target application before running the controller. This ensures the target is ready to respond to the controller's private I3C communication requests.
+  4. For correct synchronization, always run the target application before running the controller. The target must receive the private write and arm/preload its TX before the controller starts the separate private read; the fixed delay is not a target-ready handshake.
 
   5. When this controller is used with a target wakeup example, the target wakes up when the controller starts a private transfer. The target may need extra time to restore its clock and flash execution after wakeup. For this wakeup use case only, add a short delay on the controller side, and use controller RX stall, before starting the private transfer.
 
@@ -183,7 +210,7 @@ __Error handling__: In LL examples, error handling is controlled by the USE_LL_A
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-- You can find the application note AN5879 related to the I3C MANUAL on the [AN5879](https://www.st.com/resource/en/application_note/an5879-introduction-to-i3c-for-stm32-mcus-stmicroelectronics.pdf) website if you want to go further on some technical details of the I3C bus
+- You can find the application note AN5879 related to the I3C MANUAL on the [AN5879](https://www.st.com/resource/en/application_note/an5879-introduction-to-i3c-for-stm32-mcus.pdf) website if you want to go further on some technical details of the I3C bus
 
 - You can refer to the *ll_i3c_private_it_target* example pack to have a look at the target's board application.
 

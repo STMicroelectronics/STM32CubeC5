@@ -68,3 +68,4 @@ void LPDMA1_CH2_IRQHandler(void);
 #endif /* __cplusplus */
 
 #endif /* MX_AES_H */
+

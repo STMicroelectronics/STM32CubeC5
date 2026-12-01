@@ -128,13 +128,14 @@ extern "C" {
 
 /**
   * MEM_ALIGNMENT: must be set to the alignment of the CPU
-  * and must correspond to the STM32 Ethernet interface bus width.
-  * If the Ethernet IP is on an AHB bus: 4 bytes.
-  * If the Ethernet IP is on an AXI bus: 8 bytes
+  * and must correspond to the least common multiple of the CPU bus width
+  * (4 bytes on an AHB bus, 8 bytes on an AXI bus)
+  * and the data cache line size if it is enabled (32 bytes for Cortex M85).
   *    4 byte alignment -> \#define MEM_ALIGNMENT 4
   *    8 byte alignment -> \#define MEM_ALIGNMENT 8
+  *    32 byte alignment -> \#define MEM_ALIGNMENT 32
   */
-#define MEM_ALIGNMENT                   8
+#define MEM_ALIGNMENT                   4
 
 /**
   * MEM_SIZE: the size of the heap memory. If the application will send
@@ -160,7 +161,7 @@ extern "C" {
   * MEMP_NUM_TCP_PCB: the number of simultaneously active TCP connections.
   * (requires the LWIP_TCP option)
   */
-#define MEMP_NUM_TCP_PCB                15
+#define MEMP_NUM_TCP_PCB                4
 
 /**
   * MEMP_NUM_TCP_PCB_LISTEN: the number of listening TCP connections.
@@ -185,6 +186,14 @@ extern "C" {
   * PBUF_POOL_SIZE: the number of buffers in the general pbuf pool. Used for reception buffers.
   */
 #define PBUF_POOL_SIZE                  70
+
+/**
+  * PBUF_POOL_BUFSIZE: The size of one buffer in the pbuf pool (used for reception buffers).
+  * Must be equal or higher than the maximum Ethernet frame size (see ETH peripheral RX channel configuration).
+  * Must follow alignment constraints.
+  */
+#define PBUF_POOL_BUFSIZE                  1536
+
 
 /*
    ---------------------------------
@@ -277,9 +286,13 @@ extern "C" {
   * when opening a connection. For the transmit size, this MSS sets
   * an upper limit on the MSS advertised by the remote host.
   */
-/* TCP_MSS = (Ethernet MTU - IP header size(20) - TCP header size(20)) */
-#define TCP_MSS                 (1500 - 40)
-
+#if defined(LWIP_IPV6) && (LWIP_IPV6 == 1)
+/* TCP_MSS = (Ethernet MTU - IPv6 header size(40) - TCP header size(20)) */
+#define TCP_MSS                 (1500 - 40 - 20)
+#else
+/* TCP_MSS = (Ethernet MTU - IPv4 header size(20) - TCP header size(20)) */
+#define TCP_MSS                 (1500 - 20 - 20)
+#endif /* defined(LWIP_IPV6) && (LWIP_IPV6 == 1) */
 
 /**
   * TCP_SND_BUF: TCP sender buffer space (bytes).
@@ -389,7 +402,7 @@ extern "C" {
 #define TCPIP_MBOX_SIZE                 20
 
 #define DEFAULT_UDP_RECVMBOX_SIZE       10
-#define DEFAULT_TCP_RECVMBOX_SIZE       20
+#define DEFAULT_TCP_RECVMBOX_SIZE       10
 #define DEFAULT_ACCEPTMBOX_SIZE         10
 
 /**
@@ -410,6 +423,7 @@ extern "C" {
   * sys_thread_new() when the thread is created.
   */
 #define DEFAULT_THREAD_PRIO             16
+
 
 /*
    ----------------------------------------------
@@ -464,7 +478,6 @@ extern "C" {
   * (milliseconds, much like winsock does) instead of a struct timeval (default).
   */
 #define LWIP_SO_SNDRCVTIMEO_NONSTANDARD 1
-
 /*
    ---------------------------------------
    ---------- Debugging options ----------

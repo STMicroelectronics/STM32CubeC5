@@ -2,7 +2,7 @@
 
 # __Example: *stcryptolib_sign_verify_ecc_sm2*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.9
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -25,10 +25,7 @@ This example is scheduled as follows:
 
 __Initialization phase__: At main program start, the `mx_system_init()` function is called. It initializes the peripherals, nonvolatile memory (such as flash memory, NVM, or external memories), MPU regions (if applicable), the system clock, and the SysTick.
 
-__Step 1__: Initializes the STM32 Cryptographic library and the RNG instance.
-
-    Step 1.1: Initializes the STM32 Cryptographic library.
-    Step 1.2: Initializes the RNG instance.
+__Step 1__: Initializes the RNG instance.
 
 
 __Step 2__: Demonstrates how to use the STM32 Cryptographic Library to sign and to verify a message with a known random then a true random using the SM2 algorithm.
@@ -39,10 +36,7 @@ __Step 2__: Demonstrates how to use the STM32 Cryptographic Library to sign and 
     Step 2.4: Computation and verification of the signature of the computed digest of a known message using a true random.
 
 
-__Step 3__: Deinitializes STM32 Cryptographic library and the RNG instance before leaving the scenario.
-
-    Step 3.1: Deinitializes the STM32 Cryptographic library.
-    Step 3.2: Deinitializes the RNG instance.
+__Step 3__: Deinitializes the RNG instance before leaving the scenario.
 
 __End of example__: After step 3, the example is completed. You can verify that the example runs properly via the status LED (turned on) and the ExecStatus variable (EXEC_STATUS_OK).
 
@@ -53,14 +47,12 @@ In case of successful operations:
 If you enable `USE_TRACE`, you can follow these execution steps in the terminal logs:
 
 ```text
-[INFO] Step 1.1: STM32 Cryptographic library initialization COMPLETED.
-[INFO] Step 1.2: RNG initialization COMPLETED.
+[INFO] Step 1: RNG initialization COMPLETED.
 [INFO] Step 2.1: Computation and verification of the user identity hash (ZA) COMPLETED.
 [INFO] Step 2.2: Computation and verification of the digest of a known message COMPLETED.
 [INFO] Step 2.3: Computation and verification of the signature of the computed digest of a known message using a known random COMPLETED.
 [INFO] Step 2.4: Computation and verification of the signature of the computed digest of a known message using a true random COMPLETED.
-[INFO] Step 3.1: STM32 Cryptographic library deinitialization COMPLETED.
-[INFO] Step 3.2: RNG deinitialization COMPLETED.
+[INFO] Step 3: RNG deinitialization COMPLETED.
 ```
 
 
@@ -85,34 +77,63 @@ No generic hardware dependencies for this example.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
 </details>
+
+
+
 
 ## __4. Troubleshooting__
 

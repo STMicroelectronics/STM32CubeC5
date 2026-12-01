@@ -2,9 +2,9 @@
 
 # __Example: *hal_xspi_nor_write_read_dtr_mx25lm51245g*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
-[![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/read/read_toc.html "An offline version is also available in the STM32Cube firmware package.")
+[![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
 How to program and read a selected page of the MX25LM51245G Octo-SPI NOR flash memory with the HAL API, in automatic status-polling mode.
 
@@ -49,6 +49,12 @@ If you enable `USE_TRACE`, you can follow these execution steps in the terminal 
 [![Configuration Manual](doc/configure_with-ConfigurationMa.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
 This example demonstrates the following peripherals:
+
+__XSPIM__:
+
+The XSPIM manager routes the XSPI signals to the board pins connected to the external flash memory.
+
+- The VddIO2/VddXSPI1 independent supply is enabled for the XSPI interface.
 
 __XSPI__:
 
@@ -150,31 +156,35 @@ This section describes the exact hardware configurations of your project.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
-  |   PF10    |   XSPI1_CLK   |     PF10      |
-  |    PB2    |   XSPI1_DQS   |      PB2      |
-  |    PF9    |   XSPI1_IO0   |      PF9      |
-  |    PF8    |   XSPI1_IO1   |      PF8      |
-  |    PF7    |   XSPI1_IO2   |      PF7      |
-  |    PF6    |   XSPI1_IO3   |      PF6      |
-  |    PE7    |   XSPI1_IO4   |      PE7      |
-  |    PE8    |   XSPI1_IO5   |      PE8      |
-  |    PE9    |   XSPI1_IO6   |      PE9      |
-  |   PE10    |   XSPI1_IO7   |     PE10      |
-  |   PE11    |  XSPI1_NCS1   |     PE11      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |   PE11    |  XSPI1_NCS1   |       -       |
+  |   PB12    |  XSPI1_NCLK   |       -       |
+  |   PE10    |   XSPI1_IO7   |       -       |
+  |    PE9    |   XSPI1_IO6   |       -       |
+  |    PE8    |   XSPI1_IO5   |       -       |
+  |    PE7    |   XSPI1_IO4   |       -       |
+  |    PF6    |   XSPI1_IO3   |       -       |
+  |    PF7    |   XSPI1_IO2   |       -       |
+  |    PF8    |   XSPI1_IO1   |       -       |
+  |    PF9    |   XSPI1_IO0   |       -       |
+  |    PB2    |   XSPI1_DQS   |       -       |
+  |   PF10    |   XSPI1_CLK   |       -       |
+  |    PG9    |     GPIO      |   MX_LDO_EN   |
 
-**XSPI clock frequency**: in this board configuration, the XSPI clock is set to 144 MHz. The DLYB is configured to synchronize with the memory and to clock the receive data without exceeding the maximum frequency supported by the MX25LM51245G.
+  * *XSPI clock frequency**: in this board configuration, the XSPI clock is set to 144 MHz. The DLYB is configured to synchronize with the memory and to clock the receive data without exceeding the maximum frequency supported by the MX25LM51245G.
 
-**Power supplies for M.2 (Key A) SERIALMEMORY**: Make sure the power supply is enabled before running XSPI NOR Flash examples on this board:
+  * *Power supplies for M.2 (Key A) SERIALMEMORY**: Make sure the power supply is enabled before running XSPI NOR Flash examples on this board:
 
-- The memory module VDDIO1 is supplied through the on-board LDO. This LDO must be enabled via the LDO_EN signal, which is driven by pin PG9 (NUCLEO-C5A3ZG) through the M.2 connector.
+  - The memory module VDDIO1 is supplied through the on-board LDO. This LDO must be enabled via the LDO_EN signal, which is driven by pin PG9 (NUCLEO-C5A3ZG) through the M.2 connector.
 
-- To enable LDO_EN, pin PG9 (CN11-25) is driven high to 3.3V by the example to power on the memory module, no external wiring of this pin is needed.
+  - To enable LDO_EN, pin PG9 (CN11-25) is driven high to 3.3V by the example to power on the memory module, no external wiring of this pin is needed.
 
+  </details>
 </details>
-</details>
+
+
 
 
 ## __4. Troubleshooting__
@@ -191,8 +201,7 @@ Make sure that the external memory is connected to the STM32 pins used by the co
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-This [application note](https://community.st.com/ysqtg83639/attachments/ysqtg83639/stm32-mcu-products-forum/63143/1/MX25LM51245G,%203V,%20512Mb,%20v1.0.pdf)
-explains how to use the Octo-SPI interface on STM32 microcontrollers.
+- [Application Note AN5050](https://www.st.com/resource/en/application_note/an5050-getting-started-with-octo-spi-hexadeca-spi-and-xspi-interfaces-on-stm32-mcus.pdf): explains how to use the Octo-SPI interface on STM32 microcontrollers.
 
 You can also refer to this example:
 
@@ -212,4 +221,3 @@ Copyright (c) 2026 STMicroelectronics.
 This software is licensed under terms that can be found in the LICENSE file in the root directory
 of this software component.
 If no LICENSE file comes with this software, it is provided AS-IS.
-

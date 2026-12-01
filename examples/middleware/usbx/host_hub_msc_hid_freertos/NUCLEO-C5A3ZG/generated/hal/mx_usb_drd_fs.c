@@ -53,8 +53,6 @@ hal_hcd_handle_t *mx_usb_drd_fs_host_init(void)
 
   HAL_HCD_SetConfig(&hUSB_DRD_FS_HCD, &hcd_config);
 
-  /* No GPIO configuration required for USB */
-
   /* Enable the interruption for HCD */
   HAL_CORTEX_NVIC_SetPriority(USB_DRD_FS_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_6, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
   HAL_CORTEX_NVIC_EnableIRQ(USB_DRD_FS_IRQn);
@@ -65,6 +63,8 @@ void mx_usb_drd_fs_host_deinit(void)
 {
   /* Deinititialize hUSB_DRD_FS_HCD */
   HAL_HCD_DeInit(&hUSB_DRD_FS_HCD);
+
+  /* No GPIO de-initialization required for USB_DRD_FS.HOST */
 }
 /**
   * @brief Get USB HCD handle

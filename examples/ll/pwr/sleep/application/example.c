@@ -33,13 +33,13 @@ app_status_t app_init(void)
 {
   app_status_t return_status = EXEC_STATUS_ERROR;
 
-  /* Configures the system to reach the typical product consumption */
-  if (mx_rccx_init() != SYSTEM_OK)
+  /* Initializes the system to a typical product power-consumption baseline.
+     All clocks are disabled at entry and enabled later on demand.
+     Resources enabled after this initialization are maintained until the example completes. */
+  if (PWR_SystemOptimization() != SYSTEM_OK)
   {
     goto _app_init_exit;
   }
-
-  RCC_DisableBuses();
 
   /* Configures the wake-up source */
   if (mx_extix_init() != SYSTEM_OK)

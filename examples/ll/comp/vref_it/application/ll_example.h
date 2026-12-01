@@ -43,7 +43,7 @@ void COMP_Activate_IT(void);
   *         This callback is executed when the comparator input crosses the internal reference voltage VrefInt.
   * retval: None
   */
-void COMP_TriggerOutputCallback(void);
+void COMP_OutputTriggerCallback(void);
 
 #ifdef __cplusplus
 }

@@ -6,7 +6,7 @@
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2025 STMicroelectronics.
+  * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -28,13 +28,7 @@ extern "C" {
 #include "mx_hal_def.h"
 
 /* Exported macros -----------------------------------------------------------*/
-
 /* Exported functions ------------------------------------------------------- */
-/* #define mx_stfcf_mbedtls_alt_hal_aes_gethandle      mx_rot_saes_gethandle */
-#define mx_stfcf_mbedtls_alt_hal_hash_gethandle     mx_rot_hash_gethandle
-#define mx_stfcf_mbedtls_alt_hal_rng_gethandle      mx_rot_rng_gethandle
-/* #define mx_stfcf_mbedtls_alt_hal_pka_gethandle      mx_rot_pka_gethandle */
-
 /* Exported constants ------------------------------------------------------- */
 
 /** @defgroup MBEDTLS_HAL_XXX_ALT

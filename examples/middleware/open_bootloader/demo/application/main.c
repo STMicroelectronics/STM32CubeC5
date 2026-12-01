@@ -46,14 +46,14 @@ int main(void)
   {
     ExecStatus = app_init();
 
-    if (ExecStatus != EXEC_STATUS_ERROR)
+    while (ExecStatus != EXEC_STATUS_ERROR)
     {
       ExecStatus = app_process();
+    }
 
-      if (ExecStatus == EXEC_STATUS_OK)
-      {
-        ExecStatus = app_deinit();
-      }
+    if (ExecStatus == EXEC_STATUS_OK)
+    {
+      ExecStatus = app_deinit();
     }
   } /* end applicative part */
 

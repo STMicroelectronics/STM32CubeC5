@@ -33,9 +33,8 @@ extern "C" {
 /* Aliases of channels labels */
 #define MX_DAC_CHANNEL LL_DAC_CHANNEL_1
 
-/** Primary aliases for DAC1_OUT1 pin */
-#define PA4_PORT                              GPIOA
-#define PA4_PIN                               LL_GPIO_PIN_4
+/* DAC1_CH1 CH1 / LPDMA1_CH0 DMA channel aliases */
+#define MX_DMAX_CHY_CH                        LL_LPDMA1_CH0
 
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/

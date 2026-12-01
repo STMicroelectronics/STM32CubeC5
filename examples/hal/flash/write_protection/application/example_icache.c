@@ -146,7 +146,7 @@ app_status_t app_process(void)
     */
   hal_status = HAL_FLASH_ProgramByAddr(pFLASH, pFlashAddress, WriteBuffer, FLASH_PAGE_SIZE, TIMEOUT_MS);
 
-  error_codes = (HAL_FLASH_GetLastErrorCodes(pFLASH) & HAL_FLASH_ERROR_WRP);
+  error_codes = (HAL_FLASH_GetLastErrorCodes(pFLASH) & FLASH_ERROR_WRP);
 
   memcpy(ReadBuffer, (uint32_t *)pFlashAddress, (BUFFER_SIZE * sizeof(uint32_t)));
 
@@ -228,4 +228,3 @@ app_status_t app_deinit(void)
 
   return EXEC_STATUS_OK;
 } /* end app_deinit */
-

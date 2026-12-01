@@ -47,6 +47,7 @@ hal_aes_handle_t *mx_aes_init(void)
   {
     return NULL;
   }
+
   return &hAES;
 }
 
@@ -63,3 +64,4 @@ hal_aes_handle_t *mx_aes_gethandle(void)
 {
   return &hAES;
 }
+

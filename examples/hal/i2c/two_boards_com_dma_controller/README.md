@@ -2,7 +2,7 @@
 
 # __Example: *hal_i2c_two_boards_com_dma_controller*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -17,7 +17,7 @@ The example implements the controller's code.
 
 In this example, the CPU and a DMA share a buffer to manage the data: `RxBuffer`.
 On an STM32 device with data cache enabled, it is mandatory to ensure that the buffer is never cached, as this scenario does not include data cache maintenance operations.
-To do so, we place the buffer in the `.bss.non_cacheable_area` memory section and apply the appropriate MPU settings during system initialization in `mx_system_init()`.
+To do so, we place the buffer in the `non_cacheable_area` memory section and apply the appropriate MPU settings during system initialization in `mx_system_init()`.
 
 
 __Initialization phase__: At main program start, the `mx_system_init()` function is called. It initializes the peripherals, nonvolatile memory (such as flash memory, NVM, or external memories), MPU regions (if applicable), the system clock, and the SysTick.
@@ -40,7 +40,7 @@ __Step 5__: Waits for one of these I2C interrupts: read transfer complete or tra
 __Step 6__: The controller checks that the sent and received buffers match.
               Returns to __Step2__ indefinitely if no error occurs.
 
-If the data transmit or receive operation fails or the exchanged buffers are different, the controller restarts the communication by sending again the same message. The error_handler() function is called when the maximum number of attempts is reached.
+If the data transmit or receive operation fails or the exchanged buffers are different, the controller restarts the communication by sending again the same message after EXAMPLE_LOOP_DELAY_MS interval. The error_handler() function is called when the maximum number of attempts is reached.
 
 The communication status is reported via the status LED and the variable ExecStatus.
 
@@ -56,6 +56,7 @@ If you enable **`USE_TRACE`**, you can follow these execution steps in the termi
 [INFO] Controller - Tx/Rx Buffers IDENTICAL. Transfer COMPLETED of I2C Two Boards Communication - Message B
 ```
 
+The application loop is triggered at every EXAMPLE_LOOP_DELAY_MS interval allowing frame measurement and debugging when **`USE_TRACE`** is enabled.
 
 The following **message sequence chart** describes the I2C communication between the controller board and the responder board.
 
@@ -153,6 +154,9 @@ The I2C serial clock (SCL) and data (SDA) lines can be observed by connecting an
 
 This section describes the exact hardware configurations of your project.
 
+
+
+
 <details>
   <summary>On STM32C5 series.</summary>
   <details>
@@ -161,46 +165,80 @@ This section describes the exact hardware configurations of your project.
   The maximum speed configured for these series is 1 MHz.
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
-  |    PB6    |   I2C1_SCL    |      PB6      |
-  |    PB7    |   I2C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB6    |   I2C1_SCL    |       -       |
+  |    PB7    |   I2C1_SDA    |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
-  |    PB6    |   I2C1_SCL    |      PB6      |
-  |    PB7    |   I2C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB7    |   I2C1_SDA    |       -       |
+  |    PB6    |   I2C1_SCL    |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
-  |    PB6    |   I2C1_SCL    |      PB6      |
-  |    PB7    |   I2C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB6    |   I2C1_SCL    |       -       |
+  |    PB7    |   I2C1_SDA    |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB7    |   I2C1_SDA    |       -       |
+  |    PB6    |   I2C1_SCL    |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB6    |   I2C1_SCL    |       -       |
+  |    PB7    |   I2C1_SDA    |       -       |
 
   </details>
 </details>
+
+</details>
+
 
 ## __4. Troubleshooting__
 
@@ -239,7 +277,7 @@ Here are the points of attention for this specific example:
 
 - Refer to the *hal_i2c_two_boards_com_dma_responder* example pack to have a look at the responder's board application.
 
-- See the application note [AN5593](https://www.st.com/resource/en/application_note/an5593-how-to-use-the-gpdma-for-stm32-mcus-stmicroelectronics.pdf) to get further explanation about DMA port allocation.
+- See the application note [AN5593](https://www.st.com/resource/en/application_note/an5593-how-to-use-the-gpdma-for-stm32-mcus.pdf) to get further explanation about DMA port allocation.
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.
 

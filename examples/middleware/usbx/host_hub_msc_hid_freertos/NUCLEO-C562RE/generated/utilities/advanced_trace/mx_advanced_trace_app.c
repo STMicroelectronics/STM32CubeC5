@@ -45,6 +45,11 @@ system_status_t mx_adv_trace_init(void)
     return_status = SYSTEM_OK;
   }
 
+  /* Set the initial verbose level. */
+  ADV_TRACE_SetVerboseLevel(MX_VERBOSE_LEVEL_0);
+
+  /* Set the initial region mask. */
+  ADV_TRACE_SetRegion(4294967295);
 
 
 
@@ -68,5 +73,6 @@ __WEAK void adv_trace_rx_user_callback(uint8_t *p_data, uint16_t size_byte, uint
   (void)size_byte;
   (void)error;
 }
+
 
 

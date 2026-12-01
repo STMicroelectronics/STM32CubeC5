@@ -25,10 +25,10 @@
   */
 #define VDDA_APPLI_MILLIVOLT  3300UL
 
-/** output voltage value of the DAC
+/** output voltage value of the DAC (unit: mV)
   * @user: you can change the value to change the output voltage of the DAC.
   */
-#define DAC_VALUE   ((3 * VDDA_APPLI_MILLIVOLT) / 4)
+#define DAC_VALUE_MV   ((3 * VDDA_APPLI_MILLIVOLT) / 4)
 
 /* Private variables ---------------------------------------------------------*/
 hal_dac_handle_t *pDAC;  /* pointer referencing the DAC handle from the generated code */
@@ -43,7 +43,7 @@ app_status_t app_init(void)
 {
   app_status_t return_status = EXEC_STATUS_ERROR;
 
-  uint16_t dac_raw_value = LL_DAC_CALC_VOLTAGE_TO_DATA(VDDA_APPLI_MILLIVOLT, DAC_VALUE, LL_DAC_RESOLUTION_8B);
+  uint16_t dac_raw_value = LL_DAC_CALC_VOLTAGE_TO_DATA(VDDA_APPLI_MILLIVOLT, DAC_VALUE_MV, LL_DAC_RESOLUTION_8B);
   pDAC = mx_example_dac_init();
 
   if (pDAC == NULL)
@@ -74,16 +74,28 @@ _app_init_exit:
   */
 app_status_t app_process(void)
 {
+  app_status_t return_status = EXEC_STATUS_ERROR;
+
   /** Enter STOP Mode with WaitForInterrupt parameter, any interrupt enabled in NVIC would wake the system up.
     * The DAC still performs conversion in STOP Mode due to the sample and hold feature.
     * Note: systick will wake up the device from STOP mode regularly.
     */
+  mx_pwr_enter_low_power();
 
-  HAL_PWR_EnterStopMode(HAL_PWR_LOW_PWR_MODE_WFI, MX_STOP_MODE);
+  if (mx_pwr_system_was_low_power() == 0U)
+  {
+    goto _app_process_exit;
+  }
+  else
+  {
+    /* Exit from low power mode */
+    mx_pwr_exit_low_power();
+  }
 
-  /** When exiting from STOP mode, the clock might need to be reconfigured. See STOP mode examples. **/
+  return_status = EXEC_STATUS_OK;
 
-  return EXEC_STATUS_OK;
+_app_process_exit:
+  return return_status;
 } /* end app_process */
 
 

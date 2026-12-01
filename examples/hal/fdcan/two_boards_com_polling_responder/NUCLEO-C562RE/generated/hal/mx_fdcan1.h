@@ -29,14 +29,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 
-/** Primary aliases for FDCAN1_TX pin */
-#define PB9_PORT                              HAL_GPIOB
-#define PB9_PIN                               HAL_GPIO_PIN_9
-
-/** Primary aliases for FDCAN1_RX pin */
-#define PB8_PORT                              HAL_GPIOB
-#define PB8_PIN                               HAL_GPIO_PIN_8
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

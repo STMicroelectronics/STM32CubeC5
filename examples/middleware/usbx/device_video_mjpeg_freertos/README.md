@@ -2,7 +2,7 @@
 
 # __Example: *usbx_device_video_mjpeg_freertos*__
 
-**Example version:** 2.0.0
+**Example version:** 2.0.5
 
 How to configure a USB Communication Device Class "video_mjpeg" in RTOS mode based on USBX stack.
 
@@ -68,30 +68,40 @@ Projects are provided for NUCLEO-C542RC, NUCLEO-C562RE, NUCLEO-C5A3ZG, NUCLEO-V8
 <details>
   <summary>On STM32C5 series.</summary>
   <details>
-  <summary>On board NUCLEO-C542RC.</summary>
+    <summary>On board NUCLEO-C542RC.</summary>
 
-  | Board pin   | MCU pin | Signal name       | ARDUINO pin |
-  | :---:       | :---:   | :---:             | :---:       |
-  | LD2         | PA5     | MX_STATUS_LED     | D13         |
-
-  </details>
-  <details>
-  <summary>On board NUCLEO-C562RE.</summary>
-
-  | Board pin   | MCU pin | Signal name       | ARDUINO pin |
-  | :---:       | :---:   | :---:             | :---:       |
-  | LD2         | PA5     | MX_STATUS_LED     | D13         |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
 
   </details>
-  <details>
-  <summary>On board NUCLEO-C5A3ZG.</summary>
 
-  | Board pin   | MCU pin | Signal name       | ARDUINO pin |
-  | :---:       | :---:   | :---:             | :---:       |
-  | LD2         | PA5     | MX_STATUS_LED     | D13         |
+  <details>
+    <summary>On board NUCLEO-C562RE.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5A3ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
 
   </details>
 </details>
+
+
 
 ## __4. Troubleshooting__
 
@@ -99,10 +109,11 @@ Projects are provided for NUCLEO-C542RC, NUCLEO-C562RE, NUCLEO-C5A3ZG, NUCLEO-V8
 
 Here are the points of attention for this specific example:
 
-  1. If there is an issue, remember to check that:
+  1. This example contains application code added directly to generated files. Regenerating the project may overwrite the added code in those files.
+  2. If there is an issue, remember to check that:
      - The STM32 is powered.
      - The STM32 USB connector is connected to a USB port in the host.
-  2. Depending on STM32 series, and USB instance used (FS/HS) specific USB configurations must be respected (Endpoint Max Packet Size, Clock)
+  3. Depending on STM32 series, and USB instance used (FS/HS) specific USB configurations must be respected (Endpoint Max Packet Size, Clock)
      For details, refer to the reference manual of your MCU.
 
 

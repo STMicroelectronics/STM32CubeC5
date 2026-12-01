@@ -2,7 +2,7 @@
 
 # __Example: *stcryptolib_cipher_sm4_ctr*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -21,27 +21,21 @@ For each method, there are two examples provided, the first is an authenticated 
 
 __Initialization phase__: At main program start, the `mx_system_init()` function is called. It initializes the peripherals, nonvolatile memory (such as flash memory, NVM, or external memories), MPU regions (if applicable), the system clock, and the SysTick.
 
- - __Step 1__: Initialization phase
+ - __Step 1__: Demonstrates single call method
 
-    Initialization of: Trace, instruction cache (2-ways set associative cache) and STM32 Cryptographic library.
+        Step 1.1: Encryption of a known plaintext, followed by a verification of generated ciphertext.
+        Step 1.2: Decryption of a known ciphertext, followed by a verification of the generated plaintext.
 
- - __Step 2__: Demonstrates single call method
+ - __Step 2__: Demonstrates multiple call method
 
-        Step 2.1: Encryption of a known plaintext, followed by a verification of generated ciphertext.
-        Step 2.2: Decryption of a known ciphertext, followed by a verification of the generated plaintext.
+        Step 2.1: Construction of cipher context that is configured to perform SM4 CTR encryption operations. Then initialization of cipher context and setup of encryption key, Initialization Vector (IV), and inject them into the cipher context variable.
+        Step 2.2: Encryption of plaintext in multiple steps by appending chunks of `CHUNK_SIZE` byte Each step includes a verification of data size and content.
+        Step 2.3: Cleanup encryption cipher context.
+        Step 2.4: Construction of cipher context that is configured to perform SM4 CTR decryption operations. Then initialization of cipher context and setup of decryption key, Initialization Vector (IV), and inject them into cipher context variable.
+        Step 2.5: Decryption the plaintext in multiple steps by appending chunks of `CHUNK_SIZE` byte Each step includes a verification of data size and content.
+        Step 2.6: Cleanup decryption cipher context.
 
- - __Step 3__: Demonstrates multiple call method
-
-        Step 3.1: Construction of cipher context that is configured to perform SM4 CTR encryption operations. Then initialization of cipher context and setup of encryption key, Initialization Vector (IV), and inject them into the cipher context variable.
-        Step 3.2: Encryption of plaintext in multiple steps by appending chunks of `CHUNK_SIZE` byte Each step includes a verification of data size and content.
-        Step 3.3: Cleanup encryption cipher context.
-        Step 3.4: Construction of cipher context that is configured to perform SM4 CTR decryption operations. Then initialization of cipher context and setup of decryption key, Initialization Vector (IV), and inject them into cipher context variable.
-        Step 3.5: Decryption the plaintext in multiple steps by appending chunks of `CHUNK_SIZE` byte Each step includes a verification of data size and content.
-        Step 3.6: Cleanup decryption cipher context.
-
- - __Step 4__: Deinitializes STM32 Cryptographic library before leaving the scenario.
-
- __End of example__: After step 4, the example is completed. You can verify that the example runs properly via the status LED (turned on) and the ExecStatus variable (EXEC_STATUS_OK).
+ __End of example__: After step 2, the example is completed. You can verify that the example runs properly via the status LED (turned on) and the ExecStatus variable (EXEC_STATUS_OK).
 
 In case of successful operations:
 
@@ -50,16 +44,14 @@ In case of successful operations:
 If you enable `USE_TRACE`, you can follow these execution steps in the terminal logs:
 
 ```text
-[INFO] Step 1.1: STM32 Cryptographic library initialization COMPLETED.
-[INFO] Step 2.1: Encryption of a known plainText COMPLETED.
-[INFO] Step 2.2: Decryption of a known ciphertext COMPLETED.
-[INFO] Step 3.1: Construct, initialize and setup needed data into encryption cipher context.
-[INFO] Step 3.2: Encryption of plainText in multiple steps COMPLETED.
-[INFO] Step 3.3: Clean-up encryption cipher context COMPLETED.
-[INFO] Step 3.4: Construct, initialize and setup needed data into decryption cipher context.
-[INFO] Step 3.5: Decryption of plainText in multiple steps COMPLETED.
-[INFO] Step 3.6: Clean-up decryption cipher context COMPLETED.
-[INFO] Step 4.1: Finalize STM32 Cryptographic library COMPLETED.
+[INFO] Step 1.1: Encryption of a known plainText COMPLETED.
+[INFO] Step 1.2: Decryption of a known ciphertext COMPLETED.
+[INFO] Step 2.1: Construct, initialize and setup needed data into encryption cipher context.
+[INFO] Step 2.2: Encryption of plainText in multiple steps COMPLETED.
+[INFO] Step 2.3: Clean-up encryption cipher context COMPLETED.
+[INFO] Step 2.4: Construct, initialize and setup needed data into decryption cipher context.
+[INFO] Step 2.5: Decryption of plainText in multiple steps COMPLETED.
+[INFO] Step 2.6: Clean-up decryption cipher context COMPLETED.
 ```
 
 
@@ -84,34 +76,63 @@ No generic hardware dependencies for this example.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
 </details>
+
+
+
 
 ## __4. Troubleshooting__
 

@@ -24,7 +24,6 @@
 /* Private variables ---------------------------------------------------------*/
 /* Private functions prototype------------------------------------------------*/
 /* Exported variables by reference--------------------------------------------*/
-
 /* Handle for UART */
 static hal_uart_handle_t hUSART2;
 
@@ -72,13 +71,13 @@ hal_uart_handle_t *mx_usart2_uart_init(void)
     return NULL;
   }
 
+  /* ### USART2 GPIO Configuration ########################### */
+  /* GPIO Clocks activation */
   HAL_RCC_GPIOA_EnableClock();
 
   hal_gpio_config_t  gpio_config;
 
   /**
-    USART2 GPIO Configuration
-
     [GPIO Pin] ------> [Signal Name]
 
        PA2     ------>   USART2_TX
@@ -95,13 +94,14 @@ hal_uart_handle_t *mx_usart2_uart_init(void)
 
 void mx_usart2_uart_deinit(void)
 {
-(void)HAL_UART_DeInit(&hUSART2);
+  /* De-initialize the USART instance */
+  (void)HAL_UART_DeInit(&hUSART2);
 
   HAL_RCC_USART2_Reset();
 
   HAL_RCC_USART2_DisableClock();
 
-  /* De-initialize all GPIO pins associated with USART2 */
+  /* De-initialize all GPIOA pins associated with USART2 */
   HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_2);
 }
 hal_uart_handle_t *mx_usart2_uart_gethandle(void)

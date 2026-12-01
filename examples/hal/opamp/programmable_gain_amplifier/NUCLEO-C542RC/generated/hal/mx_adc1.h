@@ -30,10 +30,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 
-/** Primary aliases for ADC1_IN6 pin */
-#define PA6_PORT                              HAL_GPIOA
-#define PA6_PIN                               HAL_GPIO_PIN_6
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

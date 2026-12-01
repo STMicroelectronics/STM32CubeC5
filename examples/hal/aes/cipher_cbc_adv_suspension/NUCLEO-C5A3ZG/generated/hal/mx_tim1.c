@@ -41,11 +41,11 @@ hal_tim_handle_t *mx_tim1_init(void)
 
   /* Timer configuration to reach the output frequency at 478.405 kHz */
   hal_tim_config_t config;
+  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   config.prescaler              = 0;
   config.counter_mode           = HAL_TIM_COUNTER_UP;
   config.period                 = 0x12C;
   config.repetition_counter     = 0;
-  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   if (HAL_TIM_SetConfig(&hTIM1, &config) != HAL_OK)
   {
     return NULL;
@@ -70,6 +70,7 @@ hal_tim_handle_t *mx_tim1_init(void)
   {
     return NULL;
   }
+
   /* No GPIO configuration required for TIM1 */
   /* Enable Timer update interrupt */
   HAL_CORTEX_NVIC_SetPriority(TIM1_UPD_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);

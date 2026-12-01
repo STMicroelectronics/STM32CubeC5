@@ -25,6 +25,7 @@
 /* Private functions prototype------------------------------------------------*/
 /* Exported variables by reference--------------------------------------------*/
 static hal_i3c_handle_t hI3C1;
+
 static hal_dma_handle_t hLPDMA1_CH0;
 static hal_dma_handle_t hLPDMA1_CH1;
 static hal_dma_handle_t hLPDMA1_CH2;
@@ -48,18 +49,22 @@ hal_i3c_handle_t *mx_i3c1_init(void)
 
   /**
     * I3C1 timing_reg0 calculated by CubeMX2 with:
-    * - SDA rise time = 350 ns
-    * - Input frequency = 144 MHz
+    * - Clock source = APB1_Peripheral_Clock
+    * - Clock frequency = 144 MHz
     * - Bus usage = UTILS_I3C_I2C_MIXED_BUS
     * - I3C bus frequency = 12.5 MHz
     * - I2C bus frequency = 1000 KHz
     * - I2C and I3C duty cycle = 30 %
     * I3C1 timing_reg1 calculated by CubeMX2 with:
+    * - SDA rise time = 350 ns
+    * - SDA hold time = LL_I3C_SDA_HOLD_TIME_1_5
     * - Wait time = LL_I3C_OWN_ACTIVITY_STATE_0
+    * - Bus free duration = 20 ns
+    * - Bus idle duration = 200000 ns
     */
   hal_i3c_ctrl_config_t i3c_ctrl_config;
   i3c_ctrl_config.timing_reg0 = 0x2A640505UL;
-  i3c_ctrl_config.timing_reg1 = 0x4C008EUL;
+  i3c_ctrl_config.timing_reg1 = 0x004C008EUL;
   if (HAL_I3C_CTRL_SetConfig(&hI3C1, &i3c_ctrl_config) != HAL_OK)
   {
     return NULL;
@@ -72,27 +77,29 @@ hal_i3c_handle_t *mx_i3c1_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PB6     ------>   I3C1_SCL   ------>  PB6
-       PB7     ------>   I3C1_SDA   ------>  PB7
+       PB6     ------>   I3C1_SCL
+       PB7     ------>   I3C1_SDA
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
   gpio_config.alternate   = HAL_GPIO_AF_3;
-  HAL_GPIO_Init(HAL_GPIOB, PB6_PIN | PB7_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOB, HAL_GPIO_PIN_6 | HAL_GPIO_PIN_7, &gpio_config);
 
   /* Configure the Tx DMA for 1-byte transfers (FIFO threshold = 1_8) */
-      if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
+
+  /* Configure the LPDMA1_CH0 DMA channel for I3C1 TX */
+  if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
   {
     return NULL;
   }
 
   HAL_RCC_LPDMA1_EnableClock();
 
-hal_dma_direct_xfer_config_t xfer_cfg_i3c1_tx_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_i3c1_tx_dma;
   xfer_cfg_i3c1_tx_dma.request         = HAL_LPDMA1_REQUEST_I3C1_TX;
   xfer_cfg_i3c1_tx_dma.direction       = HAL_DMA_DIRECTION_MEMORY_TO_PERIPH;
   xfer_cfg_i3c1_tx_dma.src_inc         = HAL_DMA_SRC_ADDR_INCREMENTED;
@@ -117,14 +124,14 @@ hal_dma_direct_xfer_config_t xfer_cfg_i3c1_tx_dma;
   }
 
   /* Configure the RX DMA for 1-byte transfers (FIFO threshold = 1_8) */
-      if (HAL_DMA_Init(&hLPDMA1_CH1, HAL_LPDMA1_CH1) != HAL_OK)
+
+  /* Configure the LPDMA1_CH1 DMA channel for I3C1 RX */
+  if (HAL_DMA_Init(&hLPDMA1_CH1, HAL_LPDMA1_CH1) != HAL_OK)
   {
     return NULL;
   }
 
-  HAL_RCC_LPDMA1_EnableClock();
-
-hal_dma_direct_xfer_config_t xfer_cfg_i3c1_rx_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_i3c1_rx_dma;
   xfer_cfg_i3c1_rx_dma.request         = HAL_LPDMA1_REQUEST_I3C1_RX;
   xfer_cfg_i3c1_rx_dma.direction       = HAL_DMA_DIRECTION_PERIPH_TO_MEMORY;
   xfer_cfg_i3c1_rx_dma.src_inc         = HAL_DMA_SRC_ADDR_FIXED;
@@ -149,14 +156,14 @@ hal_dma_direct_xfer_config_t xfer_cfg_i3c1_rx_dma;
   }
 
   /* Configure the Transmit Control DMA for 1 word (4 bytes) transfers */
-      if (HAL_DMA_Init(&hLPDMA1_CH2, HAL_LPDMA1_CH2) != HAL_OK)
+
+  /* Configure the LPDMA1_CH2 DMA channel for I3C1 TC */
+  if (HAL_DMA_Init(&hLPDMA1_CH2, HAL_LPDMA1_CH2) != HAL_OK)
   {
     return NULL;
   }
 
-  HAL_RCC_LPDMA1_EnableClock();
-
-hal_dma_direct_xfer_config_t xfer_cfg_i3c1_tc_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_i3c1_tc_dma;
   xfer_cfg_i3c1_tc_dma.request         = HAL_LPDMA1_REQUEST_I3C1_TC;
   xfer_cfg_i3c1_tc_dma.direction       = HAL_DMA_DIRECTION_MEMORY_TO_PERIPH;
   xfer_cfg_i3c1_tc_dma.src_inc         = HAL_DMA_SRC_ADDR_INCREMENTED;
@@ -206,7 +213,7 @@ void mx_i3c1_deinit(void)
   HAL_RCC_I3C1_DisableClock();
 
   /* De-initialize all GPIOB pins associated with I3C1 */
-  HAL_GPIO_DeInit(HAL_GPIOB, PB6_PIN | PB7_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOB, HAL_GPIO_PIN_6 | HAL_GPIO_PIN_7);
 
   /* De-initialize the DMA channel */
   HAL_DMA_DeInit(&hLPDMA1_CH0);

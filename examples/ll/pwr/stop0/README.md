@@ -2,7 +2,7 @@
 
 # __Example: *ll_pwr_stop0*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -94,54 +94,100 @@ Measurement procedure:
 - Wait until the LED turns off to ensure that the system enters low power mode.
 - Start the measurement.
 
+**Note**: Typical power-consumption measurements are provided only for **NUCLEO boards**. **Discovery** and **Evaluation** boards include external circuitry that contributes to the overall current consumption. Consequently, measurements taken on these boards are not representative of the typical MCU consumption specified in the datasheet.
+
 <details>
   <summary>On STM32C5 series.</summary>
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
-  |  MCU pin  |  Signal name  |  User Label              |
-  |:---------:|:-------------:|:------------------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN                |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT               |
-  |    PA5    |     GPIO      | MX_STATUS_LED            |
-  |   PC13    |     GPIO      | MX_EXTIX_EXTI_LINE       |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC13    |     GPIO      |       -       |
 
   |       Mode      | Typical consumption |
   |:---------------:|:-------------------:|
   |    Stop0 Mode   |       162 uA        |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
-  |  MCU pin  |  Signal name  |  User Label              |
-  |:---------:|:-------------:|:------------------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN                |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT               |
-  |    PA5    |     GPIO      | MX_STATUS_LED            |
-  |   PC13    |     GPIO      | MX_EXTIX_EXTI_LINE       |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC13    |     GPIO      |       -       |
 
   |       Mode      | Typical consumption |
   |:---------------:|:-------------------:|
   |    Stop0 Mode   |       160 uA        |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
-  |  MCU pin  |  Signal name  |  User Label              |
-  |:---------:|:-------------:|:------------------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN                |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT               |
-  |    PA5    |     GPIO      | MX_STATUS_LED            |
-  |   PC13    |     GPIO      | MX_EXTIX_EXTI_LINE       |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC13    |     GPIO      |       -       |
 
   |       Mode      | Typical consumption |
   |:---------------:|:-------------------:|
   |    Stop0 Mode   |       215 uA        |
 
   </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC13    |     GPIO      |       -       |
+
+  |       Mode      | Measured consumption |
+  |:---------------:|:--------------------:|
+  |   Stop0 Mode    |        214 uA        |
+
+(*) Typical consumptions are not yet available
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC13    |     GPIO      |       -       |
+  |   PG14    |     GPIO      |       -       |
+  |   PG15    |     GPIO      |       -       |
+
+  **Note:** PG14 and PG15 are configured in analog mode as a workaround for the limitation described in section 2.3.1, "Leakage may occur if PG14 and PG15 are not properly configured", of the *STM32C5P1xx/5Q1xx Device Errata
+Sheet*. This configuration is required to achieve the typical consumption on NUCLEO-C5Q1ZG.
+
+  |       Mode      | Measured consumption |
+  |:---------------:|:--------------------:|
+  |   Stop0 Mode    |        331 uA        |
+
+(*) Typical consumptions are not yet available
+
+  </details>
 </details>
+
 
 
 ## __4. Troubleshooting__
@@ -173,7 +219,7 @@ __Pins in analog mode__: The lowest power consumption for GPIO pins is achieved 
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-[Application Note 4991](https://www.st.com/resource/en/application_note/an4991-how-to-wake-up-an-stm32xx-series-microcontroller-from-lowpower-mode-with-the-usart-or-the-lpuart-stmicroelectronics.pdf): How to wake up an STM32 microcontroller from low-power mode with the USART or the LPUART
+[Application Note 4991](https://www.st.com/resource/en/application_note/an4991-how-to-wake-up-an-stm32-microcontroller-from-low-power-mode-with-the-usart-or-the-lpuart.pdf): How to wake up an STM32 microcontroller from low-power mode with the USART or the LPUART
 
 [Getting Started with PWR](https://wiki.st.com/stm32mcu/wiki/Getting_started_with_PWR): This article explains low-power modes, and provides code examples.
 

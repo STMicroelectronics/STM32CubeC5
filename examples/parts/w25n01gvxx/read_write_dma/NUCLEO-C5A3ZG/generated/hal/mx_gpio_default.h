@@ -33,7 +33,7 @@ extern "C" {
 /* Exported defines for gpio_default in HAL layer                             */
 /******************************************************************************/
 
-/* Primary aliases for GPIO PB5 pin */
+/* GPIO pin aliases for PB5 */
 #define PB5_PORT                                        HAL_GPIOB
 #define PB5_PIN                                         HAL_GPIO_PIN_5
 #define PB5_INIT_STATE                                  HAL_GPIO_PIN_SET

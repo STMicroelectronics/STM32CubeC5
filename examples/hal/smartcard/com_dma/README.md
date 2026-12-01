@@ -2,7 +2,7 @@
 
 # __Example: *hal_smartcard_com_dma*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -139,11 +139,11 @@ This section describes the exact hardware configurations of your project.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
-  |    PA8    |   USART1_CK   |      PA8      |
-  |    PA6    |   USART1_TX   |      PA6      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PA6    |   USART1_TX   |       -       |
+  |    PA8    |   USART1_CK   |       -       |
   |    PA0    |     GPIO      |       -       |
   |    PA4    |     GPIO      |       -       |
   |    PB0    |     GPIO      |       -       |
@@ -157,11 +157,11 @@ This section describes the exact hardware configurations of your project.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
-  |    PA8    |   USART1_CK   |      PA8      |
-  |    PA6    |   USART1_TX   |      PA6      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PA6    |   USART1_TX   |       -       |
+  |    PA8    |   USART1_CK   |       -       |
   |    PA0    |     GPIO      |       -       |
   |    PA4    |     GPIO      |       -       |
   |    PB0    |     GPIO      |       -       |
@@ -175,18 +175,56 @@ This section describes the exact hardware configurations of your project.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
-  |    PA8    |   USART1_CK   |      PA8      |
-  |    PA6    |   USART1_TX   |      PA6      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PA6    |   USART1_TX   |       -       |
+  |    PA8    |   USART1_CK   |       -       |
   |    PA4    |     GPIO      |       -       |
   |    PB0    |     GPIO      |       -       |
   |   PE13    |     GPIO      |       -       |
   |    PH4    |     GPIO      |       -       |
 
   </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PA6    |   USART1_TX   |       -       |
+  |    PA8    |   USART1_CK   |       -       |
+  |    PA0    |     GPIO      |       -       |
+  |    PA4    |     GPIO      |       -       |
+  |    PB0    |     GPIO      |       -       |
+  |    PC1    |     GPIO      |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PA6    |   USART1_TX   |       -       |
+  |    PA8    |   USART1_CK   |       -       |
+  |    PA0    |     GPIO      |       -       |
+  |    PA4    |     GPIO      |       -       |
+  |    PB0    |     GPIO      |       -       |
+  |    PC1    |     GPIO      |       -       |
+
+  </details>
 </details>
+
+
 
 
 ## __4. Troubleshooting__
@@ -208,7 +246,7 @@ __Cache coherency__: Take care of cache coherency issue. When cache memory is en
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-- You can find the application note AN2598 related to the SMARTCARD MANUAL on the [AN2598](https://www.st.com/resource/en/application_note/an2598-smartcard-interface-with-stm32f10x-and-stm32l1xx-microcontrollers-stmicroelectronics.pdf) website if you want to go further on some technical details of the SMARTCARD interface.
+- You can find the application note AN2598 related to the SMARTCARD MANUAL on the [AN2598](https://www.st.com/resource/en/application_note/an2598-smartcard-interface-with-stm32f10x-and-stm32l1xx-microcontrollers.pdf) website if you want to go further on some technical details of the SMARTCARD interface.
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.
 

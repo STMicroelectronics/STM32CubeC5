@@ -35,14 +35,6 @@ extern "C" {
 #define MX_TIM_1X_CHANNEL  LL_TIM_CHANNEL_CH1
 #define MX_TIM_1XN_CHANNEL  LL_TIM_CHANNEL_CH1N
 
-/** Primary aliases for TIM1_CH1 pin */
-#define PA8_PORT                              GPIOA
-#define PA8_PIN                               LL_GPIO_PIN_8
-
-/** Primary aliases for TIM1_CH1N pin */
-#define PA7_PORT                              GPIOA
-#define PA7_PIN                               LL_GPIO_PIN_7
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

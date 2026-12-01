@@ -30,17 +30,11 @@ extern "C" {
 /* Exported constants --------------------------------------------------------*/
 #define USE_USART2
 
-/** Primary aliases for USART2_CK pin */
-#define PC12_PORT                             GPIOC
-#define PC12_PIN                              LL_GPIO_PIN_12
+/* USART2 TX / LPDMA1_CH0 DMA channel aliases */
+#define MX_LPDMAX_CH1Y_CH                     LL_LPDMA1_CH0
 
-/** Primary aliases for USART2_RX pin */
-#define PC11_PORT                             GPIOC
-#define PC11_PIN                              LL_GPIO_PIN_11
-
-/** Primary aliases for USART2_TX pin */
-#define PC10_PORT                             GPIOC
-#define PC10_PIN                              LL_GPIO_PIN_10
+/* USART2 RX / LPDMA1_CH1 DMA channel aliases */
+#define MX_LPDMAX_CH2Y_CH                     LL_LPDMA1_CH1
 
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/

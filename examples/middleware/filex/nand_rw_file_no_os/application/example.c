@@ -30,11 +30,15 @@ app_status_t app_init(void)
 {
   app_status_t return_status = EXEC_STATUS_INIT_OK;
 
+  PRINTF("[INFO] Step 1: Initializing FileX...\n");
+
   /* Initialize the filex system component */
   if (app_filex_init() != 0)
   {
     return_status = EXEC_STATUS_ERROR;
   }
+
+  PRINTF("[INFO] Device initialization COMPLETED.\n");
   return return_status;
 } /* end app_init */
 
@@ -56,6 +60,7 @@ app_status_t app_process(void)
   */
 app_status_t app_deinit(void)
 {
+  PRINTF("[INFO] Step 6: Deinitializes the XSPI instance\n");
   return EXEC_STATUS_OK;
 
 } /* end app_deinit */

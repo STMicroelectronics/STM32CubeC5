@@ -61,14 +61,6 @@ system_status_t mx_system_init(void)
   }
 
   /*
-    Power section
-  */
-  if (mx_pwr_init() != SYSTEM_OK)
-  {
-    return SYSTEM_POWER_ERROR;
-  }
-
-  /*
     Peripheral init section
   */
 
@@ -85,7 +77,6 @@ system_status_t mx_system_init(void)
 
   return SYSTEM_OK;
 }
-
 /******************************************************************************/
 /*                            Systick Handler                                 */
 /******************************************************************************/

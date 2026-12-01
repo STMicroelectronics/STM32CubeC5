@@ -29,6 +29,10 @@
   */
 #define BUFFER_SIZE (UART_PAYLOAD_SIZE + 1U)
 
+/* @user: The maximum data bus width used by DMA in STM32 devices is 64 bits.
+   Therefore, 8-byte alignment is the minimum recommended alignment for DMA buffers across STM32 devices. */
+#define DMA_ALIGNMENT      (8U)
+
 /* Private variables ---------------------------------------------------------*/
 volatile uint8_t TxTransferComplete; /* Set to 1 if the transmit sequence is correctly completed    */
 volatile uint8_t RxTransferComplete; /* Set to 1 if the receive sequence is correctly completed     */
@@ -37,6 +41,7 @@ volatile uint8_t TransferError;      /* Set to 1 if a transmission or a receptio
 #endif /* USE_LL_APP_ERROR */
 
 /* Buffer used for transmission to be sent at the start */
+__attribute__((aligned(DMA_ALIGNMENT)))
 static uint8_t TxStartMessage[] = "\r\n\nDMA-Please use the input line below to send data to the device\n\r\
 [input]<<";
 
@@ -47,7 +52,7 @@ static uint8_t TxStartMessage[] = "\r\n\nDMA-Please use the input line below to 
   * - Buffer aligned for DMA constraints. As DMA is configured for bytes transfer, byte-alignment is required.
   * This is always ensured but the aligned(1) directive is harmless
   */
-__attribute__((section(".non_cacheable_variables"), aligned(1)))
+__attribute__((section("non_cacheable_area"), aligned(DMA_ALIGNMENT)))
 uint8_t DataBuffer[BUFFER_SIZE] = {0U};
 
 /* Private functions prototype -----------------------------------------------*/

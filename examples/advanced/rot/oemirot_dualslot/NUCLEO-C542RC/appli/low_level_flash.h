@@ -28,6 +28,7 @@ extern "C" {
 #include "Driver_Flash.h"
 
 /* Exported macros -----------------------------------------------------------*/
+/* Exported functions ------------------------------------------------------- */
 /* Exported constants --------------------------------------------------------*/
 #define FLASH_PROGRAM_UNIT        (4*sizeof(uint32_t))
 

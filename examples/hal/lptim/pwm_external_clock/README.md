@@ -2,7 +2,7 @@
 
 # __Example: *hal_lptim_pwm_external_clock*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -101,6 +101,8 @@ NOTE: An external clock must be provided on the input pin of the LPTIM.
 
 This section describes the exact hardware configurations of your project.
 
+
+
 <details>
   <summary>On STM32C5 series.</summary>
   <details>
@@ -109,37 +111,44 @@ This section describes the exact hardware configurations of your project.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA1    |  LPTIM1_IN1   |      PA1      |
-  |    PB4    |  LPTIM1_CH2   |      PB4      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB4    |  LPTIM1_CH2   |       -       |
+  |    PA1    |  LPTIM1_IN1   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA1    |  LPTIM1_IN1   |      PA1      |
-  |    PB4    |  LPTIM1_CH2   |      PB4      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB4    |  LPTIM1_CH2   |       -       |
+  |    PA1    |  LPTIM1_IN1   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |   PB10    |  LPTIM1_IN1   |     PB10      |
-  |    PB4    |  LPTIM1_CH2   |      PB4      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB4    |  LPTIM1_CH2   |       -       |
+  |   PB10    |  LPTIM1_IN1   |       -       |
 
   </details>
 </details>
+
+
+
+
+
 
 ## __4. Troubleshooting__
 
@@ -156,7 +165,7 @@ __Systick interruption__: Any peripheral interrupt occurring when the AHB/APB cl
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-- The application note [AN4865](https://www.st.com/resource/en/application_note/an4865-lowpower-timer-lptim-applicative-use-cases-on-stm32-mcus-and-mpus-stmicroelectronics.pdf) shows some use cases for the LPTIM peripheral.
+- The application note [AN4865](https://www.st.com/resource/en/application_note/an4865-how-to-use-low-power-timer-lptim-on-stm32-mcus-and-mpus.pdf) shows some use cases for the LPTIM peripheral.
 
 You can also refer to this other example:
 

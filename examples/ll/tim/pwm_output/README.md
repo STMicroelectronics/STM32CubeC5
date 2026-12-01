@@ -2,7 +2,7 @@
 
 # __Example: *ll_tim_pwm_output*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -34,9 +34,9 @@ __End of example__: If no error occurs, the PWM signal is generated indefinitely
 The *TIM* is configured as follows:
 
 - The timer channels are configured as PWM generator in up counting PWM mode 1.
-- The timer prescaler is configured to set the timer counter clock to 1 MHz.
+- The timer prescaler is kept as low as possible (0 in this example) to get the best PWM resolution, the timer counter clock (tim_cnt_ck) being therefore equal to the timer input clock (tim_ker_ck).
 - The PWM duty cycle is configured at 50% for channel '1x', 37.5% for channel '2x'.
-- The PWM frequency is configured at 24 kHz.
+- The PWM frequency is configured as close as possible to 24 kHz.
 
 Note that the timer configuration depends on the timer peripheral input clock, which is derived from the system clock tree.
 So, it is required to define the system clock configuration and to determine the timer input clock before defining the timer configuration.
@@ -66,31 +66,30 @@ The PWM duty cycle, expressed as a percentage, is calculated as the ratio of the
 
   <summary>Numerical calculations</summary>
 
-  The timer's counter clock is set to 1MHz (see prescaler computation in section [Hardware environment and setup](#3-hardware-environment-and-setup)).
+  The timer's counter clock (tim_cnt_ck) is equal to the timer's input clock (tim_ker_ck) since the prescaler is set to 0 (see prescaler computation in section [Hardware environment and setup](#3-hardware-environment-and-setup)).
 
-  To set a PWM output frequency to 24kHz with a 1MHz timer counter clock:
+  For instance, on the STM32C5 series, tim_cnt_ck is 144MHz.
 
-    ARR = (1 MHz / 24 kHz) - 1
-    ARR = (1000000 / 24000) - 1 = 40.66
-    ARR = 40 (integer rounded down to fit into the register)
+  To set a PWM output frequency to 24kHz with a 144MHz timer counter clock:
+
+    ARR = (144 MHz / 24 kHz) - 1
+    ARR = (144000000 / 24000) - 1 = 5999
+
+  Here, the division is exact, so the configured PWM output frequency is exactly 24 kHz.
 
    To set the channel 1x's PWM duty cycle to 50%:
 
-    CCRy = (50 / 100) * 41 = 20.5
-    CCRy = 20 (integer rounded down to fit into the register)
+    CCRy = (50 / 100) * 6000 = 3000
 
    To set the channel 2x's PWM duty cycle to 37.5%:
 
-    CCRz = (37.5 / 100) * 41 = 15.375
-    CCRz = 15 (integer rounded down to fit into the register)
+    CCRz = (37.5 / 100) * 6000 = 2250
 
-  > **_NOTE:_** Registers like CCR (Capture Compare Register) and ARR (Auto-Reload Register) are of integer type. In all calculations, the result is truncated. Therefore, the theoretical period and duty cycle must be recalculated using the actual ARR and CCR values.
+  Both CCR values are exact integers, so both duty cycles are reached exactly.
 
-If we recalculate them with this configuration:
+  > **_NOTE:_** Registers like CCR (Capture Compare Register) and ARR (Auto-Reload Register) are of integer type. When the computed ARR or CCR value is not an integer, it must be rounded, which introduces an error on the actual PWM frequency and/or duty cycle. Choosing the lowest possible prescaler maximizes the number of tim_cnt_ck cycles per PWM period (ARR + 1), which reduces this rounding error and improves the achievable resolution.
 
-- The PWM output frequency is _1MHz / 41 = 24,39 kHz_
-- The channel '1x' PWM output duty cycle is _20 / 41 = 48.78%_
-- The channel '2x' PWM output duty cycle is _15 / 41 = 36.58%_
+  On MCUs whose timer input clock does not divide 24kHz exactly (e.g. STM32G5 series, at 280MHz), the ARR value closest to the ideal period is selected, so that both the resulting frequency and, when possible, the requested duty cycles remain reachable with an exact CCR value (see the board-specific configuration in section [Hardware environment and setup](#3-hardware-environment-and-setup)).
 
 </details>
 
@@ -100,7 +99,16 @@ If we recalculate them with this configuration:
   - __Timer Output Channel__: In PWM mode 1, the timer output channel is active when the timer counter register is strictly lower than CCR. Otherwise, it is inactive.
   - __Prescaler__: The prescaler value (N) ranges from 0 to 65535, and the clock frequency (tim_ker_ck) is divided by N + 1.
 
-#### __2.1.2. PWM frequency and duty cycles limits:__
+#### __2.1.2. Resolution guideline:__
+
+The timer resolution is the counter tick period: tick = (prescaler + 1) / tim_ker_ck.
+
+- The lower the prescaler, the smaller the tick period and the higher the timing resolution.
+- A lower prescaler therefore gives a higher period value (ARR) for the same update frequency, hence a finer duty cycle granularity.
+- The prescaler is used to keep the period value within the counter range supported by the instance.
+- Use it only when the computed period exceeds the maximum counter value, depending on whether the timer uses a 16-bit or 32-bit counter.
+
+#### __2.1.3. PWM frequency and duty cycles limits:__
 
 The frequencies and duty cycles values mentioned below are theoretical.
 These values might be slightly different depending on variations in the root source clock (HSI/HSE, etc.).
@@ -169,8 +177,8 @@ The PWM signals generated by the timer channels can be displayed by connecting a
 
   Timer's counter clock configuration with prescalers and APB prescalers set to 1:
 
-  - The AHB clock (HCLK) and system core clock are set to system clock (SYSCLK).
-  - The timer's internal input clock (tim_ker_ck) is set to its respective APB clock (PCLK).
+    - The AHB clock (HCLK) and system core clock are set to system clock (SYSCLK).
+    - The timer's internal input clock (tim_ker_ck) is set to its respective APB clock (PCLK).
 
       tim_ker_ck = PCLK = HCLK = SYSCLK (system clock)
 
@@ -179,7 +187,7 @@ The PWM signals generated by the timer channels can be displayed by connecting a
   To obtain the timer's counter clock frequency (tim_cnt_ck), the timer prescaler register (TIM_PSC) is computed as follows:
 
       TIM_PSC = (HCLK / tim_cnt_ck ) - 1
-<!--
+    <!--
 @startuml
 @startditaa{doc/stm32c5_peripherals_clocks.png}
  +---------+
@@ -208,12 +216,14 @@ The PWM signals generated by the timer channels can be displayed by connecting a
 
 In this configuration:
 
-- The HCLK is set to 144MHz.
-- The timer counter clock is set to 1 MHz.
+  - The HCLK is set to 144MHz.
+  - The timer prescaler is set to 0, so the timer counter clock (tim_cnt_ck) is equal to tim_ker_ck = 144 MHz.
 
-To obtain a timer counter clock at 1MHz with the APB prescaler set to 1 and the HCLK set to 144MHz, the timer prescaler must be:
+With tim_cnt_ck = 144 MHz, the period register giving the closest frequency to 24kHz is:
 
-      timer_prescaler = (144 MHz / 1 MHz) - 1 = 143
+  ARR = (144 MHz / 24 kHz) - 1 = 5999
+
+Since 144 MHz is an exact multiple of 24 kHz, the PWM output frequency is exactly 24 kHz, and the 50% / 37.5% duty cycles are reached with exact CCR values (see section [PWM frequency and duty cycles configuration](#211-pwm-frequency-and-duty-cycles-configuration)).
 
   </details>
 
@@ -222,16 +232,16 @@ To obtain a timer counter clock at 1MHz with the APB prescaler set to 1 and the 
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA8    |   TIM1_CH1    |      PA8      |
-  |    PA9    |   TIM1_CH2    |      PA9      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA9    |   TIM1_CH2    |       -       |
+  |    PA8    |   TIM1_CH1    |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   The selected timer is TIM1, with:
 
-  - TIM1_CH1 for channel '1x'
-  - TIM1_CH2 for channel '2x'
+    - TIM1_CH1 for channel '1x'
+    - TIM1_CH2 for channel '2x'
 
   </details>
 
@@ -240,16 +250,16 @@ To obtain a timer counter clock at 1MHz with the APB prescaler set to 1 and the 
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA8    |   TIM1_CH1    |      PA8      |
-  |    PA9    |   TIM1_CH2    |      PA9      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA9    |   TIM1_CH2    |       -       |
+  |    PA8    |   TIM1_CH1    |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   The selected timer is TIM1, with:
 
-  - TIM1_CH1 for channel '1x'
-  - TIM1_CH2 for channel '2x'
+    - TIM1_CH1 for channel '1x'
+    - TIM1_CH2 for channel '2x'
 
   </details>
 
@@ -258,18 +268,61 @@ To obtain a timer counter clock at 1MHz with the APB prescaler set to 1 and the 
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA8    |   TIM1_CH1    |      PA8      |
-  |    PA9    |   TIM1_CH2    |      PA9      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA9    |   TIM1_CH2    |       -       |
+  |    PA8    |   TIM1_CH1    |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   The selected timer is TIM1, with:
 
-  - TIM1_CH1 for channel '1x'
-  - TIM1_CH2 for channel '2x'
+    - TIM1_CH1 for channel '1x'
+    - TIM1_CH2 for channel '2x'
 
   </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB4    |   TIM8_CH2    |       -       |
+  |    PC6    |   TIM8_CH1    |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  For this board, HCLK is 200 MHz, leading to get:
+
+    ARR = (200 MHz / 24 kHz) - 1 = 8332.33
+    ARR = 8332 (closest integer value)
+
+  The resulting PWM output frequency is _200 MHz / 8333 = 24.00096 kHz_.
+  The 50% and 37.5% duty cycles use the closest integer CCR values, 4167 and 3125.
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB4    |   TIM8_CH2    |       -       |
+  |    PC6    |   TIM8_CH1    |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  For this board, HCLK is 200 MHz, leading to get:
+
+    ARR = (200 MHz / 24 kHz) - 1 = 8332.33
+    ARR = 8335 (closest integer value, chosen as a multiple of 8 so the CCR values are exact)
+
+  This gives an actual PWM output frequency of _200 MHz / 8336 = 23.99 kHz_.
+
+  </details>
+</details>
+
 </details>
 
 
@@ -292,9 +345,9 @@ You can also refer to this other example:
 
 - hal_tim_pwm_output: same example in HAL.
 
-This [General-purpose timer cookbook for STM32 microcontrollers (ref. AN4776)](https://www.st.com/content/ccc/resource/technical/document/application_note/group0/91/01/84/3f/7c/67/41/3f/DM00236305/files/DM00236305.pdf/jcr:content/translations/en.DM00236305.pdf) provides a simple and clear description of the basic features and operating modes of the STM32 general-purpose timer peripherals.
+This [General-purpose timer cookbook for STM32 microcontrollers (ref. AN4776)](https://www.st.com/resource/en/application_note/an4776-how-to-use-general-purpose-timer-peripheral-on-stm32-mcus.pdf) provides a simple and clear description of the basic features and operating modes of the STM32 general-purpose timer peripherals.
 
-This [STM32 cross-series timer overview (ref. AN4013)](https://www.st.com/content/ccc/resource/technical/document/application_note/54/0f/67/eb/47/34/45/40/DM00042534.pdf/files/DM00042534.pdf/jcr:content/translations/en.DM00042534.pdf) presents an overview of the timer peripherals for the STM32 product series.
+This [STM32 cross-series timer overview (ref. AN4013)](https://www.st.com/resource/en/application_note/an4013-introduction-to-timers-for-stm32-mcus.pdf) presents an overview of the timer peripherals for the STM32 product series.
 
 More information about the STM32Cube Drivers can be found in the drivers' user manual of the STM32 series you are using.
 

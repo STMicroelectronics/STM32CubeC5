@@ -29,10 +29,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 
-#define MX_EXAMPLE_LPTIM_IRQN       LPTIM1_IRQn
-#define MX_EXAMPLE_LPTIM_IRQHANDLER LPTIM1_IRQHandler
-#define MYLPTIM_1_IRQN       MX_EXAMPLE_LPTIM_IRQN
-#define MYLPTIM_1_IRQHANDLER MX_EXAMPLE_LPTIM_IRQHANDLER
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

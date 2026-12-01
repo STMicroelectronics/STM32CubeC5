@@ -2,7 +2,7 @@
 
 # __Example: *stcryptolib_cipher_chachapoly*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube Firmware package.")
 
@@ -22,21 +22,17 @@ __Initialization phase__: At main program start, the `mx_system_init()` function
  At the beginning of the `main()` function, the `mx_system_init()` function is called to reset all the peripherals,
  the Flash interface, the system clock, and the systick.
 
-   __Step 1__: Initialization phase
+   __Step 1__: Demonstrates encryption and decryption of a known ciphertext using the Chacha20-Poly1305 algorithm in the single API call method.
+        Step 1.1: Encrypts and verifies directly a plainText and tag using the single call method,
+        Step 1.2: Decrypts and verifies directly a ciphertext and tag using the single call method.
 
-    Initialization of: Basic stdio, instruction cache (2-ways set associative cache) and STM32 Cryptographic library.
+   __Step 2__: Demonstrates encryption and decryption of a known ciphertext using the Chacha20-Poly1305 algorithm in the multiple API calls method.
+        Step 2.1: Creates the PSA keys,
+        Step 2.2: Encrypts and verifies directly a plainText and tag using the multiple API calls method,
+        Step 2.3: Set the decryption context for Chacha20-Poly1305 algorithm COMPLETED,
+        Step 2.4: Decrypts and verifies directly a ciphertext and tag using the multiple API calls method.
 
-   __Step 2__: Demonstrates encryption and decryption of a known ciphertext using the Chacha20-Poly1305 algorithm in the single API call method.
-        Step 2.1: Encrypts and verifies directly a plainText and tag using the single call method,
-        Step 2.2: Decrypts and verifies directly a ciphertext and tag using the single call method.
-
-   __Step 3__: Demonstrates encryption and decryption of a known ciphertext using the Chacha20-Poly1305 algorithm in the multiple API calls method.
-        Step 3.1: Creates the PSA keys,
-        Step 3.2: Encrypts and verifies directly a plainText and tag using the multiple API calls method,
-        Step 3.3: Set the decryption context for Chacha20-Poly1305 algorithm COMPLETED,
-        Step 3.4: Decrypts and verifies directly a ciphertext and tag using the multiple API calls method.
-
- - __End of example__: Deinitializes STM32 Cryptographic library before leaving the scenario.
+ - __End of example__
 
 In case of successful operations:
 
@@ -45,14 +41,12 @@ In case of successful operations:
 - If you enable `USE_TRACE`, you can follow these execution steps in the terminal logs:
 
 ```text
-[INFO] Step 1: ICACHE and STM32 Cryptographic library initialization COMPLETED.
-[INFO] Step 2.1: Encryption and verification of a known plainText COMPLETED.
-[INFO] Step 2.2: Decryption and verification of a known ciphertext COMPLETED.
-[INFO] Step 3.1: Set the encryption context for Chacha20-Poly1305 algorithm COMPLETED.
-[INFO] Step 3.2: Encryption and verification using multiple API calls method COMPLETED.
-[INFO] Step 3.3: Set the decryption context for Chacha20-Poly1305 algorithm COMPLETED.
-[INFO] Step 3.4: Decryption and verification using multiple API calls method COMPLETED..
-[INFO] Step 4: STM32 Cryptographic library deinitialization COMPLETED.
+[INFO] Step 1.1: Encryption and verification of a known plainText COMPLETED.
+[INFO] Step 1.2: Decryption and verification of a known ciphertext COMPLETED.
+[INFO] Step 2.1: Set the encryption context for Chacha20-Poly1305 algorithm COMPLETED.
+[INFO] Step 2.2: Encryption and verification using multiple API calls method COMPLETED.
+[INFO] Step 2.3: Set the decryption context for Chacha20-Poly1305 algorithm COMPLETED.
+[INFO] Step 2.4: Decryption and verification using multiple API calls method COMPLETED..
 ```
 
 
@@ -77,34 +71,64 @@ No generic hardware dependencies for this example.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
 </details>
+
+
+
+
 
 ## __4. Troubleshooting__
 

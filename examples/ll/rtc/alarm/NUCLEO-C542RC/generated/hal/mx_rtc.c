@@ -63,20 +63,13 @@ system_status_t mx_rtc_init(void)
   }
 
   /* Configure mode and RTC prescalers */
-  uint32_t asynchronous_prescaler = 127 - 1;
-  uint32_t synchronous_prescaler = 255 - 1;
-  LL_RTC_SetPrescalers(asynchronous_prescaler, synchronous_prescaler);
-  LL_RTC_SetBinaryMode(LL_RTC_BINARY_NONE);
+  LL_RTC_SetPrescalers(127U - 1U, 255U - 1U);
+  /* LL_RTC_SetBinaryMode(LL_RTC_BINARY_NONE); */ /* Configuration matches register reset state at startup. */
 
   /* Configure calendar */
-  uint32_t calendar_date = 0x7U;
-  uint32_t calendar_hours = 0x2U;
-  uint32_t calendar_minutes = 0x20U;
-  uint32_t calendar_seconds = 0x0U;
-
-  LL_RTC_SetHourFormatAndShadowRegBypass(LL_RTC_HOUR_FORMAT_24HOUR, LL_RTC_SHADOW_REG_KEEP);
-  LL_RTC_DATE_Config(LL_RTC_WEEKDAY_MONDAY, calendar_date, LL_RTC_MONTH_DECEMBER, 0x20);
-  LL_RTC_TIME_Config(LL_RTC_TIME_FORMAT_AM_24H, calendar_hours, calendar_minutes, calendar_seconds);
+  /* LL_RTC_SetHourFormatAndShadowRegBypass(LL_RTC_HOUR_FORMAT_24HOUR, LL_RTC_SHADOW_REG_KEEP); */ /* Configuration matches register reset state at startup. */
+  LL_RTC_DATE_Config(LL_RTC_WEEKDAY_MONDAY, 0x7U, LL_RTC_MONTH_DECEMBER, 0x20U);
+  LL_RTC_TIME_Config(LL_RTC_TIME_FORMAT_AM_24H, 0x2U, 0x20U, 0x0U);
 
   /* Exit init mode */
   timeout = 1000;
@@ -99,19 +92,11 @@ system_status_t mx_rtc_init(void)
   }
 
   /* Configure alarm A */
-  LL_RTC_ALM_SetBinAutoClr(LL_RTC_ALARM_A, LL_RTC_ALMA_SUBSECONDBIN_AUTOCLR_NO);
-  LL_RTC_ALM_SetFlagAutoClr(LL_RTC_ALARM_A, LL_RTC_ALM_AUTOCLR_NO);
+  /* LL_RTC_ALM_SetBinAutoClr(LL_RTC_ALARM_A, LL_RTC_ALMA_SUBSECONDBIN_AUTOCLR_NO); */ /* Configuration matches register reset state at startup. */
+  /* LL_RTC_ALM_SetFlagAutoClr(LL_RTC_ALARM_A, LL_RTC_ALM_AUTOCLR_NO); */ /* Configuration matches register reset state at startup. */
 
-  uint32_t alarm_a_hours = 0x2U;
-  uint32_t alarm_a_minutes = 0x20U;
-  uint32_t alarm_a_seconds = 0x30U;
-  uint32_t alarm_a_mask = LL_RTC_ALMA_MASK_NONE;
-
-  uint32_t alarm_a_subseconds = 0U;
-  uint32_t alarm_a_mask_subseconds = 0U;
-
-  LL_RTC_ALM_SetConfigDateTime(LL_RTC_ALARM_A, alarm_a_mask, LL_RTC_ALMA_DATEWEEKDAYSEL_WEEKDAY, LL_RTC_WEEKDAY_MONDAY, LL_RTC_ALMA_TIME_FORMAT_AM_24H, alarm_a_hours, alarm_a_minutes, alarm_a_seconds);
-  LL_RTC_ALM_SetConfigSubSecond(LL_RTC_ALARM_A, alarm_a_mask_subseconds, alarm_a_subseconds);
+  LL_RTC_ALM_SetConfigDateTime(LL_RTC_ALARM_A, LL_RTC_ALMA_MASK_NONE, LL_RTC_ALMA_DATEWEEKDAYSEL_WEEKDAY, LL_RTC_WEEKDAY_MONDAY, LL_RTC_ALMA_TIME_FORMAT_AM_24H, 0x2U, 0x20U, 0x30U);
+  /* LL_RTC_ALM_SetConfigSubSecond(LL_RTC_ALARM_A, 0U, 0U); */ /* Configuration matches register reset state at startup. */
 
   /* Enable write protection */
   LL_RTC_EnableWriteProtection();

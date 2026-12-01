@@ -1,6 +1,6 @@
 /**
   ******************************************************************************
-  * @file           : mx_levelx_interfaces.c
+  * @file           : mx_levelx_interfaces.h
   * @brief          : header for the mx_levelx_interfaces.c
   ******************************************************************************
   * @attention
@@ -43,7 +43,7 @@ VOID *mx_lx_nor_flash_driver_0_get_ctx(VOID);
 
 #ifdef LX_NOR_ENABLE_OBSOLETE_COUNT_CACHE
 
-#define LX_NOR_FLASH_0_OBSOLETE_COUNT_CACHE_SIZE  (W25Q128J_FLASH_SIZE/W25Q128J_BLOCK_64K)*sizeof(LX_NOR_OBSOLETE_COUNT_CACHE_TYPE) / 4
+#define LX_NOR_FLASH_0_OBSOLETE_COUNT_CACHE_SIZE  (W25Q128J_FLASH_SIZE/W25Q128J_BLOCK_SIZE)*sizeof(LX_NOR_OBSOLETE_COUNT_CACHE_TYPE) / 4
 #else
 #define LX_NOR_FLASH_0_OBSOLETE_COUNT_CACHE_SIZE  0
 

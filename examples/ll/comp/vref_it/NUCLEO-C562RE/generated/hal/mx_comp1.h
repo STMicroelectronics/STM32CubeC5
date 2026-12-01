@@ -30,10 +30,6 @@ extern "C" {
 /* Exported constants --------------------------------------------------------*/
 #define USE_COMP1
 
-/** Primary aliases for COMP1_INP2 pin */
-#define PB0_PORT                              GPIOB
-#define PB0_PIN                               LL_GPIO_PIN_0
-
 /* Exported macro ------------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */
@@ -51,6 +47,11 @@ COMP_TypeDef *mx_comp1_init(void);
   * @brief  De-initialize comp1 instance and return it.
   */
 void mx_comp1_deinit(void);
+
+/******************************************************************************/
+/*          COMP global interrupt is managed directly in user code.           */
+/******************************************************************************/
+/* void COMP1_IRQHandler(void); */
 
 #ifdef __cplusplus
 }

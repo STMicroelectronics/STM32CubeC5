@@ -2,7 +2,7 @@
 
 # __Example: *hal_i2c_two_boards_com_it_controller*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -32,7 +32,7 @@ __Step 5__: waits for one of these I2C interrupts: read transfer complete or tra
 __Step 6__: The controller checks that the sent and received buffers match.
               Returns to __Step2__ indefinitely if no error occurs.
 
-If the data transmit or receive operation fails or the exchanged buffers are different, the controller restarts the communication by sending again the same message. The error_handler() function is called when the maximum number of attempts is reached.
+If the data transmit or receive operation fails or the exchanged buffers are different, the controller restarts the communication by sending again the same message after EXAMPLE_LOOP_DELAY_MS interval. The error_handler() function is called when the maximum number of attempts is reached.
 
 The communication status is reported via the status LED and the variable ExecStatus.
 
@@ -48,6 +48,7 @@ If you enable **`USE_TRACE`**, you can follow these execution steps in the termi
 [INFO] Controller - Tx/Rx Buffers IDENTICAL. Transfer COMPLETED of I2C Two Boards Communication - Message B
 ```
 
+The application loop is triggered at every EXAMPLE_LOOP_DELAY_MS interval allowing frame measurement and debugging when **`USE_TRACE`** is enabled.
 
 The following **message sequence chart** describes the I2C communication between the controller board and the responder board.
 
@@ -136,6 +137,8 @@ This section describes the exact hardware configurations of your project.
 
 
 
+
+
 <details>
   <summary>On STM32C5 series.</summary>
   <details>
@@ -144,40 +147,75 @@ This section describes the exact hardware configurations of your project.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
-  |    PB6    |   I2C1_SCL    |      PB6      |
-  |    PB7    |   I2C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB6    |   I2C1_SCL    |       -       |
+  |    PB7    |   I2C1_SDA    |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
-  |    PB6    |   I2C1_SCL    |      PB6      |
-  |    PB7    |   I2C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB7    |   I2C1_SDA    |       -       |
+  |    PB6    |   I2C1_SCL    |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
-  |    PB6    |   I2C1_SCL    |      PB6      |
-  |    PB7    |   I2C1_SDA    |      PB7      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB6    |   I2C1_SCL    |       -       |
+  |    PB7    |   I2C1_SDA    |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB7    |   I2C1_SDA    |       -       |
+  |    PB6    |   I2C1_SCL    |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PB7    |   I2C1_SDA    |       -       |
+  |    PB6    |   I2C1_SCL    |       -       |
 
   </details>
 </details>
+
+
+
+</details>
+
 
 ## __4. Troubleshooting__
 

@@ -33,7 +33,6 @@ extern "C" {
 #include "mx_icache.h"
 #include "mx_rcc.h"
 #include "mx_usart3.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
   /* *************************************************************
@@ -64,10 +63,6 @@ extern "C" {
                 Aliases to USART3 used in LL
     *********************************************************** */
 #define MX_USARTx  USART3
-
-#define MX_LPDMAX_CH1Y_CH  LL_LPDMA1_CH0
-
-#define MX_LPDMAX_CH2Y_CH  LL_LPDMA1_CH1
 
 /* Exported macros -----------------------------------------------------------*/
 
@@ -141,6 +136,12 @@ extern "C" {
     ICACHE: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_icache_deinit
+    ************************************************************* */
+
+  /* *************************************************************
+    RCC: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_rcc_deinit
     ************************************************************* */
 
   /* ***********************************************************

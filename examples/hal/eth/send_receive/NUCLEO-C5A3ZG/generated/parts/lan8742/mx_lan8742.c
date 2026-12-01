@@ -41,7 +41,7 @@ int32_t lan8742_io_init(lan8742_io_t *pio)
       pio->addr    = LAN8742_0_ETH_ADDRESS;
       /* If the nRST pin is not enabled, set it to an invalid value */
       pio->nrst_pin      = LAN8742_INVALID_PIN;
-      pio->nrst_active_state = 0;
+      pio->nrst_active_state = HAL_GPIO_PIN_RESET;
       pio->it_pin      = LAN8742_INVALID_PIN;
       pio->hexti       = NULL;
       pio->irq_src     = LAN8742_INVALID_IRQ;
@@ -104,6 +104,81 @@ mx_phy_status_t mx_lan8742_deinit(lan8742_obj_t* p_phy)
 }
 
 /**
+  * @brief Configure LAN8742 PHY interrupt sources by MX_PHY_INTERFACE.
+  * @param p_phy       LAN8742 PHY object pointer.
+  * @param it_sources  Interrupt source mask to configure.
+  * @retval MX_PHY_STATUS_OK or MX_PHY_STATUS_ERROR.
+  */
+mx_phy_status_t mx_lan8742_set_it_sources(lan8742_obj_t* p_phy, lan8742_it_sources_t it_sources)
+{
+  mx_phy_status_t phy_status = MX_PHY_STATUS_ERROR;
+  lan8742_status_t status;
+  status = lan8742_set_it_sources(p_phy, it_sources);
+  if(status == LAN8742_STATUS_OK)
+  {
+    phy_status = MX_PHY_STATUS_OK;
+  }
+  return phy_status;
+}
+
+/**
+  * @brief Get configured LAN8742 PHY interrupt sources by MX_PHY_INTERFACE.
+  * @param p_phy         LAN8742 PHY object pointer.
+  * @param p_it_sources  Pointer to the interrupt source mask.
+  * @retval MX_PHY_STATUS_OK or MX_PHY_STATUS_ERROR.
+  */
+mx_phy_status_t mx_lan8742_get_it_sources(lan8742_obj_t* p_phy, lan8742_it_sources_t *p_it_sources)
+{
+  mx_phy_status_t phy_status = MX_PHY_STATUS_ERROR;
+  lan8742_status_t status;
+  status = lan8742_get_it_sources(p_phy, p_it_sources);
+  if(status == LAN8742_STATUS_OK)
+  {
+    phy_status = MX_PHY_STATUS_OK;
+  }
+  return phy_status;
+}
+
+/**
+  * @brief Clear the selected LAN8742 PHY interrupt source flags by MX_PHY_INTERFACE.
+  * @param p_phy       LAN8742 PHY object pointer.
+  * @param it_sources  Interrupt source flags to clear.
+  * @retval MX_PHY_STATUS_OK or MX_PHY_STATUS_ERROR.
+  */
+mx_phy_status_t mx_lan8742_clear_it(lan8742_obj_t* p_phy, lan8742_it_sources_t it_sources)
+{
+  mx_phy_status_t phy_status = MX_PHY_STATUS_ERROR;
+  lan8742_status_t status;
+  status = lan8742_clear_it(p_phy, it_sources);
+  if(status == LAN8742_STATUS_OK)
+  {
+    phy_status = MX_PHY_STATUS_OK;
+  }
+  return phy_status;
+}
+
+#if defined (LAN8742_CALLBACKS) && (LAN8742_CALLBACKS == 1)
+/**
+  * @brief Register a LAN8742 PHY event callback by MX_PHY_INTERFACE.
+  * @param p_phy   LAN8742 PHY object pointer.
+  * @param cb      Event callback function.
+  * @param arg     Optional callback argument.
+  * @retval MX_PHY_STATUS_OK or MX_PHY_STATUS_ERROR.
+  */
+mx_phy_status_t mx_lan8742_register_event_callback(lan8742_obj_t* p_phy, lan8742_callback_t cb, void *arg)
+{
+  mx_phy_status_t phy_status = MX_PHY_STATUS_ERROR;
+  lan8742_status_t status;
+  status = lan8742_register_event_callback(p_phy, cb, arg);
+  if(status == LAN8742_STATUS_OK)
+  {
+    phy_status = MX_PHY_STATUS_OK;
+  }
+  return phy_status;
+}
+#endif /* LAN8742_CALLBACKS */
+
+/**
   * @brief Get the current link mode of the LAN8742 PHY by MX_PHY_INTERFACE.
   * @param p_phy   LAN8742 PHY object pointer.
   * @param p_link  Pointer to link mode structure to fill.
@@ -121,6 +196,34 @@ void mx_lan8742_get_link_mode(lan8742_obj_t* p_phy, mx_phy_link_mode_t *p_link)
     if (lan8742_link_mode.status == LAN8742_LINK_DOWN)
     {
        MX_PHY_LINK_MODE_CLEAR(p_link);
+    }
+    else if (lan8742_link_mode.status == LAN8742_LINK_AUTONEGO_NOTDONE)
+    {
+      p_link->status = MX_PHY_LINK_AUTONEGO_NOTDONE;
+      switch (lan8742_link_mode.speed)
+      {
+        case LAN8742_LINK_SPEED_10:
+          p_link->speed = MX_PHY_LINK_SPEED_10;
+          break;
+        case LAN8742_LINK_SPEED_100:
+          p_link->speed = MX_PHY_LINK_SPEED_100;
+          break;
+        default:
+          p_link->speed = MX_PHY_LINK_SPEED_NONE;
+          break;
+      }
+      switch (lan8742_link_mode.duplex)
+      {
+        case LAN8742_LINK_HALF_DUPLEX:
+          p_link->duplex = MX_PHY_LINK_HALF_DUPLEX;
+          break;
+        case LAN8742_LINK_FULL_DUPLEX:
+          p_link->duplex = MX_PHY_LINK_FULL_DUPLEX;
+          break;
+        default:
+          p_link->duplex = MX_PHY_LINK_DUPLEX_NONE;
+          break;
+      }
     }
     else
     {

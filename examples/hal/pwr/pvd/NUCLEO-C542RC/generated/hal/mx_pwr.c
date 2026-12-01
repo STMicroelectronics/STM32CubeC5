@@ -25,7 +25,7 @@
 static hal_exti_handle_t hEXTI16;
 
 /******************************************************************************/
-/* Exported functions for PWR in HAL layer */
+/* Exported functions for PWR in HAL layer                                    */
 /******************************************************************************/
 
 system_status_t mx_pwr_init(void)
@@ -36,7 +36,7 @@ system_status_t mx_pwr_init(void)
   /* Enable PVD */
   HAL_PWR_EnableProgrammableVoltageDetector();
 
-  /* Configure PVD EXTI Line */
+  /* Configure PVD EXTI line */
   hal_exti_config_t exti_config;
 
   /* Initialize the EXTI for line 16 */
@@ -54,7 +54,7 @@ system_status_t mx_pwr_init(void)
 }
 
 /******************************************************************************/
-/* EXTI get handle.                                                           */
+/* EXTI get handle                                                            */
 /******************************************************************************/
 hal_exti_handle_t *mx_pwr_exti16_gethandle(void)
 {
@@ -63,7 +63,7 @@ hal_exti_handle_t *mx_pwr_exti16_gethandle(void)
 
 system_status_t mx_pwr_deinit(void)
 {
-  /* Deinit PVD EXTI Line */
+  /* Deinit PVD EXTI line */
   /* De-initialize the EXTI for line16 */
   HAL_EXTI_DeInit(&hEXTI16);
 
@@ -74,7 +74,7 @@ system_status_t mx_pwr_deinit(void)
 }
 
 /******************************************************************************/
-/**                     Power Voltage Monitor                     **/
+/* Power Voltage Monitor */
 /******************************************************************************/
 void PWR_PVD_IRQHandler(void)
 {

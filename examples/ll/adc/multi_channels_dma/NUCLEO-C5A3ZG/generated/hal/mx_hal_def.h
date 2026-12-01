@@ -33,7 +33,6 @@ extern "C" {
 #include "mx_gpio_default.h"
 #include "mx_icache.h"
 #include "mx_rcc.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
   /* ***********************************************************
@@ -64,8 +63,6 @@ extern "C" {
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for CMSIS instance
     ************************************************************* */
-
-#define MX_LPDMAX_CHY_CH  LL_LPDMA1_CH0
 
 /* Exported macros -----------------------------------------------------------*/
 
@@ -150,6 +147,12 @@ extern "C" {
     ICACHE: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_icache_deinit
+    ************************************************************* */
+
+  /* *************************************************************
+    RCC: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_rcc_deinit
     ************************************************************* */
 
 /* ########################################################### */

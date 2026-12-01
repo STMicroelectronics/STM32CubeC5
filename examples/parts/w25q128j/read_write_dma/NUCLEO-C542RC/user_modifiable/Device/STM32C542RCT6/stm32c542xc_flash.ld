@@ -123,39 +123,6 @@ SECTIONS
     __zero_table_end__ = .;
   } > ROM
 
-  /* Non-cacheable TX buffer: 4 KB at start of RAM */
-  .bss.non_cacheable_tx_buffer (NOLOAD) :
-  {
-    . = ALIGN(32);  /* 32-byte alignment for DMA */
-    __non_cacheable_tx_buffer_start__ = .;
-    *(.bss.non_cacheable_tx_buffer)
-    . = __non_cacheable_tx_buffer_start__ + 0x1000;  /* 4 kB */
-    __non_cacheable_tx_buffer_end__ = .;
-    FILL(0xAA);
-  } > RAM
-
-  /* Non-cacheable RX buffer: 4 KB after TX buffer */
-  .bss.non_cacheable_rx_buffer (NOLOAD) :
-  {
-    . = ALIGN(32);  /* 32-byte alignment for DMA */
-    __non_cacheable_rx_buffer_start__ = .;
-    *(.bss.non_cacheable_rx_buffer)
-    . = __non_cacheable_rx_buffer_start__ + 0x1000;  /* 4 kB */
-    __non_cacheable_rx_buffer_end__ = .;
-    FILL(0xAA);
-  } > RAM
-
-  /* Non-cacheable Part Obj: 256 Bytes after RX buffer */
-  .bss.non_cacheable_part_obj (NOLOAD) :
-  {
-    . = ALIGN(32);  /* 32-byte alignment for DMA */
-    __non_cacheable_part_obj_start__ = .;
-    *(.bss.non_cacheable_part_obj)
-    . = __non_cacheable_part_obj_start__ + 0x100;  /* 256 Bytes */
-    __non_cacheable_part_obj_end__ = .;
-    FILL(0xAA);
-  } > RAM
-
   .data :
   {
     . = ALIGN(8);

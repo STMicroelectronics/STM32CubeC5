@@ -26,8 +26,9 @@
 /* Delay to prevent PRINTF overlap due to the delay needed by the WWDG to generate the window reset */
 #define WWDG_AVOID_OVERLAP_MS 50
 
-#define WWDG_MIN_TIME_VALUE   78
-#define WWDG_MAX_TIME_VALUE   209
+/* Keep a common timeout that stays within the WWDG limit at high PCLK rates. */
+#define WWDG_MIN_TIME_VALUE   40
+#define WWDG_MAX_TIME_VALUE   100
 #define WWDG_EWU_TIME_VALUE   0     /* Early wakeup feature not used */
 
 /* Delay corresponding to the mean of the WWDG timeout and window delays */

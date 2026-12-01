@@ -44,7 +44,11 @@ from helper.exception.rot_exception import handle_rot_exception
 @handle_rot_exception
 def main():
     rot_logger = ROT_Logger('provisioning.log')
-    provisioning = Provisioning(get_ini_path(), rot_logger)
+    provisioning = Provisioning(
+        get_ini_path(),
+        rot_logger,
+        expose_da=False,
+    )
     provisioning.process_args()
 
 

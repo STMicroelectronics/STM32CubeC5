@@ -59,6 +59,16 @@ inline void PWR_EnableRTCDomainWriteProtection(void)
 
 
 /**
+  *  Force and release the RTC domain reset (RTC registers, backup registers and backup SRAM).
+  */
+inline void PWR_ForceRTCDomainReset(void)
+{
+  LL_RCC_ForceRTCDomainReset();
+  LL_RCC_ReleaseRTCDomainReset();
+}
+
+
+/**
   *  Retrieve the value of the backup register.
   *  param:  data_value Data value to be written in backup register.
   *  retval: uint32_t Value of the backup register

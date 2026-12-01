@@ -44,184 +44,65 @@ project:
             - --inline
             - --any_contingency
           Link-CPP:
+            - --map
             - --library_type=microlib
             - --symbols
-            - --map
             - --show_full_path
             - --inline
             - --any_contingency
       for-context:
         - .release_AC6
-    - setup: release_IAR
-      misc:
-        - C:
-            - -Ohz
-            - --debug
-            - --dlib_config DLib_Config_Full.h
-            - --no_wrap_diagnostics
-            - -e
-            - --enable_restrict
-            - --vla
-            - --require_prototypes
-          CPP:
-            - -Ohz
-            - --dlib_config DLib_Config_Full.h
-            - --no_wrap_diagnostics
-            - -e
-            - --enable_restrict
-            - --vla
-            - --require_prototypes
-          Link-C:
-            - --map=$OutDir()$/$Project$.map
-            - --entry Reset_Handler
-            - --inline
-          Link-CPP:
-            - --map=$OutDir()$/$Project$.map
-            - --entry Reset_Handler
-            - --inline
-          for-compiler: IAR
-      for-context:
-        - .release_IAR
-    - setup: release_GCC
-      misc:
-        - ASM:
-            - --specs=nano.specs
-            - --specs=nosys.specs
-          C:
-            - -Os
-            - -fdata-sections
-            - -ffunction-sections
-            - -std=gnu11
-            - -Wall
-            - -fstack-usage
-            - --specs=nano.specs
-            - --specs=nosys.specs
-            - -Werror=implicit-function-declaration
-          CPP:
-            - -Os
-            - -fdata-sections
-            - -ffunction-sections
-            - -fno-cxa-atexit
-            - -fno-rtti
-            - -fno-exceptions
-            - -std=gnu++14
-            - -Wall
-            - -fstack-usage
-            - --specs=nano.specs
-            - --specs=nosys.specs
-            - -Werror=implicit-function-declaration
-          for-compiler: GCC
-          Link-C:
-            - -Wl,-Map=$OutDir()$/$Project$.map
-            - -Wl,--gc-sections
-            - -Wl,--start-group -lc -lm -Wl,--end-group
-            - -static
-            - --specs=nano.specs
-            - --specs=nosys.specs
-          Link-CPP:
-            - -Wl,-Map=$OutDir()$/$Project$.map
-            - -Wl,--gc-sections
-            - -Wl,--start-group -lc -lm -lstdc++ -lsupc++ -Wl,--end-group
-            - -static
-            - --specs=nano.specs
-            - --specs=nosys.specs
-      for-context:
-        - .release_GCC
-    - setup: debug_GCC
-      misc:
-        - ASM:
-            - -g3
-            - --specs=nano.specs
-            - --specs=nosys.specs
-          C:
-            - -g3
-            - -O0
-            - -fdata-sections
-            - -ffunction-sections
-            - -std=gnu11
-            - -Wall
-            - -fstack-usage
-            - --specs=nano.specs
-            - --specs=nosys.specs
-            - -Werror=implicit-function-declaration
-          CPP:
-            - -g3
-            - -O0
-            - -fdata-sections
-            - -ffunction-sections
-            - -fno-cxa-atexit
-            - -fno-rtti
-            - -fno-exceptions
-            - -std=gnu++14
-            - -Wall
-            - -fstack-usage
-            - --specs=nano.specs
-            - --specs=nosys.specs
-            - -Werror=implicit-function-declaration
-          for-compiler: GCC
-          Link-C:
-            - -Wl,-Map=$OutDir()$/$Project$.map
-            - -Wl,--gc-sections
-            - -Wl,--start-group -lc -lm -Wl,--end-group
-            - -static
-            - --specs=nano.specs
-            - --specs=nosys.specs
-          Link-CPP:
-            - -Wl,-Map=$OutDir()$/$Project$.map
-            - -Wl,--gc-sections
-            - -Wl,--start-group -lc -lm -lstdc++ -lsupc++ -Wl,--end-group
-            - -static
-            - --specs=nano.specs
-            - --specs=nosys.specs
-      for-context:
-        - .debug_GCC
   components:
-    - component: STMicroelectronics::CMSIS:CORE
-    - component: STMicroelectronics::CMSIS:DSP&Source
-    - component: STMicroelectronics::Board Part:LED:GPIO
-    - component: STMicroelectronics::Board Part:STM32CubeMX2 Config:LED
-    - component: STMicroelectronics::Device:STM32 HAL:CORDIC
-    - component: STMicroelectronics::Device:STM32 HAL:CORTEX
-    - component: STMicroelectronics::Device:STM32 HAL:Core
-    - component: STMicroelectronics::Device:STM32 HAL:DMA
-    - component: STMicroelectronics::Device:STM32 HAL:EXTI
-    - component: STMicroelectronics::Device:STM32 HAL:FLASH_ITF
-    - component: STMicroelectronics::Device:STM32 HAL:FLASH
-    - component: STMicroelectronics::Device:STM32 HAL:GPIO
-    - component: STMicroelectronics::Device:STM32 HAL:ICACHE
-    - component: STMicroelectronics::Device:STM32 HAL:PWR
-    - component: STMicroelectronics::Device:STM32 HAL:Q
-    - component: STMicroelectronics::Device:STM32 HAL:RCC
-    - component: STMicroelectronics::Device:STM32 HAL:SBS
-    - component: STMicroelectronics::Device:STM32 HAL:UART
-    - component: STMicroelectronics::Device:STM32 LL:CORDIC
-    - component: STMicroelectronics::Device:STM32 LL:BUS
-    - component: STMicroelectronics::Device:STM32 LL:Common
-    - component: STMicroelectronics::Device:STM32 LL:DMA
-    - component: STMicroelectronics::Device:STM32 LL:EXTI
-    - component: STMicroelectronics::Device:STM32 LL:FLASH
-    - component: STMicroelectronics::Device:STM32 LL:GPIO
-    - component: STMicroelectronics::Device:STM32 LL:ICACHE
-    - component: STMicroelectronics::Device:STM32 LL:PWR
-    - component: STMicroelectronics::Device:STM32 LL:RCC
-    - component: STMicroelectronics::Device:STM32 LL:UTILS
-    - component: STMicroelectronics::Device:STM32 LL:SBS
-    - component: STMicroelectronics::Device:STM32 LL:SYSTEM
-    - component: STMicroelectronics::Device:STM32 LL:USART
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:CORDIC
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:CORE
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:GPIO
-    - component: STMicroelectronics::Device:STM32CubeMX2 Codegen:Generated Code
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:ICACHE
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:RCC
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:System
-    - component: STMicroelectronics::Device:STM32CubeMX2 Config:UART
-    - component: STMicroelectronics::Device:Startup
-    - component: STMicroelectronics::Utility:syscalls&Template syscalls
+    - component: STMicroelectronics::Board Part:LED:GPIO@1.0.0
+    - component: STMicroelectronics::Board Part:STM32CubeMX2 Config:LED@1.2.0
+    - component: STMicroelectronics::CMSIS:CORE@6.4.0
+    - component: STMicroelectronics::CMSIS:DSP&Source@1.18.0
+    - component: STMicroelectronics::Device:STM32 HAL:CORDIC@2.1.1
+    - component: STMicroelectronics::Device:STM32 HAL:CORTEX@2.1.0
+    - component: STMicroelectronics::Device:STM32 HAL:Core@2.1.0
+    - component: STMicroelectronics::Device:STM32 HAL:DMA@2.2.0
+    - component: STMicroelectronics::Device:STM32 HAL:FLASH_ITF@2.1.1
+    - component: STMicroelectronics::Device:STM32 HAL:GPIO@2.2.0
+    - component: STMicroelectronics::Device:STM32 HAL:ICACHE@2.1.1
+    - component: STMicroelectronics::Device:STM32 HAL:PWR@2.1.0
+    - component: STMicroelectronics::Device:STM32 HAL:Q@2.0.0
+    - component: STMicroelectronics::Device:STM32 HAL:RCC@2.1.0
+    - component: STMicroelectronics::Device:STM32 HAL:timebases&SYSTICK@2.0.0
+    - component: STMicroelectronics::Device:STM32 LL:BUS@2.1.0
+    - component: STMicroelectronics::Device:STM32 LL:CORDIC@2.0.0
+    - component: STMicroelectronics::Device:STM32 LL:Common@2.0.0
+    - component: STMicroelectronics::Device:STM32 LL:DMA@2.2.0
+    - component: STMicroelectronics::Device:STM32 LL:EXTI@2.2.0
+    - component: STMicroelectronics::Device:STM32 LL:FLASH@2.1.1
+    - component: STMicroelectronics::Device:STM32 LL:GPIO@2.2.0
+    - component: STMicroelectronics::Device:STM32 LL:ICACHE@2.0.0
+    - component: STMicroelectronics::Device:STM32 LL:PWR@2.1.0
+    - component: STMicroelectronics::Device:STM32 LL:RCC@2.1.0
+    - component: STMicroelectronics::Device:STM32 LL:SBS@2.1.0
+    - component: STMicroelectronics::Device:STM32 LL:UTILS@2.0.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Codegen:Generated Code@2.0.1
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:CORDIC@2.1.1
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:CORE@2.2.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX MPU@2.2.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX NVIC@2.1.1
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:GPIO@2.2.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:ICACHE@2.1.1
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.2.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:System@2.2.0
+    - component: STMicroelectronics::Device:Startup@2.2.0
+    - component: STMicroelectronics::Utility:STM32CubeMX2 Config:syscalls@1.0.0
+    - component: STMicroelectronics::Utility:syscalls&Standalone syscalls@1.0.0
+    - component: STMicroelectronics::Utility:sysmem&Standalone sysmem@1.0.0
   groups:
     - files:
-        - file: ../../../application/example.h
         - file: ../../../application/example.c
-        - file: ../../../application/main.h
+          category: source
         - file: ../../../application/main.c
-      group: application
+          category: source
+        - file: ../../../application/example.h
+          category: header
+        - file: ../../../application/main.h
+          category: header
+        - file: ../../../README.md
+          category: doc
+      group: UserCode

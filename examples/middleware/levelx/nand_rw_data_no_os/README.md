@@ -2,7 +2,7 @@
 
 # __Example: *levelx_nand_rw_data_no_os*__
 
-**Example version:** 2.0.0
+**Example version:** 2.0.5
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -97,21 +97,65 @@ This section describes the hardware setup principles that apply to any board.
 This section describes the exact hardware configurations of your project.
 
 <details>
-<summary>On STM32C5 series.</summary>
-<details>
-  <summary>On board NUCLEO-C562RE.</summary>
+  <summary>On STM32C5 series.</summary>
+  <details>
+    <summary>On board NUCLEO-C562RE.</summary>
 
-  | Arduino pin | MCU pin | Signal name     | User Label    |
-  | :---:       | :---:   | :---:           | :---:         |
-  | D13         | PA5     | SPI1_CLK        | -             |
-  | D12         | PA6     | SPI1_MISO       | -             |
-  | D11         | PA7     | SPI1_MOSI       | -             |
-  | D10         | PC9     | SPI1_CS         | -             |
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+  |    PC9    |     GPIO      |      -       |
 
   The W25N01GVXX NAND Flash supports up to 104Mhz. For this example, the SPI1 clock is set to 48Mhz.
 
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+  |    PB5    |     GPIO      |      -       |
+
+  The W25N01GVXX NAND Flash is provided by an Arduino-click Flash-5/Flash-6 shield connected to the Arduino headers. The SPI1 clock is set to 48 MHz.
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+  |    PB5    |     GPIO      |      -       |
+
+  The W25N01GVXX NAND Flash is provided by an Arduino-click Flash-5/Flash-6 shield connected to the Arduino headers. The SPI1 clock is set to 48 MHz.
+
+  </details>
 </details>
-</details>
+
+
+
+
+
+
+
 
 ## __4. Troubleshooting__
 

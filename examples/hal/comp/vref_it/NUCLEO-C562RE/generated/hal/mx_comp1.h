@@ -29,10 +29,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 
-/** Primary aliases for COMP1_INP2 pin */
-#define PB0_PORT                              HAL_GPIOB
-#define PB0_PIN                               HAL_GPIO_PIN_0
-
 /* Exported macro ------------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

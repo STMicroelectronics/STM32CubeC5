@@ -53,7 +53,11 @@ hal_aes_handle_t *mx_aes_init(void)
     return NULL;
   }
 
-  HAL_AES_SetNormalKey(&hAES, HAL_AES_KEY_SIZE_128BIT, AESKey);
+  if (HAL_AES_SetNormalKey(&hAES, HAL_AES_KEY_SIZE_128BIT, AESKey) != HAL_OK)
+  {
+    return NULL;
+  }
+
   /* Enable the interruption for AES */
   HAL_CORTEX_NVIC_SetPriority(AES_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
   HAL_CORTEX_NVIC_EnableIRQ(AES_IRQn);
@@ -84,3 +88,4 @@ void AES_IRQHandler(void)
 {
   HAL_AES_IRQHandler(&hAES);
 }
+

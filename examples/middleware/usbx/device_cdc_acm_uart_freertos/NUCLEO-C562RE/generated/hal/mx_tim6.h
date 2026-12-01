@@ -54,6 +54,11 @@ void mx_tim6_deinit(void);
   */
 hal_tim_handle_t *mx_tim6_gethandle(void);
 
+/******************************************************************************/
+/*                           TIM6 global interrupt                            */
+/******************************************************************************/
+void TIM6_IRQHandler(void);
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

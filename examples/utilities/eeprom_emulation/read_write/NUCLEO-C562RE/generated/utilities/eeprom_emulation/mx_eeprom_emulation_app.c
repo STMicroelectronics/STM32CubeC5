@@ -42,6 +42,9 @@ system_status_t mx_eeprom_emulation_init(void)
   /* Get CRC interface handle */
   mx_ee_object.crc_object = EEPROM_EMULATION_CRC_HANDLE();
 
+  /* The time interface relies on the HAL tick time base and uses no handle */
+  mx_ee_object.time_object = NULL;
+
   /* Initialize EEPROM Emulation */
   if (EE_Init(&mx_ee_object, EE_CONDITIONAL_ERASE) != EE_OK)
   {

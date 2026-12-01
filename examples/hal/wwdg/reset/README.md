@@ -2,7 +2,7 @@
 
 # __Example: *hal_wwdg_reset*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -16,8 +16,9 @@ __Initialization phase__: At main program start, the `mx_system_init()` function
 The application executes the following __example steps__:
 
 __Step 1__: Initializes the WWDG by app_init(). Due to the initialization parameters,
-the value of the WWDG_MAX_TIME_VALUE corresponds to 209 milliseconds and WWDG_MIN_TIME_VALUE corresponds to 78 milliseconds.
-Both values are chosen arbitrarily and the WWDG_MIN_TIME_VALUE should be less or equal than the WWDG_MAX_TIME_VALUE.
+the value of WWDG_MAX_TIME_VALUE is 100 milliseconds and WWDG_MIN_TIME_VALUE is 40 milliseconds.
+The HAL derives the hardware prescaler and reload values from PCLK. The common 100 ms timeout is selected to remain
+within the WWDG limits across the supported boards.
 
 __Step 2__: The WWDG is refreshed inside the window a certain number of times (PROCESS_LOOP_NUMBER).
 
@@ -48,7 +49,8 @@ If you enable `USE_TRACE`, you can follow these execution steps in the terminal 
 > The WWDG_TIMEOUT value is calculated as follows: `WWDG_TIMEOUT = tPCLK x 4096 x 2^WDGTB[2:0] x (T[5:0] + 1)`
 > Consequently, the maximum and minimum values depends on the tPCLK which is the APB clock period.
 
-We want to set the WWDG timeout to be 209ms. So the tPCLK clock should be set accordingly to be sure this value can be reached.
+The example requests a common WWDG timeout of 100 ms. The timeout that can be reached depends on the APB clock (PCLK)
+and the WWDG prescaler, so the requested value must remain below the hardware limit for every supported board.
 
 
 ## __3. Hardware environment and setup__
@@ -62,6 +64,100 @@ The following section provide some explanation on the maximal timeout reachable 
 
 
 
+<details>
+  <summary>On STM32C5 series.</summary>
+  <details>
+    <summary>Common configuration.</summary>
+
+  @startuml
+    @startditaa{doc/stm32c5_peripherals_clocks.png}
+
+             +---------------+        +--------------+
+    SYSCLCK  |  AHB          |  HCLK  |  APBx        |  PCLKx
+  - ----------+  PRESC        +--------+  PRESC       +--------------------------------
+  |  / 1,2,..,512 |        | / 1,2,4,8,16 |          To APBx peripherals
+             +---------------+        +--------------+
+
+    @endditaa
+    @enduml
+    - -&gt;
+      ![clocks](doc/stm32c5_peripherals_clocks.png)
+
+  - The WWDG input clock is set to the APB clock.
+  - The AHB and APB prescalers are set to 1.
+  - tPCLK = HCLK = SYSCLK (system clock)
+
+  Here the system clock is set to 144 MHz, so:
+  - tPCLK = 144 MHz
+
+  With this configuration, we can detuct the maximal value for the WWDG_TIMEOUT:
+
+    WWDG_TIMEOUT_MAX = tPCLK x 4096 x 2^7 * 64 =  1 / 144MHz * 4096 * 128 * 64 = 233,017 ms
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C542RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C562RE.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5A3ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+</details>
+
+</details>
 
 
 ## __4. Troubleshooting__
@@ -88,12 +184,17 @@ __Maximal timeout value__:
 The maximal timeout value for the WWDG depends on the clock used by the counter.
 You might need to adapt this clock to be sure the WWDG handle the specified timeout.
 
+__Debug limitation__:
+Be careful when trying to debug this application. Once the WWDG has started, it cannot be stopped.
+So the watchdog can trigger anytime, especially on the step it is not supposed to.
+Some series support the WWDG_STOP feature in the DBG block, allowing to stop the watchdog.
+
 
 ## __5. See Also__
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-This [application note](https://www.st.com/resource/en/application_note/an5701-stm32cube-mcu-package-examples-for-stm32u5-series-stmicroelectronics.pdf)
+This [application note](https://www.st.com/resource/en/application_note/an5701-introduction-to-stm32cube-mcu-package-examples-for-stm32u5-mcus.pdf)
 explains further this WWDG feature.
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.

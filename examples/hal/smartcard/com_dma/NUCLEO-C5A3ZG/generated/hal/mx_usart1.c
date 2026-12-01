@@ -26,6 +26,7 @@
 /* Exported variables by reference--------------------------------------------*/
 /* Handle for SMARTCARD */
 static hal_smartcard_handle_t hUSART1;
+
 static hal_dma_handle_t hLPDMA1_CH0;
 static hal_dma_handle_t hLPDMA1_CH1;
 /* Exported function definition ----------------------------------------------*/
@@ -53,7 +54,7 @@ hal_smartcard_handle_t *mx_usart1_smartcard_init(void)
   smartcard_config.parity = HAL_SMARTCARD_PARITY_EVEN;
   smartcard_config.nack = HAL_SMARTCARD_NACK_DISABLE;
   smartcard_config.clock_prescaler = HAL_SMARTCARD_CLOCK_PRESC_DIV1;
-  smartcard_config.sclk_prescaler = HAL_SMARTCARD_SCLK_PRESC_DIV24;
+  smartcard_config.sclk_prescaler = HAL_SMARTCARD_SCLK_PRESC_DIV36;
   smartcard_config.clock_output = HAL_SMARTCARD_CLOCK_OUTPUT_ENABLE;
   smartcard_config.clock_polarity = HAL_SMARTCARD_CLOCK_POLARITY_LOW;
   smartcard_config.clock_phase = HAL_SMARTCARD_CLOCK_PHASE_1_EDGE;
@@ -77,30 +78,32 @@ hal_smartcard_handle_t *mx_usart1_smartcard_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA8     ------>   USART1_CK   ------>  PA8
-       PA6     ------>   USART1_TX   ------>  PA6
+       PA6     ------>   USART1_TX
+       PA8     ------>   USART1_CK
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_7;
-  HAL_GPIO_Init(HAL_GPIOA, PA8_PIN | PA6_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_6 | HAL_GPIO_PIN_8, &gpio_config);
 
   /* Enable interrupt */
   HAL_CORTEX_NVIC_SetPriority(USART1_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
   HAL_CORTEX_NVIC_EnableIRQ(USART1_IRQn);
 /* Configure the DMA TX */
-      if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
+
+  /* Configure the LPDMA1_CH0 DMA channel for USART1 TX */
+  if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
   {
     return NULL;
   }
 
   HAL_RCC_LPDMA1_EnableClock();
 
-hal_dma_direct_xfer_config_t xfer_cfg_usart1_tx_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_usart1_tx_dma;
   xfer_cfg_usart1_tx_dma.request         = HAL_LPDMA1_REQUEST_USART1_TX;
   xfer_cfg_usart1_tx_dma.direction       = HAL_DMA_DIRECTION_MEMORY_TO_PERIPH;
   xfer_cfg_usart1_tx_dma.src_inc         = HAL_DMA_SRC_ADDR_INCREMENTED;
@@ -125,14 +128,14 @@ hal_dma_direct_xfer_config_t xfer_cfg_usart1_tx_dma;
   }
 
 /* Configure the DMA RX */
-      if (HAL_DMA_Init(&hLPDMA1_CH1, HAL_LPDMA1_CH1) != HAL_OK)
+
+  /* Configure the LPDMA1_CH1 DMA channel for USART1 RX */
+  if (HAL_DMA_Init(&hLPDMA1_CH1, HAL_LPDMA1_CH1) != HAL_OK)
   {
     return NULL;
   }
 
-  HAL_RCC_LPDMA1_EnableClock();
-
-hal_dma_direct_xfer_config_t xfer_cfg_usart1_rx_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_usart1_rx_dma;
   xfer_cfg_usart1_rx_dma.request         = HAL_LPDMA1_REQUEST_USART1_RX;
   xfer_cfg_usart1_rx_dma.direction       = HAL_DMA_DIRECTION_PERIPH_TO_MEMORY;
   xfer_cfg_usart1_rx_dma.src_inc         = HAL_DMA_SRC_ADDR_FIXED;
@@ -162,7 +165,7 @@ hal_dma_direct_xfer_config_t xfer_cfg_usart1_rx_dma;
 void mx_usart1_smartcard_deinit(void)
 {
   /* De-initialize all GPIOA pins associated with USART1 */
-  HAL_GPIO_DeInit(HAL_GPIOA, PA6_PIN | PA8_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_6 | HAL_GPIO_PIN_8);
 
   /* Disable interrupt */
   HAL_CORTEX_NVIC_DisableIRQ(LPDMA1_CH1_IRQn);

@@ -43,6 +43,11 @@ void TIM_StartInputCaptureChannel_IT(void);
   */
 void TIM_Start(void);
 
+/** brief:  Gets the MX_TIMx prescaler value programmed in the TIMx_PSC register.
+  * retval: Prescaler value.
+  */
+uint32_t TIM_GetPrescaler(void);
+
 /** brief:  Gets the MX_TIMx peripheral max counter value.
   * retval: Max counter value.
   */

@@ -30,14 +30,6 @@ extern "C" {
 /* Exported constants --------------------------------------------------------*/
 #define USE_USART2
 
-/** Primary aliases for USART2_RX pin */
-#define PA3_PORT                              GPIOA
-#define PA3_PIN                               LL_GPIO_PIN_3
-
-/** Primary aliases for USART2_TX pin */
-#define PA2_PORT                              GPIOA
-#define PA2_PIN                               LL_GPIO_PIN_2
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

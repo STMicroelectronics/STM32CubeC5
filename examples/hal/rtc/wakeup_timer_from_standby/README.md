@@ -2,7 +2,7 @@
 
 # __Example: *hal_rtc_wakeup_timer_from_standby*__
 
-**Example version:** 2.0.4
+**Example version:** 2.0.9
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -91,37 +91,39 @@ This section describes the exact hardware configuration of your project.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PC14    | RCC_OSC32_IN  |   OSC32_IN    |
-  |   PC15    | RCC_OSC32_OUT |   OSC32_OUT   |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PC14    | RCC_OSC32_IN  |   OSC32_IN    |
-  |   PC15    | RCC_OSC32_OUT |   OSC32_OUT   |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
-  |  MCU pin  |  Signal name  |   User Label   |
-  |:---------:|:-------------:|:--------------:|
-  |    PA5    |     GPIO      | MX_STATUS_LED  |
-  |    PH0    |  RCC_OSC_IN   |   PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT   |
-  |   PC14    | RCC_OSC32_IN  | PC14_OSC32_IN  |
-  |   PC15    | RCC_OSC32_OUT | PC15_OSC32_OUT |
-  |    PA2    |   USART2_TX   |  DBGIN_VCP_TX  |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |   PC15    | RCC_OSC32_OUT |       -       |
+  |   PC14    | RCC_OSC32_IN  |       -       |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   - Wake-Up Time: 3 s.
 
@@ -133,6 +135,8 @@ This section describes the exact hardware configuration of your project.
 
   </details>
 </details>
+
+
 
 ## __4. Troubleshooting__
 
@@ -171,10 +175,10 @@ If the counter fails to increment after wake-up, verify that:
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-- [Application Note AN4759](https://www.st.com/resource/en/application_note/an4759-using-the-hardware-realtime-clock-rtc-and-the-tamper-management-unit-tamp-with-stm32-microcontrollers-stmicroelectronics.pdf): Using the hardware real-time clock (RTC) and the tamper management unit
+- [Application Note AN4759](https://www.st.com/resource/en/application_note/an4759-introduction-to-using-the-hardware-real-time-clock-rtc-and-the-tamper-management-unit-tamp-for-stm32-mcus.pdf): Using the hardware real-time clock (RTC) and the tamper management unit
 (TAMP) with STM32 microcontrollers
 
-- [Application Note AN3371](https://www.st.com/resource/en/application_note/an3371-using-the-hardware-realtime-clock-rtc-in-stm32-f0-f2-f3-f4-and-l1-series-of-mcus-stmicroelectronics.pdf): Using the hardware real-time clock (RTC) in STM32F0, F2, F3, F4 and L1 series of MCUs
+- [Application Note AN3371](https://www.st.com/resource/en/application_note/an3371-using-the-hardware-real-time-clock-rtc-in-stm32-f0-f2-f3-f4-and-l1-series-of-mcus.pdf): Using the hardware real-time clock (RTC) in STM32F0, F2, F3, F4 and L1 series of MCUs
 
 - Refer to the hal_rtc_calibration example for RTC calibration configuration details.
 

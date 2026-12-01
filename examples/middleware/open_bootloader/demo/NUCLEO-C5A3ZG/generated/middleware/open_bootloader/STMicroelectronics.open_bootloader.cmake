@@ -1,7 +1,7 @@
 # origin-pack: generated_STMicroelectronics::open_bootloader@0.0.1
 # file-format: 1.0.0
 project(generated_STMicroelectronics_open_bootloader_0_0_1)
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.30)
 add_library(generated_STMicroelectronics_open_bootloader_0_0_1 INTERFACE)
 
 # List of all CMSIS properties that influence conditions for this package
@@ -27,7 +27,7 @@ endif()
 
 # Enable all components in this package
 if(CMSIS_ENTIRE_generated_STMicroelectronics_open_bootloader_0_0_1)
-  list(APPEND CMSIS_COMPONENTS_LIST "Cvendor:STMicroelectronics#Cclass:BOOTLOADER#Cgroup:STM32CubeMX2 Config#Csub:OpenBootloader#Cversion:7.0.0#generated:true")
+  list(APPEND CMSIS_COMPONENTS_LIST "Cvendor:STMicroelectronics#Cclass:BOOTLOADER#Cgroup:STM32CubeMX2 Config#Csub:OpenBootloader#Cversion:7.2.0#generated:true")
 endif()
 
 # All conditions used by this package
@@ -39,6 +39,36 @@ if((CMSIS_Dname MATCHES "STM32C5.*" AND CMSIS_Dvendor STREQUAL "STMicroelectroni
   message(DEBUG "CMSIS condition generated_STMicroelectronics.open_bootloader.0.0.1_OpenBL_C5 enabled")
 else()
   set(generated_STMicroelectronics.open_bootloader.0.0.1_OpenBL_C5 0)
+endif()
+
+
+# condition: generated_STMicroelectronics.open_bootloader.0.0.1:OpenBL_G5
+# description: Open Bootloader ready to use files on STM32G5
+if((CMSIS_Dname MATCHES "STM32G5[3456].*" AND CMSIS_Dvendor STREQUAL "STMicroelectronics:13"))
+  set(generated_STMicroelectronics.open_bootloader.0.0.1_OpenBL_G5 "1")
+  message(DEBUG "CMSIS condition generated_STMicroelectronics.open_bootloader.0.0.1_OpenBL_G5 enabled")
+else()
+  set(generated_STMicroelectronics.open_bootloader.0.0.1_OpenBL_G5 0)
+endif()
+
+
+# condition: generated_STMicroelectronics.open_bootloader.0.0.1:OpenBL_H7P
+# description: Open Bootloader ready to use files on STM32H7P
+if((CMSIS_Dname MATCHES "STM32H7P.*" AND CMSIS_Dvendor STREQUAL "STMicroelectronics:13"))
+  set(generated_STMicroelectronics.open_bootloader.0.0.1_OpenBL_H7P "1")
+  message(DEBUG "CMSIS condition generated_STMicroelectronics.open_bootloader.0.0.1_OpenBL_H7P enabled")
+else()
+  set(generated_STMicroelectronics.open_bootloader.0.0.1_OpenBL_H7P 0)
+endif()
+
+
+# condition: generated_STMicroelectronics.open_bootloader.0.0.1:OpenBL_V8
+# description: Open Bootloader ready to use files on STM32V8
+if((CMSIS_Dname MATCHES "STM32V8.*" AND CMSIS_Dvendor STREQUAL "STMicroelectronics:13"))
+  set(generated_STMicroelectronics.open_bootloader.0.0.1_OpenBL_V8 "1")
+  message(DEBUG "CMSIS condition generated_STMicroelectronics.open_bootloader.0.0.1_OpenBL_V8 enabled")
+else()
+  set(generated_STMicroelectronics.open_bootloader.0.0.1_OpenBL_V8 0)
 endif()
 
 
@@ -150,9 +180,9 @@ set(generated_STMicroelectronics.open_bootloader.0.0.1_Use_full_features "$<AND:
 message(DEBUG "CMSIS condition generated_STMicroelectronics.open_bootloader.0.0.1_Use_full_features enabled")
 
 # Files and components in this package
-if("Cvendor:STMicroelectronics#Cclass:BOOTLOADER#Cgroup:STM32CubeMX2 Config#Csub:OpenBootloader#Cversion:7.0.0#generated:true" IN_LIST CMSIS_COMPONENTS_LIST)  # TO BE DEFINED
-  message(DEBUG "Using component generated_BOOTLOADER_STM32CubeMX2_Config_OpenBootloader_7_0_0")
-  target_compile_definitions(generated_STMicroelectronics_open_bootloader_0_0_1 INTERFACE "$<${generated_STMicroelectronics.open_bootloader.0.0.1_Use_full_features}:-DCMSIS_USE_generated_BOOTLOADER_STM32CubeMX2_Config_OpenBootloader_7_0_0=1>")
+if("Cvendor:STMicroelectronics#Cclass:BOOTLOADER#Cgroup:STM32CubeMX2 Config#Csub:OpenBootloader#Cversion:7.2.0#generated:true" IN_LIST CMSIS_COMPONENTS_LIST)  # TO BE DEFINED
+  message(DEBUG "Using component generated_BOOTLOADER_STM32CubeMX2_Config_OpenBootloader_7_2_0")
+  target_compile_definitions(generated_STMicroelectronics_open_bootloader_0_0_1 INTERFACE "$<${generated_STMicroelectronics.open_bootloader.0.0.1_Use_full_features}:-DCMSIS_USE_generated_BOOTLOADER_STM32CubeMX2_Config_OpenBootloader_7_2_0=1>")
   target_include_directories(generated_STMicroelectronics_open_bootloader_0_0_1 INTERFACE "$<${generated_STMicroelectronics.open_bootloader.0.0.1_Use_full_features}:${CMAKE_CURRENT_LIST_DIR}/.>")
   target_sources(generated_STMicroelectronics_open_bootloader_0_0_1 INTERFACE "$<${generated_STMicroelectronics.open_bootloader.0.0.1_Use_full_features}:${CMAKE_CURRENT_LIST_DIR}/mx_openbl.c>")
   target_sources(generated_STMicroelectronics_open_bootloader_0_0_1 INTERFACE "$<${generated_STMicroelectronics.open_bootloader.0.0.1_Use_full_features}:${CMAKE_CURRENT_LIST_DIR}/mx_openbl_user.c>")

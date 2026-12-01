@@ -38,7 +38,11 @@ hal_aes_handle_t *mx_aes_init(void)
 
   HAL_RCC_AES_EnableClock();
 
-  HAL_AES_ECB_SetConfig(&hAES);
+  if (HAL_AES_ECB_SetConfig(&hAES) != HAL_OK)
+  {
+    return NULL;
+  }
+
   return &hAES;
 }
 
@@ -55,3 +59,4 @@ hal_aes_handle_t *mx_aes_gethandle(void)
 {
   return &hAES;
 }
+

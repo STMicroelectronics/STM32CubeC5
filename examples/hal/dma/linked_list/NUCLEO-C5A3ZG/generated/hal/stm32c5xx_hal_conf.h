@@ -51,7 +51,6 @@ extern "C" {
 /**
   * @brief This is the HAL system configuration section
   */
-#define  USE_HAL_TICK_INT_PRIORITY              HAL_TICK_INT_LOWEST_PRIORITY  /*!< tick interrupt priority (lowest by default) */
 #define  USE_HAL_FLASH_PREFETCH                 1U     /*!< Enable FLASH prefetch */
 /**
   * @}
@@ -447,6 +446,7 @@ extern "C" {
 #define USE_HAL_OPAMP_MODULE                    0U
 #define USE_HAL_OPAMP_CLK_ENABLE_MODEL          HAL_CLK_ENABLE_NO
 #define USE_HAL_OPAMP_USER_DATA                 0U
+#define USE_HAL_OPAMP_CALIBRATE_PARALLEL        0U
 /**
   * @}
   */
@@ -478,6 +478,18 @@ extern "C" {
 #define USE_HAL_PKA_USER_DATA                   0U
 #define USE_HAL_PKA_GET_LAST_ERRORS             0U
 #define USE_HAL_PKA_RNG_RECOVERY                0U
+/**
+  * @}
+  */
+
+/** @defgroup HAL_PLAY_Config HAL PLAY Configuration
+  * @{
+  */
+/* ########################## HAL_PLAY Config ################################### */
+#define USE_HAL_PLAY_MODULE                     0U
+#define USE_HAL_PLAY_CLK_ENABLE_MODEL           HAL_CLK_ENABLE_NO
+#define USE_HAL_PLAY_REGISTER_CALLBACKS         0U
+#define USE_HAL_PLAY_USER_DATA                  0U
 /**
   * @}
   */
@@ -568,6 +580,8 @@ extern "C" {
 #define USE_HAL_SMBUS_REGISTER_CALLBACKS        0U
 #define USE_HAL_SMBUS_USER_DATA                 0U
 #define USE_HAL_SMBUS_GET_LAST_ERRORS           0U
+#define USE_HAL_SMBUS_DMA                       0U
+
 /**
   * @}
   */

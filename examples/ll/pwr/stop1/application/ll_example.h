@@ -30,9 +30,10 @@ extern "C" {
 /* Exported macros -----------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */
 
-/** brief: Clear RCC bus clocks.
+/** brief:  System configuration for typical power consumption.
+  * retval: system status
   */
-void RCC_DisableBuses(void);
+system_status_t PWR_SystemOptimization(void);
 
 /** brief: Enable the EXTI Line interrupt.
   */

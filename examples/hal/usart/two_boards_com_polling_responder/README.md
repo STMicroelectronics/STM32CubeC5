@@ -2,7 +2,7 @@
 
 # __Example: *hal_usart_two_boards_com_polling_responder*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -91,7 +91,8 @@ This section describes the hardware setup principles that apply to any board.
 This section describes the exact hardware configurations of your project.
 
 <!-- YOUR BOARDS ADDED HERE BY README GENERATION -->
-<details>
+
+  <details>
   <summary>On STM32C5 series.</summary>
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
@@ -99,40 +100,73 @@ This section describes the exact hardware configurations of your project.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PC12    |   USART2_CK   |     PC12      |
-  |   PC11    |   USART2_RX   |     PC11      |
-  |   PC10    |   USART2_TX   |     PC10      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PC10    |   USART2_TX   |       -       |
+  |   PC11    |   USART2_RX   |       -       |
+  |   PC12    |   USART2_CK   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PC12    |   USART3_CK   |     PC12      |
-  |   PC11    |   USART3_RX   |     PC11      |
-  |   PC10    |   USART3_TX   |     PC10      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PC10    |   USART3_TX   |       -       |
+  |   PC11    |   USART3_RX   |       -       |
+  |   PC12    |   USART3_CK   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |   PC12    |   USART3_CK   |     PC12      |
-  |   PC11    |   USART3_RX   |     PC11      |
-  |   PC10    |   USART3_TX   |     PC10      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PC10    |   USART3_TX   |       -       |
+  |   PC11    |   USART3_RX   |       -       |
+  |   PC12    |   USART3_CK   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA6    |   USART1_TX   |       -       |
+  |   PA10    |   USART1_RX   |       -       |
+  |    PA8    |   USART1_CK   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA6    |   USART1_TX   |       -       |
+  |    PA7    |   USART1_RX   |       -       |
+  |    PA8    |   USART1_CK   |       -       |
 
   </details>
 </details>
+
+
+
 
 ## __4. Troubleshooting__
 

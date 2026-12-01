@@ -268,7 +268,6 @@ VOID app_ux_host_thread_entry(void *argument)
   {
     return;
   }
-
-  /* Suspend the USB device thread */
+  /* Suspend the USB host thread */
   vTaskSuspend(ux_host_app_thread);
 }

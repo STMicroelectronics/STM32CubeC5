@@ -52,9 +52,11 @@ void mx_i3cx_err_irqhandler(void);
   * param: p_tc_data Pointer to the control buffer to be filled.
   * param: p_desc    Pointer to an array of private transfer descriptors.
   */
-inline void I3C_BuildPrivateTransferContext(uint32_t *p_tc_data, const i3c_private_desc_t *p_desc)
+inline void I3C_BuildPrivateTransferContext(uint32_t *p_tc_data,
+                                            const i3c_private_desc_t *p_desc,
+                                            uint32_t desc_count)
 {
-  for (uint32_t i = 0UL; i < CONTROL_BUFFER_SIZE; i++)
+  for (uint32_t i = 0UL; i < desc_count; i++)
   {
     p_tc_data[i] = (p_desc[i].data_size_byte
                     | p_desc[i].direction
@@ -88,38 +90,51 @@ inline void I3C_SetDynamicAddr(uint64_t target_address)
 }
 
 
-/** brief: Starts a private transfer in interrupt mode for the MX_I3Cx instance.
-  * param p_tc_data:    Pointer to the control buffer describing the transfer.
-  * param tc_size_word: Number of control words in the control buffer.
-  * param p_tx_data:    Pointer to the transmit buffer.
-  * param tx_size_byte: Number of bytes to transmit.
-  * param p_rx_data:    Pointer to the receive buffer.
-  * param rx_size_byte: Number of bytes to receive.
+/** brief: Starts a private transmit in interrupt mode for the MX_I3Cx instance.
   */
-inline void I3C_Transfer_IT(const uint32_t *p_tc_data,
+inline void I3C_Transmit_IT(const uint32_t *p_tc_data,
                             uint32_t tc_size_word,
                             const uint8_t *p_tx_data,
-                            uint32_t tx_size_byte,
-                            uint8_t *p_rx_data,
-                            uint32_t rx_size_byte)
+                            uint32_t tx_size_byte)
 {
-  context = I3C_TRANSFER_TX_RX;
+  context = I3C_TRANSFER_TX;
   TcData  = p_tc_data;
   TcCount = tc_size_word;
   TxData  = p_tx_data;
   TxCount = tx_size_byte;
+  RxData  = 0U;
+  RxCount = 0U;
+
+  I3C_TransmitWordTreatment_IT(&TxData, &TxCount);
+#if defined(USE_LL_APP_ERROR) && (USE_LL_APP_ERROR == 1)
+  LL_I3C_EnableIT(MX_I3Cx, (I3C_TX_IT | LL_I3C_IER_ERRIE));
+#else
+  LL_I3C_EnableIT(MX_I3Cx, I3C_TX_IT);
+#endif /* USE_LL_APP_ERROR */
+
+  LL_I3C_RequestTransfer(MX_I3Cx);
+}
+
+/** brief: Starts a private receive in interrupt mode for the MX_I3Cx instance.
+  */
+inline void I3C_Receive_IT(const uint32_t *p_tc_data,
+                           uint32_t tc_size_word,
+                           uint8_t *p_rx_data,
+                           uint32_t rx_size_byte)
+{
+  context = I3C_TRANSFER_RX;
+  TcData  = p_tc_data;
+  TcCount = tc_size_word;
+  TxData  = 0U;
+  TxCount = 0U;
   RxData  = p_rx_data;
   RxCount = rx_size_byte;
 
-  /* Pre-fill TX and RX FIFOs */
-  I3C_TransmitWordTreatment_IT(&TxData, &TxCount);
   I3C_ReceiveWordTreatment_IT(&RxData, &RxCount);
-
-  /* Enable TX/RX IT only when not in DAA phase. */
 #if defined(USE_LL_APP_ERROR) && (USE_LL_APP_ERROR == 1)
-  LL_I3C_EnableIT(MX_I3Cx, ((I3C_TX_IT | I3C_RX_IT) | LL_I3C_IER_ERRIE));
+  LL_I3C_EnableIT(MX_I3Cx, (I3C_RX_IT | LL_I3C_IER_ERRIE));
 #else
-  LL_I3C_EnableIT(MX_I3Cx, (I3C_TX_IT | I3C_RX_IT));
+  LL_I3C_EnableIT(MX_I3Cx, I3C_RX_IT);
 #endif /* USE_LL_APP_ERROR */
 
   LL_I3C_RequestTransfer(MX_I3Cx);
@@ -163,12 +178,12 @@ void mx_i3cx_ev_irqhandler(void)
       I3C_ControlDataTreatment(&TcData, &TcCount);
     }
 
-    if (LL_I3C_IsActiveMaskFlag_TXFNF(MX_I3Cx) != 0U)
+    if ((context == I3C_TRANSFER_TX) && (LL_I3C_IsActiveMaskFlag_TXFNF(MX_I3Cx) != 0U))
     {
       I3C_TransmitWordTreatment_IT(&TxData, &TxCount);
     }
 
-    if (LL_I3C_IsActiveMaskFlag_RXFNE(MX_I3Cx) != 0U)
+    if ((context == I3C_TRANSFER_RX) && (LL_I3C_IsActiveMaskFlag_RXFNE(MX_I3Cx) != 0U))
     {
       I3C_ReceiveWordTreatment_IT(&RxData, &RxCount);
     }
@@ -180,7 +195,14 @@ void mx_i3cx_ev_irqhandler(void)
 
       if (TcCount == 0U)
       {
-        LL_I3C_DisableIT(MX_I3Cx, (I3C_TX_IT | I3C_RX_IT));
+        if (context == I3C_TRANSFER_TX)
+        {
+          LL_I3C_DisableIT(MX_I3Cx, I3C_TX_IT);
+        }
+        else
+        {
+          LL_I3C_DisableIT(MX_I3Cx, I3C_RX_IT);
+        }
 
         I3C_TransferCompleteCallback();
       }

@@ -98,11 +98,11 @@ system_status_t mx_system_init(void)
     return SYSTEM_PERIPHERAL_ERROR;
   }
 
-  /** LPTIM1 */
-  if (mx_lptim1_init() == NULL)
-  {
-    return SYSTEM_PERIPHERAL_ERROR;
-  }
+  /** LPTIM1: mx_lptim1_init() has been generated,
+    * but it is expected that application will call it when best needed
+    * according to application needs.
+    * See Cube code generator options: Generate and call Initialization function
+    */
 
   if (post_system_init_hook() != SYSTEM_OK)
   {

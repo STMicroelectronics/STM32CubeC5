@@ -1,7 +1,7 @@
 # origin-pack: generated_STMicroelectronics::stcryptolib@1.0.0
 # file-format: 1.0.0
 project(generated_STMicroelectronics_stcryptolib_1_0_0)
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.30)
 add_library(generated_STMicroelectronics_stcryptolib_1_0_0 INTERFACE)
 
 # List of all CMSIS properties that influence conditions for this package
@@ -32,7 +32,7 @@ endif()
 
 # Enable all components in this package
 if(CMSIS_ENTIRE_generated_STMicroelectronics_stcryptolib_1_0_0)
-  list(APPEND CMSIS_COMPONENTS_LIST "Cvendor:STMicroelectronics#Cclass:Security#Cgroup:STM32CubeMX2 Config#Csub:STCryptoLib#Cversion:1.0.0#generated:true")
+  list(APPEND CMSIS_COMPONENTS_LIST "Cvendor:STMicroelectronics#Cclass:Security#Cgroup:STM32CubeMX2 Config#Csub:STCryptoLib#Cversion:1.1.0#generated:true")
 endif()
 
 # All conditions used by this package
@@ -49,14 +49,8 @@ endif()
 
 # condition: generated_STMicroelectronics.stcryptolib.1.0.0:Common APIs
 # description: Ensure STCryptoLib common APIs are selected before
-set(generated_STMicroelectronics.stcryptolib.1.0.0_Common_APIs "$<AND:$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Security#.*Cgroup:STCryptoLib#.*Csub:CMOX API(#.*|$)>,>>,$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Device#.*Cgroup:STM32CubeMX2 Config#.*Csub:CRC(#.*|$)>,>>>")
+set(generated_STMicroelectronics.stcryptolib.1.0.0_Common_APIs "$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Security#.*Cgroup:STCryptoLib#.*Csub:CMOX API(#.*|$)>,>>")
 message(DEBUG "CMSIS condition generated_STMicroelectronics.stcryptolib.1.0.0_Common_APIs enabled")
-
-
-# condition: generated_STMicroelectronics.stcryptolib.1.0.0:Core condition
-# description: Required dependency to HAL CRC
-set(generated_STMicroelectronics.stcryptolib.1.0.0_Core_condition "$<NOT:$<STREQUAL:$<FILTER:${CMSIS_COMPONENTS_LIST},INCLUDE,.*Cclass:Device#.*Cgroup:STM32CubeMX2 Config#.*Csub:CRC(#.*|$)>,>>")
-message(DEBUG "CMSIS condition generated_STMicroelectronics.stcryptolib.1.0.0_Core_condition enabled")
 
 
 # condition: generated_STMicroelectronics.stcryptolib.1.0.0:Crypto Core
@@ -105,6 +99,16 @@ else()
 endif()
 
 
+# condition: generated_STMicroelectronics.stcryptolib.1.0.0:M55
+# description: 
+if(((CMSIS_Tcompiler STREQUAL "ARMCC" OR CMSIS_Tcompiler STREQUAL "GCC" OR CMSIS_Tcompiler STREQUAL "IAR") AND (CMSIS_Dvendor STREQUAL "STMicroelectronics:13" AND CMSIS_Dcore STREQUAL "Cortex-M55")))
+  set(generated_STMicroelectronics.stcryptolib.1.0.0_M55 "1")
+  message(DEBUG "CMSIS condition generated_STMicroelectronics.stcryptolib.1.0.0_M55 enabled")
+else()
+  set(generated_STMicroelectronics.stcryptolib.1.0.0_M55 0)
+endif()
+
+
 # condition: generated_STMicroelectronics.stcryptolib.1.0.0:M7
 # description: 
 if(((CMSIS_Tcompiler STREQUAL "ARMCC" OR CMSIS_Tcompiler STREQUAL "GCC" OR CMSIS_Tcompiler STREQUAL "IAR") AND (CMSIS_Dvendor STREQUAL "STMicroelectronics:13" AND CMSIS_Dcore STREQUAL "Cortex-M7")))
@@ -125,9 +129,9 @@ else()
 endif()
 
 # Files and components in this package
-if("Cvendor:STMicroelectronics#Cclass:Security#Cgroup:STM32CubeMX2 Config#Csub:STCryptoLib#Cversion:1.0.0#generated:true" IN_LIST CMSIS_COMPONENTS_LIST)  # TO BE DEFINED
-  message(DEBUG "Using component generated_Security_STM32CubeMX2_Config_STCryptoLib_1_0_0")
-  target_compile_definitions(generated_STMicroelectronics_stcryptolib_1_0_0 INTERFACE "$<${generated_STMicroelectronics.stcryptolib.1.0.0_Common_APIs}:-DCMSIS_USE_generated_Security_STM32CubeMX2_Config_STCryptoLib_1_0_0=1>")
+if("Cvendor:STMicroelectronics#Cclass:Security#Cgroup:STM32CubeMX2 Config#Csub:STCryptoLib#Cversion:1.1.0#generated:true" IN_LIST CMSIS_COMPONENTS_LIST)  # TO BE DEFINED
+  message(DEBUG "Using component generated_Security_STM32CubeMX2_Config_STCryptoLib_1_1_0")
+  target_compile_definitions(generated_STMicroelectronics_stcryptolib_1_0_0 INTERFACE "$<${generated_STMicroelectronics.stcryptolib.1.0.0_Common_APIs}:-DCMSIS_USE_generated_Security_STM32CubeMX2_Config_STCryptoLib_1_1_0=1>")
   target_include_directories(generated_STMicroelectronics_stcryptolib_1_0_0 INTERFACE "$<${generated_STMicroelectronics.stcryptolib.1.0.0_Common_APIs}:${CMAKE_CURRENT_LIST_DIR}/.>")
 endif()
 

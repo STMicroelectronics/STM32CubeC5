@@ -165,34 +165,18 @@ uint8_t Computed_Ciphertext[sizeof(Expected_Ciphertext) + sizeof(Expected_Tag)];
 uint8_t Computed_Plaintext[sizeof(Plaintext)];
 
 /* Private functions prototype -----------------------------------------------*/
-/** ########## Step 1 ##########
-  * The applicative code initializes STM32 Cryptographic library.
-  */
 app_status_t app_init(void)
 {
-  app_status_t return_status = EXEC_STATUS_ERROR;
-
-  if (cmox_initialize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    PRINTF("[ERROR] Step 1: STM32 Cryptographic library initialization ERROR.\n");
-    return_status = EXEC_STATUS_ERROR;
-  }
-  else
-  {
-    PRINTF("[INFO] Step 1: STM32 Cryptographic library initialization COMPLETED.\n");
-    return_status = EXEC_STATUS_INIT_OK;
-  }
-
-  return return_status;
+  return EXEC_STATUS_INIT_OK;
 } /* end app_init */
 
 
-/** ########## Step 2 ##########
+/** ########## Step 1 ##########
   * Demonstrates encryption and decryption of a known ciphertext using
   * the Chacha20-Poly1305 algorithm in the single API call method.
   * This step is scheduled as follows:
-  * Step 2.1: Encrypts and verifies directly a plainText and a tag using the single call method.
-  * Step 2.2: Decrypts and verifies directly a ciphertext and a tag using the single call method.
+  * Step 1.1: Encrypts and verifies directly a plainText and a tag using the single call method.
+  * Step 1.2: Decrypts and verifies directly a ciphertext and a tag using the single call method.
   */
 app_status_t app_process(void)
 {
@@ -206,7 +190,7 @@ app_status_t app_process(void)
   /* Fault check verification variable */
   uint32_t fault_check = CMOX_CIPHER_AUTH_FAIL;
 
-  /** ########## Step 2.1 ##########
+  /** ########## Step 1.1 ##########
     * Encrypts and verifies directly a plainText and a tag using the single call method.
     */
 
@@ -243,9 +227,9 @@ app_status_t app_process(void)
   {
     goto _app_process_exit;
   }
-  PRINTF("[INFO] Step 2.1: Encryption and verification of a known plainText COMPLETED.\n");
+  PRINTF("[INFO] Step 1.1: Encryption and verification of a known plainText COMPLETED.\n");
 
-  /** ########## Step 2.2 ##########
+  /** ########## Step 1.2 ##########
     * Decrypts and verifies directly a ciphertext and a tag using the single call method.
     */
 
@@ -275,20 +259,20 @@ app_status_t app_process(void)
   {
     goto _app_process_exit;
   }
-  PRINTF("[INFO] Step 2.2: Decryption and verification of a known ciphertext COMPLETED.\n");
+  PRINTF("[INFO] Step 1.2: Decryption and verification of a known ciphertext COMPLETED.\n");
 
 
-  /** ########## Step 3 ##########
+  /** ########## Step 2 ##########
     * Demonstrates encryption and decryption of a known ciphertext using
     * the Chacha20-Poly1305 algorithm in the multiple API calls method.
     * This step is scheduled as follows:
-    * Step 3.1: Sets the encryption context for Chacha20-Poly1305.
-    * Step 3.2: Encrypts and verifies directly a plainText and a tag using the multiple API calls method.
-    * Step 3.3: Sets the decryption context for Chacha20-Poly1305.
-    * Step 3.4: Decrypts and verifies directly a ciphertext and a tag using the multiple API calls method.
+    * Step 2.1: Sets the encryption context for Chacha20-Poly1305.
+    * Step 2.2: Encrypts and verifies directly a plainText and a tag using the multiple API calls method.
+    * Step 2.3: Sets the decryption context for Chacha20-Poly1305.
+    * Step 2.4: Decrypts and verifies directly a ciphertext and a tag using the multiple API calls method.
     */
 
-  /** ########## Step 3.1 ##########
+  /** ########## Step 2.1 ##########
     * Sets the encryption context for Chacha20-Poly1305.
     */
 
@@ -319,9 +303,9 @@ app_status_t app_process(void)
   {
     goto _app_process_exit;
   }
-  PRINTF("[INFO] Step 3.1: Set the encryption context for Chacha20-Poly1305 algorithm COMPLETED.\n");
+  PRINTF("[INFO] Step 2.1: Set the encryption context for Chacha20-Poly1305 algorithm COMPLETED.\n");
 
-  /** ########## Step 3.2 ##########
+  /** ########## Step 2.2 ##########
     * Encrypts and verifies directly a plainText and a tag using the multiple API calls method.
     */
 
@@ -416,9 +400,9 @@ app_status_t app_process(void)
   {
     goto _app_process_exit;
   }
-  PRINTF("[INFO] Step 3.2: Encryption and verification using multiple API calls method COMPLETED.\n");
+  PRINTF("[INFO] Step 2.2: Encryption and verification using multiple API calls method COMPLETED.\n");
 
-  /** ########## Step 3.3 ##########
+  /** ########## Step 2.3 ##########
     * Sets the decryption context for Chacha20-Poly1305.
     */
 
@@ -449,9 +433,9 @@ app_status_t app_process(void)
   {
     goto _app_process_exit;
   }
-  PRINTF("[INFO] Step 3.3: Set the decryption context for Chacha20-Poly1305 algorithm COMPLETED.\n");
+  PRINTF("[INFO] Step 2.3: Set the decryption context for Chacha20-Poly1305 algorithm COMPLETED.\n");
 
-  /** ########## Step 3.4 ##########
+  /** ########## Step 2.4 ##########
     * Decrypts and verifies directly a ciphertext and a tag using the multiple API calls method.
     */
 
@@ -541,7 +525,7 @@ app_status_t app_process(void)
   {
     goto _app_process_exit;
   }
-  PRINTF("[INFO] Step 3.4: Decryption and verification using multiple API calls method COMPLETED.\n");
+  PRINTF("[INFO] Step 2.4: Decryption and verification using multiple API calls method COMPLETED.\n");
 
   return_status = EXEC_STATUS_OK;
 
@@ -550,19 +534,7 @@ _app_process_exit:
 } /* end app_process */
 
 
-/** ########## Step 4 ##########
-  * Deinitializes STM32 Cryptographic library before leaving the scenario.
-  */
 app_status_t app_deinit(void)
 {
-
-  /* No more need of cryptographic services, finalize STM32 Cryptographic library */
-  if (cmox_finalize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    return EXEC_STATUS_ERROR;
-  }
-
-  PRINTF("[INFO] Step 4: STM32 Cryptographic library deinitialization COMPLETED.\n");
-
   return EXEC_STATUS_OK;
 } /* end app_deinit */

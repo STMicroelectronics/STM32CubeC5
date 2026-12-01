@@ -2,7 +2,7 @@
 
 # __Example: *hal_flash_erase_program*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.9
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the Cube firmware package.")
 
@@ -21,9 +21,11 @@ __Step 2__: Erases a portion of the flash memory by specifying the address and s
 
 __Step 3__: Reprograms the flash memory by specifying the address of the flash, the data to be programmed, and the size of this data in bytes.
 
-__Step 4__: Locks the access to the flash control register and deinitializes the flash instance.
+__Step 4__: Checks that the data is written correctly in the desired address.
 
-__End of example__: After __Step 4__, the example is completed.
+__Step 5__: Locks the access to the flash control register and deinitializes the flash instance.
+
+__End of example__: After __Step 5__, the example is completed.
 The example status is reported via the variable **`ExecStatus`**, and the status LED remains turned on in case of success.
 You can also check the contents of the memory after programming it.
 
@@ -68,6 +70,12 @@ No specific hardware setup is needed for this example.
 
 This section describes the exact hardware configurations of your project.
 
+
+
+
+
+
+
 <details>
   <summary>On STM32C5 series.</summary>
   <details>
@@ -78,15 +86,49 @@ This section describes the exact hardware configurations of your project.
     By default, the entire AHB address space is considered cacheable. For regions where caching is not permitted (such as OTP, read-only areas, or specific data regions), the MPU must be configured to mark them as non-cacheable. If ICACHE attempts to cache these regions, a HardFault is generated.
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
-  | Board connector   | MCU pin | Signal name      | ARDUINO pin |
-  | :---:             | :---:   | :---:            | :---:       |
-  | CN5-6             | PA5     | MX_STATUS_LED    | D13         |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
 </details>
+
+
+
+
+
+
 
 ## __4. Troubleshooting__
 

@@ -48,7 +48,7 @@ hal_dac_handle_t *mx_dac1_init(void)
   /****************************************************************************/
 
   hal_dac_config_t dac_config;
-  dac_config.high_frequency_mode = HAL_DAC_HIGH_FREQ_MODE_ABOVE_80MHZ;
+  dac_config.high_frequency_mode = HAL_DAC_HIGH_FREQ_MODE_DISABLED;
   if (HAL_DAC_SetConfig(&hDAC1, &dac_config) != HAL_OK)
   {
     return NULL;
@@ -82,12 +82,13 @@ hal_dac_handle_t *mx_dac1_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA4     ------>   DAC1_OUT1   ------>  PA4
+       PA4     ------>   DAC1_OUT1
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ANALOG;
-  HAL_GPIO_Init(PA4_PORT, PA4_PIN, &gpio_config);
+  gpio_config.pull        = HAL_GPIO_PULL_NO;
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_4, &gpio_config);
 
   return &hDAC1;
 }
@@ -101,7 +102,7 @@ void mx_dac1_deinit(void)
   HAL_RCC_DAC1_Reset();
 
   /* De-initialize all GPIOA pins associated with DAC1 */
-  HAL_GPIO_DeInit(PA4_PORT, PA4_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_4);
 }
 
 hal_dac_handle_t *mx_dac1_gethandle(void)

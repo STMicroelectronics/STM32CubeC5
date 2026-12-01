@@ -59,7 +59,7 @@ hal_iwdg_handle_t *mx_iwdg_gethandle(void)
 }
 
 /******************************************************************************/
-/*                     Independent watchdog interrupt                    */
+/*                       Independent watchdog interrupt                       */
 /******************************************************************************/
 void IWDG_IRQHandler(void)
 {

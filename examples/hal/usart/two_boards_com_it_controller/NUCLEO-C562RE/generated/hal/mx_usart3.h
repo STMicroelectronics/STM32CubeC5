@@ -29,18 +29,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 
-/** Primary aliases for USART3_CK pin */
-#define PC12_PORT                             HAL_GPIOC
-#define PC12_PIN                              HAL_GPIO_PIN_12
-
-/** Primary aliases for USART3_RX pin */
-#define PC11_PORT                             HAL_GPIOC
-#define PC11_PIN                              HAL_GPIO_PIN_11
-
-/** Primary aliases for USART3_TX pin */
-#define PC10_PORT                             HAL_GPIOC
-#define PC10_PIN                              HAL_GPIO_PIN_10
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

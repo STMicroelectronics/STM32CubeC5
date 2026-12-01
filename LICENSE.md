@@ -255,7 +255,6 @@ PROPERTY RIGHTS OF STMICROELECTRONICS OR ANY THIRD PARTY.
 
 ###### <a name="lic2"></a>
 
-<input type="checkbox" id="collapse-annex2" checked aria-hidden="true">
 <label for="collapse-annex2" aria-hidden="true">__Annex 2__</label>
 <div>
 <div>
@@ -283,7 +282,6 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS “AS IS” 
 
 ###### <a name="lic3"></a>
 
-<input type="checkbox" id="collapse-annex3" checked aria-hidden="true">
 <label for="collapse-annex3" aria-hidden="true">__Annex 3__</label>
 <div>
 <div>
@@ -376,7 +374,6 @@ limitations under the License.
 
 ###### <a name="lic4"></a>
 
-<input type="checkbox" id="collapse-annex4" checked aria-hidden="true">
 <label for="collapse-annex4" aria-hidden="true">__Annex 4__</label>
 <div>
 <div>

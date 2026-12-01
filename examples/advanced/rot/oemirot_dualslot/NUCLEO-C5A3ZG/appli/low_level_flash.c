@@ -46,6 +46,15 @@
 
 #define FLASH_TIMEOUT_VALUE         (1000U)
 
+/* Enable debug logs when using this driver */
+/* #define DEBUG_FLASH_ACCESS */
+
+/* Enable erasing verification */
+/* #define CHECK_ERASE */
+
+/* Enable programming verification */
+/* #define CHECK_PROGRAM */
+
 /* Private typedefs  ------------------------------------------------------------------*/
 
 /**
@@ -249,20 +258,15 @@ static int32_t Flash_ReadData(uint32_t off, void *data, uint32_t size_byte)
   /* Check Flash memory boundaries */
   if (is_range_valid(&ARM_FLASH0_DEV, off + size_byte - 1U) != true)
   {
-#if defined(__ARMCC_VERSION)
-    printf(" Data read not allowed %x \r\n", (flash_addr + size_byte - 1U));
-#else
-    printf(" Data read not allowed %lx \r\n", (flash_addr + size_byte - 1U));
-#endif /* __ARMCC_VERSION */
+    printf(" Data read not allowed %" PRIx32 " \r\n", (flash_addr + size_byte - 1U));
+
     return ARM_DRIVER_ERROR_PARAMETER;
   }
 
   /*  do a memcpy */
-#if defined(__ARMCC_VERSION)
-  printf("read %x n=%x \r\n", flash_addr, size_byte);
-#else
-  printf("read %lx n=%lx \r\n", flash_addr, size_byte);
-#endif /* __ARMCC_VERSION */
+#ifdef DEBUG_FLASH_ACCESS
+  printf("read %" PRIx32 " n=%" PRIx32 " \r\n", flash_addr, size_byte);
+#endif /* DEBUG_FLASH_ACCESS */
   (void)memcpy(data, (void *)flash_addr, size_byte);
 
   return ARM_DRIVER_OK;
@@ -272,7 +276,7 @@ static int32_t Flash_ProgramData(uint32_t off, const void *data, uint32_t size_b
 {
   /* buffer aligned on the maximum write granularity (quad word mode) */
   uint32_t buf[4U] = {0U};
-  __IO uint32_t copied_size = 0U;
+  uint32_t copied_size = 0U;
   uint32_t flash_addr = (uint32_t)FLASH_BASE + off;
   hal_flash_program_mode_t programming_mode = HAL_FLASH_PROGRAM_QUADWORD;
   hal_flash_handle_t *p_hflash  = mx_flash_gethandle();
@@ -287,7 +291,7 @@ static int32_t Flash_ProgramData(uint32_t off, const void *data, uint32_t size_b
   dest = (void *)(flash_addr + off);
 #endif /* (CHECK_PROGRAM) || (DEBUG_FLASH_ACCESS) */
 #ifdef DEBUG_FLASH_ACCESS
-  printf("write %x n=%x \r\n", (uint32_t) dest, size_byte);
+  printf("write %" PRIx32 " n=%" PRIx32 " \r\n", (uint32_t) dest, size_byte);
 #endif /* DEBUG_FLASH_ACCESS */
   /* Check Flash memory boundaries and alignment with minimum write size
    * (program_unit), data size also needs to be a multiple of program_unit.
@@ -299,11 +303,7 @@ static int32_t Flash_ProgramData(uint32_t off, const void *data, uint32_t size_b
 
   if ((!valid_range) || (!aligned_off) || (!aligned_size) || (!allow_write) || (size_byte == 0U))
   {
-#if defined(__ARMCC_VERSION)
-    printf("failed flash program (parameters) %x\r\n", flash_addr);
-#else
-    printf("failed flash program (parameters) %lx\r\n", flash_addr);
-#endif /* __ARMCC_VERSION */
+    printf("failed flash program (parameters) %" PRIx32 "\r\n", flash_addr);
 
     return ARM_DRIVER_ERROR_PARAMETER;
   }
@@ -317,10 +317,9 @@ static int32_t Flash_ProgramData(uint32_t off, const void *data, uint32_t size_b
   {
     return ARM_DRIVER_ERROR_SPECIFIC;
   }
-
   do
   {
-    (void)memcpy(buf, (void *)((uint32_t)data + copied_size), FLASH_PROGRAM_UNIT);
+    (void)memcpy(buf, ((const uint8_t *)data + copied_size), FLASH_PROGRAM_UNIT);
     /* Avoid to write a quadword of 0xFF in flash */
     if ((buf[0U] != erased_pattern)
         || (buf[1U] != erased_pattern)
@@ -329,15 +328,12 @@ static int32_t Flash_ProgramData(uint32_t off, const void *data, uint32_t size_b
     {
       if (HAL_FLASH_ProgramByAddr(p_hflash,
                                   (uint32_t)flash_addr,
-                                  (uint32_t const *)&buf[0U],
+                                  buf,
                                   sizeof(buf),
                                   FLASH_TIMEOUT_VALUE) != HAL_OK)
       {
-#if defined(__ARMCC_VERSION)
-        printf("failed flash program %x\r\n", flash_addr);
-#else
-        printf("failed flash program %lx\r\n", flash_addr);
-#endif /* __ARMCC_VERSION */
+        printf("failed flash program %" PRIx32 "\r\n", flash_addr);
+
         return ARM_DRIVER_ERROR_SPECIFIC;
       }
     }
@@ -346,26 +342,16 @@ static int32_t Flash_ProgramData(uint32_t off, const void *data, uint32_t size_b
     flash_addr += FLASH_PROGRAM_UNIT;
   } while (copied_size < size_byte);
 
-  if (copied_size != size_byte)
-  {
-    return ARM_DRIVER_ERROR;
-  }
-
   if (HAL_FLASH_ITF_Lock(p_hflash->instance) != HAL_OK)
   {
     return ARM_DRIVER_ERROR_SPECIFIC;
   }
 
-  /* Check Programming operation has been done in the expected mode */
-  if (HAL_FLASH_GetProgrammingMode(p_hflash) != programming_mode)
-  {
-    return ARM_DRIVER_ERROR;
-  }
 #if defined(CHECK_PROGRAM)
   /* compare data written */
   if (memcmp(dest, data, size_byte))
   {
-    printf("write %x n=%x (cmp failed)\r\n", (uint32_t)(dest), size_byte);
+    printf("write %" PRIx32 " n=%" PRIx32 " (cmp failed)\r\n", (uint32_t)(dest), size_byte);
     return ARM_DRIVER_ERROR_SPECIFIC;
   }
 #endif /* CHECK_PROGRAM */
@@ -384,11 +370,8 @@ static int32_t Flash_ErasePage(uint32_t off)
       || !(is_erase_aligned(&ARM_FLASH0_DEV, off))
       || !(is_erase_allow(&ARM_FLASH0_DEV, off)))
   {
-#if defined(__ARMCC_VERSION)
-    printf("failed erase %x\r\n", off);
-#else
-    printf("failed erase %lx\r\n", off);
-#endif /* __ARMCC_VERSION */
+    printf("failed erase %" PRIx32 "\r\n", off);
+
     return ARM_DRIVER_ERROR_PARAMETER;
   }
 
@@ -418,7 +401,7 @@ static int32_t Flash_ErasePage(uint32_t off)
   {
     if (pt[i] != 0XFFFFFFFFU)
     {
-      printf("erase failed off %x %x %x\r\n", off, &pt[i], pt[i]);
+      printf("erase failed off %" PRIx32 " %" PRIx32 " %" PRIx32 "\r\n", off, &pt[i], pt[i]);
       return ARM_DRIVER_ERROR;
     }
   }

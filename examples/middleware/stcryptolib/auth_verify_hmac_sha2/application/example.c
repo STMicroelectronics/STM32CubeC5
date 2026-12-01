@@ -71,37 +71,20 @@ uint8_t Computed_Tag[sizeof(Expected_Tag)];
 
 /* Private functions prototype -----------------------------------------------*/
 
-/** ########## Step 1 ##########
-  * The applicative code initializes the STM32 Cryptographic library.
-  */
 app_status_t app_init(void)
 {
-  app_status_t return_status = EXEC_STATUS_ERROR;
-
-  /* Initialize STM32 Cryptographic library */
-  if (cmox_initialize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    PRINTF("[ERROR] Step 1: STM32 Cryptographic library initialization ERROR.\n");
-    return_status = EXEC_STATUS_ERROR;
-  }
-  else
-  {
-    PRINTF("[INFO] Step 1: STM32 Cryptographic library initialization COMPLETED.\n");
-    return_status = EXEC_STATUS_INIT_OK;
-  }
-
-  return return_status;
+  return EXEC_STATUS_INIT_OK;
 } /* end app_init */
 
 
-/** ########## Step 2 ##########
+/** ########## Step 1 ##########
   * Generates and verifies a message authentication code (MAC) of a plaintext
   * using the HMAC-SHA256 algorithm in two ways.
   * This step is scheduled as follows:
-  * Step 2.1: Generates and verifies a message authentication code (MAC) using single API call method.
-  * Step 2.2: Verifies the message with the given authentication tag using single API call method.
-  * Step 2.3: Generates and verifies a message authentication code (MAC) using multiple API calls method.
-  * step 2.4: Verifies the message with the given authentication tag using multiple API calls method.
+  * Step 1.1: Generates and verifies a message authentication code (MAC) using single API call method.
+  * Step 1.2: Verifies the message with the given authentication tag using single API call method.
+  * Step 1.3: Generates and verifies a message authentication code (MAC) using multiple API calls method.
+  * step 1.4: Verifies the message with the given authentication tag using multiple API calls method.
   */
 
 app_status_t app_process(void)
@@ -116,7 +99,7 @@ app_status_t app_process(void)
   /* Fault check verification variable */
   uint32_t fault_check = CMOX_MAC_AUTH_FAIL;
 
-  /** ########## Step 2.1 ##########
+  /** ########## Step 1.1 ##########
     * Generates and verifies the mac of a known message using single API call method.
     */
 
@@ -146,9 +129,9 @@ app_status_t app_process(void)
   {
     goto _app_process_exit;
   }
-  PRINTF("[INFO] Step 2.1: MAC generation and verification using single API call method COMPLETED.\n");
+  PRINTF("[INFO] Step 1.1: MAC generation and verification using single API call method COMPLETED.\n");
 
-  /** ########## Step 2.2 ##########
+  /** ########## Step 1.2 ##########
     * Verifies the message with the given authentication tag using single API call method.
     */
   /* Verify directly the message passing all the needed parameters */
@@ -164,9 +147,9 @@ app_status_t app_process(void)
   {
     goto _app_process_exit;
   }
-  PRINTF("[INFO] Step 2.2: MAC verification using single API call method COMPLETED.\n");
+  PRINTF("[INFO] Step 1.2: MAC verification using single API call method COMPLETED.\n");
 
-  /** ########## Step 2.3 ##########
+  /** ########## Step 1.3 ##########
     * Generates and verifies a message authentication code (MAC) using multiple API calls method.
     */
 
@@ -250,9 +233,9 @@ app_status_t app_process(void)
   {
     goto _app_process_exit;
   }
-  PRINTF("[INFO] Step 2.3: MAC generation and verification using multiple API calls method COMPLETED.\n");
+  PRINTF("[INFO] Step 1.3: MAC generation and verification using multiple API calls method COMPLETED.\n");
 
-  /** ########## Step 2.4 ##########
+  /** ########## Step 1.4 ##########
     * Verifies the message with the given authentication tag using multiple API calls method.
     */
   /* Construct a MAC context that is configured to perform HMAC SHA256 authentication operations */
@@ -332,7 +315,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 2.4: MAC verification using multiple API calls method COMPLETED.\n");
+  PRINTF("[INFO] Step 1.4: MAC verification using multiple API calls method COMPLETED.\n");
 
   return_status = EXEC_STATUS_OK;
 
@@ -341,18 +324,7 @@ _app_process_exit:
 } /* end app_process */
 
 
-/** ########## Step 3 ##########
-  * Deinitializes STM32 Cryptographic library before leaving the scenario.
-  */
 app_status_t app_deinit(void)
 {
-  /* No more need of cryptographic services, finalize STM32 Cryptographic library */
-  if (cmox_finalize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    return EXEC_STATUS_ERROR;
-  }
-
-  PRINTF("[INFO] Step 3: STM32 Cryptographic library deinitialization COMPLETED.\n");
-
   return EXEC_STATUS_OK;
 } /* end app_deinit */

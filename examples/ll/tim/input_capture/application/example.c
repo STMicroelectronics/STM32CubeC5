@@ -37,7 +37,8 @@ app_status_t app_init(void)
     */
   if (mx_timx_init() != NULL)
   {
-    TimerCounterClock = RCC_TIM_GetKernelClkFreq() / (MX_TIM_PRESCALER + 1);
+    /* Timer counter clock (tim_cnt_ck) = tim_ker_ck / (TIMx_PSC + 1) */
+    TimerCounterClock = RCC_TIM_GetKernelClkFreq() / (TIM_GetPrescaler() + 1U);
 
     /** ########## Step 2 ##########
       * Starts the MX_TIMx in channel in Input Capture mode.
@@ -90,7 +91,7 @@ app_status_t app_process(void)
         diff_Capture = ((val_max - ic_value1) + ic_value2) + 1U;
       }
 
-      /* Frequency computation: for this example MX_TIMx is clocked by system frequency */
+      /* Frequency computation: timer counter clock divided by the number of counter ticks of one signal period */
       FrequencyHz = TimerCounterClock / diff_Capture;
 
       capture_idx = 0U;
@@ -103,7 +104,7 @@ app_status_t app_process(void)
 } /* end app_process */
 
 
-/** De-initializes the MX_LPTIMx instance before leaving the scenario. */
+/** De-initializes the MX_TIMx instance before leaving the scenario. */
 app_status_t app_deinit(void)
 {
   mx_timx_deinit();
@@ -113,9 +114,9 @@ app_status_t app_deinit(void)
 
 
 /**
-  * MX_LPTIMx input capture callback
-  * @user This implementation of the MX_LPTIMx controller input capture callback can be customized.
-  * This function is executed when the MX_LPTIMx input capture interrupt is generated.
+  * MX_TIMx input capture callback
+  * @user This implementation of the MX_TIMx input capture callback can be customized.
+  * This function is executed when the MX_TIMx input capture interrupt is generated.
   */
 void TIM_InputCaptureCallback(void)
 {

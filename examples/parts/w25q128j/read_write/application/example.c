@@ -72,6 +72,11 @@ app_status_t app_init(void)
   {
     goto _app_init_exit;
   }
+  /* Disable non-volatile block protection, because it is not programmed by the initialization flow */
+  if (w25q128j_set_block_protection(pFlashObj, W25Q128J_BP_NONE) != W25Q128J_OK)
+  {
+    goto _app_init_exit;
+  }
   PRINTF("[INFO] Step 1: Device initialization COMPLETED.\n");
   return_status = EXEC_STATUS_INIT_OK;
 

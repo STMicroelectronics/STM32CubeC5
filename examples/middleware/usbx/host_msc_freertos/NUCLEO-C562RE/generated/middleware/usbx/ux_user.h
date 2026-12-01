@@ -65,14 +65,14 @@ extern "C" {
 /* #define UX_STANDALONE */
 /* This is the thread priority value for the USBX enumeration threads that monitor
    the bus topology.  */
-/* #define UX_THREAD_PRIORITY_ENUM 5 */
+#define UX_THREAD_PRIORITY_ENUM 5
 
 /* This is the thread priority value for the USBX class threads that monitor
    the bus topology.  */
-/* #define UX_THREAD_PRIORITY_CLASS 5 */
+#define UX_THREAD_PRIORITY_CLASS 5
 
 /* Define USBX Generic Thread Stack Size.  */
-/* #define UX_THREAD_STACK_SIZE (2 * 1024) */
+#define UX_THREAD_STACK_SIZE 1024
 
 /* Defined, this option enables the basic USBX error checking. This define is typically used
    when the application is debugging and removed after the application is fully debugged.  */
@@ -83,19 +83,19 @@ extern "C" {
 #define UX_ENABLE_PARAM_CHECKING
 
 /* This value actually defines the time slice that will be used for threads. */
-/* #define UX_NO_TIME_SLICE (0ul) */
+#define UX_NO_TIME_SLICE 0
 
 /* Defined, this value represents how many ticks per seconds for a specific hardware platform.
    The default is 1000 indicating 1 tick per millisecond.  */
-/* #define UX_PERIODIC_RATE 100 */
+#define UX_PERIODIC_RATE 100
 
 /* Define control transfer timeout value in millisecond.
    The default is 10000 milliseconds.  */
-/* #define UX_CONTROL_TRANSFER_TIMEOUT 10000 */
+#define UX_CONTROL_TRANSFER_TIMEOUT 10000
 
 /* Define non control transfer timeout value in millisecond.
    The default is 50000 milliseconds.  */
-/* #define UX_NON_CONTROL_TRANSFER_TIMEOUT 50000 */
+#define UX_NON_CONTROL_TRANSFER_TIMEOUT 50000
 
 /* Defined, this value forces the memory allocation scheme to enforce alignment
    of memory with the UX_SAFE_ALIGN field.
@@ -104,10 +104,11 @@ extern "C" {
 
 /* Defined, this value represents the size of the log pool.
 */
-/* #define UX_DEBUG_LOG_SIZE (16 * 1024) */
+#define UX_DEBUG_LOG_SIZE 16384
 /* Defined, this value represents minimal allocated memory alignment in number of bytes.
-   The default is UX_ALIGN_8 (0x07) to align allocated memory to 8 bytes.  */
-/* #define UX_ALIGN_MIN UX_ALIGN_8 */
+   The default is UX_ALIGN_8 (0x07) to align allocated memory to 8 bytes.
+   USBX expects an alignment mask, so convert the configured byte count to bytes - 1.  */
+#define UX_ALIGN_MIN (8U - 1U)
 
 /* Defined, the _name in structs are referenced by pointer instead of by contents.
    By default the _name is an array of string that saves characters, the contents are compared to confirm match.
@@ -115,13 +116,13 @@ extern "C" {
  */
 /* #define UX_NAME_REFERENCED_BY_POINTER */
 /* Define USBX Host Enum Thread Stack Size.*/
-/* #define UX_HOST_ENUM_THREAD_STACK_SIZE 2048 */
+#define UX_HOST_ENUM_THREAD_STACK_SIZE 1024
 
 /* Define USBX Host HCD Thread Stack Size. */
-/* #define UX_HOST_HCD_THREAD_STACK_SIZE 2048 */
+#define UX_HOST_HCD_THREAD_STACK_SIZE 2048
 
 /* Define USBX Host HNP Polling Thread Stack Size.*/
-/* #define UX_HOST_HNP_POLLING_THREAD_STACK 2048 */
+#define UX_HOST_HNP_POLLING_THREAD_STACK 2048
 
 /* Defined, this value controls host configuration instance creation, include all
    interfaces and endpoints physical resources.
@@ -130,7 +131,7 @@ extern "C" {
     UX_HOST_STACK_CONFIGURATION_INSTANCE_CREATE_OWNED (1) - Create things owned by class driver.
    Not defined, default setting is applied.
  */
-/* #define UX_HOST_STACK_CONFIGURATION_INSTANCE_CREATE_CONTROL UX_HOST_STACK_CONFIGURATION_INSTANCE_CREATE_OWNED */
+#define UX_HOST_STACK_CONFIGURATION_INSTANCE_CREATE_CONTROL UX_HOST_STACK_CONFIGURATION_INSTANCE_CREATE_ALL
 
 /* Defined, this value will only enable the host side of usbx.  */
 #define UX_HOST_SIDE_ONLY
@@ -139,17 +140,17 @@ extern "C" {
 #define UX_ENABLE_ASSERT
 
 /* This is the Thread priority value for the host controller thread */
-/* #define UX_THREAD_PRIORITY_HCD 20 */
+#define UX_THREAD_PRIORITY_HCD 20
 
 /* Defined, this value is the maximum number of classes that can be loaded by USBX. This value
    represents the class container and not the number of instances of a class. For instance, if a
    particular implementation of USBX needs the hub class, the printer class, and the storage
    class, then the ux_max_classes value can be set to 3 regardless of the number of devices
    that belong to these classes.  */
-/* #define UX_MAX_CLASSES 2 */
+#define UX_MAX_CLASSES 2
 
 /* UX_MAX_TT */
-/* #define UX_MAX_TT 8 */
+#define UX_MAX_TT 8
 
 /* Defined, this macro enables host device class code validation.
    Only following USB-IF allowed device class code is allowed:
@@ -163,36 +164,36 @@ extern "C" {
    scaled down to conserve memory. Note that this value represents the total number of devices
    regardless of the number of USB buses in the system.  */
 
-/* #define UX_MAX_DEVICES 127 */
+#define UX_MAX_DEVICES 4
 /* Defined, this value represents the maximum number of Ed, regular TDs and Isochronous TDs. These values
    depend on the type of host controller and can be reduced in memory constrained environments.  */
-/* #define UX_MAX_ED 80 */
-/* #define UX_MAX_TD 128 */
-/* #define UX_MAX_ISO_TD 1 */
+#define UX_MAX_ED 80
+#define UX_MAX_TD 128
+#define UX_MAX_ISO_TD 1
 /* Defined, this value represents the number of different host controllers available in the system.
    For USB 1.1 support, this value will usually be 1. For USB 2.0 support, this value can be more
    than 1. This value represents the number of concurrent host controllers running at the same time.
    If, for instance, there are two instances of OHCI running, or one EHCI and one OHCI controller
    running, UX_MAX_HCD should be set to 2.
    for STM32 MCUs same host controller addresses USB 1.1 and USB 2.0 support so UX_MAX_HCD can be set to 1. */
-/* #define UX_MAX_HCD 2 */
+#define UX_MAX_HCD 2
 /* Defined, this value represents the maximum number of bytes that a storage payload can send/receive.
    The default is 8K bytes but can be reduced in memory constrained environments.  */
-/* #define UX_HOST_CLASS_STORAGE_MEMORY_BUFFER_SIZE (1024 * 8) */
+#define UX_HOST_CLASS_STORAGE_MEMORY_BUFFER_SIZE 1024
 
 /* Define USBX Mass Storage Thread Stack Size. The default is to use ux_thread_stack_size. */
-/* #define UX_HOST_CLASS_STORAGE_THREAD_STACK_SIZE (1024 * 2) */
+#define UX_HOST_CLASS_STORAGE_THREAD_STACK_SIZE 1024
 
 /* Defined, This value represents the priority of storage class thread.  */
-/* #define UX_OS_HOST_CLASS_STORAGE_THREAD_PRIORITY_CLASS 5 */
+#define UX_HOST_OS_CLASS_STORAGE_THREAD_PRIORITY_CLASS 5
 
 /* Defined, this value represents the maximum number of SCSI logical units represented in the
    host storage class driver.  */
-/* #define UX_MAX_HOST_LUN 1 */
+#define UX_MAX_HOST_LUN 1
 
 /* Defined, this value represents the maximum number of media for the host storage class.
    Default is 8 but for memory constrained resource systems this can ne reduced to 1. */
-/* #define UX_HOST_CLASS_STORAGE_MAX_MEDIA 2 */
+#define UX_HOST_CLASS_STORAGE_MAX_MEDIA 1
 
 /* Defined, this value includes code to handle storage devices that use the CB
    or CBI protocol (such as floppy disks). It is off by default because these
@@ -204,7 +205,7 @@ extern "C" {
 /* Defined, this value represents the maximum size of single transfers for the SCSI data phase.
    By default it's 1024.
 */
-/* #define UX_HOST_CLASS_STORAGE_MAX_TRANSFER_SIZE (1024 * 1)  */
+#define UX_HOST_CLASS_STORAGE_MAX_TRANSFER_SIZE 1024
 
 /* Defined, this macro will remove the FileX dependency of host storage.
    In this mode, sector access is offered instead of directly FileX FX_MEDIA support.

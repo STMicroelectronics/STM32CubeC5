@@ -36,14 +36,6 @@ extern "C" {
 
 #define MX_TIM_2X_CHANNEL  LL_TIM_CHANNEL_CH3
 
-/** Primary aliases for TIM2_CH2 pin */
-#define DBG_SWO_PORT                          GPIOB
-#define DBG_SWO_PIN                           LL_GPIO_PIN_3
-
-/** Primary aliases for TIM2_CH3 pin */
-#define PB10_PORT                             GPIOB
-#define PB10_PIN                              LL_GPIO_PIN_10
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

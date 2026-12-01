@@ -41,11 +41,11 @@ hal_tim_handle_t *mx_tim1_init(void)
 
   /* Timer configuration with external clock */
   hal_tim_config_t config;
+  config.clock_sel.clock_source = HAL_TIM_CLK_ENCODER_X4_TI12;
   config.prescaler              = 0;
   config.counter_mode           = HAL_TIM_COUNTER_UP;
   config.period                 = 0xFFFF;
   config.repetition_counter     = 0;
-  config.clock_sel.clock_source = HAL_TIM_CLK_ENCODER_X4_TI12;
   if (HAL_TIM_SetConfig(&hTIM1, &config) != HAL_OK)
   {
     return NULL;
@@ -104,6 +104,7 @@ hal_tim_handle_t *mx_tim1_init(void)
   {
     return NULL;
   }
+
   /* Master Mode Configuration */
   hal_tim_trigger_output2_config_t trigger_output2_config;
   trigger_output2_config.trgo2_src  = HAL_TIM_TRGO2_OC4_RISING_FALLING;
@@ -119,17 +120,17 @@ hal_tim_handle_t *mx_tim1_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA8     ------>   TIM1_CH1   ------>  PA8
-       PA9     ------>   TIM1_CH2   ------>  PA9
+       PA9     ------>   TIM1_CH2
+       PA8     ------>   TIM1_CH1
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_1;
-  HAL_GPIO_Init(HAL_GPIOA, PA8_PIN | PA9_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_9 | HAL_GPIO_PIN_8, &gpio_config);
 
   return &hTIM1;
 }
@@ -143,7 +144,7 @@ void mx_tim1_deinit(void)
   HAL_RCC_TIM1_Reset();
 
   /* De-initialize all GPIOA pins associated with TIM1 */
-  HAL_GPIO_DeInit(HAL_GPIOA, PA8_PIN | PA9_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_8 | HAL_GPIO_PIN_9);
 }
 
 hal_tim_handle_t *mx_tim1_gethandle(void)

@@ -108,11 +108,11 @@ system_status_t mx_system_init(void)
     return SYSTEM_PERIPHERAL_ERROR;
   }
 
-  /** RAMCFG_SRAM2 */
-  if (mx_ramcfg_sram2_init() == 0UL)
-  {
-    return SYSTEM_PERIPHERAL_ERROR;
-  }
+  /** RAMCFG_SRAM2: mx_ramcfg_sram2_init() has been generated,
+    * but it is expected that application will call it when best needed
+    * according to application needs.
+    * See Cube code generator options: Generate and call Initialization function
+    */
 
   /** LPDMA1_CH0: mx_lpdma1_ch0_init() has been generated,
     * but it is expected that application will call it when best needed
@@ -127,7 +127,6 @@ system_status_t mx_system_init(void)
 
   return SYSTEM_OK;
 }
-
 /******************************************************************************/
 /*                            Systick Handler                                 */
 /******************************************************************************/

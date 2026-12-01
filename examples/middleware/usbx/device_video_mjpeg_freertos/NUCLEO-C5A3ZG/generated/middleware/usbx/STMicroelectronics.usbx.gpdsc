@@ -43,10 +43,13 @@
     <require condition="Use MSC Device Class"/>
     <require condition="Use PIMA_MTP Device Class"/>
     <require condition="Use Audio Device Class"/>
+    <require condition="Use Audio Play Device Class"/>
+    <require condition="Use Audio Record Device Class"/>
     <require condition="Use Video Device Class"/>
     <require condition="Use Printer Device Class"/>
     <require condition="Use CCID Device Class"/>
     <require condition="Use DFU Device Class"/>
+    <require condition="Use dpump Device Class"/>
     <require condition="Use Host Core"/>
     <require condition="Use Host Controllers"/>
     <require condition="Use HID Host Class"/>
@@ -63,6 +66,7 @@
     <require condition="Use PROLIFIC Host Class"/>
     <require condition="Use SWAR Host Class"/>
     <require condition="Use HUB Host Class"/>
+    <require condition="Use dpump Host Class"/>
     <require Cclass="USB" Cgroup="USBX Core" Csub="Common"/>
   </condition>
     <condition id="Operating System Used">
@@ -91,6 +95,10 @@
     <condition id="Use PIMA_MTP Device Class">
     </condition>
     <condition id="Use Audio Device Class">
+    </condition>
+    <condition id="Use Audio Play Device Class">
+    </condition>
+    <condition id="Use Audio Record Device Class">
     </condition>    
     <condition id="Use Video Device Class">
       <require Cclass="USB" Cgroup="USBX Device Class" Csub="VIDEO"/>
@@ -101,6 +109,8 @@
     <condition id="Use CCID Device Class">
     </condition>    
     <condition id="Use DFU Device Class">
+    </condition>
+    <condition id="Use dpump Device Class">
     </condition>
     <condition id="Use Host Core">
     </condition>
@@ -134,10 +144,15 @@
     </condition>
     <condition id="Use HUB Host Class">
     </condition>
+    <condition id="Use dpump Host Class">
+    </condition>
   </conditions>
   <components>
-    <component generator="usbx_mx2codegen" Cclass="USB" Cgroup="STM32CubeMX2 Codegen" Csub="Device_Core"   Cversion="2.1.0" condition="Use Device Core">
+    <component generator="usbx_mx2codegen" Cclass="USB" Cgroup="STM32CubeMX2 Codegen" Csub="Device_Core"   Cversion="2.3.0" condition="Use Device Core">
       <description>TO BE DEFINED</description>
+        <Pre_Include_Global_h>
+          #define USBD_INCLUDE_USER_DESC_CONFIG_FILE
+        </Pre_Include_Global_h>
       <files>
         <file category="source" name="mx_usbx_device.c" />
         <file category="header" name="mx_usbx_device.h" />
@@ -145,7 +160,7 @@
         <file category="other" name="mx_usbx_license.md" />
       </files>
     </component>
-    <component generator="usbx_mx2codegen" Cclass="USB" Cgroup="STM32CubeMX2 Codegen" Csub="Video_Device_Class"   Cversion="2.1.0" condition="Use Video Device Class">
+    <component generator="usbx_mx2codegen" Cclass="USB" Cgroup="STM32CubeMX2 Codegen" Csub="Video_Device_Class"   Cversion="2.3.0" condition="Use Video Device Class">
       <description>TO BE DEFINED</description>
       <files>
         <file category="source" name="mx_usbx_device_video.c" />
@@ -153,7 +168,7 @@
         <file category="other" name="mx_usbx_license.md" />
       </files>
     </component>
-    <component generator="usbx_mx2codegen" Cclass="USB" Cgroup="STM32CubeMX2 Config" Csub="USBX"   Cversion="2.1.0" condition="usbx core condition">
+    <component generator="usbx_mx2codegen" Cclass="USB" Cgroup="STM32CubeMX2 Config" Csub="USBX"   Cversion="2.3.0" condition="usbx core condition">
       <description>TO BE DEFINED</description>
         <Pre_Include_Global_h>
           #define UX_INCLUDE_USER_DEFINE_FILE

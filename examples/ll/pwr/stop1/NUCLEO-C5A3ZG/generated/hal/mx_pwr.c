@@ -24,7 +24,7 @@
 /* Private functions prototype------------------------------------------------*/
 
 /******************************************************************************/
-/* Exported functions for PWR in LL layer */
+/* Exported functions for PWR in LL layer                                    */
 /******************************************************************************/
 
 system_status_t mx_pwr_init(void)
@@ -32,8 +32,7 @@ system_status_t mx_pwr_init(void)
   /****************************************************************************/
   /* Configuration of RAM retention                                           */
   /****************************************************************************/
-  /* By default, all RAM retention is enabled */
-  /* For SRAM2 in STOP mode, memory retention is disabled on all pages */
+  /* For SRAM2 in stop mode, memory retention is disabled on all pages */
   uint32_t pages = LL_PWR_SRAM2_PAGE1_STOP_RETENTION | LL_PWR_SRAM2_PAGE2_STOP_RETENTION | LL_PWR_SRAM2_PAGE3_STOP_RETENTION;
   LL_PWR_DisableSRAM2PagesStopRetention(pages);
 

@@ -56,6 +56,16 @@ inline void PWR_EnableRTCDomainWriteProtection(void)
 
 
 /**
+  *  Force and release the RTC domain reset (RTC registers, backup registers and backup SRAM).
+  */
+inline void PWR_ForceRTCDomainReset(void)
+{
+  LL_RCC_ForceRTCDomainReset();
+  LL_RCC_ReleaseRTCDomainReset();
+}
+
+
+/**
   *  Handles the MX_RTCx interrupts.
   */
 void mx_rtcx_irqhandler(void)

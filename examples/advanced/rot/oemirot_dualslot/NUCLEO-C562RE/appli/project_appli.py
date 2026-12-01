@@ -87,10 +87,24 @@ from helper.common.log import ROT_Logger
 from helper.exception.rot_exception import handle_rot_exception
 
 
-@handle_rot_exception
-def main():
+def create_project_app_instance():
+    """
+    Builds the application project using the provided project INI file path.
+
+    This function initializes a logger, creates an application project based on the
+    specified INI configuration.
+
+    Raises:
+        Exception: If any error occurs during the project creation or processing.
+    """
     rot_logger = ROT_Logger('application.log')
     project_app = create_project(ProjectType.OEMIROT_APPLICATION, project_ini_path, rot_logger)
+    return project_app
+
+
+@handle_rot_exception
+def main():
+    project_app = create_project_app_instance()
     project_app.process_args()
 
 

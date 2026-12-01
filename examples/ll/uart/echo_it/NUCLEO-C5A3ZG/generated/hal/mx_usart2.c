@@ -26,6 +26,7 @@
 /* Exported variables by reference--------------------------------------------*/
 
 /* Exported function definition ----------------------------------------------*/
+
 /******************************************************************************/
 /* Exported functions for UART in LL layer */
 /******************************************************************************/
@@ -58,32 +59,32 @@ USART_TypeDef *mx_usart2_uart_init(void)
   LL_AHB2_GRP1_EnableClock(LL_AHB2_GRP1_PERIPH_GPIOA);
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA3     ------>   USART2_RX   ------>  DBGIN_VCP_RX
-       PA2     ------>   USART2_TX   ------>  DBGIN_VCP_TX
+       PA2     ------>   USART2_TX
+       PA3     ------>   USART2_RX
     **/
 
   /* Configure IO output speed (Low, Medium, High or Very-High) */
-  /* LL_GPIO_SetPinSpeed(DBGIN_VCP_RX_PORT, DBGIN_VCP_RX_PIN, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
-  /* LL_GPIO_SetPinSpeed(DBGIN_VCP_TX_PORT, DBGIN_VCP_TX_PIN, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_2, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_3, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
 
   /* Configure IO output type (Push-Pull or Open-Drain) */
-  /* LL_GPIO_SetPinOutputType(GPIOA, DBGIN_VCP_RX_PIN | DBGIN_VCP_TX_PIN, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinOutputType(GPIOA, LL_GPIO_PIN_2 | LL_GPIO_PIN_3, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
 
   /* Activate the Pull-up, Pull-down resistor, or No pull for the current IO */
-  /* LL_GPIO_SetPinPull(DBGIN_VCP_RX_PORT, DBGIN_VCP_RX_PIN, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
-  /* LL_GPIO_SetPinPull(DBGIN_VCP_TX_PORT, DBGIN_VCP_TX_PIN, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_2, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_3, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
 
   /* Configure the Alternate Function in current IO */
-  LL_GPIO_SetAFPin_0_7(DBGIN_VCP_RX_PORT, DBGIN_VCP_RX_PIN, LL_GPIO_AF_7);
-  LL_GPIO_SetAFPin_0_7(DBGIN_VCP_TX_PORT, DBGIN_VCP_TX_PIN, LL_GPIO_AF_7);
+  LL_GPIO_SetAFPin_0_7(GPIOA, LL_GPIO_PIN_2, LL_GPIO_AF_7);
+  LL_GPIO_SetAFPin_0_7(GPIOA, LL_GPIO_PIN_3, LL_GPIO_AF_7);
 
   /* Configure IO direction mode (Input, Output, Alternate or Analog) */
-  LL_GPIO_SetPinMode(DBGIN_VCP_RX_PORT, DBGIN_VCP_RX_PIN, LL_GPIO_MODE_ALTERNATE);
-  LL_GPIO_SetPinMode(DBGIN_VCP_TX_PORT, DBGIN_VCP_TX_PIN, LL_GPIO_MODE_ALTERNATE);
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_2, LL_GPIO_MODE_ALTERNATE);
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_3, LL_GPIO_MODE_ALTERNATE);
 
-  /* Enable interrupt */
+  /* Enable USART instance interrupt */
   NVIC_SetPriority(USART2_IRQn, NVIC_EncodePriority(NVIC_GetPriorityGrouping(), 0, 0));
   NVIC_EnableIRQ(USART2_IRQn);
 
@@ -98,33 +99,33 @@ void mx_usart2_uart_deinit(void)
 
   LL_APB1_GRP1_DisableClock(LL_APB1_GRP1_PERIPH_USART2);
 
-  /* Disable interrupt */
+  /* Disable USART instance interrupt */
   NVIC_DisableIRQ(USART2_IRQn);
   LL_USART_Disable(USART2);
 
-  /* ### GPIO deinitialization of USART2: USART2_RX,USART2_TX ########################### */
+  /* ### GPIO deinitialization of USART2: USART2_TX,USART2_RX ########################### */
 
   /* Configure IO in Analog Mode */
-  LL_GPIO_SetPinMode(DBGIN_VCP_RX_PORT, DBGIN_VCP_RX_PIN, LL_GPIO_MODE_ANALOG);
-  LL_GPIO_SetPinMode(DBGIN_VCP_TX_PORT, DBGIN_VCP_TX_PIN, LL_GPIO_MODE_ANALOG);
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_2, LL_GPIO_MODE_ANALOG);
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_3, LL_GPIO_MODE_ANALOG);
 
   /* Configure the default Alternate Function in current IO */
-  LL_GPIO_SetAFPin_0_7(DBGIN_VCP_RX_PORT, DBGIN_VCP_RX_PIN, LL_GPIO_AF_0);
-  LL_GPIO_SetAFPin_0_7(DBGIN_VCP_TX_PORT, DBGIN_VCP_TX_PIN, LL_GPIO_AF_0);
+  LL_GPIO_SetAFPin_0_7(GPIOA, LL_GPIO_PIN_2, LL_GPIO_AF_0);
+  LL_GPIO_SetAFPin_0_7(GPIOA, LL_GPIO_PIN_3, LL_GPIO_AF_0);
 
   /* Configure the default value for IO Speed */
-  LL_GPIO_SetPinSpeed(DBGIN_VCP_RX_PORT, DBGIN_VCP_RX_PIN, LL_GPIO_SPEED_FREQ_LOW);
-  LL_GPIO_SetPinSpeed(DBGIN_VCP_TX_PORT, DBGIN_VCP_TX_PIN, LL_GPIO_SPEED_FREQ_LOW);
+  LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_2, LL_GPIO_SPEED_FREQ_LOW);
+  LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_3, LL_GPIO_SPEED_FREQ_LOW);
 
   /* Configure the default value IO Output Type */
-  LL_GPIO_SetPinOutputType(GPIOA, DBGIN_VCP_RX_PIN | DBGIN_VCP_TX_PIN, LL_GPIO_OUTPUT_PUSHPULL);
+  LL_GPIO_SetPinOutputType(GPIOA, LL_GPIO_PIN_2 | LL_GPIO_PIN_3, LL_GPIO_OUTPUT_PUSHPULL);
 
   /* Deactivate the Pull-up and Pull-down resistor for the current IO */
-  LL_GPIO_SetPinPull(DBGIN_VCP_RX_PORT, DBGIN_VCP_RX_PIN, LL_GPIO_PULL_NO);
-  LL_GPIO_SetPinPull(DBGIN_VCP_TX_PORT, DBGIN_VCP_TX_PIN, LL_GPIO_PULL_NO);
+  LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_2, LL_GPIO_PULL_NO);
+  LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_3, LL_GPIO_PULL_NO);
 
   /* Reset the IO output state */
-  LL_GPIO_WriteOutputPin(DBGIN_VCP_RX_PORT, DBGIN_VCP_RX_PIN | DBGIN_VCP_TX_PIN, LL_GPIO_PIN_RESET);
+  LL_GPIO_WriteOutputPin(GPIOA, LL_GPIO_PIN_2 | LL_GPIO_PIN_3, LL_GPIO_PIN_RESET);
 }
 
 /******************************************************************************/

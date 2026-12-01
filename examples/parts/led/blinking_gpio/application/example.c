@@ -1,7 +1,7 @@
 /**
   ******************************************************************************
   * file           : example.c
-  * brief          : led example with BSP part led
+  * brief          : led example with led part driver
   ******************************************************************************
   *
   * Copyright (c) 2026 STMicroelectronics.

@@ -2,7 +2,7 @@
 
 # __Example: *open_bootloader_demo*__
 
-**Example version:** 2.0.0
+**Example version:** 2.0.5
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -29,7 +29,7 @@ __Step 3__: Command detection in the interface used.
 
     - waits for commands sent by the host in mx_openbl_process() until receive dedicated command
 
-__End of example__: If no error occurs, The data is transferred between Host Cube programmer and open bootloader.
+  __End of example__: If no error occurs, data is transferred between STM32CubeProgrammer on the host and OpenBootloader. To test another interface, reset the board and restart from Step 1.
 
 In case of successful operations:
 
@@ -100,11 +100,7 @@ This section describes the hardware setup principles that apply to any board usi
     |      STM32 target board |                     | PC via port USB         |
     +-------------------------+                     +-------------------------+
 
-### __3.2. Specific board setups__
-
-This section describes the exact hardware configurations of your project using probe.
-
-__USART__:
+### __3.2. USART setups__
 
     +-------------------------+                     +-------------------------+
     |          +--------------+                     +--------------+          |
@@ -136,14 +132,19 @@ __USART__:
     <summary>On board NUCLEO-C542RC.</summary>
     <summary>On board NUCLEO-C562RE.</summary>
     <summary>On board NUCLEO-C5A3ZG.</summary>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
 
   | Board connector | MCU pin | Signal name | ARDUINO <br/> connector pin | User Label |
   | :-------------: | :-----: | :---------: | :-------------------------: | :--------: |
   |      CN7        |   PA3   |  USART_RX   |         11                  |    PA3     |
   |      CN7        |   PA2   |  USART_TX   |          9                  |    PA2     |
-
+  |      N/A        |   PA3   |  USART_RX   |         N/A                 |    PA3     |
+  |      N/A        |   PA2   |  USART_TX   |         N/A                 |    PA2     |
+  
 </details>
-__I2C__:
+
+### __3.3. I2C setups__
 
     +-------------------------+                     +-------------------------+
     |          +--------------+                     +--------------+          |
@@ -175,6 +176,8 @@ __I2C__:
     <summary>On board NUCLEO-C542RC.</summary>
     <summary>On board NUCLEO-C562RE.</summary>
     <summary>On board NUCLEO-C5A3ZG.</summary>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
 
   | Board connector | MCU pin | Signal name | ARDUINO <br/> connector pin | User Label |
   | :-------------: | :-----: | :---------: | :-------------------------: | :--------: |
@@ -182,7 +185,8 @@ __I2C__:
   |      CN5        |   PB7   |  I2C1_SDA   |         D14                 |     SDA    |
 
 </details>
-__SPI__:
+
+### __3.4. SPI setups__
 
     +-------------------------+                     +-------------------------+
     |          +--------------+                     +--------------+          |
@@ -214,6 +218,8 @@ __SPI__:
     <summary>On board NUCLEO-C542RC.</summary>
     <summary>On board NUCLEO-C562RE.</summary>
     <summary>On board NUCLEO-C5A3ZG.</summary>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
 
   | Board connector | MCU pin | Signal name | ARDUINO <br/> connector pin | User Label |
   | :-------------: | :-----: | :---------: | :-------------------------: | :--------: |
@@ -235,7 +241,7 @@ __SPI__:
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.
 
-For instance for the STM32 bootloader: [documentation](https://www.st.com/resource/en/application_note/an2606-introduction-to-system-memory-boot-mode-on-stm32-mcus-stmicroelectronics.pdf).
+For instance for the STM32 bootloader: [documentation](https://www.st.com/resource/en/application_note/an2606-introduction-to-system-memory-boot-mode-on-stm32-mcus.pdf).
 
 More information about the STM32 ecosystem can be found in the [STM32 MCU Developer Zone](https://www.st.com/content/st_com/en/stm32-mcu-developer-zone/embedded-software.html).
 

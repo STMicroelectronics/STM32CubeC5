@@ -63,14 +63,14 @@ hal_opamp_handle_t *mx_opamp1_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA1     ------>   OPAMP1_VINP0   ------>  PA1
-       PA6     ------>   OPAMP1_VOUT   ------>  PA6
+       PA1     ------>   OPAMP1_VINP0
+       PA6     ------>   OPAMP1_VOUT
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ANALOG;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
-  HAL_GPIO_Init(HAL_GPIOA, PA1_PIN | PA6_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_1 | HAL_GPIO_PIN_6, &gpio_config);
 
   return &hOPAMP1;
 }
@@ -84,7 +84,7 @@ void mx_opamp1_deinit(void)
   HAL_RCC_OPAMP1_DisableClock();
 
   /* De-initialize all GPIOA pins associated with OPAMP1 */
-  HAL_GPIO_DeInit(HAL_GPIOA, PA1_PIN | PA6_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_1 | HAL_GPIO_PIN_6);
 }
 hal_opamp_handle_t *mx_opamp1_gethandle(void)
 {

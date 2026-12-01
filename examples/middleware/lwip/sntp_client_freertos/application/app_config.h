@@ -25,7 +25,7 @@ extern "C" {
 
 /* DHCP Timeout in milliseconds before assigning static IP address */
 #ifndef APP_LWIP_DHCP_TIMEOUT_MS
-#define APP_LWIP_DHCP_TIMEOUT_MS                   20000
+#define APP_LWIP_DHCP_TIMEOUT_MS                   30000
 #endif /*APP_LWIP_DHCP_TIMEOUT*/
 
 /* mDNS hostname to overwrite default one */

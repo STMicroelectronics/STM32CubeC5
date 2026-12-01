@@ -41,11 +41,11 @@ hal_tim_handle_t *mx_tim8_init(void)
 
   /* Timer configuration to reach the output frequency at 24.39 kHz */
   hal_tim_config_t config;
+  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   config.prescaler              = 143;
   config.counter_mode           = HAL_TIM_COUNTER_UP;
   config.period                 = 0x28;
   config.repetition_counter     = 0;
-  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   if (HAL_TIM_SetConfig(&hTIM8, &config) != HAL_OK)
   {
     return NULL;
@@ -81,6 +81,11 @@ hal_tim_handle_t *mx_tim8_init(void)
     return NULL;
   }
 
+  if (HAL_TIM_OC_EnableComparePreload(&hTIM8, HAL_TIM_OC_COMPARE_UNIT_1) != HAL_OK)
+  {
+    return NULL;
+  }
+
   /* Update Event Management */
   if (HAL_TIM_SetUpdateSource(&hTIM8, HAL_TIM_UPDATE_REGULAR) != HAL_OK)
   {
@@ -90,6 +95,7 @@ hal_tim_handle_t *mx_tim8_init(void)
   {
     return NULL;
   }
+
   /* Slave Mode Configuration */
   hal_tim_slave_config_t slave_config;
   slave_config.mode     = HAL_TIM_SLAVE_GATED;
@@ -112,16 +118,16 @@ hal_tim_handle_t *mx_tim8_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PB10    ------>   TIM8_CH1   ------>  PB10
+       PB10    ------>   TIM8_CH1
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_2;
-  HAL_GPIO_Init(PB10_PORT, PB10_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOB, HAL_GPIO_PIN_10, &gpio_config);
 
   return &hTIM8;
 }
@@ -135,7 +141,7 @@ void mx_tim8_deinit(void)
   HAL_RCC_TIM8_Reset();
 
   /* De-initialize all GPIOB pins associated with TIM8 */
-  HAL_GPIO_DeInit(PB10_PORT, PB10_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOB, HAL_GPIO_PIN_10);
 }
 
 hal_tim_handle_t *mx_tim8_gethandle(void)

@@ -44,31 +44,43 @@
 system_status_t mx_rcc_init(void)
 {
   LL_RCC_HSE_Enable();
-  while(LL_RCC_HSE_IsReady() != 1U)
+
+  /* Infinite loop */
+  do
   {
   }
+  while(LL_RCC_HSE_IsReady() != 1U);
 
-    LL_RCC_ConfigPSI(LL_RCC_PSIFREQ_144MHZ, LL_RCC_PSIREF_48MHZ, LL_RCC_PSISOURCE_HSE);
+  LL_RCC_ConfigPSI(LL_RCC_PSIFREQ_144MHZ, LL_RCC_PSIREF_48MHZ, LL_RCC_PSISOURCE_HSE);
 
   LL_RCC_PSIS_Enable();
-  while(LL_RCC_PSIS_IsReady() != 1U)
+
+  /* Infinite loop */
+  do
   {
   }
+  while(LL_RCC_PSIS_IsReady() != 1U);
+
+  /** Frequency will be increased */
+  LL_FLASH_SetLatency(FLASH, LL_FLASH_LATENCY_4WS);
+  if (LL_FLASH_GetLatency(FLASH) != LL_FLASH_LATENCY_4WS)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
+  LL_FLASH_SetProgrammingDelay(FLASH, LL_FLASH_PROGRAM_DELAY_2);
 
   /** Initializes the CPU, AHB and APB busses clocks */
   LL_RCC_ConfigBusClock(LL_RCC_HCLK_PRESCALER_1 | LL_RCC_APB1_PRESCALER_1 |
                         LL_RCC_APB2_PRESCALER_1 | LL_RCC_APB3_PRESCALER_1);
 
-  /** Frequency will be increased */
-  LL_FLASH_SetLatency(FLASH, LL_FLASH_LATENCY_4WS);
-
   LL_RCC_SetSysClkSource(LL_RCC_SYS_CLKSOURCE_PSIS);
   /* Wait till System clock is ready */
-  while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_PSIS)
+
+  /* Infinite loop */
+  do
   {
   }
-
-  LL_FLASH_SetProgrammingDelay(FLASH, LL_FLASH_PROGRAM_DELAY_2);
+  while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_PSIS);
 
   LL_SetSystemCoreClock(144000000U);
   LL_Init1msTick(SystemCoreClock);
@@ -81,25 +93,25 @@ system_status_t mx_rcc_init(void)
   LL_AHB2_GRP1_EnableClock(LL_AHB2_GRP1_PERIPH_GPIOA);
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA8     ------>   RCC_MCO1   ------>  PA8
+       PA8     ------>   RCC_MCO1
     **/
 
   /* Configure IO output speed (Low, Medium, High or Very-High) */
-  LL_GPIO_SetPinSpeed(PA8_PORT, PA8_PIN, LL_GPIO_SPEED_FREQ_VERY_HIGH);
+  LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_8, LL_GPIO_SPEED_FREQ_VERY_HIGH);
 
   /* Configure IO output type (Push-Pull or Open-Drain) */
-  /* LL_GPIO_SetPinOutputType(PA8_PORT, PA8_PIN, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinOutputType(GPIOA, LL_GPIO_PIN_8, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
 
   /* Activate the Pull-up, Pull-down resistor, or No pull for the current IO */
-  /* LL_GPIO_SetPinPull(PA8_PORT, PA8_PIN, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_8, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
 
   /* Configure the Alternate Function in current IO */
-  /* LL_GPIO_SetAFPin_8_15(PA8_PORT, PA8_PIN, LL_GPIO_AF_0); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetAFPin_8_15(GPIOA, LL_GPIO_PIN_8, LL_GPIO_AF_0); */ /* Configuration matches register reset state at startup. */
 
   /* Configure IO direction mode (Input, Output, Alternate or Analog) */
-  LL_GPIO_SetPinMode(PA8_PORT, PA8_PIN, LL_GPIO_MODE_ALTERNATE);
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_8, LL_GPIO_MODE_ALTERNATE);
 
   LL_RCC_ConfigMCO(LL_RCC_MCO1SOURCE_SYSCLK, LL_RCC_MCO1_PRESCALER_10);
 
@@ -112,15 +124,21 @@ LL_RCC_WRITE_REG(CIER, RCC_CIER_Rst); /* Disable all interrupts */
 
   /* Reset System clock */
   LL_RCC_HSIDIV3_Enable();
-  while(LL_RCC_HSIDIV3_IsReady() != 1U)
+
+  /* Infinite loop */
+  do
   {
   }
+  while(LL_RCC_HSIDIV3_IsReady() != 1U);
 
   LL_RCC_SetSysClkSource(LL_RCC_SYS_CLKSOURCE_HSIDIV3);
   /* Wait till System clock is ready */
-  while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSIDIV3)
+
+  /* Infinite loop */
+  do
   {
   }
+  while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSIDIV3);
 
   /* Reset all bus dividers */
   LL_RCC_ConfigBusClock((uint32_t)LL_RCC_HCLK_PRESCALER_1 | (uint32_t)LL_RCC_APB1_PRESCALER_1 |

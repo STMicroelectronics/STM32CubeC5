@@ -51,6 +51,8 @@ TIM_TypeDef *mx_tim1_init(void)
   /* Compare Unit 1 Configuration */
   LL_TIM_OC_SetMode(TIM1, LL_TIM_CHANNEL_CH1, LL_TIM_OCMODE_PWM1);
   LL_TIM_OC_SetCompareValue(TIM1, LL_TIM_OC_COMPARE_UNIT_1, 90);
+  LL_TIM_OC_EnablePreload(TIM1, LL_TIM_CHANNEL_CH1);
+
   /* Channel 2 Configuration */
   /* LL_TIM_OC_SetPolarity(TIM1, LL_TIM_CHANNEL_CH2, LL_TIM_OCPOLARITY_HIGH); */ /* Configuration matches register reset state at startup. */
   /* LL_TIM_OC_SetIdleState(TIM1, LL_TIM_CHANNEL_CH2, LL_TIM_OCIDLESTATE_RESET); */ /* Configuration matches register reset state at startup. */
@@ -60,6 +62,8 @@ TIM_TypeDef *mx_tim1_init(void)
   /* Compare Unit 2 Configuration */
   LL_TIM_OC_SetMode(TIM1, LL_TIM_CHANNEL_CH2, LL_TIM_OCMODE_PWM1);
   LL_TIM_OC_SetCompareValue(TIM1, LL_TIM_OC_COMPARE_UNIT_2, 90);
+  LL_TIM_OC_EnablePreload(TIM1, LL_TIM_CHANNEL_CH2);
+
   /* Channel 3 Configuration */
   /* LL_TIM_OC_SetPolarity(TIM1, LL_TIM_CHANNEL_CH3, LL_TIM_OCPOLARITY_HIGH); */ /* Configuration matches register reset state at startup. */
   /* LL_TIM_OC_SetIdleState(TIM1, LL_TIM_CHANNEL_CH3, LL_TIM_OCIDLESTATE_RESET); */ /* Configuration matches register reset state at startup. */
@@ -69,9 +73,17 @@ TIM_TypeDef *mx_tim1_init(void)
   /* Compare Unit 3 Configuration */
   LL_TIM_OC_SetMode(TIM1, LL_TIM_CHANNEL_CH3, LL_TIM_OCMODE_PWM1);
   LL_TIM_OC_SetCompareValue(TIM1, LL_TIM_OC_COMPARE_UNIT_3, 90);
+  LL_TIM_OC_EnablePreload(TIM1, LL_TIM_CHANNEL_CH3);
+
+  /* Disable update interrupt with update generation (UG)
+     by changing update request source (URS) to avoid update flag (UIF) */
+  LL_TIM_SetUpdateSource(TIM1, LL_TIM_UPDATESOURCE_COUNTER);
+  /* Generate an update event to reload the prescaler
+     and the repetition counter (if applicable) values immediately */
+  LL_TIM_GenerateEvent_UPDATE(TIM1);
 
   /* Update Event Management */
-  /* LL_TIM_SetUpdateSource(TIM1, LL_TIM_UPDATESOURCE_REGULAR); */ /* Configuration matches register reset state at startup. */
+  LL_TIM_SetUpdateSource(TIM1, LL_TIM_UPDATESOURCE_REGULAR);
   /* LL_TIM_EnableUpdateEvent(TIM1); */ /* Configuration matches register reset state at startup. */
 
   /* Break Configuration */
@@ -97,56 +109,56 @@ TIM_TypeDef *mx_tim1_init(void)
   LL_AHB2_GRP1_EnableClock(LL_AHB2_GRP1_PERIPH_GPIOA);
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA8     ------>   TIM1_CH1   ------>  PA8
-       PA9     ------>   TIM1_CH2   ------>  PA9
-       PA10    ------>   TIM1_CH3   ------>  PA10
+       PA6     ------>   TIM1_BKIN
     **/
 
   /* Configure IO output speed (Low, Medium, High or Very-High) */
-  /* LL_GPIO_SetPinSpeed(PA8_PORT, PA8_PIN, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
-  /* LL_GPIO_SetPinSpeed(PA9_PORT, PA9_PIN, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
-  /* LL_GPIO_SetPinSpeed(PA10_PORT, PA10_PIN, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_6, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
 
   /* Configure IO output type (Push-Pull or Open-Drain) */
-  /* LL_GPIO_SetPinOutputType(GPIOA, PA8_PIN | PA9_PIN | PA10_PIN, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinOutputType(GPIOA, LL_GPIO_PIN_6, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
 
   /* Activate the Pull-up, Pull-down resistor, or No pull for the current IO */
-  /* LL_GPIO_SetPinPull(PA8_PORT, PA8_PIN, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
-  /* LL_GPIO_SetPinPull(PA9_PORT, PA9_PIN, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
-  /* LL_GPIO_SetPinPull(PA10_PORT, PA10_PIN, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
+  LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_6, LL_GPIO_PULL_UP);
 
   /* Configure the Alternate Function in current IO */
-  LL_GPIO_SetAFPin_8_15(PA8_PORT, PA8_PIN, LL_GPIO_AF_1);
-  LL_GPIO_SetAFPin_8_15(PA9_PORT, PA9_PIN, LL_GPIO_AF_1);
-  LL_GPIO_SetAFPin_8_15(PA10_PORT, PA10_PIN, LL_GPIO_AF_1);
+  LL_GPIO_SetAFPin_0_7(GPIOA, LL_GPIO_PIN_6, LL_GPIO_AF_1);
 
   /* Configure IO direction mode (Input, Output, Alternate or Analog) */
-  LL_GPIO_SetPinMode(PA8_PORT, PA8_PIN, LL_GPIO_MODE_ALTERNATE);
-  LL_GPIO_SetPinMode(PA9_PORT, PA9_PIN, LL_GPIO_MODE_ALTERNATE);
-  LL_GPIO_SetPinMode(PA10_PORT, PA10_PIN, LL_GPIO_MODE_ALTERNATE);
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_6, LL_GPIO_MODE_ALTERNATE);
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA6     ------>   TIM1_BKIN   ------>  PA6
+       PA10    ------>   TIM1_CH3
+       PA9     ------>   TIM1_CH2
+       PA8     ------>   TIM1_CH1
     **/
 
   /* Configure IO output speed (Low, Medium, High or Very-High) */
-  /* LL_GPIO_SetPinSpeed(PA6_PORT, PA6_PIN, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_10, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_9, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_8, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
 
   /* Configure IO output type (Push-Pull or Open-Drain) */
-  /* LL_GPIO_SetPinOutputType(PA6_PORT, PA6_PIN, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinOutputType(GPIOA, LL_GPIO_PIN_10 | LL_GPIO_PIN_9 | LL_GPIO_PIN_8, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
 
   /* Activate the Pull-up, Pull-down resistor, or No pull for the current IO */
-  LL_GPIO_SetPinPull(PA6_PORT, PA6_PIN, LL_GPIO_PULL_UP);
+  /* LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_10, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_9, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_8, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
 
   /* Configure the Alternate Function in current IO */
-  LL_GPIO_SetAFPin_0_7(PA6_PORT, PA6_PIN, LL_GPIO_AF_1);
+  LL_GPIO_SetAFPin_8_15(GPIOA, LL_GPIO_PIN_10, LL_GPIO_AF_1);
+  LL_GPIO_SetAFPin_8_15(GPIOA, LL_GPIO_PIN_9, LL_GPIO_AF_1);
+  LL_GPIO_SetAFPin_8_15(GPIOA, LL_GPIO_PIN_8, LL_GPIO_AF_1);
 
   /* Configure IO direction mode (Input, Output, Alternate or Analog) */
-  LL_GPIO_SetPinMode(PA6_PORT, PA6_PIN, LL_GPIO_MODE_ALTERNATE);
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_10, LL_GPIO_MODE_ALTERNATE);
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_9, LL_GPIO_MODE_ALTERNATE);
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_8, LL_GPIO_MODE_ALTERNATE);
 
   return TIM1;
 }
@@ -158,51 +170,51 @@ void mx_tim1_deinit(void)
   LL_APB2_GRP1_ForceReset(LL_APB2_GRP1_PERIPH_TIM1);
   LL_APB2_GRP1_ReleaseReset(LL_APB2_GRP1_PERIPH_TIM1);
 
-  /* ### GPIO deinitialization of TIM1: TIM1_CH1,TIM1_CH2,TIM1_CH3 ########################### */
-
-  /* Configure IO in Analog Mode */
-  LL_GPIO_SetPinMode(PA8_PORT, PA8_PIN, LL_GPIO_MODE_ANALOG);
-  LL_GPIO_SetPinMode(PA9_PORT, PA9_PIN, LL_GPIO_MODE_ANALOG);
-  LL_GPIO_SetPinMode(PA10_PORT, PA10_PIN, LL_GPIO_MODE_ANALOG);
-
-  /* Configure the default Alternate Function in current IO */
-  LL_GPIO_SetAFPin_8_15(PA8_PORT, PA8_PIN, LL_GPIO_AF_0);
-  LL_GPIO_SetAFPin_8_15(PA9_PORT, PA9_PIN, LL_GPIO_AF_0);
-  LL_GPIO_SetAFPin_8_15(PA10_PORT, PA10_PIN, LL_GPIO_AF_0);
-
-  /* Configure the default value for IO Speed */
-  LL_GPIO_SetPinSpeed(PA8_PORT, PA8_PIN, LL_GPIO_SPEED_FREQ_LOW);
-  LL_GPIO_SetPinSpeed(PA9_PORT, PA9_PIN, LL_GPIO_SPEED_FREQ_LOW);
-  LL_GPIO_SetPinSpeed(PA10_PORT, PA10_PIN, LL_GPIO_SPEED_FREQ_LOW);
-
-  /* Configure the default value IO Output Type */
-  LL_GPIO_SetPinOutputType(GPIOA, PA8_PIN | PA9_PIN | PA10_PIN, LL_GPIO_OUTPUT_PUSHPULL);
-
-  /* Deactivate the Pull-up and Pull-down resistor for the current IO */
-  LL_GPIO_SetPinPull(PA8_PORT, PA8_PIN, LL_GPIO_PULL_NO);
-  LL_GPIO_SetPinPull(PA9_PORT, PA9_PIN, LL_GPIO_PULL_NO);
-  LL_GPIO_SetPinPull(PA10_PORT, PA10_PIN, LL_GPIO_PULL_NO);
-
-  /* Reset the IO output state */
-  LL_GPIO_WriteOutputPin(PA8_PORT, PA8_PIN | PA9_PIN | PA10_PIN, LL_GPIO_PIN_RESET);
-
   /* ### GPIO deinitialization of TIM1: TIM1_BKIN ########################### */
 
   /* Configure IO in Analog Mode */
-  LL_GPIO_SetPinMode(PA6_PORT, PA6_PIN, LL_GPIO_MODE_ANALOG);
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_6, LL_GPIO_MODE_ANALOG);
 
   /* Configure the default Alternate Function in current IO */
-  LL_GPIO_SetAFPin_0_7(PA6_PORT, PA6_PIN, LL_GPIO_AF_0);
+  LL_GPIO_SetAFPin_0_7(GPIOA, LL_GPIO_PIN_6, LL_GPIO_AF_0);
 
   /* Configure the default value for IO Speed */
-  LL_GPIO_SetPinSpeed(PA6_PORT, PA6_PIN, LL_GPIO_SPEED_FREQ_LOW);
+  LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_6, LL_GPIO_SPEED_FREQ_LOW);
 
   /* Configure the default value IO Output Type */
-  LL_GPIO_SetPinOutputType(PA6_PORT, PA6_PIN, LL_GPIO_OUTPUT_PUSHPULL);
+  LL_GPIO_SetPinOutputType(GPIOA, LL_GPIO_PIN_6, LL_GPIO_OUTPUT_PUSHPULL);
 
   /* Deactivate the Pull-up and Pull-down resistor for the current IO */
-  LL_GPIO_SetPinPull(PA6_PORT, PA6_PIN, LL_GPIO_PULL_NO);
+  LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_6, LL_GPIO_PULL_NO);
 
   /* Reset the IO output state */
-  LL_GPIO_WriteOutputPin(PA6_PORT, PA6_PIN, LL_GPIO_PIN_RESET);
+  LL_GPIO_WriteOutputPin(GPIOA, LL_GPIO_PIN_6, LL_GPIO_PIN_RESET);
+
+  /* ### GPIO deinitialization of TIM1: TIM1_CH3,TIM1_CH2,TIM1_CH1 ########################### */
+
+  /* Configure IO in Analog Mode */
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_10, LL_GPIO_MODE_ANALOG);
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_9, LL_GPIO_MODE_ANALOG);
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_8, LL_GPIO_MODE_ANALOG);
+
+  /* Configure the default Alternate Function in current IO */
+  LL_GPIO_SetAFPin_8_15(GPIOA, LL_GPIO_PIN_10, LL_GPIO_AF_0);
+  LL_GPIO_SetAFPin_8_15(GPIOA, LL_GPIO_PIN_9, LL_GPIO_AF_0);
+  LL_GPIO_SetAFPin_8_15(GPIOA, LL_GPIO_PIN_8, LL_GPIO_AF_0);
+
+  /* Configure the default value for IO Speed */
+  LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_10, LL_GPIO_SPEED_FREQ_LOW);
+  LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_9, LL_GPIO_SPEED_FREQ_LOW);
+  LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_8, LL_GPIO_SPEED_FREQ_LOW);
+
+  /* Configure the default value IO Output Type */
+  LL_GPIO_SetPinOutputType(GPIOA, LL_GPIO_PIN_10 | LL_GPIO_PIN_9 | LL_GPIO_PIN_8, LL_GPIO_OUTPUT_PUSHPULL);
+
+  /* Deactivate the Pull-up and Pull-down resistor for the current IO */
+  LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_10, LL_GPIO_PULL_NO);
+  LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_9, LL_GPIO_PULL_NO);
+  LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_8, LL_GPIO_PULL_NO);
+
+  /* Reset the IO output state */
+  LL_GPIO_WriteOutputPin(GPIOA, LL_GPIO_PIN_10 | LL_GPIO_PIN_9 | LL_GPIO_PIN_8, LL_GPIO_PIN_RESET);
 }

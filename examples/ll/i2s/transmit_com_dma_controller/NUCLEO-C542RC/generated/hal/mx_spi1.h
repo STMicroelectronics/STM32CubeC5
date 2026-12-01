@@ -30,17 +30,9 @@ extern "C" {
 /* Exported constants --------------------------------------------------------*/
 #define USE_SPI1
 
-/** Primary aliases for I2S1_CK pin */
-#define PA5_PORT                              GPIOA
-#define PA5_PIN                               LL_GPIO_PIN_5
+/* SPI1 TX / LPDMA1_CH0 DMA channel aliases */
+#define MX_LPDMAX_CHY_CH                      LL_LPDMA1_CH0
 
-/** Primary aliases for I2S1_WS pin */
-#define NETR16_2_PORT                         GPIOA
-#define NETR16_2_PIN                          LL_GPIO_PIN_15
-
-/** Primary aliases for I2S1_SDO pin */
-#define PA7_PORT                              GPIOA
-#define PA7_PIN                               LL_GPIO_PIN_7
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

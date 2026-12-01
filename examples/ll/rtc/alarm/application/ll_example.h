@@ -42,6 +42,10 @@ void RTC_StartAlarm_IT(void);
   */
 void PWR_EnableRTCDomainWriteProtection(void);
 
+/** brief:  Force a reset of the MX_RTCx domain.
+  */
+void PWR_ForceRTCDomainReset(void);
+
 /** brief:  MX_RTCx alarm event callback.
   */
 void RTC_AlarmEventCallback(void);

@@ -35,22 +35,8 @@ extern "C" {
 #include "mx_spi1.h"
 #include "mx_tim6.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
-  /* *************************************************************
-    SPI1 / LPDMA1_CH0: No software label has been defined for this peripheral instance
-      in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for Channel instance
-    ************************************************************* */
-
-  /* *************************************************************
-    SPI1 / LPDMA1_CH1: No software label has been defined for this peripheral instance
-      in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for Channel instance
-    ************************************************************* */
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */
@@ -67,17 +53,11 @@ extern "C" {
       As a result, no aliases are generated for mx_cortex_nvic_init
     ************************************************************* */
 
-  /* ***********************************************************
-      gpio_default: aliases for initialization functions
-    *********************************************************** */
-
-/**
-  * @brief  Initialize the mx_gpio_default with HAL layer
-  *         Name of the User label:
-  *                   mx_example_exti_trigger
-  * @retval system_status_t Value based on the system_status_t
-  */
-#define mx_example_exti_trigger_init mx_gpio_default_init
+  /* *************************************************************
+    gpio_default: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_gpio_default_init
+    ************************************************************* */
 
   /* *************************************************************
     ICACHE: No software label has been defined for this peripheral instance
@@ -91,17 +71,11 @@ extern "C" {
       As a result, no aliases are generated for mx_rcc_init
     ************************************************************* */
 
-  /* ***********************************************************
-      SPI1: aliases for initialization functions
-    *********************************************************** */
-
-/**
-  * @brief  Initialize the mx_spi1 with HAL layer
-  *         Name of the User label:
-  *                   mx_example_memory_bus
-  * @retval hal_spi_handle_t Pointer on the handle on the SPI1 instance
-  */
-#define mx_example_memory_bus_init mx_spi1_init
+  /* *************************************************************
+    SPI1: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_spi1_init
+    ************************************************************* */
 
   /* *************************************************************
     TIM6: No software label has been defined for this peripheral instance
@@ -131,16 +105,11 @@ extern "C" {
       As a result, no aliases are generated for mx_cortex_nvic_deinit
     ************************************************************* */
 
-  /* ***********************************************************
-      gpio_default: aliases for De-Initialization functions
-    *********************************************************** */
-
-/**
-  * @brief  De-Initialize the mx_gpio_default with HAL layer
-  *         Name of the User label:
-  *                   mx_example_exti_trigger
-  */
-#define mx_example_exti_trigger_deinit mx_gpio_default_deinit
+  /* *************************************************************
+    gpio_default: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_gpio_default_deinit
+    ************************************************************* */
 
   /* *************************************************************
     ICACHE: No software label has been defined for this peripheral instance
@@ -148,16 +117,17 @@ extern "C" {
       As a result, no aliases are generated for mx_icache_deinit
     ************************************************************* */
 
-  /* ***********************************************************
-      SPI1: aliases for De-Initialization functions
-    *********************************************************** */
+  /* *************************************************************
+    RCC: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_rcc_deinit
+    ************************************************************* */
 
-/**
-  * @brief  De-Initialize the mx_spi1 with HAL layer
-  *         Name of the User label:
-  *                   mx_example_memory_bus
-  */
-#define mx_example_memory_bus_deinit mx_spi1_deinit
+  /* *************************************************************
+    SPI1: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_spi1_deinit
+    ************************************************************* */
 
   /* *************************************************************
     TIM6: No software label has been defined for this peripheral instance
@@ -175,15 +145,11 @@ extern "C" {
 
 /* ########### Aliases to get HAL handle functions ########### */
 
-  /* ***********************************************************
-      gpio_default/EXTI: aliases for EXTI get handle functions
-    *********************************************************** */
-
-/**
-  * @brief  Get the EXTI handle for EXTI13 used for gpio_default
-  * @retval hal_exti_handle_t Pointer on the handle on the EXTI13 used by gpio_default instance
-  */
-#define mx_example_exti_trigger_gethandle mx_gpio_default_exti13_gethandle
+  /* *************************************************************
+    gpio_default / EXTI13: No EXTI software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_gpio_default_exti13_gethandle
+    ************************************************************* */
 
   /* *************************************************************
     ICACHE: No software label has been defined for this peripheral instance
@@ -191,15 +157,11 @@ extern "C" {
       As a result, no aliases are generated for mx_icache_gethandle
     ************************************************************* */
 
-  /* ***********************************************************
-      SPI1: aliases for get handle functions
-    *********************************************************** *//**
-  * @brief  Get the HAL handle for SPI1
-  *         Name of the User label:
-  *                   mx_example_memory_bus
-  * @retval hal_spi_handle_t Pointer on the handle on the SPI1 instance
-  */
-#define mx_example_memory_bus_gethandle mx_spi1_gethandle
+  /* *************************************************************
+    SPI1: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_spi1_gethandle
+    ************************************************************* */
 
   /* *************************************************************
     TIM6: No software label has been defined for this peripheral instance

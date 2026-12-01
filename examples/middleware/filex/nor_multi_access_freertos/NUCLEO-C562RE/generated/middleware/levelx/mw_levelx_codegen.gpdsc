@@ -46,7 +46,13 @@
     <require condition="USE W25Q128J DMA NO OS"/>
     <require condition="USE W25Q128J DMA OS"/>
     <require condition="Operating System Used"/>
+    <require condition="USE NOR CUSTOM INTERFACE ENV"/>
+    <require condition="USE NAND CUSTOM INTERFACE ENV"/>
   </condition>
+    <condition id="USE NOR CUSTOM INTERFACE ENV">
+    </condition>
+    <condition id="USE NAND CUSTOM INTERFACE ENV">
+    </condition>
     <condition id="Use NOR Flash Core">
       <require Cclass="File System" Cgroup="LevelX" Csub="NOR Flash Core" />
     </condition>
@@ -83,7 +89,7 @@
     </condition>
   </conditions>
   <components>
-    <component generator="levelx_mx2codegen" Cclass="File System" Cgroup="STM32CubeMX2 Config" Csub="LevelX"   Cversion="2.1.0"
+    <component generator="levelx_mx2codegen" Cclass="File System" Cgroup="STM32CubeMX2 Config" Csub="LevelX"   Cversion="2.2.1"
       condition="LX Core condition">
       <description>TO BE DEFINED</description>
       <Pre_Include_Global_h>

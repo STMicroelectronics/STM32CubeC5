@@ -30,9 +30,10 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 /******************************************************************************/
-/* Exported defines for gpio_default in HAL layer (SW instance MyGPIO_1) */
+/* Exported defines for gpio_default in HAL layer                             */
 /******************************************************************************/
-/* Primary aliases for GPIO PA5 pin */
+
+/* GPIO pin aliases for PA5 */
 #define PA5_PORT                                        HAL_GPIOA
 #define PA5_PIN                                         HAL_GPIO_PIN_5
 #define PA5_INIT_STATE                                  HAL_GPIO_PIN_RESET
@@ -43,7 +44,7 @@ extern "C" {
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */
 /******************************************************************************/
-/* Exported functions for gpio_default in HAL layer (SW instance MyGPIO_1) */
+/* Exported functions for gpio_default in HAL layer                           */
 /******************************************************************************/
 /**
   * @brief mx_gpio_default init function

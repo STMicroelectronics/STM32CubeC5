@@ -41,11 +41,11 @@ hal_tim_handle_t *mx_tim1_init(void)
 
   /* Timer configuration to reach the output frequency at 30.303 kHz */
   hal_tim_config_t config;
+  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   config.prescaler              = 143;
   config.counter_mode           = HAL_TIM_COUNTER_UP;
   config.period                 = 0x20;
   config.repetition_counter     = 0;
-  config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
   if (HAL_TIM_SetConfig(&hTIM1, &config) != HAL_OK)
   {
     return NULL;
@@ -82,10 +82,15 @@ hal_tim_handle_t *mx_tim1_init(void)
   }
   hal_tim_oc_compare_unit_config_t oc_compare_unit_config;
 
-  oc_compare_unit_config.mode  = HAL_TIM_OC_TOGGLE;
+  oc_compare_unit_config.mode  = HAL_TIM_OC_FROZEN;
   oc_compare_unit_config.pulse = 0x10;
   if (HAL_TIM_OC_SetConfigCompareUnit(&hTIM1, HAL_TIM_OC_COMPARE_UNIT_1,
                                       &oc_compare_unit_config) != HAL_OK)
+  {
+    return NULL;
+  }
+
+  if (HAL_TIM_OC_EnableComparePreload(&hTIM1, HAL_TIM_OC_COMPARE_UNIT_1) != HAL_OK)
   {
     return NULL;
   }
@@ -107,10 +112,15 @@ hal_tim_handle_t *mx_tim1_init(void)
   {
     return NULL;
   }
-  oc_compare_unit_config.mode  = HAL_TIM_OC_TOGGLE;
+  oc_compare_unit_config.mode  = HAL_TIM_OC_FROZEN;
   oc_compare_unit_config.pulse = 0x8;
   if (HAL_TIM_OC_SetConfigCompareUnit(&hTIM1, HAL_TIM_OC_COMPARE_UNIT_2,
                                       &oc_compare_unit_config) != HAL_OK)
+  {
+    return NULL;
+  }
+
+  if (HAL_TIM_OC_EnableComparePreload(&hTIM1, HAL_TIM_OC_COMPARE_UNIT_2) != HAL_OK)
   {
     return NULL;
   }
@@ -132,10 +142,15 @@ hal_tim_handle_t *mx_tim1_init(void)
   {
     return NULL;
   }
-  oc_compare_unit_config.mode  = HAL_TIM_OC_TOGGLE;
+  oc_compare_unit_config.mode  = HAL_TIM_OC_FROZEN;
   oc_compare_unit_config.pulse = 0x4;
   if (HAL_TIM_OC_SetConfigCompareUnit(&hTIM1, HAL_TIM_OC_COMPARE_UNIT_3,
                                       &oc_compare_unit_config) != HAL_OK)
+  {
+    return NULL;
+  }
+
+  if (HAL_TIM_OC_EnableComparePreload(&hTIM1, HAL_TIM_OC_COMPARE_UNIT_3) != HAL_OK)
   {
     return NULL;
   }
@@ -149,6 +164,7 @@ hal_tim_handle_t *mx_tim1_init(void)
   {
     return NULL;
   }
+
   if (HAL_TIM_EnableCommutation(&hTIM1, HAL_TIM_COMMUTATION_SOFTWARE) != HAL_OK)
   {
     return NULL;
@@ -156,39 +172,39 @@ hal_tim_handle_t *mx_tim1_init(void)
 
   /* ### TIM1 GPIO Configuration ########################### */
   /* GPIO Clocks activation */
-  HAL_RCC_GPIOA_EnableClock();
-
   HAL_RCC_GPIOB_EnableClock();
+
+  HAL_RCC_GPIOA_EnableClock();
 
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA8     ------>   TIM1_CH1   ------>  PA8
-       PA9     ------>   TIM1_CH2   ------>  PA9
-       PA10    ------>   TIM1_CH3   ------>  PA10
+       PB15    ------>   TIM1_CH3N
+       PB14    ------>   TIM1_CH2N
+       PB13    ------>   TIM1_CH1N
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_DOWN;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_1;
-  HAL_GPIO_Init(HAL_GPIOA, PA8_PIN | PA9_PIN | PA10_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOB, HAL_GPIO_PIN_15 | HAL_GPIO_PIN_14 | HAL_GPIO_PIN_13, &gpio_config);
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PB13    ------>   TIM1_CH1N   ------>  PB13
-       PB14    ------>   TIM1_CH2N   ------>  PB14
-       PB15    ------>   TIM1_CH3N   ------>  PB15
+       PA10    ------>   TIM1_CH3
+       PA9     ------>   TIM1_CH2
+       PA8     ------>   TIM1_CH1
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_DOWN;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_1;
-  HAL_GPIO_Init(HAL_GPIOB, PB13_PIN | PB14_PIN | PB15_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_10 | HAL_GPIO_PIN_9 | HAL_GPIO_PIN_8, &gpio_config);
 
   /* Enable Timer Trigger, Commutation, Direction change and Index interrupt */
   HAL_CORTEX_NVIC_SetPriority(TIM1_TRGI_COM_DIR_IDX_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
@@ -205,11 +221,11 @@ void mx_tim1_deinit(void)
 
   HAL_RCC_TIM1_Reset();
 
-  /* De-initialize all GPIOA pins associated with TIM1 */
-  HAL_GPIO_DeInit(HAL_GPIOA, PA8_PIN | PA9_PIN | PA10_PIN);
-
   /* De-initialize all GPIOB pins associated with TIM1 */
-  HAL_GPIO_DeInit(HAL_GPIOB, PB13_PIN | PB14_PIN | PB15_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOB, HAL_GPIO_PIN_13 | HAL_GPIO_PIN_14 | HAL_GPIO_PIN_15);
+
+  /* De-initialize all GPIOA pins associated with TIM1 */
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_8 | HAL_GPIO_PIN_9 | HAL_GPIO_PIN_10);
 
   /* Disable Timer Trigger, Commutation, Direction change and Index interrupt */
   HAL_CORTEX_NVIC_DisableIRQ(TIM1_TRGI_COM_DIR_IDX_IRQn);

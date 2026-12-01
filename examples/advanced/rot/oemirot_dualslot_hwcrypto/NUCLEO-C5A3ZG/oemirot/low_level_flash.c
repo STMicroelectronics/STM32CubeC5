@@ -211,10 +211,7 @@ static int32_t Flash_Initialize(ARM_Flash_SignalEvent_t cb_event)
 {
   ARG_UNUSED(cb_event);
 
-  if (mx_rot_flash_init() == NULL)
-  {
-    return ARM_DRIVER_ERROR;
-  }
+  /* FLASH initialization is done by mx_system_init() */
   return ARM_DRIVER_OK;
 }
 

@@ -108,17 +108,17 @@ system_status_t mx_system_init(void)
     return SYSTEM_PERIPHERAL_ERROR;
   }
 
-  /** HASH */
-  if (mx_hash_init() == NULL)
-  {
-    return SYSTEM_PERIPHERAL_ERROR;
-  }
+  /** HASH: mx_hash_init() has been generated,
+    * but it is expected that application will call it when best needed
+    * according to application needs.
+    * See Cube code generator options: Generate and call Initialization function
+    */
 
-  /** TIM2 */
-  if (mx_tim2_init() == NULL)
-  {
-    return SYSTEM_PERIPHERAL_ERROR;
-  }
+  /** TIM2: mx_tim2_init() has been generated,
+    * but it is expected that application will call it when best needed
+    * according to application needs.
+    * See Cube code generator options: Generate and call Initialization function
+    */
 
   if (post_system_init_hook() != SYSTEM_OK)
   {
@@ -127,7 +127,6 @@ system_status_t mx_system_init(void)
 
   return SYSTEM_OK;
 }
-
 /******************************************************************************/
 /*                            Systick Handler                                 */
 /******************************************************************************/

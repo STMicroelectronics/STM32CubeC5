@@ -53,7 +53,11 @@ hal_aes_handle_t *mx_aes_init(void)
     return NULL;
   }
 
-  HAL_AES_SetNormalKey(&hAES, HAL_AES_KEY_SIZE_128BIT, AESKey);
+  if (HAL_AES_SetNormalKey(&hAES, HAL_AES_KEY_SIZE_128BIT, AESKey) != HAL_OK)
+  {
+    return NULL;
+  }
+
   return &hAES;
 }
 
@@ -70,3 +74,4 @@ hal_aes_handle_t *mx_aes_gethandle(void)
 {
   return &hAES;
 }
+

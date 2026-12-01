@@ -38,6 +38,10 @@
 #define EXPECTED_SW1_VALUE (0x9F)
 #define EXPECTED_SW2_VALUE (0x1D)
 
+/* @user: The maximum data bus width used by DMA in STM32 devices is 64 bits.
+   Therefore, 8-byte alignment is the minimum recommended alignment for DMA buffers across STM32 devices. */
+#define DMA_ALIGNMENT        (8U)
+
 /* Private typedef -------------------------------------------------------------*/
 /* SmartCard power state enumeration */
 typedef enum
@@ -99,15 +103,19 @@ volatile uint8_t TxTransferComplete = 0U; /* Set to 1 if the write transfer is c
 volatile uint8_t RxTransferComplete = 0U; /* Set to 1 if the read transfer is correctly completed        */
 volatile uint8_t TransferError = 0U;      /* Set to 1 if a transmission or a reception error is detected */
 volatile uint8_t CardInserted = 0;        /* Set to 1 if SmarCard is inserted succefully                 */
+__attribute__((section("non_cacheable_area"), aligned(DMA_ALIGNMENT)))
 uint8_t MasterFile[2] = {0x3F, 0x00};     /* Set value of the Master File */
 smartcard_atr_t SmartCardAtr;
+__attribute__((section("non_cacheable_area"), aligned(DMA_ALIGNMENT)))
 uint8_t SmartCardAtrTable[40] = {0};
 
 /* APDU Transport Structures */
 smartcard_adpu_commands_t SmartCardAdpu;
 smartcard_adpu_response_t SmartCardResponse;
 
+__attribute__((section("non_cacheable_area"), aligned(DMA_ALIGNMENT)))
 uint8_t SmartCardCommand[5] = {0};
+__attribute__((section("non_cacheable_area"), aligned(DMA_ALIGNMENT)))
 uint8_t SmartCardAnswer[50] = {0};
 /* Private functions prototype -----------------------------------------------*/
 static void SmartCardHandler(smartcard_state_t *smartcard_state,

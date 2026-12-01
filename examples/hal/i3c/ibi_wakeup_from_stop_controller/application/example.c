@@ -223,20 +223,19 @@ app_status_t app_process(void)
 
     HAL_GPIO_WritePin(MX_STATUS_WAKEUP_PIN_GPIO_PORT, MX_STATUS_WAKEUP_PIN, MX_STATUS_WAKEUP_PIN_INACTIVE_STATE);
 
-    /** Suspend Tick increment to prevent WakeUp by Systick interrupt.
-      * Otherwise the Systick interrupt wakes the device up within 1ms (HAL time base).
-      */
-    HAL_SuspendTick();
+    /* Put the MCU in low power mode and Wait For Interrupt state. Wait for an I3C interrupt to wake up the MCU.*/
+    mx_pwr_enter_low_power();
 
-    /* Put the MCU in STOP Mode and Wait For Interrupt state. Wait for an I2C interrupt to wake up the MCU.*/
-    HAL_PWR_EnterStopMode(HAL_PWR_LOW_PWR_MODE_WFI, HAL_PWR_STOP_MODE);
+    if (mx_pwr_system_was_low_power() == 0U)
+    {
+      goto _app_process_exit;
+    }
+    else
+    {
+      /* Exit from low power mode */
+      mx_pwr_exit_low_power();
+    }
 
-    /** Resume tick then configure the clock.
-      * Clock configuration needs ticks to manage timeout.
-      * Reconfiguring the clock ensures the I3C peripheral restores previous clock settings.
-      */
-    HAL_ResumeTick();
-    mx_rcc_init();
 
     /* @User: This pin is used to check the wakeup: check the STATUS_WAKE_PIN set on wakeup */
     HAL_GPIO_WritePin(MX_STATUS_WAKEUP_PIN_GPIO_PORT, MX_STATUS_WAKEUP_PIN, MX_STATUS_WAKEUP_PIN_ACTIVE_STATE);

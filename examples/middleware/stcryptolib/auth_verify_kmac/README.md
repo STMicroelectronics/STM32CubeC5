@@ -2,7 +2,7 @@
 
 # __Example: *stcryptolib_auth_verify_kmac*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube Firmware package.")
 
@@ -22,20 +22,15 @@ This example is scheduled as follows:
 
 __Initialization phase__: At main program start, the `mx_system_init()` function is called. It initializes the peripherals, nonvolatile memory (such as flash memory, NVM, or external memories), MPU regions (if applicable), the system clock, and the SysTick.
 
- - __Step 1__:  Initialization of STM32 Cryptographic library.
-
-
- - __Step 2__: Generates and verifies a message authentication code (MAC) of a plaintext
+ - __Step 1__: Generates and verifies a message authentication code (MAC) of a plaintext
 using the KMAC-128 algorithm in two ways.
 
-    - __Step 2.1__: Generates and verifies a message authentication code (MAC) using single API call method.
-    - __Step 2.2__: Verifies the message with the given authentication tag using single API call method.
-    - __Step 2.3__: Generates and verifies a message authentication code (MAC) using multiple API calls method.
-    - __Step 2.4__: Verifies the message with the given authentication tag using multiple API calls method.
+    - __Step 1.1__: Generates and verifies a message authentication code (MAC) using single API call method.
+    - __Step 1.2__: Verifies the message with the given authentication tag using single API call method.
+    - __Step 1.3__: Generates and verifies a message authentication code (MAC) using multiple API calls method.
+    - __Step 1.4__: Verifies the message with the given authentication tag using multiple API calls method.
 
- - __Step 3__: Deinitializes STM32 Cryptographic library before leaving the scenario.
-
- __End of example__: After step 3, the example is completed. You can verify that the example runs properly via the status LED (turned on) and the ExecStatus variable (EXEC_STATUS_OK).
+ __End of example__: After step 1, the example is completed. You can verify that the example runs properly via the status LED (turned on) and the ExecStatus variable (EXEC_STATUS_OK).
 
 In case of successful operations:
 
@@ -44,12 +39,10 @@ In case of successful operations:
 If you enable `USE_TRACE`, you can follow these execution steps in the terminal logs:
 
 ```text
-[INFO] Step 1: STM32 Cryptographic library initialization COMPLETED.
-[INFO] Step 2.1: MAC generation and verification using single API call method COMPLETED.
-[INFO] Step 2.2: MAC verification using single API call method COMPLETED.
-[INFO] Step 2.3: MAC generation and verification using multiple API calls method COMPLETED.
-[INFO] Step 2.4: MAC verification using multiple API calls method COMPLETED.
-[INFO] Step 3: STM32 Cryptographic library deinitialization COMPLETED.
+[INFO] Step 1.1: MAC generation and verification using single API call method COMPLETED.
+[INFO] Step 1.2: MAC verification using single API call method COMPLETED.
+[INFO] Step 1.3: MAC generation and verification using multiple API calls method COMPLETED.
+[INFO] Step 1.4: MAC verification using multiple API calls method COMPLETED.
 ```
 
 
@@ -81,34 +74,63 @@ No generic hardware dependencies for this example.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
 </details>
+
+
+
 
 ## __4. Troubleshooting__
 
@@ -119,8 +141,7 @@ No generic hardware dependencies for this example.
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube Firmware package.")
 
-> **_NOTE:_** NIST vectors examples for KMAC are taken from:
-"SHA-3 Derived Functions - cSHAKE / KMAC / TupleHash / ParallelHash", available at https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/KMAC_samples.pdf
+> **_NOTE:_** NIST vectors examples for KMAC are taken from "SHA-3 Derived Functions - cSHAKE / KMAC / TupleHash / ParallelHash", available in the Secure Hashing section at [SP800-185](https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines/example-values).
 
 
 ## __6. License__

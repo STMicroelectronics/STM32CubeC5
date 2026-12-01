@@ -1,5 +1,5 @@
 <img src="doc/subbrand-stm32.svg" width="50" alt="STM32 Subbrand Logo"/>
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 
 # __Template: *example_template_no_os*__
@@ -73,7 +73,7 @@ __STM32 with isolation__
 The infrastructure for resource isolation is configured in the initialization phase.
 The resource isolation allows making the used resources as secured and privileged. All this is done in the `mx_tee_setup()' code.
 Users who do not use STM32CubeMX2 must manage security settings manually according to the resources used in their projects.
-To support this workflow, the STM32V8 HAL pack provides a mx_tee.c template file that can be integrated into a project or used
+To support this workflow, the STM32 HAL pack provides a mx_tee.c template file that can be integrated into a project or used
 as a replacement. This template configures all available resources (peripherals and I/Os) as secured and privileged. Users can then
 fine-tune the configuration to match the resources that are actually used.
 
@@ -145,7 +145,7 @@ using the registers in the System Control Block (SCB).
 
 ### __4.3 Debug Toolbox__
 
-Refer to the [STM32 debug toolbox](https://www.st.com/resource/en/application_note/an4989-stm32-microcontroller-debug-toolbox-stmicroelectronics.pdf)
+Refer to the [STM32 debug toolbox](https://www.st.com/resource/en/application_note/an4989-stm32-microcontroller-debug-toolbox.pdf)
 for further information about how to troubleshoot the problem.
 
 #### __4.4 Asking for support__

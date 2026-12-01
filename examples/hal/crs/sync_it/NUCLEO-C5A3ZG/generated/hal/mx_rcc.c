@@ -39,7 +39,7 @@
   *            APB1 Prescaler                 = 1
   *            APB2 Prescaler                 = 1
   *            APB3 Prescaler                 = 1
-  *            Flash Latency(WS)              = 4
+  *            Flash Latency(WS)              = 1
   */
 system_status_t mx_rcc_init(void)
 {
@@ -64,9 +64,15 @@ system_status_t mx_rcc_init(void)
     return SYSTEM_CLOCK_ERROR;
   }
 
-  /** Frequency will be decreased */
-  HAL_FLASH_ITF_SetLatency(HAL_FLASH, HAL_FLASH_ITF_LATENCY_4);
-  HAL_FLASH_ITF_SetProgrammingDelay(HAL_FLASH, HAL_FLASH_ITF_PROGRAM_DELAY_2);
+  /** Frequency has been decreased */
+  if (HAL_FLASH_ITF_SetLatency(HAL_FLASH, HAL_FLASH_ITF_LATENCY_1) != HAL_OK)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
+  if (HAL_FLASH_ITF_SetProgrammingDelay(HAL_FLASH, HAL_FLASH_ITF_PROGRAM_DELAY_0) != HAL_OK)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
 
   if (HAL_UpdateCoreClock() != HAL_OK)
   {
@@ -82,16 +88,16 @@ system_status_t mx_rcc_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA9     ------>   RCC_MCO2   ------>  PA9
+       PA9     ------>   RCC_MCO2
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_VERY_HIGH;
   gpio_config.alternate   = HAL_GPIO_AF_0;
-  HAL_GPIO_Init(PA9_PORT, PA9_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_9, &gpio_config);
 
   HAL_RCC_SetConfigMCO(HAL_RCC_MCO2_SRC_HSIDIV3, HAL_RCC_MCO2_PRESCALER15);
 
@@ -120,7 +126,6 @@ system_status_t mx_rcc_peripherals_clock_config(void)
   /* Peripherals using LSE (32.768 kHz):
     CRS
   */
-
   /* Disable RTC Domain Write Protection */
   HAL_PWR_DisableRTCDomainWriteProtection();
 
@@ -133,7 +138,6 @@ system_status_t mx_rcc_peripherals_clock_config(void)
 
     return SYSTEM_CLOCK_ERROR;
   }
-
   /* In order to simplify the code generation and management for the user, the write protection is not enabled by
      default. In real case application, we advise to enable it once all the necessary configurations are done. */
   /* Enable RTC Domain Write Protection */

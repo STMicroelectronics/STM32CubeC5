@@ -58,8 +58,15 @@ TIM_TypeDef *mx_tim2_init(void)
   LL_TIM_OC_SetCompareValue(TIM2, LL_TIM_OC_COMPARE_UNIT_3, 251);
   LL_TIM_OC_EnablePreload(TIM2, LL_TIM_CHANNEL_CH3);
 
+  /* Disable update interrupt with update generation (UG)
+     by changing update request source (URS) to avoid update flag (UIF) */
+  LL_TIM_SetUpdateSource(TIM2, LL_TIM_UPDATESOURCE_COUNTER);
+  /* Generate an update event to reload the prescaler
+     and the repetition counter (if applicable) values immediately */
+  LL_TIM_GenerateEvent_UPDATE(TIM2);
+
   /* Update Event Management */
-  /* LL_TIM_SetUpdateSource(TIM2, LL_TIM_UPDATESOURCE_REGULAR); */ /* Configuration matches register reset state at startup. */
+  LL_TIM_SetUpdateSource(TIM2, LL_TIM_UPDATESOURCE_REGULAR);
   /* LL_TIM_EnableUpdateEvent(TIM2); */ /* Configuration matches register reset state at startup. */
 
   /* Master Mode Configuration */
@@ -70,46 +77,46 @@ TIM_TypeDef *mx_tim2_init(void)
   LL_AHB2_GRP1_EnableClock(LL_AHB2_GRP1_PERIPH_GPIOB);
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PB3     ------>   TIM2_CH2   ------>  DBGIN_SWO
+       PB10    ------>   TIM2_CH3
     **/
 
   /* Configure IO output speed (Low, Medium, High or Very-High) */
-  /* LL_GPIO_SetPinSpeed(DBGIN_SWO_PORT, DBGIN_SWO_PIN, LL_GPIO_SPEED_FREQ_VERY_HIGH); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinSpeed(GPIOB, LL_GPIO_PIN_10, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
 
   /* Configure IO output type (Push-Pull or Open-Drain) */
-  /* LL_GPIO_SetPinOutputType(DBGIN_SWO_PORT, DBGIN_SWO_PIN, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinOutputType(GPIOB, LL_GPIO_PIN_10, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
 
   /* Activate the Pull-up, Pull-down resistor, or No pull for the current IO */
-  /* LL_GPIO_SetPinPull(DBGIN_SWO_PORT, DBGIN_SWO_PIN, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_10, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
 
   /* Configure the Alternate Function in current IO */
-  LL_GPIO_SetAFPin_0_7(DBGIN_SWO_PORT, DBGIN_SWO_PIN, LL_GPIO_AF_1);
+  LL_GPIO_SetAFPin_8_15(GPIOB, LL_GPIO_PIN_10, LL_GPIO_AF_1);
 
   /* Configure IO direction mode (Input, Output, Alternate or Analog) */
-  /* LL_GPIO_SetPinMode(DBGIN_SWO_PORT, DBGIN_SWO_PIN, LL_GPIO_MODE_ALTERNATE); */ /* Configuration matches register reset state at startup. */
+  LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_10, LL_GPIO_MODE_ALTERNATE);
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PB10    ------>   TIM2_CH3   ------>  PB10
+       PB3     ------>   TIM2_CH2
     **/
 
   /* Configure IO output speed (Low, Medium, High or Very-High) */
-  /* LL_GPIO_SetPinSpeed(PB10_PORT, PB10_PIN, LL_GPIO_SPEED_FREQ_LOW); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinSpeed(GPIOB, LL_GPIO_PIN_3, LL_GPIO_SPEED_FREQ_VERY_HIGH); */ /* Configuration matches register reset state at startup. */
 
   /* Configure IO output type (Push-Pull or Open-Drain) */
-  /* LL_GPIO_SetPinOutputType(PB10_PORT, PB10_PIN, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinOutputType(GPIOB, LL_GPIO_PIN_3, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
 
   /* Activate the Pull-up, Pull-down resistor, or No pull for the current IO */
-  /* LL_GPIO_SetPinPull(PB10_PORT, PB10_PIN, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_3, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
 
   /* Configure the Alternate Function in current IO */
-  LL_GPIO_SetAFPin_8_15(PB10_PORT, PB10_PIN, LL_GPIO_AF_1);
+  LL_GPIO_SetAFPin_0_7(GPIOB, LL_GPIO_PIN_3, LL_GPIO_AF_1);
 
   /* Configure IO direction mode (Input, Output, Alternate or Analog) */
-  LL_GPIO_SetPinMode(PB10_PORT, PB10_PIN, LL_GPIO_MODE_ALTERNATE);
+  /* LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_3, LL_GPIO_MODE_ALTERNATE); */ /* Configuration matches register reset state at startup. */
 
   return TIM2;
 }
@@ -121,43 +128,43 @@ void mx_tim2_deinit(void)
   LL_APB1_GRP1_ForceReset(LL_APB1_GRP1_PERIPH_TIM2);
   LL_APB1_GRP1_ReleaseReset(LL_APB1_GRP1_PERIPH_TIM2);
 
-  /* ### GPIO deinitialization of TIM2: TIM2_CH2 ########################### */
-
-  /* Configure IO in Analog Mode */
-  LL_GPIO_SetPinMode(DBGIN_SWO_PORT, DBGIN_SWO_PIN, LL_GPIO_MODE_ANALOG);
-
-  /* Configure the default Alternate Function in current IO */
-  LL_GPIO_SetAFPin_0_7(DBGIN_SWO_PORT, DBGIN_SWO_PIN, LL_GPIO_AF_0);
-
-  /* Configure the default value for IO Speed */
-  LL_GPIO_SetPinSpeed(DBGIN_SWO_PORT, DBGIN_SWO_PIN, LL_GPIO_SPEED_FREQ_LOW);
-
-  /* Configure the default value IO Output Type */
-  LL_GPIO_SetPinOutputType(DBGIN_SWO_PORT, DBGIN_SWO_PIN, LL_GPIO_OUTPUT_PUSHPULL);
-
-  /* Deactivate the Pull-up and Pull-down resistor for the current IO */
-  LL_GPIO_SetPinPull(DBGIN_SWO_PORT, DBGIN_SWO_PIN, LL_GPIO_PULL_NO);
-
-  /* Reset the IO output state */
-  LL_GPIO_WriteOutputPin(DBGIN_SWO_PORT, DBGIN_SWO_PIN, LL_GPIO_PIN_RESET);
-
   /* ### GPIO deinitialization of TIM2: TIM2_CH3 ########################### */
 
   /* Configure IO in Analog Mode */
-  LL_GPIO_SetPinMode(PB10_PORT, PB10_PIN, LL_GPIO_MODE_ANALOG);
+  LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_10, LL_GPIO_MODE_ANALOG);
 
   /* Configure the default Alternate Function in current IO */
-  LL_GPIO_SetAFPin_8_15(PB10_PORT, PB10_PIN, LL_GPIO_AF_0);
+  LL_GPIO_SetAFPin_8_15(GPIOB, LL_GPIO_PIN_10, LL_GPIO_AF_0);
 
   /* Configure the default value for IO Speed */
-  LL_GPIO_SetPinSpeed(PB10_PORT, PB10_PIN, LL_GPIO_SPEED_FREQ_LOW);
+  LL_GPIO_SetPinSpeed(GPIOB, LL_GPIO_PIN_10, LL_GPIO_SPEED_FREQ_LOW);
 
   /* Configure the default value IO Output Type */
-  LL_GPIO_SetPinOutputType(PB10_PORT, PB10_PIN, LL_GPIO_OUTPUT_PUSHPULL);
+  LL_GPIO_SetPinOutputType(GPIOB, LL_GPIO_PIN_10, LL_GPIO_OUTPUT_PUSHPULL);
 
   /* Deactivate the Pull-up and Pull-down resistor for the current IO */
-  LL_GPIO_SetPinPull(PB10_PORT, PB10_PIN, LL_GPIO_PULL_NO);
+  LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_10, LL_GPIO_PULL_NO);
 
   /* Reset the IO output state */
-  LL_GPIO_WriteOutputPin(PB10_PORT, PB10_PIN, LL_GPIO_PIN_RESET);
+  LL_GPIO_WriteOutputPin(GPIOB, LL_GPIO_PIN_10, LL_GPIO_PIN_RESET);
+
+  /* ### GPIO deinitialization of TIM2: TIM2_CH2 ########################### */
+
+  /* Configure IO in Analog Mode */
+  LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_3, LL_GPIO_MODE_ANALOG);
+
+  /* Configure the default Alternate Function in current IO */
+  LL_GPIO_SetAFPin_0_7(GPIOB, LL_GPIO_PIN_3, LL_GPIO_AF_0);
+
+  /* Configure the default value for IO Speed */
+  LL_GPIO_SetPinSpeed(GPIOB, LL_GPIO_PIN_3, LL_GPIO_SPEED_FREQ_LOW);
+
+  /* Configure the default value IO Output Type */
+  LL_GPIO_SetPinOutputType(GPIOB, LL_GPIO_PIN_3, LL_GPIO_OUTPUT_PUSHPULL);
+
+  /* Deactivate the Pull-up and Pull-down resistor for the current IO */
+  LL_GPIO_SetPinPull(GPIOB, LL_GPIO_PIN_3, LL_GPIO_PULL_NO);
+
+  /* Reset the IO output state */
+  LL_GPIO_WriteOutputPin(GPIOB, LL_GPIO_PIN_3, LL_GPIO_PIN_RESET);
 }

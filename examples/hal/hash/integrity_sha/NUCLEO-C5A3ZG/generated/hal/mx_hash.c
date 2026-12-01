@@ -63,3 +63,4 @@ hal_hash_handle_t *mx_hash_gethandle(void)
 {
   return &hHASH;
 }
+

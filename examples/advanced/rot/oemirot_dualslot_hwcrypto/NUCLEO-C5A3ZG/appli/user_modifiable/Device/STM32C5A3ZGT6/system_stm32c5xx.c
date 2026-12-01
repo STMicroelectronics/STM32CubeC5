@@ -139,6 +139,17 @@ const uint8_t  APBPrescTable[8] =  {0U, 0U, 0U, 0U, 1U, 2U, 3U, 4U};
   * @{
   */
 
+#ifdef USE_EARLY_SYSTEM_INIT
+/**
+  * @brief Perform early system initialization.
+  *
+  * Called by SystemInit when USE_EARLY_SYSTEM_INIT is defined.
+  */
+__WEAK void EarlySystemInit(void)
+{
+}
+#endif /* USE_EARLY_SYSTEM_INIT */
+
 /**
   * @brief  Setup the microcontroller system.
   * @param  None
@@ -154,6 +165,10 @@ void SystemInit(void)
 
   /* Configure the Vector Table location -------------------------------------*/
   SCB_SetVTOR((uint32_t)(&__VECTOR_TABLE[0]));
+
+#ifdef USE_EARLY_SYSTEM_INIT
+  EarlySystemInit();
+#endif /* USE_EARLY_SYSTEM_INIT */
 }
 
 /**

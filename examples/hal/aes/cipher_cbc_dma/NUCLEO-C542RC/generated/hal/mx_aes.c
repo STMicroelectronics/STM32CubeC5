@@ -25,6 +25,7 @@
 /* Private functions prototype------------------------------------------------*/
 /* Exported variables by reference--------------------------------------------*/
 static hal_aes_handle_t hAES;
+
 static hal_dma_handle_t hLPDMA1_CH2;
 static hal_dma_handle_t hLPDMA1_CH0;
 
@@ -55,16 +56,20 @@ hal_aes_handle_t *mx_aes_init(void)
     return NULL;
   }
 
-  HAL_AES_SetNormalKey(&hAES, HAL_AES_KEY_SIZE_128BIT, AESKey);
-  /* Configure the DMA OUT */
-      if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
+  if (HAL_AES_SetNormalKey(&hAES, HAL_AES_KEY_SIZE_128BIT, AESKey) != HAL_OK)
+  {
+    return NULL;
+  }
+
+  /* Configure the LPDMA1_CH0 DMA channel for AES OUT */
+  if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
   {
     return NULL;
   }
 
   HAL_RCC_LPDMA1_EnableClock();
 
-hal_dma_direct_xfer_config_t xfer_cfg_aes_out_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_aes_out_dma;
   xfer_cfg_aes_out_dma.request         = HAL_LPDMA1_REQUEST_AES_OUT;
   xfer_cfg_aes_out_dma.direction       = HAL_DMA_DIRECTION_PERIPH_TO_MEMORY;
   xfer_cfg_aes_out_dma.src_inc         = HAL_DMA_SRC_ADDR_FIXED;
@@ -88,15 +93,13 @@ hal_dma_direct_xfer_config_t xfer_cfg_aes_out_dma;
     return NULL;
   }
 
-  /* Configure the DMA IN */
-      if (HAL_DMA_Init(&hLPDMA1_CH2, HAL_LPDMA1_CH2) != HAL_OK)
+  /* Configure the LPDMA1_CH2 DMA channel for AES IN */
+  if (HAL_DMA_Init(&hLPDMA1_CH2, HAL_LPDMA1_CH2) != HAL_OK)
   {
     return NULL;
   }
 
-  HAL_RCC_LPDMA1_EnableClock();
-
-hal_dma_direct_xfer_config_t xfer_cfg_aes_in_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_aes_in_dma;
   xfer_cfg_aes_in_dma.request         = HAL_LPDMA1_REQUEST_AES_IN;
   xfer_cfg_aes_in_dma.direction       = HAL_DMA_DIRECTION_MEMORY_TO_PERIPH;
   xfer_cfg_aes_in_dma.src_inc         = HAL_DMA_SRC_ADDR_INCREMENTED;
@@ -164,3 +167,4 @@ void LPDMA1_CH2_IRQHandler(void)
 {
   HAL_DMA_IRQHandler(&hLPDMA1_CH2);
 }
+

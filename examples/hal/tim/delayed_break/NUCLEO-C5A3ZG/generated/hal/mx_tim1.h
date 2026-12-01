@@ -36,22 +36,6 @@ extern "C" {
 
 #define MX_TIM_3X_CHANNEL  HAL_TIM_CHANNEL_3
 
-/** Primary aliases for TIM1_CH1 pin */
-#define PA8_PORT                              HAL_GPIOA
-#define PA8_PIN                               HAL_GPIO_PIN_8
-
-/** Primary aliases for TIM1_CH2 pin */
-#define PA9_PORT                              HAL_GPIOA
-#define PA9_PIN                               HAL_GPIO_PIN_9
-
-/** Primary aliases for TIM1_CH3 pin */
-#define PA10_PORT                             HAL_GPIOA
-#define PA10_PIN                              HAL_GPIO_PIN_10
-
-/** Primary aliases for TIM1_BKIN pin */
-#define PA6_PORT                              HAL_GPIOA
-#define PA6_PIN                               HAL_GPIO_PIN_6
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

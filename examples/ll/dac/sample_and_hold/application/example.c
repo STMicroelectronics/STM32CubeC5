@@ -22,10 +22,10 @@
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
 /* Private macro -------------------------------------------------------------*/
-/** MX_DACx output voltage value.
+/** MX_DACx output voltage value (unit: mV).
   * @user: you can change the value to change the output voltage of the DAC.
   */
-#define DAC_SIGNAL_VALUE ((3U * DAC_VREFPLUS_VALUE) / 4U)
+#define DAC_SIGNAL_VALUE_MV ((3U * DAC_VREFPLUS_VALUE) / 4U)
 
 /* Private functions prototype -----------------------------------------------*/
 
@@ -35,7 +35,7 @@
   */
 app_status_t app_init(void)
 {
-  uint16_t     dac_raw_value = DAC_GetVoltageRawData(DAC_SIGNAL_VALUE);
+  uint16_t     dac_raw_value = DAC_GetVoltageRawData(DAC_SIGNAL_VALUE_MV);
   app_status_t return_status = EXEC_STATUS_ERROR;
 
   if (mx_dacx_init() == NULL)
@@ -56,7 +56,7 @@ _app_init_exit:
 
 
 /** ########## Step 2 ##########
-  * At each call, the MX_DACx outputs a voltage specified by DAC_SIGNAL_VALUE.
+  * At each call, the MX_DACx outputs a voltage specified by DAC_SIGNAL_VALUE_MV.
   * The device enters low power mode and the MX_DACx still output the signal.
   */
 app_status_t app_process(void)

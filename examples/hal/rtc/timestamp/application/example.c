@@ -115,6 +115,9 @@ app_status_t app_process(void)
 
       /* Display date Format : mm-dd-yy */
       PRINT_DATESTAMP(RtcDateStamp.mon, RtcDateStamp.mday);
+
+      /* Disable timestamp event after RTC timestamp event */
+      TimeStampInfo.flag = HAL_RTC_TIMESTAMP_NO_EVENT;
     }
     else
     {

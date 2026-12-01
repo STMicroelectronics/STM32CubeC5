@@ -37,6 +37,7 @@
     <description>FX common condition :dependency to FileX Core</description>
     <require Cclass="File System" Cgroup="FileX" Csub="Core"/>
     <require condition="USE FAULT TOLERANCE ENV"/>
+    <require condition="USE CUSTOM INTERFACE ENV"/>
     <require condition="Operating System Used"/>
     <require condition="USE SD DMA OS ENV"/>
     <require condition="USE SD DMA NO OS ENV"/>
@@ -47,6 +48,9 @@
     <require condition="USE NOR ENV"/>
     <require condition="USE NAND ENV"/>
   </condition>
+
+    <condition id="USE CUSTOM INTERFACE ENV">
+    </condition>
 
     <condition id="Operating System Used">
         <deny Cclass="File System" Cgroup="FileX" Csub="No_OS"/>
@@ -80,7 +84,7 @@
     </condition>
   </conditions>
   <components>
-    <component generator="filex_mx2codegen" Cclass="File System" Cgroup="STM32CubeMX2 Config" Csub="FileX"   Cversion="2.1.0" condition="FX Core Condition">
+    <component generator="filex_mx2codegen" Cclass="File System" Cgroup="STM32CubeMX2 Config" Csub="FileX"   Cversion="2.2.1" condition="FX Core Condition">
       <description>TO BE DEFINED</description>
         <Pre_Include_Global_h>
           #define FX_INCLUDE_USER_DEFINE_FILE

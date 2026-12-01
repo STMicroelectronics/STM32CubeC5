@@ -35,7 +35,6 @@ hal_ccb_handle_t *mx_ccb_init(void)
   {
     return NULL;
   }
-
   if (HAL_RCC_CK48_SetKernelClkSource(HAL_RCC_CK48_CLK_SRC_HSIDIV3) != HAL_OK)
   {
     return NULL;

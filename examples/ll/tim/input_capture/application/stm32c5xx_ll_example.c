@@ -32,8 +32,7 @@ void mx_timx_cc_irqhandler(void);
   */
 inline uint32_t RCC_TIM_GetKernelClkFreq(void)
 {
-  /* PSI output frequency exactly 144 MHz without LSE as PSI clock source  */
-  return (144000000U);
+  return SystemCoreClock;
 }
 
 
@@ -54,6 +53,16 @@ inline void TIM_StartInputCaptureChannel_IT(void)
 inline void TIM_Start(void)
 {
   LL_TIM_EnableCounter(MX_TIMx);
+}
+
+
+/**
+  *  Gets the MX_TIMx prescaler value programmed in the TIMx_PSC register.
+  *  retval: Prescaler value (the counter clock is tim_ker_ck / (prescaler + 1)).
+  */
+inline uint32_t TIM_GetPrescaler(void)
+{
+  return LL_TIM_GetPrescaler(MX_TIMx);
 }
 
 

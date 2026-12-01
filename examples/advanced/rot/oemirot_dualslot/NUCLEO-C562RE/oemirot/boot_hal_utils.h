@@ -95,6 +95,13 @@ extern "C" {
 #define ROT_LOG_SIM(...) IGNORE(__VA_ARGS__)
 #endif /* OEMIROT_DEV_MODE */
 
+#define ASM_STR_PRE(X) #X
+#define ASM_STR(X)     ASM_STR_PRE(X)
+
+/* Derive C-typed unsigned constants from the assembly-safe values */
+#define TO_UNSIGNED_PRE(X) X##U
+#define TO_UNSIGNED(X)     TO_UNSIGNED_PRE(X)
+
 #ifdef __cplusplus
 }
 #endif

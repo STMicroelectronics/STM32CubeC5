@@ -24,6 +24,8 @@
 /* Private variables ---------------------------------------------------------*/
 /* Private functions prototype------------------------------------------------*/
 /* Exported variables by reference--------------------------------------------*/
+/* DMA nodes must be 4-byte aligned. */
+__attribute__((section("non_cacheable_area"), aligned(4U)))
 static uint32_t DAC1_CH1_DMA_LLi_reg[LL_DMA_NODE_REGISTER_NUM];
 
 /******************************************************************************/
@@ -38,7 +40,7 @@ DAC_TypeDef *mx_dac1_init(void)
   /****************************************************************************/
   /* Initialization of DAC instance                                           */
   /****************************************************************************/
-  LL_DAC_SetHighFrequencyMode(DAC1, LL_DAC_HIGH_FREQ_MODE_ABOVE_80MHZ);
+  /* LL_DAC_SetHighFrequencyMode(DAC1, LL_DAC_HIGH_FREQ_MODE_DISABLED); */ /* Configuration matches register reset state at startup. */
 
   /****************************************************************************/
   /* Configuration of DAC channel                                             */
@@ -63,21 +65,23 @@ DAC_TypeDef *mx_dac1_init(void)
   LL_AHB2_GRP1_EnableClock(LL_AHB2_GRP1_PERIPH_GPIOA);
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA4     ------>   DAC1_OUT1   ------>  PA4
+       PA4     ------>   DAC1_OUT1
     **/
 
+  /* Activate the Pull-up, Pull-down resistor, or No pull for the current IO */
+  /* LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_4, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
+
   /* Configure IO direction mode (Input, Output, Alternate or Analog) */
-  /* LL_GPIO_SetPinMode(PA4_PORT, PA4_PIN, LL_GPIO_MODE_ANALOG); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_4, LL_GPIO_MODE_ANALOG); */ /* Configuration matches register reset state at startup. */
 
   /****************************************************************************/
   /* Configuration of DMA                                                     */
   /****************************************************************************/
 
   /* ========== Channel 1 ========== */
-
-  /* ################################################## DAC1_CH1_CH1 DMA configuration */
+  /* ################################################## DAC1_CH1 CH1 DMA configuration */
 
   /* Enable LPDMA1 clock */
   LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_LPDMA1);
@@ -102,7 +106,7 @@ DAC_TypeDef *mx_dac1_init(void)
                                                      LL_DMA_DEST_ADDR_FIXED | LL_DMA_DEST_DATA_WIDTH_WORD;
 
   /* CTR2 register : Request and direction configuration */
-  DAC1_CH1_DMA_LLi_reg[LL_DMA_NODE_CTR2_REG_OFFSET] = LL_LPDMA1_REQUEST_DAC1_CH1 | LL_DMA_DIRECTION_MEMORY_TO_PERIPH;
+  DAC1_CH1_DMA_LLi_reg[LL_DMA_NODE_CTR2_REG_OFFSET] = LL_LPDMA1_REQUEST_DAC1_CH1 | LL_DMA_HARDWARE_REQUEST_BURST | LL_DMA_DIRECTION_MEMORY_TO_PERIPH;
 
   /* CLLR register */
   DAC1_CH1_DMA_LLi_reg[LL_DMA_NODE_CLLR_REG_OFFSET] = LL_DMA_UPDATE_ALL | ((uint32_t)&DAC1_CH1_DMA_LLi_reg & DMA_CLLR_LA);
@@ -126,22 +130,22 @@ void mx_dac1_deinit(void)
   /* ### GPIO deinitialization of DAC1: DAC1_OUT1 ########################### */
 
   /* Configure IO in Analog Mode */
-  LL_GPIO_SetPinMode(PA4_PORT, PA4_PIN, LL_GPIO_MODE_ANALOG);
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_4, LL_GPIO_MODE_ANALOG);
 
   /* Configure the default Alternate Function in current IO */
-  LL_GPIO_SetAFPin_0_7(PA4_PORT, PA4_PIN, LL_GPIO_AF_0);
+  LL_GPIO_SetAFPin_0_7(GPIOA, LL_GPIO_PIN_4, LL_GPIO_AF_0);
 
   /* Configure the default value for IO Speed */
-  LL_GPIO_SetPinSpeed(PA4_PORT, PA4_PIN, LL_GPIO_SPEED_FREQ_LOW);
+  LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_4, LL_GPIO_SPEED_FREQ_LOW);
 
   /* Configure the default value IO Output Type */
-  LL_GPIO_SetPinOutputType(PA4_PORT, PA4_PIN, LL_GPIO_OUTPUT_PUSHPULL);
+  LL_GPIO_SetPinOutputType(GPIOA, LL_GPIO_PIN_4, LL_GPIO_OUTPUT_PUSHPULL);
 
   /* Deactivate the Pull-up and Pull-down resistor for the current IO */
-  LL_GPIO_SetPinPull(PA4_PORT, PA4_PIN, LL_GPIO_PULL_NO);
+  LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_4, LL_GPIO_PULL_NO);
 
   /* Reset the IO output state */
-  LL_GPIO_WriteOutputPin(PA4_PORT, PA4_PIN, LL_GPIO_PIN_RESET);
+  LL_GPIO_WriteOutputPin(GPIOA, LL_GPIO_PIN_4, LL_GPIO_PIN_RESET);
 
   /* De-initialize the DMA channel */
   LL_DMA_DisableChannel(LPDMA1_CH0);

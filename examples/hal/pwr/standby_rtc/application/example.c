@@ -25,7 +25,6 @@
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
 /* Private functions prototype -----------------------------------------------*/
-system_status_t pre_system_init_hook(void);
 
 /** ########## Step 1 ##########
   * The application calls the init functions (GPIO, RTC and LED).
@@ -34,7 +33,7 @@ app_status_t app_init(void)
 {
   app_status_t return_status = EXEC_STATUS_ERROR;
 
-  if (mx_rtc_init() != SYSTEM_OK)
+  if (mx_example_rtc_init() != SYSTEM_OK)
   {
     goto _app_process_exit;
   }
@@ -106,10 +105,7 @@ app_status_t app_deinit(void)
   */
 system_status_t pre_system_init_hook(void)
 {
-  /** Reset the backup domain to prevent reusing any previous RTC calendar and alarm. So RTC peripheral registers and
-    * RTC clock source (LSE or LSI) will be in their reset state whatever was programmed before.
-    * This is implemented before the LSE or the LSI is properly configured in `system_clock_config()`.
-    */
+  /* Reset the RTC domain (RTC, TAMP, backup registers, LSE configuration, etc) */
   HAL_PWR_DisableRTCDomainWriteProtection();
   HAL_RCC_ResetRTCDomain();
 

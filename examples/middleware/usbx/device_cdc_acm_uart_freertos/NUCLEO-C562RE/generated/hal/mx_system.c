@@ -108,11 +108,10 @@ system_status_t mx_system_init(void)
     * See Cube code generator options: Generate and call Initialization function
     */
 
-  /** TIM6 */
-  if (mx_tim6_init() == NULL)
-  {
-    return SYSTEM_PERIPHERAL_ERROR;
-  }
+  /** mx_tim6_init() has been generated,
+    * but TIM6 is used as timebase
+    * then it is initialized in stm32_hal_timebase_tim.c.
+    */
 
   /** USART2: mx_usart2_uart_init() has been generated,
     * but it is expected that application will call it when best needed

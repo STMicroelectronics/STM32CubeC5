@@ -2,7 +2,7 @@
 
 # __Example: *ll_lpuart_wakeup_from_stop*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -125,14 +125,14 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PB7    |  LPUART1_RX   |      PB7      |
-  |    PB6    |  LPUART1_TX   |      PB6      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB6    |  LPUART1_TX   |       -       |
+  |    PB7    |  LPUART1_RX   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
   |    PB0    |     GPIO      |       -       |
 
-  **_NOTE:_**
+  * *_NOTE:_**
     - LPUART1 is the UART instance used for the communication between the Nucleo boards.
     - LPUART1 is clocked by HSIK
     - UART transmission interrupts (TX) cannot wake up the MCU from STOP mode. Only UART reception (RX) can do it.
@@ -144,14 +144,14 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PB7    |  LPUART1_RX   |      PB7      |
-  |    PB6    |  LPUART1_TX   |      PB6      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB6    |  LPUART1_TX   |       -       |
+  |    PB7    |  LPUART1_RX   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
   |    PB0    |     GPIO      |       -       |
 
-  **_NOTE:_**
+  * *_NOTE:_**
     - LPUART1 is the UART instance used for the communication between the Nucleo boards.
     - LPUART1 is clocked by HSIK
     - UART transmission interrupts (TX) cannot wake up the MCU from STOP mode. Only UART reception (RX) can do it.
@@ -163,20 +163,41 @@ This section describes the exact hardware configurations of your project.
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PB7    |  LPUART1_RX   |      PB7      |
-  |    PB6    |  LPUART1_TX   |      PB6      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB6    |  LPUART1_TX   |       -       |
+  |    PB7    |  LPUART1_RX   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
   |    PB0    |     GPIO      |       -       |
 
-  **_NOTE:_**
+  * *_NOTE:_**
     - LPUART1 is the UART instance used for the communication between the Nucleo boards.
     - LPUART1 is clocked by HSIK
     - UART transmission interrupts (TX) cannot wake up the MCU from STOP mode. Only UART reception (RX) can do it.
 
   </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PB6    |  LPUART1_TX   |       -       |
+  |    PB7    |  LPUART1_RX   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PB0    |     GPIO      |       -       |
+
+  * *_NOTE:_**
+    - LPUART1 is the UART instance used for the communication between the Nucleo boards.
+    - LPUART1 is clocked by HSIK, which remains enabled in STOP mode.
+    - UART transmission interrupts (TX) cannot wake up the MCU from STOP mode. Only UART reception (RX) can do it.
+
+  </details>
 </details>
+
+
 
 ### __3.3. Testing the Example__
 

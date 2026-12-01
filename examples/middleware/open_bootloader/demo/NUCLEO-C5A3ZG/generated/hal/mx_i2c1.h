@@ -28,14 +28,6 @@ extern "C" {
 
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
-/** Primary aliases for I2C1_SCL pin */
-#define PB6_PORT                              HAL_GPIOB
-#define PB6_PIN                               HAL_GPIO_PIN_6
-
-/** Primary aliases for I2C1_SDA pin */
-#define PB7_PORT                              HAL_GPIOB
-#define PB7_PIN                               HAL_GPIO_PIN_7
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

@@ -2,7 +2,7 @@
 
 # __Example: *stcryptolib_drbg*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -15,16 +15,12 @@ __Initialization phase__: At main program start, the `mx_system_init()` function
 
 The application executes the following __example steps__:
 
- - __Step 1__: Initializes the STCryptoLib.
-
- - __Step 2__: Demonstrates how to use the STCryptoLib to generate random numbers based on known input entropy, nonce and personalization.
-    - __Step 2.1__: Initializes the DRBG context with entropy, nonce and personalization string parameters.
-    - __Step 2.2__: Reseeds the DRBG with reseed parameters.
-    - __Step 2.3__: Generates random data.
-    - __Step 2.4__: Verifies generated data.
-    - __Step 2.5__: Cleans the DRBG context.
-
- - __Step 3__: Deinitializes the STCryptoLib before leaving the scenario.
+ - __Step 1__: Demonstrates how to use the STCryptoLib to generate random numbers based on known input entropy, nonce and personalization.
+    - __Step 1.1__: Initializes the DRBG context with entropy, nonce and personalization string parameters.
+    - __Step 1.2__: Reseeds the DRBG with reseed parameters.
+    - __Step 1.3__: Generates random data.
+    - __Step 1.4__: Verifies generated data.
+    - __Step 1.5__: Cleans the DRBG context.
 
 __End of example__:
 
@@ -35,13 +31,11 @@ In case of successful operations:
 If you enable `USE_TRACE`, you can follow these execution steps in the terminal logs:
 
 ```text
-[INFO] Step 1: STCryptoLib initialization COMPLETED.
-[INFO] Step 2.1: DRBG context initialization COMPLETED.
-[INFO] Step 2.2: Reseed the DRBG with reseed parameters COMPLETED.
-[INFO] Step 2.3: Generate random data COMPLETED.
-[INFO] Step 2.4: Verify generated data COMPLETED.
-[INFO] Step 2.5: Clean-up the DRBG context COMPLETED.
-[INFO] Step 3: STCryptoLib deinitialization COMPLETED.
+[INFO] Step 1.1: DRBG context initialization COMPLETED.
+[INFO] Step 1.2: Reseed the DRBG with reseed parameters COMPLETED.
+[INFO] Step 1.3: Generate random data COMPLETED.
+[INFO] Step 1.4: Verify generated data COMPLETED.
+[INFO] Step 1.5: Clean-up the DRBG context COMPLETED.
 ```
 
 
@@ -66,34 +60,64 @@ No generic hardware dependencies for this example.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA2    |   USART2_TX   |      PA2      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA2    |   USART2_TX   | DBGIN_VCP_TX  |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
 
   </details>
 </details>
+
+
+
+
 
 ## __4. Troubleshooting__
 

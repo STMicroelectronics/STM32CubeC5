@@ -2,7 +2,7 @@
 
 # __Example: *ll_lptim_one_pulse_it*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -82,98 +82,111 @@ The PWM signals generated on the LPTIM channel can be displayed by connecting an
 
 <details>
   <summary>On STM32C5 series.</summary>
-
   <details>
     <summary>LPTIM PWM Signal Generation: Frequency and Duty Cycle Configuration</summary>
+    <details>
+      <summary>Clock Setup and Prescaler Configuration</summary>
 
-  <details>
-    <summary>Clock Setup and Prescaler Configuration</summary>
-
-- **System Clock (SYSCLK)** is set to 144 MHz.
-- **AHB clock (HCLK)** and **APB clock (PCLK)** prescalers are both set to 1, so:
+   - **System Clock (SYSCLK)** is set to 144 MHz.
+  - **AHB clock (HCLK)** and **APB clock (PCLK)** prescalers are both set to 1, so:
 
     HCLK = PCLK = SYSCLK = 144 MHz
 
-- The **LPTIM kernel clock** (lptim_ker_ck) is sourced from the APB clock:
+  - The **LPTIM kernel clock** (lptim_ker_ck) is sourced from the APB clock:
 
     lptim_ker_ck = PCLK = HCLK = SYSCLK = 144 MHz
 
-- The **LPTIM prescaler (PRESC)** is fixed at division by 4:
+  - The **LPTIM prescaler (PRESC)** is fixed at division by 4:
 
     PRESC = 1/4
 
-- Therefore, the **LPTIM counter clock frequency** (lptim_cnt_ck) is:
+  - Therefore, the **LPTIM counter clock frequency** (lptim_cnt_ck) is:
 
     lptim_cnt_ck = lptim_ker_ck / PRESC = 144 MHz / 4 = 36 MHz
 
-  </details>
+    </details>
 
-  <details>
-    <summary>Calculating the PWM Period (ARR)</summary>
+    <details>
+      <summary>Calculating the PWM Period (ARR)</summary>
 
-- To generate a PWM signal of frequency fPWM, the **period** value programmed into the Auto-Reload Register (ARR) is:
+   - To generate a PWM signal of frequency fPWM, the **period** value programmed into the Auto-Reload Register (ARR) is:
 
     period = (lptim_cnt_ck / fPWM) - 1
 
-- For example, to get a **1 kHz PWM** signal:
+  - For example, to get a **1 kHz PWM** signal:
 
     period = (36 000 000 / 1 000) - 1 = 36 000 - 1 = 35 999
 
-  </details>
+    </details>
 
-  <details>
-    <summary>Calculating the PWM Pulse (CCR) for Duty Cycle</summary>
+    <details>
+      <summary>Calculating the PWM Pulse (CCR) for Duty Cycle</summary>
 
-- The **pulse value** programmed into the Compare Register (CCR) determines the PWM duty cycle D (expressed as a fraction between 0 and 1):
+   - The **pulse value** programmed into the Compare Register (CCR) determines the PWM duty cycle D (expressed as a fraction between 0 and 1):
 
       pulse = D x (period + 1)
 
-- For a **50% duty cycle** (D = 0.5):
+  - For a **50% duty cycle** (D = 0.5):
 
       pulse = 0.5 x (35 999 + 1) = 0.5 x (36 000) = 18 000
 
-  </details>
+    </details>
 
-<details>
-  <summary>Summary Table</summary>
+    <details>
+      <summary>Summary Table</summary>
 
-| Parameter                | Value / Formula                      | Example (1 kHz, 50%)     |
-|--------------------------|--------------------------------------|--------------------------|
-| System Clock (SYSCLK)    | Fixed                                | 144 MHz                  |
-| LPTIM Kernel Clock       | lptim_ker_ck = SYSCLK$               | 144 MHz                  |
-| LPTIM Prescaler (PRESC)  | Fixed division by 4                  | /4                       |
-| LPTIM Counter Clock      | lptim_cnt_ck = lptim_ker_ck / 4      | 36 MHz                   |
-| PWM Period (ARR)         | lptim_cnt_ck / fPWM- 1               | 35,999                   |
-| PWM Pulse (CCR)          | D x (period+ 1)                      | 18 000 (for 50% duty)    |
-
+  | Parameter                | Value / Formula                      | Example (1 kHz, 50%)     |
+  |--------------------------|--------------------------------------|--------------------------|
+  | System Clock (SYSCLK)    | Fixed                                | 144 MHz                  |
+  | LPTIM Kernel Clock       | lptim_ker_ck = SYSCLK$               | 144 MHz                  |
+  | LPTIM Prescaler (PRESC)  | Fixed division by 4                  | /4                       |
+  | LPTIM Counter Clock      | lptim_cnt_ck = lptim_ker_ck / 4      | 36 MHz                   |
+  | PWM Period (ARR)         | lptim_cnt_ck / fPWM- 1               | 35,999                   |
+  | PWM Pulse (CCR)          | D x (period+ 1)                      | 18 000 (for 50% duty)    |
 
 To generate a PWM signal with a different frequency or duty cycle, replace $f_{PWM}$ and $D$ in the formulas accordingly.
 
-  </details>
+    </details>
   </details>
 
   <details>
     <summary>On board NUCLEO-C542RC.</summary>
 
-  |  Board connector  |  MCU pin  |  Signal name  |  ARDUINO <br> connector pin  |  User Label  |
-  |:-----------------:|:---------:|:-------------:|:----------------------------:|:------------:|
-  | CN10-30           |    PB13   | LPTIM1_CH1    |              -               |      -       |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PB13    |  LPTIM1_CH1   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
-  |  Board connector  |  MCU pin  |  Signal name  |  ARDUINO <br> connector pin  |  User Label  |
-  |:-----------------:|:---------:|:-------------:|:----------------------------:|:------------:|
-  | CN10-30           |    PB13   | LPTIM1_CH1    |              -               |      -       |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PB13    |  LPTIM1_CH1   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
-  |  Board connector  |  MCU pin  |  Signal name  |  ARDUINO <br> connector pin  |  User Label  |
-  |:-----------------:|:---------:|:-------------:|:----------------------------:|:------------:|
-  | CN10-30           |    PB13   | LPTIM1_CH1    |              -               |      -       |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PB13    |  LPTIM1_CH1   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+</details>
+
+  |   PF13    |     GPIO      | MX_STATUS_LED |
 
   </details>
 </details>
@@ -196,7 +209,7 @@ __Clock accuracy__: The LPTIM may use the LSI clock as input clock. If used, the
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-This [application note](https://www.st.com/content/ccc/resource/technical/document/application_note/group0/bd/16/1d/53/4a/ef/4e/0e/DM00290631/files/DM00290631.pdf/jcr:content/translations/en.DM00290631.pdf)
+This [application note](https://www.st.com/resource/en/application_note/an4865-how-to-use-low-power-timer-lptim-on-stm32-mcus-and-mpus.pdf)
 explains common LPTIM usages, including timeout.
 
 You can also refer to this other example:

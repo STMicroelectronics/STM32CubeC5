@@ -41,12 +41,12 @@ hal_tim_handle_t *mx_tim1_init(void)
 
   /* Timer configuration with external clock */
   hal_tim_config_t config;
+  config.clock_sel.clock_source = HAL_TIM_CLK_EXTERNAL_MODE1;
+  config.clock_sel.trigger      = HAL_TIM_TRIG_TI2FP2;
   config.prescaler              = 0;
   config.counter_mode           = HAL_TIM_COUNTER_UP;
   config.period                 = 0x5;
   config.repetition_counter     = 0;
-  config.clock_sel.clock_source = HAL_TIM_CLK_EXTERNAL_MODE1;
-  config.clock_sel.trigger      = HAL_TIM_TRIG_TI2FP2;
   if (HAL_TIM_SetConfig(&hTIM1, &config) != HAL_OK)
   {
     return NULL;
@@ -68,6 +68,11 @@ hal_tim_handle_t *mx_tim1_init(void)
   oc_compare_unit_config.pulse = 0x5;
   if (HAL_TIM_OC_SetConfigCompareUnit(&hTIM1, HAL_TIM_OC_COMPARE_UNIT_1,
                                       &oc_compare_unit_config) != HAL_OK)
+  {
+    return NULL;
+  }
+
+  if (HAL_TIM_OC_EnableComparePreload(&hTIM1, HAL_TIM_OC_COMPARE_UNIT_1) != HAL_OK)
   {
     return NULL;
   }
@@ -100,6 +105,7 @@ hal_tim_handle_t *mx_tim1_init(void)
   {
     return NULL;
   }
+
   /* ### TIM1 GPIO Configuration ########################### */
   /* GPIO Clocks activation */
   HAL_RCC_GPIOA_EnableClock();
@@ -107,16 +113,16 @@ hal_tim_handle_t *mx_tim1_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA9     ------>   TIM1_CH2   ------>  PA9
+       PA9     ------>   TIM1_CH2
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_1;
-  HAL_GPIO_Init(PA9_PORT, PA9_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_9, &gpio_config);
 
   /* Enable Timer Capture/Compare interrupt */
   HAL_CORTEX_NVIC_SetPriority(TIM1_CC_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
@@ -134,7 +140,7 @@ void mx_tim1_deinit(void)
   HAL_RCC_TIM1_Reset();
 
   /* De-initialize all GPIOA pins associated with TIM1 */
-  HAL_GPIO_DeInit(PA9_PORT, PA9_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_9);
 
   /* Disable Timer Capture/Compare interrupt */
   HAL_CORTEX_NVIC_DisableIRQ(TIM1_CC_IRQn);

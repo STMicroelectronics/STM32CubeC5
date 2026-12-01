@@ -28,10 +28,6 @@ extern "C" {
 
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-/* Constants used by Serial Command Line Mode */
-#define TX_TIMEOUT          ((uint32_t)100U)
-#define RX_TIMEOUT          ((uint32_t)2000U)
-
 /* Exported macro ------------------------------------------------------------*/
 #define IS_CAP_LETTER(c)    (((c) >= 'A') && ((c) <= 'F'))
 #define IS_LC_LETTER(c)     (((c) >= 'a') && ((c) <= 'f'))

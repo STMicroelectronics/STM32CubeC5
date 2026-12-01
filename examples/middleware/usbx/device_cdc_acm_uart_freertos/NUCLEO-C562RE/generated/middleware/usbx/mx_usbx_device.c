@@ -108,10 +108,8 @@ UINT app_usbx_device_init(VOID)
     */
   UINT status = UX_SUCCESS;
   USB_DESCRIPTOR                    usbd_desc;
-  ULONG                             report_desc_len;
-  UX_SLAVE_CLASS_CDC_ACM_PARAMETER  cdc_acm_parameter;
-  report_desc_len = sizeof(cdc_acm_parameter);
-  usb_device_descriptor_register_class(USBD_CLASS_TYPE_CDC_ACM, cdc_acm_interface_app, &report_desc_len);
+  UX_SLAVE_CLASS_CDC_ACM_PARAMETER  cdc_acm_parameter = {0};
+  usb_device_descriptor_register_class(USBD_CLASS_TYPE_CDC_ACM, cdc_acm_interface_app, UX_NULL);
 
   usb_device_descriptor_get_framework(&usbd_desc);
 
@@ -135,7 +133,7 @@ UINT app_usbx_device_init(VOID)
   cdc_acm_parameter.ux_slave_class_cdc_acm_instance_deactivate = usbd_cdc_acm_deactivate;
   cdc_acm_parameter.ux_slave_class_cdc_acm_parameter_change    = usbd_cdc_acm_ParameterChange;
 
-  /* Initialize the device hid Mouse class */
+  /* Initialize the device cdc acm class */
   status = ux_device_stack_class_register(_ux_system_slave_class_cdc_acm_name,
                                           ux_device_class_cdc_acm_entry,
                                           0x01,
@@ -179,6 +177,7 @@ UINT app_usbx_device_init(VOID)
 
   return UX_SUCCESS;
 }
+
 
 /**
   * @brief  Application USBX Device De-Initialization.

@@ -25,6 +25,7 @@
 /* Private functions prototype------------------------------------------------*/
 /* Exported variables by reference--------------------------------------------*/
 static hal_spi_handle_t hSPI1;
+
 static hal_dma_handle_t hLPDMA1_CH0;
 static hal_dma_handle_t hLPDMA1_CH1;
 
@@ -73,28 +74,28 @@ hal_spi_handle_t *mx_spi1_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA5     ------>   SPI1_SCK   ------>  PA5
-       PA6     ------>   SPI1_MISO   ------>  PA6
-       PA7     ------>   SPI1_MOSI   ------>  PA7
+       PA7     ------>   SPI1_MOSI
+       PA6     ------>   SPI1_MISO
+       PA5     ------>   SPI1_SCK
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_DOWN;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_HIGH;
   gpio_config.alternate   = HAL_GPIO_AF_5;
-  HAL_GPIO_Init(HAL_GPIOA, PA5_PIN | PA6_PIN | PA7_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_7 | HAL_GPIO_PIN_6 | HAL_GPIO_PIN_5, &gpio_config);
 
-  /* Configure the DMA TX */
-      if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
+  /* Configure the LPDMA1_CH0 DMA channel for SPI1 TX */
+  if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
   {
     return NULL;
   }
 
   HAL_RCC_LPDMA1_EnableClock();
 
-hal_dma_direct_xfer_config_t xfer_cfg_spi1_tx_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_spi1_tx_dma;
   xfer_cfg_spi1_tx_dma.request         = HAL_LPDMA1_REQUEST_SPI1_TX;
   xfer_cfg_spi1_tx_dma.direction       = HAL_DMA_DIRECTION_MEMORY_TO_PERIPH;
   xfer_cfg_spi1_tx_dma.src_inc         = HAL_DMA_SRC_ADDR_INCREMENTED;
@@ -118,15 +119,13 @@ hal_dma_direct_xfer_config_t xfer_cfg_spi1_tx_dma;
     return NULL;
   }
 
-  /* Configure the DMA RX */
-      if (HAL_DMA_Init(&hLPDMA1_CH1, HAL_LPDMA1_CH1) != HAL_OK)
+  /* Configure the LPDMA1_CH1 DMA channel for SPI1 RX */
+  if (HAL_DMA_Init(&hLPDMA1_CH1, HAL_LPDMA1_CH1) != HAL_OK)
   {
     return NULL;
   }
 
-  HAL_RCC_LPDMA1_EnableClock();
-
-hal_dma_direct_xfer_config_t xfer_cfg_spi1_rx_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_spi1_rx_dma;
   xfer_cfg_spi1_rx_dma.request         = HAL_LPDMA1_REQUEST_SPI1_RX;
   xfer_cfg_spi1_rx_dma.direction       = HAL_DMA_DIRECTION_PERIPH_TO_MEMORY;
   xfer_cfg_spi1_rx_dma.src_inc         = HAL_DMA_SRC_ADDR_FIXED;
@@ -169,7 +168,7 @@ void mx_spi1_deinit(void)
   HAL_RCC_SPI1_DisableClock();
 
   /* De-initialize all GPIOA pins associated with SPI1 */
-  HAL_GPIO_DeInit(HAL_GPIOA, PA5_PIN | PA6_PIN | PA7_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_5 | HAL_GPIO_PIN_6 | HAL_GPIO_PIN_7);
 
   /* De-initialize the DMA channel */
   HAL_DMA_DeInit(&hLPDMA1_CH0);

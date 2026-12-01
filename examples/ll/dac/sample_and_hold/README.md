@@ -2,7 +2,7 @@
 
 # __Example: *ll_dac_sample_and_hold*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -17,7 +17,7 @@ The application executes the following __example steps__:
 
 __Step 1__: The DAC is initialized and the sample and hold mode is enabled.
 
-__Step 2__: The DAC outputs a voltage. The device enters the stop mode. The DAC continues to output the signal thanks to the sample and hold feature. DAC performs conversion even in low power mode.
+__Step 2__: The DAC outputs a voltage of 3/4 Vdd (voltage level can be changed in example.c with define DAC_SIGNAL_VALUE_MV). The device enters the stop mode. The DAC continues to output the signal thanks to the sample and hold feature. DAC performs conversion even in low power mode.
 
 __End of example__: The device stays in low power mode and the DAC maintains the output voltage using the sample and hold feature.
 The example status is reported via the variable **`ExecStatus`**, and the status led remains turned on in case of success.
@@ -133,9 +133,9 @@ The hardware setup of clocks and timings applies to any board with the same cloc
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA4    |   DAC1_OUT1   |      PA4      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA4    |   DAC1_OUT1   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
@@ -145,9 +145,9 @@ The hardware setup of clocks and timings applies to any board with the same cloc
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |    PA4    |   DAC1_OUT1   |      PA4      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA4    |   DAC1_OUT1   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
@@ -157,13 +157,40 @@ The hardware setup of clocks and timings applies to any board with the same cloc
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PA4    |   DAC1_OUT1   |      PA4      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA4    |   DAC1_OUT1   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA4    |   DAC1_OUT1   |       -       |
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA4    |   DAC1_OUT1   |       -       |
   |    PA5    |     GPIO      | MX_STATUS_LED |
 
   </details>
 </details>
+
+
+
 
 
 ## __4. Troubleshooting__
@@ -181,9 +208,9 @@ When exiting from low power mode, the clock may need to be reconfigured. See low
 
 [![SeeAlso](doc/go_further_with-STM32.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/more/more_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
-- [Application Note AN4566](https://www.st.com/content/ccc/resource/technical/document/application_note/6f/35/61/e9/8a/28/48/8c/DM00129215.pdf/files/DM00129215.pdf/jcr:content/translations/en.DM00129215.pdf): How to improve DAC performance in STM32 microcontrollers
+- [Application Note AN4566](https://www.st.com/resource/en/application_note/an4566-how-to-extend-the-dac-performance-on-stm32-mcus.pdf): How to improve DAC performance in STM32 microcontrollers
 
-- [Application Note AN3126](https://www.st.com/content/ccc/resource/technical/document/application_note/05/fb/41/91/39/02/4d/1e/CD00259245.pdf/files/CD00259245.pdf/jcr:content/translations/en.CD00259245.pdf): How to use DAC for audio and waveform generation in STM32 products.
+- [Application Note AN3126](https://www.st.com/resource/en/application_note/an3126-how-to-use-dac-for-audio-and-waveform-generation-on-stm32-mcus-and-mpus.pdf): How to use DAC for audio and waveform generation in STM32 products.
 
 The documentation of the drivers of the relevant STM32 series contains more detailed information.
 

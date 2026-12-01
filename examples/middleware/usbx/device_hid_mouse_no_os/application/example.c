@@ -56,17 +56,15 @@ app_status_t app_init(void)
     goto _app_init_exit;
   }
 
-  if (mx_example_pcd_init() != NULL)
+  if (app_usbx_init() == 0)
   {
-    if (app_usbx_init() == 0)
+    /* Starts the EXTI line and waits for the interrupt */
+    if (HAL_EXTI_Enable(pEXTI, HAL_EXTI_MODE_INTERRUPT) == HAL_OK)
     {
-      /* Starts the EXTI line and waits for the interrupt */
-      if (HAL_EXTI_Enable(pEXTI, HAL_EXTI_MODE_INTERRUPT) == HAL_OK)
-      {
-        return_status = EXEC_STATUS_INIT_OK;
-      }
+      return_status = EXEC_STATUS_INIT_OK;
     }
   }
+
 
 _app_init_exit:
   return return_status;

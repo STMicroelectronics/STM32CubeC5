@@ -32,13 +32,9 @@
 #error "FPU core sticky bit must be disabled in boot stage to allow flexibility to use it or not in next stage"
 #endif /* (__FPU_USED) && (__FPU_USED == 1U) */
 
-#if defined(__DSP_USED) && (__DSP_USED == 1U)
-#error "DSP core sticky bit must be disabled in boot stage to allow flexibility to use it or not in next stage"
-#endif /* (__DSP_USED) && (__DSP_USED == 1U) */
-
-/* Log macro enabled only when uFlowStage is FLOW_STAGE_CFG) */
+/* Log macro enabled only when uFlowStage is FLOW_STAGE_CFG */
 #define SECURITY_PROTECTION_LOG(...) \
-  do { if (uFlowStage == FLOW_STAGE_CFG) { ROT_LOG_INF(__VA_ARGS__); } } while(0)
+  do { if (uFlowStage == FLOW_STAGE_CFG) { ROT_LOG_INF(__VA_ARGS__); } } while (0)
 
 #define TAMP_SR_NO_EVENT (0U)
 
@@ -49,8 +45,8 @@
 #endif /* (WRP_CFG_END > LAST_PAGE_IN_BANK) */
 
 #define HDP_CFG_START          (0U)
-#define HDP_CFG_END            (FLASH_ROT_HDP_END_OFFSET / PAGE_SIZE)
-#if (HDP_CFG_END > LAST_PAGE_IN_BANK)
+#define HDP_CFG_END            (FLASH_ROT_HDP_END_OFFSET / HDP_BLOCK_SIZE)
+#if (HDP_CFG_END > LAST_HDP_BLOCK_IN_BANK)
 #error "HDP configuration check not supported"
 #endif /* (HDP_CFG_END > LAST_PAGE_IN_BANK) */
 
@@ -64,6 +60,7 @@ static void flash_ecc_init_cfg(void);
 static void flash_ecc_appli_cfg(void);
 static void flash_init_cfg(void);
 static void flash_appli_cfg(void);
+static void crypto_reset_clocks(void);
 static void cache_init_cfg(void);
 
 /* external function prototypes ----------------------------------------------*/
@@ -118,9 +115,6 @@ void SECURITY_ApplyTamperEarlyStartup(void)
     __enable_irq();
     HAL_CORTEX_NVIC_EnableIRQ(TAMP_IRQn);
   }
-
-  /* Disable write access to backup domain */
-  HAL_PWR_EnableRTCDomainWriteProtection();
 }
 
 /**
@@ -162,21 +156,10 @@ void SECURITY_EnableCryptoClocks(void)
   /**
     * - Stop all used Crypton S_HCLK using RCC
     * - Drive low pulse on RNG_HRESETn, SAES_HRESETn, HASH_HRESETn, PKA_HRESETn, CCB_HRESETn using RCC
-    * - Start all used crypton clocks RNG_HCLK, HASH_HCLK, PKA_HCLK, CCB_HCLK except SAES_HCLK (PKA can start PKA RAM clear process)
+    * - Start all used crypton clocks RNG_HCLK, HASH_HCLK, PKA_HCLK, CCB_HCLK
+    *   except SAES_HCLK (PKA can start PKA RAM clear process)
     */
-  /* -1- Disable the clock of all the used Crypto IPs */
-  HAL_RCC_RNG_DisableClock();
-  HAL_RCC_SAES_DisableClock();
-  HAL_RCC_HASH_DisableClock();
-  HAL_RCC_PKA_DisableClock();
-  HAL_RCC_CCB_DisableClock();
-
-  /* -2- Reset all the used Crypto IPs */
-  HAL_RCC_RNG_Reset();
-  HAL_RCC_SAES_Reset();
-  HAL_RCC_HASH_Reset();
-  HAL_RCC_PKA_Reset();
-  HAL_RCC_CCB_Reset();
+  crypto_reset_clocks();
 
   /* -3- Enable the clock of the used Crypto IPs */
   HAL_RCC_RNG_EnableClock();
@@ -197,19 +180,7 @@ void SECURITY_DisableCryptoClocks(void)
     * - Stop all used Crypton S_HCLK using RCC
     * - Drive low pulse on RNG_HRESETn, SAES_HRESETn, HASH_HRESETn, PKA_HRESETn, CCB_HRESETn using RCC
     */
-  /* -1- Disable the clock of all the used Crypto IPs */
-  HAL_RCC_RNG_DisableClock();
-  HAL_RCC_SAES_DisableClock();
-  HAL_RCC_HASH_DisableClock();
-  HAL_RCC_PKA_DisableClock();
-  HAL_RCC_CCB_DisableClock();
-
-  /* -2- Reset all the used Crypto IPs */
-  HAL_RCC_RNG_Reset();
-  HAL_RCC_SAES_Reset();
-  HAL_RCC_HASH_Reset();
-  HAL_RCC_PKA_Reset();
-  HAL_RCC_CCB_Reset();
+  crypto_reset_clocks();
 }
 
 /**
@@ -228,7 +199,7 @@ void SECURITY_ApplyRunTimeProtections(void)
   /* Set MPU to forbid execution outside of immutable code */
   mpu_init_cfg();
 
-  /* Configure Flash access */
+  /* Configure FLASH access */
   flash_init_cfg();
 
   /* With OEMIROT_DEV_MODE, active tamper calls Error_Handler */
@@ -269,30 +240,35 @@ void SECURITY_UpdateRunTimeProtections(void)
 void SECURITY_CheckStaticProtections(void)
 {
   hal_flash_t flash = mx_rot_flash_gethandle()->instance;
-  uint32_t ob_start_page = 0U;
-  uint32_t ob_end_page = 0U;
-  uint32_t ob_page_nbr = 0U;
   uint32_t ob_value = 0U;
   uint32_t i = 0U;
+  uint32_t lifecycle_idx = 0U;
+  uint32_t ob_start_page = 0U;
+  uint32_t ob_end_page   = 0U;
+  uint32_t ob_page_nbr   = 0U;
+  uint32_t expected = 0U;
+  (void)i;
 
   SECURITY_PROTECTION_LOG("Checking Option Bytes static security protections:");
 
   /* Check OB boot address */
-  const uint32_t boot_addr_expected = (uint32_t)ROT_VTOR_ADDR;
+  expected = (uint32_t)ROT_VTOR_ADDR;
   ob_value = (uint32_t) HAL_FLASH_ITF_OB_GetBootAddr(flash);
-  if (ob_value != boot_addr_expected)
+  if (ob_value != expected)
   {
-    ROT_LOG_ERR("* boot address KO: expected [0x%" PRIx32 "], OB [0x%" PRIx32 "]", boot_addr_expected, ob_value);
+    ROT_LOG_ERR("* boot address KO: expected [0x%" PRIx32 "], OB [0x%" PRIx32 "]", expected, ob_value);
     Error_Handler();
   }
-  SECURITY_PROTECTION_LOG("- boot address OK [0x%" PRIx32 "]", boot_addr_expected);
+  SECURITY_PROTECTION_LOG("- boot address OK [0x%" PRIx32 "]", expected);
 
   /* Check OB Boot lock protection */
-  if (HAL_FLASH_ITF_OB_IsLockedBootConfig(flash) != HAL_FLASH_ITF_OB_BOOT_LOCKED)
+  ob_value = (uint32_t)HAL_FLASH_ITF_OB_IsLockedBootConfig(flash);
+  expected = (uint32_t)HAL_FLASH_ITF_OB_BOOT_LOCKED;
+  if (ob_value != expected)
   {
-    ROT_LOG_ERR("* boot lock KO: expected [%d], OB [%d]",
-                HAL_FLASH_ITF_OB_BOOT_LOCKED,
-                HAL_FLASH_ITF_OB_IsLockedBootConfig(flash));
+    ROT_LOG_ERR("* boot lock KO: expected [0x%" PRIx32 "], OB [0x%" PRIx32 "]",
+                expected,
+                ob_value);
     Error_Handler();
   }
   SECURITY_PROTECTION_LOG("- boot lock OK");
@@ -314,77 +290,102 @@ void SECURITY_CheckStaticProtections(void)
 #endif /* OEMIROT_OB_WRP_CHECK */
 
   /* Check OB hide protection */
-  const uint32_t hdp_cfg_start = HDP_CFG_START;
-  const uint32_t hdp_cfg_end = HDP_CFG_END;
   HAL_FLASH_ITF_OB_GetHDPArea(flash, HAL_FLASH_BANK_1, &ob_start_page, &ob_page_nbr);
   ob_end_page = ob_start_page + ob_page_nbr - 1U;
 
-  if ((ob_start_page != hdp_cfg_start) || (ob_end_page != hdp_cfg_end))
+  if ((ob_start_page != (uint32_t)HDP_CFG_START) || (ob_end_page != (uint32_t)HDP_CFG_END))
   {
     ROT_LOG_ERR("* hdp1 KO: expected [start: 0x%" PRIx32 ", end: 0x%" PRIx32
                 "], OB [start: 0x%" PRIx32 ", end: 0x%" PRIx32 "]",
-                hdp_cfg_start,
-                hdp_cfg_end,
+                (uint32_t)HDP_CFG_START,
+                (uint32_t)HDP_CFG_END,
                 ob_start_page,
                 ob_end_page);
     Error_Handler();
   }
-  SECURITY_PROTECTION_LOG("- hdp1 OK [start: 0x%" PRIx32 ", end: 0x%" PRIx32 "]", hdp_cfg_start, hdp_cfg_end);
+  SECURITY_PROTECTION_LOG("- hdp1 OK [start: 0x%" PRIx32 ", end: 0x%" PRIx32 "]",
+                          (uint32_t)HDP_CFG_START, (uint32_t)HDP_CFG_END);
 
   /* Check OB SRAM ECC */
-  if (HAL_FLASH_ITF_OB_IsEnabledSRAMECC(flash, (uint32_t)SRAM_ECC) != HAL_FLASH_ITF_OB_SRAM_ECC_ENABLED)
+  ob_value = (uint32_t)HAL_FLASH_ITF_OB_IsEnabledSRAMECC(flash, (uint32_t)HAL_FLASH_ITF_OB_SRAM2);
+  expected = (uint32_t)HAL_FLASH_ITF_OB_SRAM_ECC_ENABLED;
+  if (ob_value != expected)
   {
-    ROT_LOG_ERR("* sram ecc KO: expected [%d], OB [%d]",
-                HAL_FLASH_ITF_OB_SRAM_ECC_ENABLED,
-                HAL_FLASH_ITF_OB_IsEnabledSRAMECC(flash, (uint32_t)SRAM_ECC));
+    ROT_LOG_ERR("* sram ecc KO: expected [0x%" PRIx32 "], OB [0x%" PRIx32 "]",
+                expected,
+                ob_value);
     Error_Handler();
   }
   SECURITY_PROTECTION_LOG("- sram ecc OK");
 
   /* Check OB SRAM ERASE on reset */
-  if (HAL_FLASH_ITF_OB_GetSystemRstSRAMErase(flash, HAL_FLASH_ITF_OB_SRAM2) != HAL_FLASH_ITF_OB_SYS_RST_SRAM_ERASE)
+  ob_value = (uint32_t)HAL_FLASH_ITF_OB_GetSystemRstSRAMErase(flash, HAL_FLASH_ITF_OB_SRAM2);
+  expected = (uint32_t)HAL_FLASH_ITF_OB_SYS_RST_SRAM_ERASE;
+  if (ob_value != expected)
   {
-    ROT_LOG_ERR("* sram erase on reset KO: expected [%d], OB [%d]",
-                HAL_FLASH_ITF_OB_SYS_RST_SRAM_ERASE,
-                HAL_FLASH_ITF_OB_GetSystemRstSRAMErase(flash, HAL_FLASH_ITF_OB_SRAM2));
+    ROT_LOG_ERR("* sram erase on reset KO: expected [0x%" PRIx32 "], OB [0x%" PRIx32 "]",
+                expected,
+                ob_value);
     Error_Handler();
   }
   SECURITY_PROTECTION_LOG("- sram erase on reset OK");
 
   /* Check RDP_Level : boot if current RDP_Level is greater or equal to selected RDP_Level */
-  const uint32_t lifecycle_expected = (uint32_t)OEMIROT_OB_RDP_LEVEL_MIN;
+  expected = (uint32_t)OEMIROT_OB_RDP_LEVEL_MIN;
   /* Identify RDP_Level mini selected */
-  for (i = 0U; i < NB_RDP_LEVEL; i++)
+  for (lifecycle_idx = 0U; lifecycle_idx < NB_RDP_LEVEL; lifecycle_idx++)
   {
-    if (RDPLevelPrioList[i] == lifecycle_expected)
+    if (RDPLevelPrioList[lifecycle_idx] == expected)
     {
       break;
     }
   }
-  if (i >= NB_RDP_LEVEL)
+  if (lifecycle_idx >= NB_RDP_LEVEL)
   {
     Error_Handler();
   }
   /* Control if current RDP_Level is allowed */
   ob_value = (uint32_t)HAL_FLASH_ITF_OB_GetRDPLevel(flash);
-  for (; i < NB_RDP_LEVEL; i++)
+  for (; lifecycle_idx < NB_RDP_LEVEL; lifecycle_idx++)
   {
-    if (RDPLevelPrioList[i] == ob_value)
+    if (RDPLevelPrioList[lifecycle_idx] == ob_value)
     {
       break;
     }
   }
-  if (i >= NB_RDP_LEVEL)
+  if (lifecycle_idx >= NB_RDP_LEVEL)
   {
     ROT_LOG_ERR("* RDP_Level KO: minimum expected [0x%" PRIx32 "], OB [0x%" PRIx32 "]",
-                lifecycle_expected,
+                expected,
                 ob_value);
     Error_Handler();
   }
-  SECURITY_PROTECTION_LOG("- RDP_Level OK [0x%" PRIx32 "]", (uint32_t)RDPLevelPrioList[i]);
+  SECURITY_PROTECTION_LOG("- RDP_Level OK [0x%" PRIx32 "]", (uint32_t)RDPLevelPrioList[lifecycle_idx]);
 }
 
 /* Private function definitions ----------------------------------------------*/
+
+/**
+  * @brief  Disable and reset the cryptography clocks.
+  * @param  None
+  * @retval None
+  */
+static void crypto_reset_clocks(void)
+{
+  /* -1- Disable the clock of all the used Crypto IPs */
+  HAL_RCC_RNG_DisableClock();
+  HAL_RCC_SAES_DisableClock();
+  HAL_RCC_HASH_DisableClock();
+  HAL_RCC_PKA_DisableClock();
+  HAL_RCC_CCB_DisableClock();
+
+  /* -2- Reset all the used Crypto IPs */
+  HAL_RCC_RNG_Reset();
+  HAL_RCC_SAES_Reset();
+  HAL_RCC_HASH_Reset();
+  HAL_RCC_PKA_Reset();
+  HAL_RCC_CCB_Reset();
+}
 
 /**
   * @brief  Mpu initial configuration for OEMiRoT execution.
@@ -403,8 +404,8 @@ static void mpu_init_cfg(void)
   hal_cortex_mpu_normal_mem_cache_attr_t code_mem_attr = HAL_CORTEX_MPU_NORMAL_MEM_INVALID;
   hal_cortex_mpu_normal_mem_cache_attr_t data_mem_attr = HAL_CORTEX_MPU_NORMAL_MEM_INVALID;
   hal_cortex_mpu_normal_mem_cache_attr_t datanocache_mem_attr = HAL_CORTEX_MPU_NORMAL_MEM_INVALID;
-  uint32_t privdefena_bit = 0U;
-  uint32_t hfnmien_bit = 0U;
+  hal_cortex_mpu_unmapped_addr_fault_t priv_default_state = HAL_CORTEX_MPU_ACCESS_FAULT_ALL;
+  hal_cortex_mpu_hardfault_nmi_state_t nmi_fault_state = HAL_CORTEX_MPU_HARDFAULT_NMI_DISABLE;
   hal_cortex_mpu_status_t mpu_enabled = HAL_CORTEX_MPU_DISABLED;
 
   SECURITY_PROTECTION_LOG("- mpu");
@@ -487,12 +488,11 @@ static void mpu_init_cfg(void)
     }
 
     /* Verify MPU overall configuration */
-    privdefena_bit = STM32_READ_BIT(MPU->CTRL, MPU_CTRL_PRIVDEFENA_Msk);
-    hfnmien_bit = STM32_READ_BIT(MPU->CTRL, MPU_CTRL_HFNMIENA_Msk);
+    HAL_CORTEX_MPU_GetConfig(&nmi_fault_state, &priv_default_state);
     mpu_enabled = HAL_CORTEX_MPU_IsEnabled();
 
-    if ((privdefena_bit != (uint32_t)HAL_CORTEX_MPU_ACCESS_FAULT_ALL)
-        || (hfnmien_bit != (uint32_t)HAL_CORTEX_MPU_HARDFAULT_NMI_ENABLE)
+    if ((priv_default_state != HAL_CORTEX_MPU_ACCESS_FAULT_ALL)
+        || (nmi_fault_state != HAL_CORTEX_MPU_HARDFAULT_NMI_ENABLE)
         || (mpu_enabled != HAL_CORTEX_MPU_ENABLED))
     {
       Error_Handler();
@@ -642,9 +642,10 @@ static void tamper_init_cfg(void)
 #if defined(OEMIROT_TAMPER_ENABLE)
   uint32_t is_tamp_enabled = 0U;
   uint32_t is_it_enabled = 0U;
-  uint32_t config_internal_tampers = 0U;
-  uint32_t backup_zone1_reg_priv = 0U;
-  uint32_t backup_zone2_reg_priv = 0U;
+  hal_tamp_internal_individual_config_t config_internal_tampers =
+  {
+    .erase_secrets = HAL_TAMP_INTERNAL_SECRETS_NO_ERASE
+  };
 
   SECURITY_PROTECTION_LOG("- tamper");
 
@@ -672,13 +673,12 @@ static void tamper_init_cfg(void)
     FLOW_CONTROL_STEP(uFlowProtectValue, FLOW_STEP_TAMP_INT_EN, FLOW_CTRL_TAMP_INT_EN);
 
     /*  Set tamper configuration privileged only  */
-    LL_TAMP_SetPrivAttr(LL_TAMP_PRIV_ITEM_TAMPPRIV, LL_TAMP_ATTR_PRIV);
-    LL_TAMP_SetPrivAttr(LL_TAMP_PRIV_ZONE_BKPWPRIV, LL_TAMP_ATTR_PRIV);
-    LL_TAMP_SetPrivAttr(LL_TAMP_PRIV_ZONE_BKPRWPRIV, LL_TAMP_ATTR_PRIV);
+    if (HAL_TAMP_SetPrivAttr(HAL_TAMP_PRIV_ITEM_TAMP, HAL_TAMP_PRIV) != HAL_OK)
+    {
+      Error_Handler();
+    }
     FLOW_CONTROL_STEP(uFlowProtectValue, FLOW_STEP_TAMP_PRIV_EN, FLOW_CTRL_TAMP_PRIV_EN);
 
-    /* Disable access to tamper registers */
-    HAL_PWR_EnableRTCDomainWriteProtection();
   }
   /* verification stage */
   else
@@ -686,22 +686,18 @@ static void tamper_init_cfg(void)
     /*  Check Internal Tamper activation */
     is_tamp_enabled = LL_TAMP_GetEnabled(TAMP_INTERNAL_TAMPER);
     is_it_enabled = LL_TAMP_IsEnabledIT(TAMP_INTERNAL_IT_TAMPER);
-    config_internal_tampers = LL_TAMP_GetConfigInternalTampers(TAMP_ITAMP_NOERASE_TAMPER);
-    backup_zone1_reg_priv = LL_TAMP_GetPrivAttr(LL_TAMP_PRIV_ZONE_BKPRWPRIV);
-    backup_zone2_reg_priv = LL_TAMP_GetPrivAttr(LL_TAMP_PRIV_ZONE_BKPWPRIV);
+    HAL_TAMP_INTERNAL_GetConfigTamper(TAMP_INTERNAL_TAMPER, &config_internal_tampers);
 
     if ((is_tamp_enabled != TAMP_INTERNAL_TAMPER)
         || (is_it_enabled != 1U)
-        || (config_internal_tampers != 0x0U)
-        || (backup_zone1_reg_priv != LL_TAMP_ATTR_PRIV)
-        || (backup_zone2_reg_priv != LL_TAMP_ATTR_PRIV))
+        || (config_internal_tampers.erase_secrets != HAL_TAMP_INTERNAL_SECRETS_ERASE))
     {
       Error_Handler();
     }
     FLOW_CONTROL_STEP(uFlowProtectValue, FLOW_STEP_TAMP_INT_CH, FLOW_CTRL_TAMP_INT_CH);
 
     /*  Check tamper configuration privileged only   */
-    if (LL_TAMP_GetPrivAttr(LL_TAMP_PRIV_ITEM_TAMPPRIV) != LL_TAMP_ATTR_PRIV)
+    if (HAL_TAMP_GetPrivAttr(HAL_TAMP_PRIV_ITEM_TAMP) != HAL_TAMP_PRIV)
     {
       Error_Handler();
     }
@@ -842,7 +838,7 @@ static void flash_appli_cfg(void)
   * @param  None
   * @retval None
   */
-static void  cache_init_cfg(void)
+static void cache_init_cfg(void)
 {
   /* configuration stage
   =================== */

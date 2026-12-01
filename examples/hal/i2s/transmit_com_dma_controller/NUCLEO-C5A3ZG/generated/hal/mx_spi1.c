@@ -25,6 +25,7 @@
 /* Private functions prototype------------------------------------------------*/
 /* Exported variables by reference--------------------------------------------*/
 static hal_i2s_handle_t hSPI1;
+
 static hal_dma_handle_t hLPDMA1_CH0;
 /******************************************************************************/
 /* Exported functions for I2S in HAL layer */
@@ -69,39 +70,41 @@ hal_i2s_handle_t *mx_spi1_i2s_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA5     ------>   I2S1_CK   ------>  PA5
-       PA7     ------>   I2S1_SDO   ------>  PA7
+       PA7     ------>   I2S1_SDO
+       PA5     ------>   I2S1_CK
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_5;
-  HAL_GPIO_Init(HAL_GPIOA, PA5_PIN | PA7_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_7 | HAL_GPIO_PIN_5, &gpio_config);
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA15    ------>   I2S1_WS   ------>  NETR53_2
+       PA15    ------>   I2S1_WS
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_UP;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_5;
-  HAL_GPIO_Init(NETR53_2_PORT, NETR53_2_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_15, &gpio_config);
 
   /* Configure the DMA TX */
-      if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
+
+  /* Configure the LPDMA1_CH0 DMA channel for SPI1 TX */
+  if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
   {
     return NULL;
   }
 
   HAL_RCC_LPDMA1_EnableClock();
 
-hal_dma_direct_xfer_config_t xfer_cfg_spi1_tx_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_spi1_tx_dma;
   xfer_cfg_spi1_tx_dma.request         = HAL_LPDMA1_REQUEST_SPI1_TX;
   xfer_cfg_spi1_tx_dma.direction       = HAL_DMA_DIRECTION_MEMORY_TO_PERIPH;
   xfer_cfg_spi1_tx_dma.src_inc         = HAL_DMA_SRC_ADDR_INCREMENTED;
@@ -125,11 +128,6 @@ hal_dma_direct_xfer_config_t xfer_cfg_spi1_tx_dma;
     return NULL;
   }
 
-    if (HAL_RCC_SPI1_SetKernelClkSource(HAL_RCC_SPI1_CLK_SRC_PCLK2) != HAL_OK)
-  {
-    return NULL;
-  }
-
   return &hSPI1;
 }
 
@@ -142,7 +140,7 @@ void mx_spi1_i2s_deinit(void)
   HAL_RCC_SPI1_DisableClock();
 
   /* De-initialize all GPIOA pins associated with SPI1 */
-  HAL_GPIO_DeInit(HAL_GPIOA, PA5_PIN | PA7_PIN | NETR53_2_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_5 | HAL_GPIO_PIN_7 | HAL_GPIO_PIN_15);
 
   /* De-initialize the DMA channel */
   HAL_DMA_DeInit(&hLPDMA1_CH0);

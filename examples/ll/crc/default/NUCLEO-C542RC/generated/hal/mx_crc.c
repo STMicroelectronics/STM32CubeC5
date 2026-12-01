@@ -31,6 +31,7 @@
 CRC_TypeDef *mx_crc_init(void)
 {
   LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_CRC);
+
   /*
     Default values are used for the polynomial and init values.
     Equivalent LL functions have been commented:

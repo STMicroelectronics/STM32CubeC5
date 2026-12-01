@@ -29,16 +29,13 @@ extern "C" {
 #include "stm32_hal.h"
 #include "mx_cortex_mpu.h"
 #include "mx_cortex_nvic.h"
-#include "mx_crc.h"
 #include "mx_gpio_default.h"
 #include "mx_icache.h"
 #include "mx_rcc.h"
 #include "mx_rng.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */
@@ -53,12 +50,6 @@ extern "C" {
     Cortex_NVIC: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_cortex_nvic_init
-    ************************************************************* */
-
-  /* *************************************************************
-    CRC: No software label has been defined for this peripheral instance
-      in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for mx_crc_init
     ************************************************************* */
 
   /* ***********************************************************
@@ -119,12 +110,6 @@ extern "C" {
       As a result, no aliases are generated for mx_cortex_nvic_deinit
     ************************************************************* */
 
-  /* *************************************************************
-    CRC: No software label has been defined for this peripheral instance
-      in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for mx_crc_deinit
-    ************************************************************* */
-
   /* ***********************************************************
       gpio_default: aliases for De-Initialization functions
     *********************************************************** */
@@ -140,6 +125,12 @@ extern "C" {
     ICACHE: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_icache_deinit
+    ************************************************************* */
+
+  /* *************************************************************
+    RCC: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_rcc_deinit
     ************************************************************* */
 
   /* ***********************************************************
@@ -162,12 +153,6 @@ extern "C" {
 /* ########################################################### */
 
 /* ########### Aliases to get HAL handle functions ########### */
-
-  /* *************************************************************
-    CRC: No software label has been defined for this peripheral instance
-      in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for mx_crc_gethandle
-    ************************************************************* */
 
   /* *************************************************************
     ICACHE: No software label has been defined for this peripheral instance

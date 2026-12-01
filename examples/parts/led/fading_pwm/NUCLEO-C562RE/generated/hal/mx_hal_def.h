@@ -33,16 +33,8 @@ extern "C" {
 #include "mx_rcc.h"
 #include "mx_tim2.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
-  /* *************************************************************
-    TIM2 / LPDMA1_CH0: No software label has been defined for this peripheral instance
-      in the STM32CubeMX2 configuration panel.
-      As a result, no aliases are generated for Channel instance
-    ************************************************************* */
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */
@@ -71,17 +63,11 @@ extern "C" {
       As a result, no aliases are generated for mx_rcc_init
     ************************************************************* */
 
-  /* ***********************************************************
-      TIM2: aliases for initialization functions
-    *********************************************************** */
-
-/**
-  * @brief  Initialize the mx_tim2 with HAL layer
-  *         Name of the User label:
-  *                   mx_example_tim
-  * @retval hal_tim_handle_t Pointer on the handle on the TIM2 instance
-  */
-#define mx_example_tim_init mx_tim2_init
+  /* *************************************************************
+    TIM2: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_tim2_init
+    ************************************************************* */
 
   /* *************************************************************
     USART2: No software label has been defined for this peripheral instance
@@ -111,16 +97,17 @@ extern "C" {
       As a result, no aliases are generated for mx_icache_deinit
     ************************************************************* */
 
-  /* ***********************************************************
-      TIM2: aliases for De-Initialization functions
-    *********************************************************** */
+  /* *************************************************************
+    RCC: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_rcc_deinit
+    ************************************************************* */
 
-/**
-  * @brief  De-Initialize the mx_tim2 with HAL layer
-  *         Name of the User label:
-  *                   mx_example_tim
-  */
-#define mx_example_tim_deinit mx_tim2_deinit
+  /* *************************************************************
+    TIM2: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_tim2_deinit
+    ************************************************************* */
 
   /* *************************************************************
     USART2: No software label has been defined for this peripheral instance
@@ -138,15 +125,11 @@ extern "C" {
       As a result, no aliases are generated for mx_icache_gethandle
     ************************************************************* */
 
-  /* ***********************************************************
-      TIM2: aliases for get handle functions
-    *********************************************************** *//**
-  * @brief  Get the HAL handle for TIM2
-  *         Name of the User label:
-  *                   mx_example_tim
-  * @retval hal_tim_handle_t Pointer on the handle on the TIM2 instance
-  */
-#define mx_example_tim_gethandle mx_tim2_gethandle
+  /* *************************************************************
+    TIM2: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_tim2_gethandle
+    ************************************************************* */
 
   /* *************************************************************
     USART2: No software label has been defined for this peripheral instance

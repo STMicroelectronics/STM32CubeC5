@@ -31,6 +31,7 @@ static hal_dma_handle_t hLPDMA1_CH0;
 static hal_dma_handle_t hLPDMA1_CH1;
 
 /* Exported function definition ----------------------------------------------*/
+
 /******************************************************************************/
 /* Exported functions for UART in HAL layer */
 /******************************************************************************/
@@ -74,31 +75,33 @@ hal_uart_handle_t *mx_usart2_uart_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA3     ------>   USART2_RX   ------>  DBGIN_VCP_RX
-       PA2     ------>   USART2_TX   ------>  DBGIN_VCP_TX
+       PA2     ------>   USART2_TX
+       PA3     ------>   USART2_RX
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_7;
-  HAL_GPIO_Init(HAL_GPIOA, DBGIN_VCP_RX_PIN | DBGIN_VCP_TX_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_2 | HAL_GPIO_PIN_3, &gpio_config);
 
-  /* Enable interrupt */
+  /* Enable USART instance interrupt */
   HAL_CORTEX_NVIC_SetPriority(USART2_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
   HAL_CORTEX_NVIC_EnableIRQ(USART2_IRQn);
 
   /* Configure the DMA TX */
-      if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
+
+  /* Configure the LPDMA1_CH0 DMA channel for USART2 TX */
+  if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
   {
     return NULL;
   }
 
   HAL_RCC_LPDMA1_EnableClock();
 
-hal_dma_direct_xfer_config_t xfer_cfg_usart2_tx_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_usart2_tx_dma;
   xfer_cfg_usart2_tx_dma.request         = HAL_LPDMA1_REQUEST_USART2_TX;
   xfer_cfg_usart2_tx_dma.direction       = HAL_DMA_DIRECTION_MEMORY_TO_PERIPH;
   xfer_cfg_usart2_tx_dma.src_inc         = HAL_DMA_SRC_ADDR_INCREMENTED;
@@ -123,14 +126,14 @@ hal_dma_direct_xfer_config_t xfer_cfg_usart2_tx_dma;
   }
 
   /* Configure the DMA RX */
-      if (HAL_DMA_Init(&hLPDMA1_CH1, HAL_LPDMA1_CH1) != HAL_OK)
+
+  /* Configure the LPDMA1_CH1 DMA channel for USART2 RX */
+  if (HAL_DMA_Init(&hLPDMA1_CH1, HAL_LPDMA1_CH1) != HAL_OK)
   {
     return NULL;
   }
 
-  HAL_RCC_LPDMA1_EnableClock();
-
-hal_dma_direct_xfer_config_t xfer_cfg_usart2_rx_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_usart2_rx_dma;
   xfer_cfg_usart2_rx_dma.request         = HAL_LPDMA1_REQUEST_USART2_RX;
   xfer_cfg_usart2_rx_dma.direction       = HAL_DMA_DIRECTION_PERIPH_TO_MEMORY;
   xfer_cfg_usart2_rx_dma.src_inc         = HAL_DMA_SRC_ADDR_FIXED;
@@ -159,16 +162,18 @@ hal_dma_direct_xfer_config_t xfer_cfg_usart2_rx_dma;
 
 void mx_usart2_uart_deinit(void)
 {
-  /* Disable interrupt */
-  HAL_CORTEX_NVIC_DisableIRQ(LPDMA1_CH1_IRQn);
-(void)HAL_UART_DeInit(&hUSART2);
+  /* Disable USART instance interrupt */
+  HAL_CORTEX_NVIC_DisableIRQ(USART2_IRQn);
+
+  /* De-initialize the USART instance */
+  (void)HAL_UART_DeInit(&hUSART2);
 
   HAL_RCC_USART2_Reset();
 
   HAL_RCC_USART2_DisableClock();
 
   /* De-initialize all GPIOA pins associated with USART2 */
-  HAL_GPIO_DeInit(HAL_GPIOA, DBGIN_VCP_TX_PIN | DBGIN_VCP_RX_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_2 | HAL_GPIO_PIN_3);
 
   /* De-initialize the DMA channel */
   HAL_DMA_DeInit(&hLPDMA1_CH0);

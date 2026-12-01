@@ -26,6 +26,7 @@
 
 /* Exported variables by reference--------------------------------------------*/
 static hal_lptim_handle_t hLPTIM1;
+
 static hal_dma_handle_t hLPDMA1_CH0;
 /* Exported function definition ----------------------------------------------*/
 /******************************************************************************/
@@ -42,16 +43,16 @@ hal_lptim_handle_t *mx_lptim1_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PB13    ------>   LPTIM1_CH1   ------>  PB13
+       PB13    ------>   LPTIM1_CH1
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_UP;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_MEDIUM;
   gpio_config.alternate   = HAL_GPIO_AF_3;
-  HAL_GPIO_Init(PB13_PORT, PB13_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOB, HAL_GPIO_PIN_13, &gpio_config);
 
   hal_lptim_config_t  config;
 
@@ -67,7 +68,7 @@ hal_lptim_handle_t *mx_lptim1_init(void)
     return NULL;
   }
 
-  /* Timer configuration with external clock */
+  /* Timer configuration to reach the output frequency at 0.5 Hz */
   config.mode               = HAL_LPTIM_CONTINUOUS;
   config.clock_source       = HAL_LPTIM_CLK_INTERNAL;
   config.period             = 0xFFFF;
@@ -90,14 +91,15 @@ hal_lptim_handle_t *mx_lptim1_init(void)
     return NULL;
   }
 
-      if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
+  /* Configure the LPDMA1_CH0 DMA channel for LPTIM1 IC1 */
+  if (HAL_DMA_Init(&hLPDMA1_CH0, HAL_LPDMA1_CH0) != HAL_OK)
   {
     return NULL;
   }
 
   HAL_RCC_LPDMA1_EnableClock();
 
-hal_dma_direct_xfer_config_t xfer_cfg_lptim1_ic1_dma;
+  hal_dma_direct_xfer_config_t xfer_cfg_lptim1_ic1_dma;
   xfer_cfg_lptim1_ic1_dma.request         = HAL_LPDMA1_REQUEST_LPTIM1_IC1;
   xfer_cfg_lptim1_ic1_dma.direction       = HAL_DMA_DIRECTION_PERIPH_TO_MEMORY;
   xfer_cfg_lptim1_ic1_dma.src_inc         = HAL_DMA_SRC_ADDR_FIXED;
@@ -133,7 +135,7 @@ void mx_lptim1_deinit(void)
   HAL_RCC_LPTIM1_DisableClock();
 
   /* De-initialize all GPIOB pins associated with LPTIM1 */
-  HAL_GPIO_DeInit(PB13_PORT, PB13_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOB, HAL_GPIO_PIN_13);
 
   /* De-initialize the DMA channel */
   HAL_DMA_DeInit(&hLPDMA1_CH0);

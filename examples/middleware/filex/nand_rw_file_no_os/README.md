@@ -2,7 +2,7 @@
 
 # __Example: *filex_nand_rw_file_no_os*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -40,12 +40,20 @@ __End of example__: The example ends by leaving the status LED ON when everythin
 
 ### __2.1. NAND memory (W25N01GVxx)__
 
-- The default LevelX driver is **polling** mode.
+- The NUCLEO-G564RE uses the LevelX **DMA no OS** driver (`w25n01gvxx_nand_dma_no_os_itf`), with SPI1 TX on GPDMA1 channel 0 and RX on channel 1. SPI1 and both DMA channel interrupts are required. The other boards use **polling** mode.
 - The FileX "sector" size is aligned on the NAND **page size** (`W25N01GVXX_DATA_PAGE_SIZE`, typically 2048 bytes). This enables building a FAT filesystem on top of LevelX.
+
+The G564RE checks the NAND JEDEC ID before opening the media and skips formatting when identification fails or no usable blocks are found. DMA does not resolve an incorrect JEDEC response. The optional `nand_diagnostic_only` switch is disabled by default; enabling it stops before FileX writes.
+
+For G564RE regeneration, the transfer mode and SPI DMA requests are configured in the `.ioc2` project, but DMA resource allocations must be resolved in STM32CubeMX2. Confirm TX channel 0, RX channel 1 and all three interrupt handlers after generation.
 
 ### __2.2. SPI__
 
-The example uses **SPI1** as controller, mode 0 (CPOL=0, CPHA=1st edge), 8-bit, MSB first.
+The example uses a board-dependent SPI controller, mode 0 (CPOL=0, CPHA=1st edge), 8-bit, MSB first:
+
+- **NUCLEO-C562RE**: **SPI1**
+- **NUCLEO-G564RE**: **SPI1**
+- **NUCLEO-V873XJ**: **SPI2**
 
 
 ## __3. Hardware environment and setup__
@@ -86,20 +94,75 @@ This section describes the hardware setup principles that apply to any board.
 This section describes the exact hardware configuration of your project.
 
 <details>
-<summary>On STM32C5 series.</summary>
-<details>
-  <summary>On board NUCLEO-C562RE.</summary>
+  <summary>On STM32C5 series.</summary>
+  <details>
+    <summary>On board NUCLEO-C542RC.</summary>
 
   With the current generated configuration:
 
-  | MCU pin | Signal name | Notes |
-  | :---: | :---: | :--- |
-  | PA5 | SPI1_SCK | SCK |
-  | PA6 | SPI1_MISO | MISO |
-  | PA7 | SPI1_MOSI | MOSI |
-  | PC9 | CS# | alias `NETR16_2` |
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+  |    PC9    |     GPIO      |      -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C562RE.</summary>
+
+  With the current generated configuration:
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+  |    PC9    |     GPIO      |      -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+  |    PB5    |     GPIO      |      -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5Q1ZG.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label  |
+  |:---------:|:-------------:|:------------:|
+  |    PH0    |  RCC_OSC_IN   |      -       |
+  |    PH1    |  RCC_OSC_OUT  |      -       |
+  |    PA2    |   USART2_TX   |      -       |
+  |    PA7    |   SPI1_MOSI   |      -       |
+  |    PA6    |   SPI1_MISO   |      -       |
+  |    PA5    |   SPI1_SCK    |      -       |
+  |    PB5    |     GPIO      |      -       |
+
+  </details>
 </details>
-</details>
+
+
+
+
 
 
 ## __4. Troubleshooting__

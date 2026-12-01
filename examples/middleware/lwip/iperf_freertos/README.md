@@ -2,7 +2,7 @@
 
 # __Example: *lwip_iperf_freertos*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -126,6 +126,32 @@ iperf -c $IPERF_SERVER_ADDR -p $IPERF_SERVER_PORT
 ### __3.2. Specific board setups__
 
 FreeRTOS exclusively uses the SysTick as its timebase. Thus, `TIM6`, is used as a separate timebase for the HAL.
+
+<details>
+  <summary>On STM32C5 series.</summary>
+  <details>
+    <summary>On board NUCLEO-C5A3ZG.</summary>
+
+  |  MCU pin  |    Signal name    |  User Label   |
+  |:---------:|:-----------------:|:-------------:|
+  |    PA5    |       GPIO        | MX_STATUS_LED |
+  |    PH0    |    RCC_OSC_IN     |       -       |
+  |    PH1    |    RCC_OSC_OUT    |       -       |
+  |    PA2    |     USART2_TX     |       -       |
+  |   PG12    |  ETH1_RMII_TXD1   |       -       |
+  |   PG13    |  ETH1_RMII_TXD0   |       -       |
+  |   PG11    |  ETH1_RMII_TX_EN  |       -       |
+  |    PC5    |  ETH1_RMII_RXD1   |       -       |
+  |    PC4    |  ETH1_RMII_RXD0   |       -       |
+  |    PA1    | ETH1_RMII_REF_CLK |       -       |
+  |    PD1    | ETH1_RMII_CRS_DV  |       -       |
+  |   PE12    |     ETH1_MDIO     |       -       |
+  |    PC1    |     ETH1_MDC      |       -       |
+  |   PA10    |     ETH1_CLK      |       -       |
+
+  </details>
+</details>
+
 
 
 ## __4. Troubleshooting__

@@ -31,10 +31,6 @@ extern "C" {
 /* Exported constants --------------------------------------------------------*/
 #define USE_ADC1
 
-/** Primary aliases for ADC1_IN6 pin */
-#define PA6_PORT                              GPIOA
-#define PA6_PIN                               LL_GPIO_PIN_6
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

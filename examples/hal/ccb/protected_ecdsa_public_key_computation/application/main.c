@@ -44,8 +44,10 @@ int main(void)
   }
   else
   {
+#if defined(USE_TRACE) && USE_TRACE != 0
     /* Initialize basic_stdio separately, but after system init. */
     mx_basic_stdio_init();
+#endif /* defined(USE_TRACE) && USE_TRACE != 0 */
 
     /** Example execution: this hardware and IDE agnostic code contains the scenario that we demonstrate.
       * This is the applicative code showing how to use the peripheral (functionality-wise).
@@ -94,6 +96,9 @@ static void error_handler(void)
   {
     /* Repeated flashing status LED (50ms on and 2sec off) when execution loop is exited */
     led_on(MX_STATUS_LED);
+    HAL_Delay(50);
+    led_off(MX_STATUS_LED);
+    HAL_Delay(2000);
   }
 } /* end error_handler */
 

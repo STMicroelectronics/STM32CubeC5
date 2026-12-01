@@ -2,7 +2,7 @@
 
 # __Example: *hal_eth_send_receive*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -75,6 +75,22 @@ __Memory safety__:
 - Bounds and EtherType checks performed before printing payload.
 
 
+__VLAN__:
+
+To enable VLAN support, regenerate the project with STM32CubeMX2: check the VLAN tagging checkbox under Advanced features in the Ethernet configuration panel, then set up the VLAN parameters in the VLAN global section.
+The HAL and STM32CubeMX2 generation support multiple VLAN modes, allowing one or two VLAN tags (inner and outer) of different types: Service tag (S-TAG, EtherType 0x88A8) or Customer tag (C-TAG, EtherType 0x8100).
+
+The per-packet outer Tx VLAN tag is configurable via `ETH_TX_VLAN_TAG` in `example.c`:
+
+```c
+#define ETH_TX_VLAN_TAG  0x2064U  /* outer per-packet VLAN tag (TCI) */
+```
+
+This value is only applied when the Tx VLAN input mode is set to per-packet (`HAL_ETH_MAC_TX_VLAN_TAG_INPUT_PACKET`). The application detects this mode automatically at startup via `HAL_ETH_MAC_GetConfigVlan()` and enables the VLAN descriptor fields accordingly.
+
+To activate per-packet mode, set Tx VLAN tag input to Per packet in the STM32CubeMX2 VLAN configuration panel and regenerate.
+
+
 ## __3. Hardware environment and setup__
 
 ### __3.1. Generic Setup__
@@ -83,7 +99,33 @@ Two STM32 boards (or one plus a network capture device) connected through an Eth
 
 ### __3.2. Specific board setups__
 
-Refer to your board reference manual for the Ethernet pinout and required clock configuration. Ensure proper PHY power and clock availability (RMII/MII strap options as applicable). The NUCLEO-C5A3ZG board is supported by default in this example generation.
+Refer to your board reference manual for the Ethernet pinout and required clock configuration. Ensure proper PHY power and clock availability (RMII/MII strap options as applicable).
+
+<details>
+  <summary>On STM32C5 series.</summary>
+  <details>
+    <summary>On board NUCLEO-C5A3ZG.</summary>
+
+  |  MCU pin  |    Signal name    |  User Label   |
+  |:---------:|:-----------------:|:-------------:|
+  |    PA5    |       GPIO        | MX_STATUS_LED |
+  |    PH0    |    RCC_OSC_IN     |       -       |
+  |    PH1    |    RCC_OSC_OUT    |       -       |
+  |    PA2    |     USART2_TX     |       -       |
+  |   PG12    |  ETH1_RMII_TXD1   |       -       |
+  |   PG13    |  ETH1_RMII_TXD0   |       -       |
+  |   PG11    |  ETH1_RMII_TX_EN  |       -       |
+  |    PC5    |  ETH1_RMII_RXD1   |       -       |
+  |    PC4    |  ETH1_RMII_RXD0   |       -       |
+  |    PA1    | ETH1_RMII_REF_CLK |       -       |
+  |    PD1    | ETH1_RMII_CRS_DV  |       -       |
+  |   PE12    |     ETH1_MDIO     |       -       |
+  |    PC1    |     ETH1_MDC      |       -       |
+  |   PA10    |     ETH1_CLK      |       -       |
+
+  </details>
+</details>
+
 
 
 ## __4. Troubleshooting__

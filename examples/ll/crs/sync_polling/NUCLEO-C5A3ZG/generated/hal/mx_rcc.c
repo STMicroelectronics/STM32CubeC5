@@ -44,9 +44,9 @@
 system_status_t mx_rcc_init(void)
 {
   /* LL_RCC_HSIDIV3_Enable();
-  while(LL_RCC_HSIDIV3_IsReady() != 1U)
-  {
-  }
+  do
+  {}
+  while(LL_RCC_HSIDIV3_IsReady() != 1U);
   */
 
   /** Initializes the CPU, AHB and APB busses clocks */
@@ -54,14 +54,18 @@ system_status_t mx_rcc_init(void)
                         LL_RCC_APB2_PRESCALER_1 | LL_RCC_APB3_PRESCALER_1);
 
   /* LL_RCC_SetSysClkSource(LL_RCC_SYS_CLKSOURCE_HSIDIV3); */
-  /* Wait till System clock is ready */
-  /* while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSIDIV3)
-  {
-  }
+  /*
+  do
+  {}
+  while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSIDIV3);
   */
 
-  /** Frequency will be decreased */
+  /** Frequency has been decreased */
   LL_FLASH_SetLatency(FLASH, LL_FLASH_LATENCY_4WS);
+  if (LL_FLASH_GetLatency(FLASH) != LL_FLASH_LATENCY_4WS)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
   LL_FLASH_SetProgrammingDelay(FLASH, LL_FLASH_PROGRAM_DELAY_2);
 
   LL_SetSystemCoreClock(48000000U);
@@ -75,25 +79,25 @@ system_status_t mx_rcc_init(void)
   LL_AHB2_GRP1_EnableClock(LL_AHB2_GRP1_PERIPH_GPIOA);
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA9     ------>   RCC_MCO2   ------>  PA9
+       PA9     ------>   RCC_MCO2
     **/
 
   /* Configure IO output speed (Low, Medium, High or Very-High) */
-  LL_GPIO_SetPinSpeed(PA9_PORT, PA9_PIN, LL_GPIO_SPEED_FREQ_VERY_HIGH);
+  LL_GPIO_SetPinSpeed(GPIOA, LL_GPIO_PIN_9, LL_GPIO_SPEED_FREQ_VERY_HIGH);
 
   /* Configure IO output type (Push-Pull or Open-Drain) */
-  /* LL_GPIO_SetPinOutputType(PA9_PORT, PA9_PIN, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinOutputType(GPIOA, LL_GPIO_PIN_9, LL_GPIO_OUTPUT_PUSHPULL); */ /* Configuration matches register reset state at startup. */
 
   /* Activate the Pull-up, Pull-down resistor, or No pull for the current IO */
-  /* LL_GPIO_SetPinPull(PA9_PORT, PA9_PIN, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetPinPull(GPIOA, LL_GPIO_PIN_9, LL_GPIO_PULL_NO); */ /* Configuration matches register reset state at startup. */
 
   /* Configure the Alternate Function in current IO */
-  /* LL_GPIO_SetAFPin_8_15(PA9_PORT, PA9_PIN, LL_GPIO_AF_0); */ /* Configuration matches register reset state at startup. */
+  /* LL_GPIO_SetAFPin_8_15(GPIOA, LL_GPIO_PIN_9, LL_GPIO_AF_0); */ /* Configuration matches register reset state at startup. */
 
   /* Configure IO direction mode (Input, Output, Alternate or Analog) */
-  LL_GPIO_SetPinMode(PA9_PORT, PA9_PIN, LL_GPIO_MODE_ALTERNATE);
+  LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_9, LL_GPIO_MODE_ALTERNATE);
 
   LL_RCC_ConfigMCO(LL_RCC_MCO2SOURCE_HSIDIV3, LL_RCC_MCO2_PRESCALER_15);
 
@@ -106,15 +110,21 @@ LL_RCC_WRITE_REG(CIER, RCC_CIER_Rst); /* Disable all interrupts */
 
   /* Reset System clock */
   LL_RCC_HSIDIV3_Enable();
-  while(LL_RCC_HSIDIV3_IsReady() != 1U)
+
+  /* Infinite loop */
+  do
   {
   }
+  while(LL_RCC_HSIDIV3_IsReady() != 1U);
 
   LL_RCC_SetSysClkSource(LL_RCC_SYS_CLKSOURCE_HSIDIV3);
   /* Wait till System clock is ready */
-  while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSIDIV3)
+
+  /* Infinite loop */
+  do
   {
   }
+  while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSIDIV3);
 
   /* Reset all bus dividers */
   LL_RCC_ConfigBusClock((uint32_t)LL_RCC_HCLK_PRESCALER_1 | (uint32_t)LL_RCC_APB1_PRESCALER_1 |
@@ -163,9 +173,13 @@ system_status_t mx_rcc_peripherals_clock_config(void)
   LL_PWR_DisableRTCDomainWriteProtection();
   LL_RCC_LSE_SetDriveCapability(LL_RCC_LSEDRIVE_MEDIUMHIGH);
   LL_RCC_LSE_Enable();
-  while(LL_RCC_LSE_IsReady() != 1U)
+
+  /* Infinite loop */
+  do
   {
   }
+  while(LL_RCC_LSE_IsReady() != 1U);
+
   /* In order to simplify the code generation and management for the user, the write protection is not enabled by
      default. In real case application, we advise to enable it once all the necessary configurations are done. */
   /* Enable RTC Domain Write Protection */

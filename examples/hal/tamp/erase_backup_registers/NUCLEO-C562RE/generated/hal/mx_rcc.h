@@ -29,22 +29,6 @@ extern "C" {
 
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
-/** Primary aliases for RCC_OSC_IN pin */
-#define OSC_IN_PORT                           HAL_GPIOH
-#define OSC_IN_PIN                            HAL_GPIO_PIN_0
-
-/** Primary aliases for RCC_OSC_OUT pin */
-#define OSC_OUT_PORT                          HAL_GPIOH
-#define OSC_OUT_PIN                           HAL_GPIO_PIN_1
-
-/** Primary aliases for RCC_OSC32_IN pin */
-#define OSC32_IN_PORT                         HAL_GPIOC
-#define OSC32_IN_PIN                          HAL_GPIO_PIN_14
-
-/** Primary aliases for RCC_OSC32_OUT pin */
-#define OSC32_OUT_PORT                        HAL_GPIOC
-#define OSC32_OUT_PIN                         HAL_GPIO_PIN_15
 /* Exported macros -----------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */
 /******************************************************************************/
@@ -55,9 +39,6 @@ void mx_rcc_deinit(void);
 
 system_status_t mx_rcc_usart2_clock_config(void);
 system_status_t mx_rcc_usart2_clock_deactivate(void);
-
-system_status_t mx_rcc_tamp_clock_config(void);
-system_status_t mx_rcc_tamp_clock_deactivate(void);
 
 system_status_t mx_rcc_rtc_clock_config(void);
 system_status_t mx_rcc_rtc_clock_deactivate(void);

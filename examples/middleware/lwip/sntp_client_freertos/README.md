@@ -2,7 +2,7 @@
 
 # __Example: *lwip_sntp_client_freertos*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -27,7 +27,7 @@ __Step 3.3__: Acquires IP address.
 
 __Step 4__: Starts the SNTP client.  
 __Step 4.1__: Initializes the RTC instance.
-__Step 4.2__: Configure and start the SNTP client.  
+__Step 4.2__: Configure and start the SNTP client and receive time from SNTP server.  
 __Step 4.3__: Get and display the RTC Date and Time.  
 __Step 4.4__: Convert, display and store to RTC the network time received.  
 __Step 4.5__: Stops the SNTP client when no longer needed.  
@@ -132,6 +132,34 @@ To customize the SNTP client, the user can modify in *application/app_config.h* 
 ### __3.2. Specific board setups__
 
 FreeRTOS exclusively uses the SysTick as its timebase. Thus, `TIM6` is used as a separate timebase for the HAL.
+
+<details>
+  <summary>On STM32C5 series.</summary>
+  <details>
+    <summary>On board NUCLEO-C5A3ZG.</summary>
+
+  |  MCU pin  |    Signal name    |  User Label   |
+  |:---------:|:-----------------:|:-------------:|
+  |    PA5    |       GPIO        | MX_STATUS_LED |
+  |   PC15    |   RCC_OSC32_OUT   |       -       |
+  |   PC14    |   RCC_OSC32_IN    |       -       |
+  |    PH0    |    RCC_OSC_IN     |       -       |
+  |    PH1    |    RCC_OSC_OUT    |       -       |
+  |    PA2    |     USART2_TX     |       -       |
+  |   PG12    |  ETH1_RMII_TXD1   |       -       |
+  |   PG13    |  ETH1_RMII_TXD0   |       -       |
+  |   PG11    |  ETH1_RMII_TX_EN  |       -       |
+  |    PC5    |  ETH1_RMII_RXD1   |       -       |
+  |    PC4    |  ETH1_RMII_RXD0   |       -       |
+  |    PA1    | ETH1_RMII_REF_CLK |       -       |
+  |    PD1    | ETH1_RMII_CRS_DV  |       -       |
+  |   PE12    |     ETH1_MDIO     |       -       |
+  |    PC1    |     ETH1_MDC      |       -       |
+  |   PA10    |     ETH1_CLK      |       -       |
+
+  </details>
+</details>
+
 
 
 ## __4. Troubleshooting__

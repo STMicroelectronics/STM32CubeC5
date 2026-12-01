@@ -17,6 +17,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "mx_adc1.h"
+
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
 /* Private macro -------------------------------------------------------------*/
@@ -35,7 +36,7 @@ hal_adc_handle_t *mx_adc1_init(void)
     return NULL;
   }
 
-  HAL_RCC_ADC12_EnableClock();
+    HAL_RCC_ADC12_EnableClock();
 
   if (HAL_RCC_ADCDAC_SetKernelClkSource(HAL_RCC_ADCDAC_CLK_SRC_PSIS) != HAL_OK)
   {
@@ -47,26 +48,35 @@ hal_adc_handle_t *mx_adc1_init(void)
 
   adc_config.resolution          = HAL_ADC_RESOLUTION_12_BIT;
   adc_config.sampling_mode       = HAL_ADC_SAMPLING_MODE_NORMAL;
-  HAL_ADC_SetConfig(&hADC1, &adc_config);
+  if (HAL_ADC_SetConfig(&hADC1, &adc_config) != HAL_OK)
+  {
+    return NULL;
+  }
 
   /****************************************************************************/
   /* Configuration of basic features (mandatory)                              */
   /****************************************************************************/
 
-/* ==================== Group Regular ====================*/
+  /* ==================== Group Regular ====================*/
   hal_adc_reg_config_t reg_config;
   reg_config.trigger_src        = HAL_ADC_REG_TRIG_SOFTWARE;
   reg_config.sequencer_length   = 1;
   reg_config.sequencer_discont  = HAL_ADC_REG_SEQ_DISCONT_DISABLE;
   reg_config.continuous         = HAL_ADC_REG_CONV_SINGLE;
   reg_config.overrun            = HAL_ADC_REG_OVR_DATA_OVERWRITTEN;
-  HAL_ADC_REG_SetConfig(&hADC1, &reg_config);
+  if (HAL_ADC_REG_SetConfig(&hADC1, &reg_config) != HAL_OK)
+  {
+    return NULL;
+  }
 
   adc_channel_config.group           = HAL_ADC_GROUP_REGULAR;
   adc_channel_config.sequencer_rank  = 1;
   adc_channel_config.sampling_time   = HAL_ADC_SAMPLING_TIME_289CYCLES;
   adc_channel_config.input_mode      = HAL_ADC_IN_SINGLE_ENDED;
-  HAL_ADC_SetConfigChannel(&hADC1, HAL_ADC_CHANNEL_4, &adc_channel_config);
+  if (HAL_ADC_SetConfigChannel(&hADC1, HAL_ADC_CHANNEL_4, &adc_channel_config) != HAL_OK)
+  {
+    return NULL;
+  }
 
   /****************************************************************************/
   /* Configuration of additional features (optional)                          */
@@ -79,13 +89,13 @@ hal_adc_handle_t *mx_adc1_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA4     ------>   ADC1_IN4   ------>  PA4
+       PA4     ------>   ADC1_IN4
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ANALOG;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
-  HAL_GPIO_Init(PA4_PORT, PA4_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_4, &gpio_config);
 
   /* Enable the interruption for ADC */
   HAL_CORTEX_NVIC_SetPriority(ADC1_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
@@ -102,7 +112,7 @@ void mx_adc1_deinit(void)
   HAL_CORTEX_NVIC_DisableIRQ(ADC1_IRQn);
 
   /* De-initialize all GPIOA pins associated with ADC1 */
-  HAL_GPIO_DeInit(PA4_PORT, PA4_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_4);
 }
 
 hal_adc_handle_t *mx_adc1_gethandle(void)

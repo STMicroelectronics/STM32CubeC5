@@ -34,13 +34,12 @@ cmox_gcm_handle_t p_gcm_ctx;
   * for more information about next variables please see:
   * https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf
   * gcmEncryptExtIV256.rsp
-[Keylen = 128]
+[Keylen = 256]
 [IVlen = 96]
 [PTlen = 408]
 [AADlen = 384]
 [Taglen = 128]
 
-Count = 2
 Key = 463b412911767d57a0b33969e674ffe7845d313b88c6fe312f3d724be68e1fca
 IV = 611ce6f9a6880750de7da6cb
 PT = e7d1dcf668e2876861940e012fe52a98dacbd78ab63c08842cc9801ea581682ad54af0c34d0d7f6f59e8ee0bf4900e0fd85042
@@ -83,47 +82,19 @@ const uint8_t ExpectedTag[] =
   0x24, 0x69, 0xce, 0xcd, 0x70, 0xfd, 0x98, 0xfe, 0xc9, 0x26, 0x4f, 0x71, 0xdf, 0x1a, 0xee, 0x9a
 };
 
-const uint8_t ExpectedCiphertextAndTag[] =
-{
-  0x88, 0x86, 0xe1, 0x96, 0x01, 0x0c, 0xb3, 0x84, 0x9d, 0x9c, 0x1a, 0x18, 0x2a, 0xbe, 0x1e, 0xea,
-  0xb0, 0xa5, 0xf3, 0xca, 0x42, 0x3c, 0x36, 0x69, 0xa4, 0xa8, 0x70, 0x3c, 0x0f, 0x14, 0x6e, 0x8e,
-  0x95, 0x6f, 0xb1, 0x22, 0xe0, 0xd7, 0x21, 0xb8, 0x69, 0xd2, 0xb6, 0xfc, 0xd4, 0x21, 0x6d, 0x7d,
-  0x4d, 0x37, 0x58,
-  0x24, 0x69, 0xce, 0xcd, 0x70, 0xfd, 0x98, 0xfe, 0xc9, 0x26, 0x4f, 0x71, 0xdf, 0x1a, 0xee, 0x9a
-};
-
 /* Computed data buffer */
 uint8_t Computed_Ciphertext[sizeof(ExpectedCipherText) + sizeof(ExpectedTag)];
 uint8_t Computed_Plaintext[sizeof(PlainText)];
 
 /* Private functions prototype -----------------------------------------------*/
 
-/** ########## Step 1 ##########
-  * The initialization is triggered by the applicative code
-  */
 app_status_t app_init(void)
 {
-  app_status_t return_status = EXEC_STATUS_ERROR;
-
-  /* Initialize STM32 Cryptographic library */
-  if (cmox_initialize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    PRINTF("[ERROR] Step 1.0: STM32 Cryptographic library initialization ERROR.\n");
-    goto _app_init_exit;
-  }
-  else
-  {
-    PRINTF("[INFO] Step 1.0: STM32 Cryptographic library initialization COMPLETED.\n");
-  }
-
-  return_status = EXEC_STATUS_INIT_OK;
-
-_app_init_exit:
-  return return_status;
+  return EXEC_STATUS_INIT_OK;
 } /* end app_init */
 
 
-/** ########## Step 2 ##########
+/** ########## Step 1 ##########
   * Demonstrate authenticated encryption and verified decryption
   * of a known ciphertext, using the AES GCM algorithm in 'SINGLE CALL USAGE' way.
   */
@@ -155,7 +126,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 2.1: Authenticates Encryption of a known PlainText COMPLETED.\n");
+  PRINTF("[INFO] Step 1.1: Authenticates Encryption of a known PlainText COMPLETED.\n");
 
   /* Verify generated data size is the expected one */
   if (computed_size != (sizeof(ExpectedCipherText) + sizeof(ExpectedTag)))
@@ -190,7 +161,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 2.2: Verifies Decryption with a known ciphertext COMPLETED.\n");
+  PRINTF("[INFO] Step 1.2: Verifies Decryption with a known ciphertext COMPLETED.\n");
 
   /* Verify generated data size is the expected one */
   if (computed_size != sizeof(PlainText))
@@ -204,7 +175,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  /** ########## Step 3 ##########
+  /** ########## Step 2 ##########
     * Demonstrate authenticated encryption and verified decryption of a known ciphertext,
     * using the AES GCM algorithm, in 'MULTIPLE CALL USAG' method.
     */
@@ -251,7 +222,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 3.1: Constructs, initializes and setups needed data into encryption cipher context COMPLETED.\n");
+  PRINTF("[INFO] Step 2.1: Constructs, initializes and setups needed data into encryption cipher context COMPLETED.\n");
 
   /* Encrypt the PlainText in multiple steps by appending chunks of CHUNK_SIZE bytes */
   for (index = 0; index < (sizeof(PlainText) - CHUNK_SIZE); index += CHUNK_SIZE)
@@ -307,7 +278,7 @@ app_status_t app_process(void)
     }
   }
 
-  PRINTF("[INFO] Step 3.2: Authenticates Encryption of plainText in multiple steps COMPLETED.\n");
+  PRINTF("[INFO] Step 2.2: Authenticates Encryption of plainText in multiple steps COMPLETED.\n");
 
   /* Generate the authentication tag */
   retval = cmox_cipher_generateTag(p_cipher_ctx,
@@ -339,7 +310,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 3.3: Verifies authentication tag and cleans up encryption cipher context COMPLETED.\n");
+  PRINTF("[INFO] Step 2.3: Verifies authentication tag and cleans up encryption cipher context COMPLETED.\n");
 
   p_cipher_ctx = cmox_gcm_construct(&p_gcm_ctx, CMOX_AES_GCM_DEC);
   if (p_cipher_ctx == NULL)
@@ -382,7 +353,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 3.4: Constructs, initializes and setups needed data into decryption cipher context COMPLETED.\n");
+  PRINTF("[INFO] Step 2.4: Constructs, initializes and setups needed data into decryption cipher context COMPLETED.\n");
 
   /* Decrypt the PlainText in multiple steps by appending chunks of CHUNK_SIZE bytes */
   for (index = 0; index < (sizeof(ExpectedCipherText) - CHUNK_SIZE); index += CHUNK_SIZE)
@@ -438,7 +409,7 @@ app_status_t app_process(void)
     }
   }
 
-  PRINTF("[INFO] Step 3.5: Verifies Decryption of PlainText in multiple steps COMPLETED.\n");
+  PRINTF("[INFO] Step 2.5: Verifies Decryption of PlainText in multiple steps COMPLETED.\n");
 
   /* Verify the authentication tag */
   retval = cmox_cipher_verifyTag(p_cipher_ctx,
@@ -464,15 +435,7 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 3.6: Verifies authentication tag and cleans up decryption cipher context COMPLETED.\n");
-
-  /* No more need of cryptographic services, finalize STM32 Cryptographic library */
-  if (cmox_finalize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    goto _app_process_exit;
-  }
-
-  PRINTF("[INFO] Step 4.0: Finalizes STM32 Cryptographic library COMPLETED.\n \n");
+  PRINTF("[INFO] Step 2.6: Verifies authentication tag and cleans up decryption cipher context COMPLETED.\n");
 
   return_status = EXEC_STATUS_OK;
 
@@ -481,9 +444,6 @@ _app_process_exit:
 } /* end app_process */
 
 
-/** ########## Step 4 ##########
-  * Deinitialization before leaving the scenario.
-  */
 app_status_t app_deinit(void)
 {
   return EXEC_STATUS_OK;

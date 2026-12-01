@@ -110,9 +110,6 @@ app_status_t app_init(void)
 {
   app_status_t return_status = EXEC_STATUS_ERROR;
 
-  /* Set the LDO enable pin to power on the external memory */
-  HAL_GPIO_WritePin(MX_LDO_EN_PORT, MX_LDO_EN_PIN, MX_LDO_EN_ACTIVE_STATE);
-
   /* Wait for the power-up guard time for memory supply stabilization before accepting XSPI commands */
   HAL_Delay(MX25_LDO_POWER_ON_DELAY_MS);
 
@@ -215,7 +212,8 @@ app_status_t app_process(void)
   command.data_dtr_mode_status = HAL_XSPI_DATA_DTR_ENABLED;
   command.dummy_cycle          = MX25_0_DUMMY_CYCLES;
   command.dqs_mode_status      = HAL_XSPI_DQS_DISABLED;
-  command.size_byte            = 1U;
+  command.size_byte            = 2U;
+
   if (HAL_XSPI_SendRegularCmd_IT(pXSPI, &command) != HAL_OK)
   {
     goto _app_process_exit;
@@ -257,10 +255,11 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  command.instruction = MX25_OCTAL_PAGE_PROG_CMD;
-  command.addr        = MX25_FIRST_PAGE_ADDR;
-  command.data_mode   = HAL_XSPI_REGULAR_DATA_8LINES;
-  command.size_byte   = BUFFER_SIZE;
+  command.instruction       = MX25_OCTAL_PAGE_PROG_CMD;
+  command.addr              = MX25_FIRST_PAGE_ADDR;
+  command.data_mode         = HAL_XSPI_REGULAR_DATA_8LINES;
+  command.size_byte         = BUFFER_SIZE;
+  command.dqs_mode_status   = HAL_XSPI_DQS_ENABLED;
   if (HAL_XSPI_SendRegularCmd_IT(pXSPI, &command) != HAL_OK)
   {
     goto _app_process_exit;

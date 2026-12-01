@@ -32,11 +32,10 @@ extern "C" {
 #include "mx_crc.h"
 #include "mx_flash.h"
 #include "mx_rcc.h"
+#include "mx_sbs.h"
 #include "mx_usart2.h"
-
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-
 /* Exported macros -----------------------------------------------------------*/
 
 /* ########### Aliases to initialization functions ########### */
@@ -89,6 +88,12 @@ extern "C" {
   */
 #define mx_example_rcc_init mx_rcc_init
 
+  /* *************************************************************
+    SBS: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_sbs_init
+    ************************************************************* */
+
   /* ***********************************************************
       USART2: aliases for initialization functions
     *********************************************************** */
@@ -138,6 +143,12 @@ extern "C" {
   *                   mx_example_flash
   */
 #define mx_example_flash_deinit mx_flash_deinit
+
+  /* *************************************************************
+    SBS: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_sbs_deinit
+    ************************************************************* */
 
   /* ***********************************************************
       USART2: aliases for De-Initialization functions

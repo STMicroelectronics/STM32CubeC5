@@ -58,11 +58,9 @@ hal_pcd_handle_t *mx_usb_drd_fs_device_init(void)
 
   HAL_PCD_SetConfig(&hUSB_DRD_FS_PCD, &pcd_config);
 
-  HAL_PCD_PMAConfig(&hUSB_DRD_FS_PCD, 0x80, HAL_PCD_SNG_BUF, 0x20);
-  HAL_PCD_PMAConfig(&hUSB_DRD_FS_PCD, 0x0, HAL_PCD_SNG_BUF, 0x60);
-  HAL_PCD_PMAConfig(&hUSB_DRD_FS_PCD, 0x81, HAL_PCD_SNG_BUF, 0xA0);
-
-  /* No GPIO configuration required for USB */
+  HAL_PCD_PMAConfig(&hUSB_DRD_FS_PCD, 0x80, HAL_PCD_SNG_BUF, 0x40);
+  HAL_PCD_PMAConfig(&hUSB_DRD_FS_PCD, 0x0, HAL_PCD_SNG_BUF, 0x80);
+  HAL_PCD_PMAConfig(&hUSB_DRD_FS_PCD, 0x81, HAL_PCD_SNG_BUF, 0xC0);
 
   /* Enable the interruption for PCD */
   HAL_CORTEX_NVIC_SetPriority(USB_DRD_FS_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_6, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
@@ -74,6 +72,8 @@ void mx_usb_drd_fs_device_deinit(void)
 {
   /* Deinititialize hUSB_DRD_FS_PCD */
   HAL_PCD_DeInit(&hUSB_DRD_FS_PCD);
+
+  /* No GPIO de-initialization required for USB_DRD_FS.DEVICE */
 }
 /**
   * @brief Get USB PCD handle

@@ -22,8 +22,9 @@
 /* Private define ------------------------------------------------------------*/
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
+static FX_MEDIA fx_media_0;
+static ULONG fx_media_0_buffer[2048 / sizeof(ULONG)];
 
-static ULONG fx_media_0_buffer[2048];
 static FX_MEDIA fx_media_0;
 static FX_FILE  fx_file_0;
 
@@ -35,31 +36,35 @@ static FX_FILE  fx_file_0;
 UINT app_filex_init(void)
 {
   UINT status = FX_SUCCESS;
-  VOID *fx_driver_0_info_ptr;
+  VOID *fx_driver_0_info_ptr = mx_filex_driver_0_get_ctx();
 
   fx_system_initialize();
 
   PRINTF("[INFO] Step1: Initializing FileX...\n");
 
-  /* get the context with the NAND flash format enabled */
-  fx_driver_0_info_ptr = mx_filex_driver_0_get_ctx();
-  status = fx_media_open(&fx_media_0, "MEDIA_0", mx_filex_driver_0,
-                         fx_driver_0_info_ptr, (VOID*)fx_media_0_buffer, sizeof(fx_media_0_buffer));
+  status = fx_media_open(&fx_media_0, volume_name_0, mx_filex_driver_0, fx_driver_0_info_ptr,
+                         (VOID *)fx_media_0_buffer, sizeof(fx_media_0_buffer));
 
   if (status != FX_SUCCESS)
   {
-    MX_FILEX_MEDIA_FORMAT_CONFIG *media_0_config;
-    media_0_config = mx_filex_driver_0_get_media_format_config();
 
-    PRINTF("[INFO] Step2: No Filesystem found! formatting...\n");
+    MX_FILEX_MEDIA_FORMAT_CONFIG *media_0_format_cfg;
+    media_0_format_cfg = mx_filex_driver_0_get_media_format_config();
 
-    status = fx_media_format(&fx_media_0, mx_filex_driver_0, fx_driver_0_info_ptr, (VOID *)fx_media_0_buffer, sizeof(fx_media_0_buffer),
-
-                             media_0_config->volume_name, media_0_config->number_of_fats, media_0_config->directory_entries,
-
-                             media_0_config->hidden_sectors, media_0_config->total_sectors, media_0_config->bytes_per_sector,
-
-                             media_0_config->sectors_per_cluster, media_0_config->heads, media_0_config->sectors_per_track);
+    status = fx_media_format(&fx_media_0,
+                             mx_filex_driver_0,
+                             fx_driver_0_info_ptr,
+                             (VOID *)fx_media_0_buffer,
+                             sizeof(fx_media_0_buffer),
+                             volume_name_0,
+                             media_0_format_cfg->number_of_fats,
+                             media_0_format_cfg->directory_entries,
+                             media_0_format_cfg->hidden_sectors,
+                             media_0_format_cfg->total_sectors,
+                             media_0_format_cfg->bytes_per_sector,
+                             media_0_format_cfg->sectors_per_cluster,
+                             media_0_format_cfg->heads,
+                             media_0_format_cfg->sectors_per_track);
 
     if (status != FX_SUCCESS)
     {
@@ -68,8 +73,9 @@ UINT app_filex_init(void)
 
     PRINTF("[INFO] Media formatted successfully.\n");
 
-    status = fx_media_open(&fx_media_0, media_0_config->volume_name, mx_filex_driver_0,
-                           fx_driver_0_info_ptr, (VOID*)fx_media_0_buffer, sizeof(fx_media_0_buffer));
+    status = fx_media_open(&fx_media_0, volume_name_0, mx_filex_driver_0, fx_driver_0_info_ptr,
+                           (VOID *)fx_media_0_buffer, sizeof(fx_media_0_buffer));
+
     if (status != FX_SUCCESS)
     {
       return status;

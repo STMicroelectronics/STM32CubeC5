@@ -1,7 +1,6 @@
 /**
   ******************************************************************************
   * @file    system_stm32c5xx.c
-  * @author  GPM Application Team
   * @brief   CMSIS Cortex-M33 Device Peripheral Access Layer System Source File
   *
   *   This file provides two functions and one global variable to be called from
@@ -18,7 +17,7 @@
   *                                 be called whenever the core clock is changed
   *                                 during program execution.
   *
-  *   After each device reset the HSIDIV3 (48 MHz) is used as system clock source.
+  *   After each device reset the HSIDIV (48 MHz) is used as system clock source.
   *   Then SystemInit() function is called, in "startup_stm32c5xxxx.c" file, to
   *   configure the system clock before to branch to main program.
   *
@@ -48,7 +47,7 @@
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2025 STMicroelectronics.
+  * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -88,7 +87,6 @@
 /** @addtogroup STM32C5xx_System_Private_Defines
   * @{
   */
-
 #define SYSTEM_CLOCK  48000000U /*!< Reset system clock in Hz */
 
 /**
@@ -141,6 +139,17 @@ const uint8_t  APBPrescTable[8] =  {0U, 0U, 0U, 0U, 1U, 2U, 3U, 4U};
   * @{
   */
 
+#ifdef USE_EARLY_SYSTEM_INIT
+/**
+  * @brief Perform early system initialization.
+  *
+  * Called by SystemInit when USE_EARLY_SYSTEM_INIT is defined.
+  */
+__WEAK void EarlySystemInit(void)
+{
+}
+#endif /* USE_EARLY_SYSTEM_INIT */
+
 /**
   * @brief  Setup the microcontroller system.
   * @param  None
@@ -156,6 +165,10 @@ void SystemInit(void)
 
   /* Configure the Vector Table location -------------------------------------*/
   SCB_SetVTOR((uint32_t)(&__VECTOR_TABLE[0]));
+
+#ifdef USE_EARLY_SYSTEM_INIT
+  EarlySystemInit();
+#endif /* USE_EARLY_SYSTEM_INIT */
 }
 
 /**
@@ -202,9 +215,15 @@ void SystemCoreClockUpdate(void)
   /* Get SYSCLK source -------------------------------------------------------*/
   switch ((RCC->CFGR1 & RCC_CFGR1_SWS) >> RCC_CFGR1_SWS_Pos)
   {
+#if defined(RCC_CR1_HSIDIV4ON)
+    case 0x00UL:  /* HSIDIV4 used as system clock source */
+      SystemCoreClock = (uint32_t)(HSI_VALUE / 4U);
+      break;
+#else
     case 0x00UL:  /* HSIDIV3 used as system clock source */
       SystemCoreClock = (uint32_t)(HSI_VALUE / 3U);
       break;
+#endif /* RCC_CR1_HSIDIV4ON */
 
     case 0x01UL:  /* HSIS used as system clock source */
       SystemCoreClock = (uint32_t) HSI_VALUE;
@@ -225,6 +244,27 @@ void SystemCoreClockUpdate(void)
 
       switch (psifreq)
       {
+#if defined(RCC_CR1_HSIDIV4ON)
+        case 0x00UL:
+          SystemCoreClock = (uint32_t)200000000U; /* 200 MHz */
+          break;
+
+        case 0x01UL:
+          SystemCoreClock = (uint32_t)144000000U; /* 144 MHz */
+          break;
+
+        case 0x02UL:
+          SystemCoreClock = (uint32_t)160000000U; /* 160 MHz */
+          break;
+
+        case 0x03UL:
+          SystemCoreClock = (uint32_t)192000000U; /* 192 MHz */
+          break;
+
+        default:
+          SystemCoreClock = (uint32_t)200000000U; /* 200 MHz */
+          break;
+#else
         case 0x00UL:
           SystemCoreClock = (uint32_t)100000000U; /* 100 MHz */
           break;
@@ -241,12 +281,17 @@ void SystemCoreClockUpdate(void)
         default:
           SystemCoreClock = (uint32_t)100000000U; /* 100 MHz */
           break;
+#endif /* RCC_CR1_HSIDIV4ON */
       }
     }
     break;
 
     default:
+#if defined(RCC_CR1_HSIDIV4ON)
+      SystemCoreClock = (uint32_t)(HSI_VALUE / 4U);
+#else
       SystemCoreClock = (uint32_t)(HSI_VALUE / 3U);
+#endif /* RCC_CR1_HSIDIV4ON */
       break;
   }
   /* Compute HCLK clock frequency --------------------------------------------*/

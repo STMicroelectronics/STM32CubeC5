@@ -28,14 +28,14 @@ extern "C" {
 #include "stm32_hal.h"
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-#define APP_DEFAULT_STACK_SIZE              15360
+#define APP_DEFAULT_STACK_SIZE              10240
 #define UX_DEVICE_APP_THREAD_STACK_SIZE     1024
 #define UX_DEVICE_APP_THREAD_PRIO           10
 #define UX_DEVICE_APP_THREAD_NAME           "app_ux_device_thread_entry"
 
 #define UX_DEVICE_APP_THREAD_PREEMPTION_THRESHOLD  UX_DEVICE_APP_THREAD_PRIO
 #ifndef UX_DEVICE_APP_THREAD_TIME_SLICE
-#define UX_DEVICE_APP_THREAD_TIME_SLICE     ux_no_time_slice
+#define UX_DEVICE_APP_THREAD_TIME_SLICE     UX_NO_TIME_SLICE
 #endif
 #ifndef UX_DEVICE_APP_THREAD_START_OPTION
 #define UX_DEVICE_APP_THREAD_START_OPTION   UX_AUTO_START

@@ -39,13 +39,13 @@ hal_tim_handle_t *mx_tim1_init(void)
 
   HAL_RCC_TIM1_EnableClock();
 
-  /* Timer configuration to reach the output frequency at 24.39 kHz */
+  /* Timer configuration to reach the output frequency at 24 kHz */
   hal_tim_config_t config;
-  config.prescaler              = 143;
-  config.counter_mode           = HAL_TIM_COUNTER_UP;
-  config.period                 = 0x28;
-  config.repetition_counter     = 0;
   config.clock_sel.clock_source = HAL_TIM_CLK_INTERNAL;
+  config.prescaler              = 0;
+  config.counter_mode           = HAL_TIM_COUNTER_UP;
+  config.period                 = 0x176F;
+  config.repetition_counter     = 0;
   if (HAL_TIM_SetConfig(&hTIM1, &config) != HAL_OK)
   {
     return NULL;
@@ -74,9 +74,14 @@ hal_tim_handle_t *mx_tim1_init(void)
   hal_tim_oc_compare_unit_config_t oc_compare_unit_config;
 
   oc_compare_unit_config.mode  = HAL_TIM_OC_PWM1;
-  oc_compare_unit_config.pulse = 0x14;
+  oc_compare_unit_config.pulse = 0xBB8;
   if (HAL_TIM_OC_SetConfigCompareUnit(&hTIM1, HAL_TIM_OC_COMPARE_UNIT_1,
                                       &oc_compare_unit_config) != HAL_OK)
+  {
+    return NULL;
+  }
+
+  if (HAL_TIM_OC_EnableComparePreload(&hTIM1, HAL_TIM_OC_COMPARE_UNIT_1) != HAL_OK)
   {
     return NULL;
   }
@@ -90,9 +95,14 @@ hal_tim_handle_t *mx_tim1_init(void)
     return NULL;
   }
   oc_compare_unit_config.mode  = HAL_TIM_OC_PWM1;
-  oc_compare_unit_config.pulse = 0xF;
+  oc_compare_unit_config.pulse = 0x8CA;
   if (HAL_TIM_OC_SetConfigCompareUnit(&hTIM1, HAL_TIM_OC_COMPARE_UNIT_2,
                                       &oc_compare_unit_config) != HAL_OK)
+  {
+    return NULL;
+  }
+
+  if (HAL_TIM_OC_EnableComparePreload(&hTIM1, HAL_TIM_OC_COMPARE_UNIT_2) != HAL_OK)
   {
     return NULL;
   }
@@ -106,6 +116,7 @@ hal_tim_handle_t *mx_tim1_init(void)
   {
     return NULL;
   }
+
   /* ### TIM1 GPIO Configuration ########################### */
   /* GPIO Clocks activation */
   HAL_RCC_GPIOA_EnableClock();
@@ -113,17 +124,17 @@ hal_tim_handle_t *mx_tim1_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PA8     ------>   TIM1_CH1   ------>  PA8
-       PA9     ------>   TIM1_CH2   ------>  PA9
+       PA9     ------>   TIM1_CH2
+       PA8     ------>   TIM1_CH1
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ALTERNATE;
   gpio_config.output_type = HAL_GPIO_OUTPUT_PUSHPULL;
   gpio_config.pull        = HAL_GPIO_PULL_NO;
   gpio_config.speed       = HAL_GPIO_SPEED_FREQ_LOW;
   gpio_config.alternate   = HAL_GPIO_AF_1;
-  HAL_GPIO_Init(HAL_GPIOA, PA8_PIN | PA9_PIN, &gpio_config);
+  HAL_GPIO_Init(HAL_GPIOA, HAL_GPIO_PIN_9 | HAL_GPIO_PIN_8, &gpio_config);
 
   return &hTIM1;
 }
@@ -137,7 +148,7 @@ void mx_tim1_deinit(void)
   HAL_RCC_TIM1_Reset();
 
   /* De-initialize all GPIOA pins associated with TIM1 */
-  HAL_GPIO_DeInit(HAL_GPIOA, PA8_PIN | PA9_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOA, HAL_GPIO_PIN_8 | HAL_GPIO_PIN_9);
 }
 
 hal_tim_handle_t *mx_tim1_gethandle(void)

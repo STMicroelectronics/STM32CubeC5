@@ -56,12 +56,13 @@ hal_comp_handle_t *mx_comp1_init(void)
   hal_gpio_config_t  gpio_config;
 
   /**
-    [GPIO Pin] ------> [Signal Name] ------> [Labels]
+    [GPIO Pin] ------> [Signal Name]
 
-       PB0     ------>   COMP1_INP2   ------>  PB0
+       PB0     ------>   COMP1_INP2
     **/
   gpio_config.mode        = HAL_GPIO_MODE_ANALOG;
-  HAL_GPIO_Init(PB0_PORT, PB0_PIN, &gpio_config);
+  gpio_config.pull        = HAL_GPIO_PULL_NO;
+  HAL_GPIO_Init(HAL_GPIOB, HAL_GPIO_PIN_0, &gpio_config);
 
   /* Enable comparator interruption through EXTI */
   HAL_CORTEX_NVIC_SetPriority(COMP1_IRQn, HAL_CORTEX_NVIC_PREEMP_PRIORITY_0, HAL_CORTEX_NVIC_SUB_PRIORITY_0);
@@ -75,7 +76,7 @@ void mx_comp1_deinit(void)
   (void)HAL_COMP_DeInit(&hCOMP1);
 
   /* De-initialize all GPIOB pins associated with COMP1 */
-  HAL_GPIO_DeInit(PB0_PORT, PB0_PIN);
+  HAL_GPIO_DeInit(HAL_GPIOB, HAL_GPIO_PIN_0);
 
   HAL_CORTEX_NVIC_DisableIRQ(COMP1_IRQn);
 }

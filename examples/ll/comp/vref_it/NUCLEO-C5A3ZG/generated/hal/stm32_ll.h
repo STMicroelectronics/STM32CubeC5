@@ -25,7 +25,6 @@ extern "C" {
 #endif
 
 /* Includes ------------------------------------------------------------------*/
-#include "stm32c5xx_ll_adc.h"
 #include "stm32c5xx_ll_bus.h"
 #include "stm32c5xx_ll_comp.h"
 #include "stm32c5xx_ll_exti.h"

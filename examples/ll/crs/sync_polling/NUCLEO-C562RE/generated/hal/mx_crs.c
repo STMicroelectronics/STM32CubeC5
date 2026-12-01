@@ -46,7 +46,7 @@ CRS_TypeDef *mx_crs_init(void)
   /* CRS frequency error limit: Set frequency error limit value */
   /* LL_CRS_SetFreqErrorLimit(CRS, 0x22); */ /* Configuration matches register reset state at startup. */
 
-  /* CRS trimming: Disable CRS hardware auto-trimming and set HSI144 trimming value */
+  /* CRS trimming: Disable CRS hardware auto-trimming and set HSI144 or HSI192 trimming value */
   /* LL_CRS_ConfigTrimming(CRS, 0x30, LL_CRS_AUTO_TRIMMING_DISABLE); */ /* Configuration matches register reset state at startup. */
 
   /* No GPIO configuration required for CRS */

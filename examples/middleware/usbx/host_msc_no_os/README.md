@@ -2,7 +2,7 @@
 
 # __Example: *usbx_host_msc_no_os*__
 
-**Example version:** 2.0.0
+**Example version:** 2.0.5
 
 This example demonstrates a USB Host Mass Storage Class "MSC" able to enumerate and communicate with a USB storage device in bare metal mode based on USBX stack.
 
@@ -61,35 +61,48 @@ This section describes the hardware setup principles that apply to any board.
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
-  | Board connector   | MCU pin | Signal name     | ARDUINO Uno V3 <br/> connector pin |
-  | :---:             | :---:   | :---:           | :---:                             |
-  | CN5-6             | PA5     | MX_STATUS_LED   | Not exposed                       |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PA3    |   USART2_RX   |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
-  |  Board connector  |  MCU pin  |  Signal name  |  ARDUINO <br/> connector pin  |  User Label  |
-  |:-----------------:|:---------:|:-------------:|:----------------------------:|:------------:|
-  |         -         |    PA5    |     GPIO      |              -               |      -       |
-  |         -         |    PH0    |  RCC_OSC_IN   |              -               |  PH0_OSC_IN  |
-  |         -         |    PH1    |  RCC_OSC_OUT  |              -               | PH1_OSC_OUT  |
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PA2    |   USART2_TX   |       -       |
+  |    PA3    |   USART2_RX   |       -       |
 
   </details>
-  </details>
+</details>
+
+
+
+
+
 
 ## __4. Troubleshooting__
 
 [![Troubleshooting](doc/debug_with-Troubleshooting.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/debug/debug_toc.html "An offline version is also available in the STM32Cube firmware package.")
 
 Here are the points of attention for this specific example:
+  1. This example contains application code added directly to generated files. Regenerating the project may overwrite the added code in those files.
 
-  1. If there is an issue, remember to check that:
+  2. If there is an issue, remember to check that:
      - External 5v injection for Vbus
      - COM port number is correct
      - Baudrate is set to 115200
 
-  2. Depending on STM32 series, and USB instance used (FS/HS) specific USB configurations must be respected (Endpoint Max Packet Size, Clock)
+  3. Depending on STM32 series, and USB instance used (FS/HS) specific USB configurations must be respected (Endpoint Max Packet Size, Clock)
      For details, refer to the reference manual of your MCU.
 
 

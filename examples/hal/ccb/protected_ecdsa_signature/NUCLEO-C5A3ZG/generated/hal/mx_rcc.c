@@ -66,6 +66,7 @@ system_status_t mx_rcc_init(void)
   }
 
     RCC_CONSUME_RESOURCE(hse, 1);
+
   hal_rcc_psi_config_t config_psi;
   config_psi.psi_source = HAL_RCC_PSI_SRC_HSE;
   config_psi.psi_ref = HAL_RCC_PSI_REF_48MHZ;
@@ -84,6 +85,16 @@ system_status_t mx_rcc_init(void)
 
     RCC_CONSUME_RESOURCE(psis, 1);
 
+  /** Frequency will be increased */
+  if (HAL_FLASH_ITF_SetLatency(HAL_FLASH, HAL_FLASH_ITF_LATENCY_4) != HAL_OK)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
+  if (HAL_FLASH_ITF_SetProgrammingDelay(HAL_FLASH, HAL_FLASH_ITF_PROGRAM_DELAY_2) != HAL_OK)
+  {
+    return SYSTEM_CLOCK_ERROR;
+  }
+
   /** Initializes the CPU, AHB and APB busses clocks */
   hal_rcc_bus_clk_config_t config_bus;
   config_bus.hclk_prescaler  = HAL_RCC_HCLK_PRESCALER1;
@@ -95,15 +106,10 @@ system_status_t mx_rcc_init(void)
     return SYSTEM_CLOCK_ERROR;
   }
 
-  /** Frequency will be increased */
-  HAL_FLASH_ITF_SetLatency(HAL_FLASH, HAL_FLASH_ITF_LATENCY_4);
-
   if (HAL_RCC_SetSYSCLKSource(HAL_RCC_SYSCLK_SRC_PSIS) != HAL_OK)
   {
     return SYSTEM_CLOCK_ERROR;
   }
-
-  HAL_FLASH_ITF_SetProgrammingDelay(HAL_FLASH, HAL_FLASH_ITF_PROGRAM_DELAY_2);
 
   if (HAL_UpdateCoreClock() != HAL_OK)
   {
@@ -212,24 +218,6 @@ system_status_t mx_rcc_pka_clock_deactivate(void)
   {
     return SYSTEM_CLOCK_ERROR;
   }
-  return SYSTEM_OK;
-}
-
-/**
-  * configure and enable clock for TAMP
-  */
-system_status_t mx_rcc_tamp_clock_config(void)
-{
-  return SYSTEM_OK;
-}
-
-/**
-  * Deactivate clock for TAMP
-  */
-system_status_t mx_rcc_tamp_clock_deactivate(void)
-{
-  /* Nothing to do */
-
   return SYSTEM_OK;
 }
 

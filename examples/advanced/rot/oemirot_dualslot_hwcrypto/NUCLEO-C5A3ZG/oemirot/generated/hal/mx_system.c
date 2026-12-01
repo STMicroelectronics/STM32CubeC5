@@ -70,6 +70,8 @@ system_status_t mx_system_init(void)
   /*
     Clock system section
   */
+
+  /* Initialize RCC peripheral */
   if (mx_rcc_init() != SYSTEM_OK)
   {
     return SYSTEM_CLOCK_ERROR;
@@ -93,20 +95,14 @@ system_status_t mx_system_init(void)
     * See Cube code generator options: Generate and call Initialization function
     */
 
-  /** FLASH */
-  if (mx_flash_init() == NULL)
-  {
-    return SYSTEM_PERIPHERAL_ERROR;
-  }
-
-  /** RAMCFG_SRAM2 */
-  if (mx_ramcfg_sram2_init() == 0UL)
-  {
-    return SYSTEM_PERIPHERAL_ERROR;
-  }
-
   /** CRC */
   if (mx_crc_init() == NULL)
+  {
+    return SYSTEM_PERIPHERAL_ERROR;
+  }
+
+  /** FLASH */
+  if (mx_flash_init() == NULL)
   {
     return SYSTEM_PERIPHERAL_ERROR;
   }
@@ -117,14 +113,20 @@ system_status_t mx_system_init(void)
     return SYSTEM_PERIPHERAL_ERROR;
   }
 
-  /** SBS */
-  if (mx_sbs_init() != SYSTEM_OK)
+  /** RAMCFG_SRAM2 */
+  if (mx_ramcfg_sram2_init() == 0UL)
   {
     return SYSTEM_PERIPHERAL_ERROR;
   }
 
-  /** RNG */
-  if (mx_rng_init() == NULL)
+  /** RNG: mx_rng_init() has been generated,
+    * but it is expected that application will call it when best needed
+    * according to application needs.
+    * See Cube code generator options: Generate and call Initialization function
+    */
+
+  /** SBS */
+  if (mx_sbs_init() != SYSTEM_OK)
   {
     return SYSTEM_PERIPHERAL_ERROR;
   }
@@ -153,21 +155,6 @@ system_status_t mx_system_init(void)
   }
 
   return SYSTEM_OK;
-}
-
-/******************************************************************************/
-/*                            Systick Handler                                 */
-/******************************************************************************/
-/**
-  * @brief   This function handles SysTick Handler
-  * @warning Systick_Handler is generated as NVIC peripheral has not been activated
-  *          By default it is generated in HAL.
-  *          It must be located into mx_cortex_nvic.c file
-  */
-void SysTick_Handler(void)
-{
-  HAL_IncTick();
-  HAL_CORTEX_SYSTICK_IRQHandler();
 }
 
 /**

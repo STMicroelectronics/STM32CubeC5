@@ -21,9 +21,11 @@
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
 #define DMA_TIMEOUT               1000U
-#define DMA_ALIGNMENT             32U    /* Adjust the data alignment */
 #define BUFFER_SIZE_IN_WORDS      32U
 #define TRIGGERCHANNEL_BLOCK_SIZE 4U
+/* @user: The maximum data bus width used by DMA in STM32 devices is 64 bits.
+          Therefore, 8-byte alignment is the minimum recommended alignment for DMA buffers across STM32 devices. */
+#define DMA_ACCESS_ALIGNMENT        (8U)
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
 hal_dma_handle_t *pDMA_Triggering; /* pointer to handle of Triggering Channel */
@@ -58,9 +60,9 @@ const uint32_t SrcTriggeredBuffer[BUFFER_SIZE_IN_WORDS] =
 };
 
 /** Destination buffer */
-__attribute__((section(".bss.non_cacheable_variables"), aligned(DMA_ALIGNMENT)))
+__attribute__((section("non_cacheable_area"), aligned(DMA_ACCESS_ALIGNMENT)))
 uint32_t DstTriggeringBuffer[BUFFER_SIZE_IN_WORDS];
-__attribute__((section(".bss.non_cacheable_variables"), aligned(DMA_ALIGNMENT)))
+__attribute__((section("non_cacheable_area"), aligned(DMA_ACCESS_ALIGNMENT)))
 uint32_t DstTriggeredBuffer[BUFFER_SIZE_IN_WORDS];
 
 uint32_t BlkDataLength = 0U;

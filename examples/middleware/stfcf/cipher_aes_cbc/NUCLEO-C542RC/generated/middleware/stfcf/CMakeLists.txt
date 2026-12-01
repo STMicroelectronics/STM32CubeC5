@@ -3,5 +3,5 @@
 #
 
 
-# Include generated_STMicroelectronics_stfcf_1_0_0 generators
+# Include generated_STMicroelectronics_stfcf_1_1_1 generators
 include(STMicroelectronics.stfcf.cmake)

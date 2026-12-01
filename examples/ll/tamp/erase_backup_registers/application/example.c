@@ -122,3 +122,18 @@ void TAMP_TamperEventCallback(void)
   /*Asynchronous processing related to step 4 */
   TamperDetected = 1U;
 }
+
+/**  Pre system init hook function called in mx_system_init() function before any system initialization.
+  */
+system_status_t pre_system_init_hook(void)
+{
+  /** Reset the backup domain to prevent reusing any previous RTC calendar and alarm. So RTC peripheral registers and
+    * RTC clock source (LSE or LSI) will be in their reset state whatever was programmed before.
+    * This is implemented before the LSE or the LSI is properly configured in `system_clock_config()`.
+    */
+  PWR_DisableRTCDomainWriteProtection();
+  PWR_ForceRTCDomainReset();
+  PWR_EnableRTCDomainWriteProtection();
+
+  return SYSTEM_OK;
+}

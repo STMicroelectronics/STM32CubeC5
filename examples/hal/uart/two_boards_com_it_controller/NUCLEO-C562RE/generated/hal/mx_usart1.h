@@ -29,14 +29,6 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
 
-/** Primary aliases for USART1_RX pin */
-#define PB15_PORT                             HAL_GPIOB
-#define PB15_PIN                              HAL_GPIO_PIN_15
-
-/** Primary aliases for USART1_TX pin */
-#define PB14_PORT                             HAL_GPIOB
-#define PB14_PIN                              HAL_GPIO_PIN_14
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

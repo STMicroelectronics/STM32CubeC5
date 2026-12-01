@@ -2,7 +2,7 @@
 
 # __Example: *hal_uart_wakeup_from_stop*__
 
-**Example version:** 2.0.3
+**Example version:** 2.0.8
 
 [![User Manual](doc/read_the-UM.svg)](https://dev.st.com/stm32cube-docs/examples/arch-v1/en/index.html "An offline version is also available in the STM32Cube firmware package.")
 
@@ -12,7 +12,7 @@ the scenario includes entering STOP mode to save power when there is no ongoing 
 
 ## __1. Detailed scenario__
 
-__Initialization phase__: At main program start, the `mx_system_init()` function is called. It initializes the peripherals, nonvolatile memory (such as flash memory, NVM, or external memories), MPU regions (if applicable), the system clock, and the SysTick.
+__Initialization phase__: At the beginning of the `main()` function, the `mx_system_init()` function is called to initialize the peripherals, the flash interface, the system clock, and the SysTick.
 
 The application executes the following __example steps__:
 
@@ -124,6 +124,7 @@ This section describes the hardware setup principles that apply to any board.
 This section describes the exact hardware configurations of your project.
 
 <!-- YOUR BOARDS ADDED HERE BY README GENERATION -->
+
 <details>
   <summary>On STM32C5 series.</summary>
   <details>
@@ -132,46 +133,84 @@ This section describes the exact hardware configurations of your project.
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PB15    |   USART1_RX   |     PB15      |
-  |   PB14    |   USART1_TX   |     PB14      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PB14    |   USART1_TX   |       -       |
+  |   PB15    |   USART1_RX   |       -       |
   |    PB0    |     GPIO      |       -       |
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C562RE.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |    OSC_IN     |
-  |    PH1    |  RCC_OSC_OUT  |    OSC_OUT    |
-  |   PB15    |   USART1_RX   |     PB15      |
-  |   PB14    |   USART1_TX   |     PB14      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PB14    |   USART1_TX   |       -       |
+  |   PB15    |   USART1_RX   |       -       |
   |    PB0    |     GPIO      |       -       |
 
-  **_NOTE:_**
+  * *_NOTE:_**
     - USART1 is the UART instance used for the communication between the Nucleo boards.
     - USART1 is clocked by HSIK
     - UART transmission interrupts (TX) cannot wake up the MCU from STOP mode. Only UART reception (RX) can.
     - **During UART transmission, Sleep mode is used (not Stop mode) to allow proper wake-up by UART TX interrupts, due to a hardware limitation on STM32C5.**
 
   </details>
+
   <details>
     <summary>On board NUCLEO-C5A3ZG.</summary>
 
   |  MCU pin  |  Signal name  |  User Label   |
   |:---------:|:-------------:|:-------------:|
   |    PA5    |     GPIO      | MX_STATUS_LED |
-  |    PH0    |  RCC_OSC_IN   |  PH0_OSC_IN   |
-  |    PH1    |  RCC_OSC_OUT  |  PH1_OSC_OUT  |
-  |    PD6    |   USART2_RX   |      PD6      |
-  |    PD5    |   USART2_TX   |      PD5      |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |    PD5    |   USART2_TX   |       -       |
+  |    PD6    |   USART2_RX   |       -       |
+  |    PB0    |     GPIO      |       -       |
+
+  </details>
+
+  <details>
+    <summary>On board NUCLEO-C5K1RC.</summary>
+
+  |  MCU pin  |  Signal name  |  User Label   |
+  |:---------:|:-------------:|:-------------:|
+  |    PA5    |     GPIO      | MX_STATUS_LED |
+  |    PH0    |  RCC_OSC_IN   |       -       |
+  |    PH1    |  RCC_OSC_OUT  |       -       |
+  |   PB14    |   USART1_TX   |       -       |
+  |   PB15    |   USART1_RX   |       -       |
   |    PB0    |     GPIO      |       -       |
 
   </details>
 </details>
+
+
+
+
+
+### __3.3. Testing the Example__
+
+This example can be tested in two different ways:
+
+__3.3.1. Using Another STM32 Board as Controller
+You can use one of the following examples to act as the controller that sends messages to wake up the responder:
+
+hal_uart_two_boards_com_polling_controller: The controller side in a polling mode UART communication.
+hal_uart_two_boards_com_it_controller: The controller side in an interrupt mode UART communication.
+hal_uart_two_boards_com_dma_controller: The controller side in a DMA mode UART communication.
+These examples will send UART messages to the responder, which will wake up from STOP mode upon receiving these messages.
+
+__3.3.2. Using a Terminal on a PC**
+Alternatively, you can test this example by connecting the STM32 board to a PC via the STLink UART interface.
+To do this, you need to change the UART pins from USART2 (PD6 and PD5) to USART1 (PA9 and PA10), which are connected to the STLink.
+This allows you to send UART messages from a terminal on the PC to wake up the responder.
+
 
 ## __4. Troubleshooting__
 

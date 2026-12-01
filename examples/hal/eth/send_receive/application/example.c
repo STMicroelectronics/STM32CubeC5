@@ -35,6 +35,7 @@
 #define MAX_RECEIVED_TAGS_CNT         10U
 #define ETH_TX_MEM_SIZE_SIZE_BYTE  (MY_TX_CH_MAX_APP_BUFF_NUM * MY_TX_CH_DESC_ALIGN_SZ_BYTE)
 #define ETH_RX_MEM_SIZE_SIZE_BYTE  (MY_RX_CH_MAX_APP_BUFF_NUM * MY_RX_CH_DESC_ALIGN_SZ_BYTE)
+#define ETH_TX_VLAN_TAG            0x2064U /* Per-packet outer Tx VLAN tag TCI value (used when tx_vlan_tag_input is HAL_ETH_MAC_TX_VLAN_TAG_INPUT_PACKET) */
 
 /* Private typedefs ----------------------------------------------------------*/
 /* Application memory pool element.  */
@@ -137,6 +138,7 @@ void rx_allocate_callback(hal_eth_handle_t *heth, uint32_t channel, uint32_t buf
 app_status_t app_init(void)
 {
   app_status_t return_status = EXEC_STATUS_INIT_OK;
+  hal_eth_mac_vlan_config_t eth_mac_vlan_config;
 
   MemPoolInit();
   AppBufferFifoInit(&app_buff_fifo);
@@ -153,6 +155,16 @@ app_status_t app_init(void)
   channel_0_config.tx_pkt_conf.crc_pad_ctrl = HAL_ETH_TX_PKT_CRC_PAD_INSERT;
   channel_0_config.tx_pkt_conf.csum_ctrl = HAL_ETH_TX_PKT_CSUM_PAYLOAD_HEADER_INSERT;
   channel_0_config.tx_pkt_conf.src_addr_ctrl = HAL_ETH_TX_PKT_SRC_ADDR_REPLACE;
+
+  /* Read back MAC VLAN configuration to determine if per-packet VLAN mode is active */
+  HAL_ETH_MAC_GetConfigVlan(channel_0_config.p_eth_handler, &eth_mac_vlan_config);
+  if (eth_mac_vlan_config.tx_vlan_tag_input == HAL_ETH_MAC_TX_VLAN_TAG_INPUT_PACKET)
+  {
+    /* Per-packet VLAN mode: each Tx descriptor carries its own VLAN tag */
+    channel_0_config.tx_pkt_conf.attributes |= HAL_ETH_TX_PKT_CTRL_VLANTAG;
+    channel_0_config.tx_pkt_conf.vlan_ctrl   = HAL_ETH_TX_PKT_VLAN_INSERT;
+    channel_0_config.tx_pkt_conf.vlan_tag    = ETH_TX_VLAN_TAG;
+  }
 
   /* Initialize PHY driver */
   mx_phy1_init();

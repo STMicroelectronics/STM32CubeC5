@@ -325,35 +325,19 @@ uint8_t Computed_Encryption[sizeof(Known_EncryptedText)];
 uint8_t Computed_Text[sizeof(Message)];
 
 /* Private functions prototype -----------------------------------------------*/
-/** ########## Step 1 ##########
-  * The applicative code initializes STM32 Cryptographic library.
-  */
 app_status_t app_init(void)
 {
-  app_status_t return_status = EXEC_STATUS_ERROR;
-
-  if (cmox_initialize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    PRINTF("[ERROR] Step 1: STM32 Cryptographic library initialization ERROR.\n");
-    return_status = EXEC_STATUS_ERROR;
-  }
-  else
-  {
-    PRINTF("[INFO] Step 1: STM32 Cryptographic library initialization COMPLETED.\n");
-    return_status = EXEC_STATUS_INIT_OK;
-  }
-
-  return return_status;
+  return EXEC_STATUS_INIT_OK;
 } /* end app_init */
 
 
-/** ########## Step 2 ##########
+/** ########## Step 1 ##########
   * Demonstrates how to use the STM32 Cryptographic library to encrypt and to decrypt
   * a message using the RSA PKCS#1 v2.2 compliant algorithm.
   * This step is scheduled as follows:
-  * Step 2.1: Compute and verify the message using regular private key representation COMPLETED.
-  * Step 2.2: Compute and verify the message using CRT private key representation COMPLETED.
-  * Step 2.3: Compute and verify the message using public key representation COMPLETED.
+  * Step 1.1: Compute and verify the message using regular private key representation COMPLETED.
+  * Step 1.2: Compute and verify the message using CRT private key representation COMPLETED.
+  * Step 1.3: Compute and verify the message using public key representation COMPLETED.
   */
 app_status_t app_process(void)
 {
@@ -361,7 +345,7 @@ app_status_t app_process(void)
   cmox_rsa_retval_t retval;
   size_t computed_size;
 
-  /** ########## Step 2.1 ##########
+  /** ########## Step 1.1 ##########
     * Computes and verifies the message using regular private key representation COMPLETED.
     */
 
@@ -385,7 +369,7 @@ app_status_t app_process(void)
                                      CMOX_RSA_PKCS1V22_HASH_SHA1,                        /* Hash method to use */
                                      NULL, 0,                                            /* No label */
                                      Computed_Text, &computed_size);   /* Data buffer to receive clear message */
-  PRINTF("[INFO] Step 2.1: Compute and verify the message using regular private key representation COMPLETED.\n");
+  PRINTF("[INFO] Step 1.1: Compute and verify the message using regular private key representation COMPLETED.\n");
   /* Verify API returned value */
   if (retval != CMOX_RSA_SUCCESS)
   {
@@ -408,7 +392,7 @@ app_status_t app_process(void)
   /* Cleanup context */
   cmox_rsa_cleanup(&p_rsa_ctx);
 
-  /** ########## Step 2.2 ##########
+  /** ########## Step 1.2 ##########
     * Computes and verifies the message using CRT private key representation
     */
 
@@ -453,14 +437,14 @@ app_status_t app_process(void)
     goto _app_process_exit;
   }
 
-  PRINTF("[INFO] Step 2.2: Compute and verify the message using CRT private key representation COMPLETED.\n");
+  PRINTF("[INFO] Step 1.2: Compute and verify the message using CRT private key representation COMPLETED.\n");
 
 
   /* Cleanup context */
   cmox_rsa_cleanup(&p_rsa_ctx);
 
 
-  /** ########## Step 2.3 ##########
+  /** ########## Step 1.3 ##########
     * Computes and verifies the message using the public key representation
     */
 
@@ -500,7 +484,7 @@ app_status_t app_process(void)
   {
     goto _app_process_exit;
   }
-  PRINTF("[INFO] Step 2.3: Compute and verify the message using public key representation COMPLETED.\n");
+  PRINTF("[INFO] Step 1.3: Compute and verify the message using public key representation COMPLETED.\n");
 
   /* Cleanup context */
   cmox_rsa_cleanup(&p_rsa_ctx);
@@ -512,19 +496,7 @@ _app_process_exit:
 } /* end app_process */
 
 
-/** ########## Step 3 ##########
-  * Deinitializes STM32 Cryptographic library before leaving the scenario.
-  */
 app_status_t app_deinit(void)
 {
-
-  /* No more need of cryptographic services, finalize STM32 Cryptographic library */
-  if (cmox_finalize(NULL) != CMOX_INIT_SUCCESS)
-  {
-    return EXEC_STATUS_ERROR;
-  }
-
-  PRINTF("[INFO] Step 3: STM32 Cryptographic library deinitialization COMPLETED.\n");
-
   return EXEC_STATUS_OK;
 } /* end app_deinit */

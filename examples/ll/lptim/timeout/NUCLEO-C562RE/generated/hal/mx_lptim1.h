@@ -30,14 +30,6 @@ extern "C" {
 /* Exported constants --------------------------------------------------------*/
 #define USE_LPTIM1
 
-/** Primary aliases for LPTIM1_ETR pin */
-#define NETR16_2_PORT                         GPIOA
-#define NETR16_2_PIN                          LL_GPIO_PIN_15
-
-#define MX_LPTIMX_IRQN       LPTIM1_IRQn
-#define MX_LPTIMX_IRQHANDLER LPTIM1_IRQHandler
-#define MYLPTIM_1_IRQN       MX_LPTIMX_IRQN
-#define MYLPTIM_1_IRQHANDLER MX_LPTIMX_IRQHANDLER
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */

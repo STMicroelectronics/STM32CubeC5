@@ -58,3 +58,4 @@ hal_aes_handle_t *mx_saes_gethandle(void);
 #endif /* __cplusplus */
 
 #endif /* MX_SAES_H */
+

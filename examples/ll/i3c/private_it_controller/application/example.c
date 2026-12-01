@@ -40,9 +40,11 @@
   */
 #define BUFFER_SIZE                (40U)
 
-/* @user MX_I3Cx descriptor operation number: update operation number to add or remove operations from
-                                              PrivateDescriptor                                        */
-#define I3C_DESC_OPERATION_NUM     (2U)
+/* Each private transfer has one descriptor and one corresponding control word. */
+#define TX_DESCRIPTOR_COUNT        (1U)
+#define RX_DESCRIPTOR_COUNT        (1U)
+#define TX_CONTEXT_BUFFER_SIZE     (TX_DESCRIPTOR_COUNT)
+#define RX_CONTEXT_BUFFER_SIZE     (RX_DESCRIPTOR_COUNT)
 
 /* MX_I3Cx transfer direction values for private operations */
 #define I3C_DIRECTION_WRITE        (0U)
@@ -65,30 +67,43 @@ volatile uint8_t TransferError = 0U;
 
 uint8_t DAACompleted = 0U;           /* Tracks if DAA process completed for this power cycle */
 
-/** TxBufferA, TxBufferB: fixed-size buffers to transfer alternately.
-  * @user: it is possible to modify the payload content and length, update I3C_PAYLOAD_SIZE if necessary.
+/** brief: First fixed-size payload sent by the controller.
+  * @user: The payload content can be modified as needed.
   */
 const uint8_t TxBufferA[BUFFER_SIZE] = "I3C Two Boards Communication - Message A";
+
+/** brief: Second fixed-size payload sent by the controller.
+  * @user: Keep this payload the same size as TxBufferA.
+  */
 const uint8_t TxBufferB[BUFFER_SIZE] = "I3C Two Boards Communication - Message B";
 
-/* RX buffer used for MX_I3Cx reception (sent back to the controller) */
+/** brief: Buffer that stores the data received from the target. */
 uint8_t RxBuffer[BUFFER_SIZE];
 
-/* Buffer for control transfer context */
-uint32_t ControlBuffer[CONTROL_BUFFER_SIZE];
+/** brief: Control word for the private TX transfer. */
+uint32_t TxContextBuffer[TX_CONTEXT_BUFFER_SIZE];
+
+/** brief: Control word for the private RX transfer. */
+uint32_t RxContextBuffer[RX_CONTEXT_BUFFER_SIZE];
 
 /**
-  * Descriptor array for private MX_I3Cx write/read operations.
-  * Each entry defines a single private transfer frame for the MX_I3Cx controller:
+  * Descriptors for private MX_I3Cx write and read operations.
+  * Each entry defines one private transfer frame for the MX_I3Cx controller:
   *   {target_addr, data_size_bytes, direction}
   */
-i3c_private_desc_t PrivateDescriptor[I3C_DESC_OPERATION_NUM] =
+/** brief: Private WRITE descriptor used by the controller. */
+i3c_private_desc_t TxPrivateDescriptor[TX_DESCRIPTOR_COUNT] =
 {
-  {DEVICE_TARGET_DYNAMIC_ADDR, BUFFER_SIZE, I3C_DIRECTION_WRITE},
+  {DEVICE_TARGET_DYNAMIC_ADDR, BUFFER_SIZE, I3C_DIRECTION_WRITE}
+};
+
+/** brief: Private READ descriptor used by the controller. */
+i3c_private_desc_t RxPrivateDescriptor[RX_DESCRIPTOR_COUNT] =
+{
   {DEVICE_TARGET_DYNAMIC_ADDR, BUFFER_SIZE, I3C_DIRECTION_READ}
 };
 
-/* Pointer to the TX buffer used for MX_I3Cx transmission */
+/** brief: Pointer to the payload selected for the next controller TX. */
 const uint8_t *pTxData;
 
 /* Private functions prototype -----------------------------------------------*/
@@ -110,8 +125,9 @@ app_status_t app_init(void)
     goto _app_init_exit;
   }
 
-  /* Build the private transfer context using the provided descriptors and options. */
-  I3C_BuildPrivateTransferContext(ControlBuffer, PrivateDescriptor);
+  /* Build separate private transfer contexts for TX and RX. */
+  I3C_BuildPrivateTransferContext(TxContextBuffer, TxPrivateDescriptor, TX_DESCRIPTOR_COUNT);
+  I3C_BuildPrivateTransferContext(RxContextBuffer, RxPrivateDescriptor, RX_DESCRIPTOR_COUNT);
 
   return_status = EXEC_STATUS_INIT_OK;
 
@@ -185,14 +201,13 @@ app_status_t app_process(void)
       DelayMs(5U);
 
       /** ########## Step 3 ##########
-        * Transmits in interrupt mode the buffer A or buffer B (fixed-size payload),
-        * and receives a fixed-size payload buffer.
+        * Sends the selected fixed-size payload to the target in interrupt mode.
         */
-      I3C_Transfer_IT(ControlBuffer, CONTROL_BUFFER_SIZE, pTxData, BUFFER_SIZE, RxBuffer, BUFFER_SIZE);
+      I3C_Transmit_IT(TxContextBuffer, TX_CONTEXT_BUFFER_SIZE, pTxData, BUFFER_SIZE);
 
 
       /** ########## Step 4 ##########
-        * Waits for one of these MX_I3Cx interrupts: transfer complete or transfer error when USE_LL_APP_ERROR == 1.
+        * Waits for the private write to complete or for a transfer error.
         */
 #if defined(USE_LL_APP_ERROR) && (USE_LL_APP_ERROR == 1)
       while ((TransferComplete == 0U) && (TransferError == 0U))
@@ -209,14 +224,48 @@ app_status_t app_process(void)
 #if defined(USE_LL_APP_ERROR) && (USE_LL_APP_ERROR == 1)
       if (TransferError == 1U)
       {
-        /* An error occurs during the write/read transfer. Report the error and restart the communication attempt. */
+        /* An error occurred during the write. Report it and restart the communication attempt. */
         return_status = HandleTransferError();
         continue;
       }
 #endif /* USE_LL_APP_ERROR */
 
+      /* Clear completion/error state before starting the separate read. */
+      TransferComplete = 0U;
+#if defined(USE_LL_APP_ERROR) && (USE_LL_APP_ERROR == 1)
+      TransferError = 0U;
+#endif /* USE_LL_APP_ERROR */
+
+      /* The target must have armed and preloaded its TX before this read. */
+      DelayMs(5U);
 
       /** ########## Step 5 ##########
+        * Reads the target's fixed-size response into RxBuffer in interrupt mode.
+        */
+      I3C_Receive_IT(RxContextBuffer, RX_CONTEXT_BUFFER_SIZE, RxBuffer, BUFFER_SIZE);
+
+      /** ########## Step 6 ##########
+        * Waits for the private read to complete or for a transfer error.
+        */
+#if defined(USE_LL_APP_ERROR) && (USE_LL_APP_ERROR == 1)
+      while ((TransferComplete == 0U) && (TransferError == 0U))
+#else
+      while (TransferComplete == 0U)
+#endif /* USE_LL_APP_ERROR */
+      {
+        __WFI();
+      }
+
+#if defined(USE_LL_APP_ERROR) && (USE_LL_APP_ERROR == 1)
+      if (TransferError == 1U)
+      {
+        /* An error occurred during the read. Report it and restart the communication attempt. */
+        return_status = HandleTransferError();
+        continue;
+      }
+#endif /* USE_LL_APP_ERROR */
+
+      /** ########## Step 7 ##########
         * Checks the correctness of the received buffer after the data transfer is completed.
         */
       return_status = HandleTransferCplt();
@@ -266,7 +315,7 @@ void I3C_TargetReqDynamicAddrCallback(void)
   */
 void I3C_TransferCompleteCallback(void)
 {
-  /* Asynchronous processing for transfer completion (Step 3) */
+  /* Asynchronous processing for TX or RX transfer completion */
   TransferComplete = 1U;
 }
 
@@ -293,7 +342,7 @@ void I3C_ErrorCallback(void)
   */
 static inline void UpdateBuffers(void)
 {
-  /* Toggle between BufferA and BufferB to select the message to send */
+  /* Toggle between TxBufferA and TxBufferB to select the message to send */
   if (pTxData == TxBufferA)
   {
     pTxData = TxBufferB;

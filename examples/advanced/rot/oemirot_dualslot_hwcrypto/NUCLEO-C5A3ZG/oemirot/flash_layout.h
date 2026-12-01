@@ -30,6 +30,7 @@ extern "C" {
 
 /* Exported constants --------------------------------------------------------*/
 /*************** Hardware constraints : Begin ********************************/
+#define HDP_BLOCK_SIZE                       (0x2000U) /* 8 KB */
 #define PAGE_SIZE                            (0x2000U) /* 8 KB */
 #define BANK_SIZE                            (0x80000U) /* 512 KB */
 #define FLASH_TOTAL_SIZE                     (0x100000U) /* 1024 KB */
@@ -41,7 +42,7 @@ extern "C" {
 
 /* ROT code area (for MPU config and OB check) */
 #define FLASH_ROT_CODE_OFFSET                (0x0U)
-#define FLASH_ROT_CODE_SIZE                  (0x12000U)
+#define FLASH_ROT_CODE_SIZE                  (0x16000U)
 
 /**
   * Slots size per image type, in bytes.
@@ -52,29 +53,29 @@ extern "C" {
   * Set slot size to 0 if associated image is disabled
   */
 #define FLASH_PRIMARY_DATA_SLOT_SIZE         (0x0U)
-#define FLASH_PRIMARY_APP_SLOT_SIZE          (0x74000U)
-#define FLASH_SECONDARY_APP_SLOT_SIZE        (0x74000U)
+#define FLASH_PRIMARY_APP_SLOT_SIZE          (0x72000U)
+#define FLASH_SECONDARY_APP_SLOT_SIZE        (0x72000U)
 #define FLASH_SECONDARY_DATA_SLOT_SIZE       (0x0U)
 
 /**
   * Slots offset per image type, in bytes.
   * Constraint: Slots order below must not be modified
   */
-#define FLASH_PRIMARY_DATA_SLOT_OFFSET       (0x18000U)
-#define FLASH_PRIMARY_APP_SLOT_OFFSET        (0x18000U)
-#define FLASH_SECONDARY_APP_SLOT_OFFSET      (0x8C000U)
+#define FLASH_PRIMARY_DATA_SLOT_OFFSET       (0x1C000U)
+#define FLASH_PRIMARY_APP_SLOT_OFFSET        (0x1C000U)
+#define FLASH_SECONDARY_APP_SLOT_OFFSET      (0x8E000U)
 #define FLASH_SECONDARY_DATA_SLOT_OFFSET     (0x100000U)
 
 /* area for image HASH references */
-#define FLASH_HASH_REF_OFFSET                (0x16000U)
+#define FLASH_HASH_REF_OFFSET                (0x1A000U)
 #define FLASH_HASH_REF_SIZE                  (PAGE_SIZE)
 
 /* area for authentication & encryption keys */
-#define FLASH_KEYS_OFFSET                    (0x12000U)
+#define FLASH_KEYS_OFFSET                    (0x16000U)
 #define FLASH_KEYS_SIZE                      (PAGE_SIZE)
 
 /* area for anti roll back counter */
-#define FLASH_NVCNT_OFFSET                   (0x14000U)
+#define FLASH_NVCNT_OFFSET                   (0x18000U)
 #define FLASH_NVCNT_SIZE                     (PAGE_SIZE)
 
 /**
@@ -82,14 +83,14 @@ extern "C" {
   * WRP protection required on ROT code and keys.
   */
 #define FLASH_ROT_WRP_START_OFFSET           (0x0U)
-#define FLASH_ROT_WRP_END_OFFSET             (0x13FFFU)
+#define FLASH_ROT_WRP_END_OFFSET             (0x17FFFU)
 
 /**
   * HDP end offset in bytes.
   * HDP start offset is always 0.
   * HDP protection required on ROT code/data in flash.
   */
-#define FLASH_ROT_HDP_END_OFFSET             (0x17FFFU)
+#define FLASH_ROT_HDP_END_OFFSET             (0x1BFFFU)
 
 /*************** Flash layout configuration : end ****************************/
 

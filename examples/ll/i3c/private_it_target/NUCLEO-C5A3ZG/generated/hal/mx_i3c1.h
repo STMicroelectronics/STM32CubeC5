@@ -30,14 +30,6 @@ extern "C" {
 /* Exported constants --------------------------------------------------------*/
 #define USE_I3C1
 
-/** Primary aliases for I3C1_SCL pin */
-#define PB6_PORT                              GPIOB
-#define PB6_PIN                               LL_GPIO_PIN_6
-
-/** Primary aliases for I3C1_SDA pin */
-#define PB7_PORT                              GPIOB
-#define PB7_PIN                               LL_GPIO_PIN_7
-
 /* Exported macros -----------------------------------------------------------*/
 /* Exported variables --------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */
